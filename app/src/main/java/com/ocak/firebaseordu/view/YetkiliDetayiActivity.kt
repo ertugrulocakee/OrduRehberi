@@ -56,15 +56,15 @@ class YetkiliDetayiActivity : AppCompatActivity() {
 
                         for( document in documents){
 
-                            val yetkiliAdi = document.get("yetkiliadi") as String
-                            val yetkiliGorseli = document.get("yetkiligorseli") as String
-                            val yetkiliUniversite = document.get("yetkiliuniversite") as String
-                            val yetkiliBolum = document.get("yetkilibolum") as String
-                            val yetkiliAciklama = document.get("yetkiliaciklama") as String
-                            val yetkiliMakam = document.get("yetkilimakam") as String
-                            val yetkiliMemleket = document.get("yetkilimemleket") as String
-                            val yetkiliDogumTarihi = document.get("yetkilidogumtarihi") as String
-                            val yetkiliGoreveBaslangic = document.get("yetkiligorevbaslangic") as String
+                            val yetkiliAdi = document.getString("yetkiliadi").orEmpty()
+                            val yetkiliGorseli = document.getString("yetkiligorseli").orEmpty()
+                            val yetkiliUniversite = document.getString("yetkiliuniversite").orEmpty()
+                            val yetkiliBolum = document.getString("yetkilibolum").orEmpty()
+                            val yetkiliAciklama = document.getString("yetkiliaciklama").orEmpty()
+                            val yetkiliMakam = document.getString("yetkilimakam").orEmpty()
+                            val yetkiliMemleket = document.getString("yetkilimemleket").orEmpty()
+                            val yetkiliDogumTarihi = document.getString("yetkilidogumtarihi").orEmpty()
+                            val yetkiliGoreveBaslangic = document.getString("yetkiligorevbaslangic").orEmpty()
 
                             binding.yetkiliDetayiAd.text = yetkiliAdi
                             binding.yetkiliDetayiUniversite.text = yetkiliUniversite

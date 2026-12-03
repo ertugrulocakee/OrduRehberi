@@ -99,7 +99,7 @@ class MuzikListesiActivity : AppCompatActivity() {
                         for ( document in documents){
 
 
-                            val name = document.get("muzikadi") as String
+                            val name = document.getString("muzikadi").orEmpty()
                             val muzikId =document.id
 
                             val indirilen = Muzik(name,muzikId)

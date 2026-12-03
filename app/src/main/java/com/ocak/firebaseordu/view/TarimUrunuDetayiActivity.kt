@@ -61,9 +61,9 @@ class TarimUrunuDetayiActivity : AppCompatActivity() {
                         for( document in documents){
 
 
-                            val tarimUrunuGorseli = document.get("tarimurunugorseli") as String
-                            val tarimUrunuTuru = document.get("tarimurunuturu") as String
-                            val tarimUrunuBakimi = document.get("tarimurunubakimi") as String
+                            val tarimUrunuGorseli = document.getString("tarimurunugorseli").orEmpty()
+                            val tarimUrunuTuru = document.getString("tarimurunuturu").orEmpty()
+                            val tarimUrunuBakimi = document.getString("tarimurunubakimi").orEmpty()
 
 
                             binding.tarimDetayiTuru.text="Tarım ürününün türü:"+" "+tarimUrunuTuru

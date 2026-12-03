@@ -151,10 +151,10 @@ class MuzikDetayiActivity : AppCompatActivity() {
 
                         for( document in documents){
 
-                            val muzikAdi = document.get("muzikadi") as String
-                            muzikDosyasi = document.get("muzikdosyasi") as String
-                            val muzikTuru = document.get("muzikturu") as String
-                            val muzikSeslendiren = document.get("muzikseslendiren") as String
+                            val muzikAdi = document.getString("muzikadi").orEmpty()
+                            muzikDosyasi = document.getString("muzikdosyasi").orEmpty()
+                            val muzikTuru = document.getString("muzikturu").orEmpty()
+                            val muzikSeslendiren = document.getString("muzikseslendiren").orEmpty()
 
 
                             binding.muzikDetayiAd.text = "Parçanın adı:"+" "+muzikAdi

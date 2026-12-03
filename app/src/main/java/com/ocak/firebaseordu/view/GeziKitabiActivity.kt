@@ -74,8 +74,8 @@ class GeziKitabiActivity : AppCompatActivity() {
                         for ( document in documents){
 
 
-                            val name = document.get("mekanAd") as String
-                            val gorsel = document.get("mekanGorseli") as String
+                            val name = document.getString("mekanAd").orEmpty()
+                            val gorsel = document.getString("mekanGorseli").orEmpty()
                             val mekanId = document.id
 
 

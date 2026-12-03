@@ -231,30 +231,30 @@ class RestorantDetayiActivity : AppCompatActivity(){
 
                         for( document in documents){
 
-                            val restorantAdi = document.get("restorantAdi") as String
-                             latitude = document.get("latitude") as String
-                             longitude = document.get("longitude") as String
-                            val restorantGorseli = document.get("restorantGorseli") as String
-                            val menuGorseli = document.get("menuGorseli") as String
-                            val restorantTipi = document.get("restorantTipi") as String
-                             restorantTelefon=document.get("restorantTelefonu") as String
-                            val ortalamaTutar = document.get("ortalamaTutar") as String
-                            val pazartesi = document.get("pazartesi") as String
-                            val sali = document.get("sali") as String
-                            val carsamba =document.get("carsamba") as String
-                            val persembe = document.get("persembe") as String
-                            val cuma = document.get("cuma") as String
-                            val cumartesi = document.get("cumartesi") as String
-                            val pazar = document.get("pazar") as String
+                            val restorantAdi = document.getString("restorantAdi").orEmpty()
+                             latitude = document.getString("latitude").orEmpty()
+                             longitude = document.getString("longitude").orEmpty()
+                            val restorantGorseli = document.getString("restorantGorseli").orEmpty()
+                            val menuGorseli = document.getString("menuGorseli").orEmpty()
+                            val restorantTipi = document.getString("restorantTipi").orEmpty()
+                             restorantTelefon=document.getString("restorantTelefonu").orEmpty()
+                            val ortalamaTutar = document.getString("ortalamaTutar").orEmpty()
+                            val pazartesi = document.getString("pazartesi").orEmpty()
+                            val sali = document.getString("sali").orEmpty()
+                            val carsamba =document.getString("carsamba").orEmpty()
+                            val persembe = document.getString("persembe").orEmpty()
+                            val cuma = document.getString("cuma").orEmpty()
+                            val cumartesi = document.getString("cumartesi").orEmpty()
+                            val pazar = document.getString("pazar").orEmpty()
 
-                            val wifiBilgisi = document.get("wifi") as String
-                            val sigaraAlaniBilgisi = document.get("sigaraalani") as String
-                            val cocukAlaniBilgisi = document.get("cocukalani") as String
-                            val yerindeServisBilgisi = document.get("yerindeservis") as String
-                            val paketServisBilgisi = document.get("paketservis") as String
-                            val disMekanBilgisi = document.get("dismekan") as String
-                            val icMekanBilgisi = document.get("icmekan") as String
-                            val gelAlBilgisi = document.get("gelal") as String
+                            val wifiBilgisi = document.getString("wifi").orEmpty()
+                            val sigaraAlaniBilgisi = document.getString("sigaraalani").orEmpty()
+                            val cocukAlaniBilgisi = document.getString("cocukalani").orEmpty()
+                            val yerindeServisBilgisi = document.getString("yerindeservis").orEmpty()
+                            val paketServisBilgisi = document.getString("paketservis").orEmpty()
+                            val disMekanBilgisi = document.getString("dismekan").orEmpty()
+                            val icMekanBilgisi = document.getString("icmekan").orEmpty()
+                            val gelAlBilgisi = document.getString("gelal").orEmpty()
 
                            binding.restorantDetayiAd.text = restorantAdi
                            binding.restorantDetayiTipi.text = "Mutfak türü:"+" "+restorantTipi

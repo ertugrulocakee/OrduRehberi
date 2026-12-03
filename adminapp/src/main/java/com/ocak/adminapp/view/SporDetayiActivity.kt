@@ -60,11 +60,11 @@ class SporDetayiActivity : AppCompatActivity() {
 
                         for( document in documents){
 
-                            val sporAdi = document.get("sporadi") as String
-                            val sporGorseli = document.get("sporgorseli") as String
-                            val sporTuru = document.get("sporturu") as String
-                            val sporAlani = document.get("sporAlani") as String
-                            val sporAciklama = document.get("sporAciklama") as String
+                            val sporAdi = document.getString("sporadi").orEmpty()
+                            val sporGorseli = document.getString("sporgorseli").orEmpty()
+                            val sporTuru = document.getString("sporturu").orEmpty()
+                            val sporAlani = document.getString("sporAlani").orEmpty()
+                            val sporAciklama = document.getString("sporAciklama").orEmpty()
 
                             binding.sporDetayiAd.text = sporAdi
                             binding.sporDetayiTuru.text = sporTuru

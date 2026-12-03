@@ -96,8 +96,8 @@ class OtelListesiActivity : AppCompatActivity() {
                         for ( document in documents){
 
 
-                            val name = document.get("otelAdi") as String
-                            val gorsel = document.get("otelGorseli") as String
+                            val name = document.getString("otelAdi").orEmpty()
+                            val gorsel = document.getString("otelGorseli").orEmpty()
                             val otelId =document.id
 
                             val indirilen = Otel(name,gorsel,otelId)

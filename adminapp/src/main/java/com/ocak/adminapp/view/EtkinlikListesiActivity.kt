@@ -99,8 +99,8 @@ class EtkinlikListesiActivity : AppCompatActivity() {
                         for ( document in documents){
 
 
-                            val name = document.get("etkinlikad") as String
-                            val gorsel = document.get("etkinlikgorsel") as String
+                            val name = document.getString("etkinlikad").orEmpty()
+                            val gorsel = document.getString("etkinlikgorsel").orEmpty()
                             val etkinlikId =document.id
 
                             val indirilen =Etkinlik(name,gorsel,etkinlikId)

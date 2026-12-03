@@ -94,8 +94,8 @@ class IstasyonListesiActivity : AppCompatActivity() {
                          for ( document in documents){
 
 
-                             val name = document.get("stationad") as String
-                             val gorsel = document.get("gorselstation") as String
+                             val name = document.getString("stationad").orEmpty()
+                             val gorsel = document.getString("gorselstation").orEmpty()
                              val istasyonId =document.id
 
                              val indirilen = IstasyonTanitim(name,gorsel,istasyonId)

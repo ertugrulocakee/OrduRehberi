@@ -95,8 +95,8 @@ class YemekListesiActivity : AppCompatActivity() {
                         for ( document in documents){
 
 
-                            val name = document.get("yemekadi") as String
-                            val gorsel = document.get("yemekgorseli") as String
+                            val name = document.getString("yemekadi").orEmpty()
+                            val gorsel = document.getString("yemekgorseli").orEmpty()
                             val yemekId =document.id
 
                             val indirilen = Yemek(name,gorsel,yemekId)

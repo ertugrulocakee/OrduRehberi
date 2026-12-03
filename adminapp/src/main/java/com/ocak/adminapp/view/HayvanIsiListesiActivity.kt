@@ -98,8 +98,8 @@ class HayvanIsiListesiActivity : AppCompatActivity() {
                         for ( document in documents){
 
 
-                            val tur = document.get("hayvanturu") as String
-                            val gorsel = document.get("hayvangorseli") as String
+                            val tur = document.getString("hayvanturu").orEmpty()
+                            val gorsel = document.getString("hayvangorseli").orEmpty()
                             val hayvanId =document.id
 
                             val indirilen = Hayvan(tur,gorsel,hayvanId)

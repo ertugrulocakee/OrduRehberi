@@ -63,9 +63,9 @@ class OtelYorumlariActivity : AppCompatActivity() {
                        for ( document in documents){
 
 
-                           val kullaniciAdi = document.get("yorumuYapanKullanici") as String
-                           val kullaniciYorum = document.get("otelYorumu") as String
-                           val otelPuani = document.get("otelPuan") as String
+                           val kullaniciAdi = document.getString("yorumuYapanKullanici").orEmpty()
+                           val kullaniciYorum = document.getString("otelYorumu").orEmpty()
+                           val otelPuani = document.getString("otelPuan").orEmpty()
                            val otelYorumId =document.id
 
                            val puan ="Puanım:"+" "+otelPuani

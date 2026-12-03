@@ -13,6 +13,7 @@ import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.adapter.RestorantAdapter
 import com.ocak.firebaseordu.model.Restorant
 import com.ocak.firebaseordu.databinding.ActivityRestorantListesiBinding
+import com.ocak.firebaseordu.util.ListeAramasi
 
 
 class RestorantListesiActivity : AppCompatActivity() {
@@ -20,6 +21,7 @@ class RestorantListesiActivity : AppCompatActivity() {
     private lateinit var binding: ActivityRestorantListesiBinding
 
     var restorantListesi = ArrayList<Restorant>()
+    private lateinit var arama: ListeAramasi<Restorant>
 
     private lateinit var database : FirebaseFirestore
     private  lateinit var recyclerAdapter: RestorantAdapter
@@ -37,6 +39,7 @@ class RestorantListesiActivity : AppCompatActivity() {
         val layoutManager = LinearLayoutManager(this)
         binding.recyclerViewRestorant.layoutManager = layoutManager
         recyclerAdapter = RestorantAdapter(restorantListesi)
+        arama = ListeAramasi(restorantListesi, recyclerAdapter) { it.restorantAdi }
         binding.recyclerViewRestorant.adapter = recyclerAdapter
 
 
@@ -71,8 +74,8 @@ class RestorantListesiActivity : AppCompatActivity() {
                         for ( document in documents){
 
 
-                            val name = document.get("restorantAdi") as String
-                            val gorsel = document.get("restorantGorseli") as String
+                            val name = document.getString("restorantAdi").orEmpty()
+                            val gorsel = document.getString("restorantGorseli").orEmpty()
                             val restorantId =document.id
 
 
@@ -83,7 +86,7 @@ class RestorantListesiActivity : AppCompatActivity() {
 
                         }
 
-                        recyclerAdapter.notifyDataSetChanged()
+                        arama.veriGuncellendi()
 
 
                     }
@@ -98,6 +101,8 @@ class RestorantListesiActivity : AppCompatActivity() {
 
     }
 
-
-
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        arama.menuyeEkle(menu, menuInflater, "Restoran ara…")
+        return true
+    }
 }

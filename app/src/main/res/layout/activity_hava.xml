@@ -183,7 +183,9 @@
 
     <TextView android:id="@+id/errorText" android:layout_width="wrap_content"
         android:layout_height="wrap_content" android:layout_centerInParent="true"
-        android:visibility="gone" android:text="Hava bilgisi alınamadı!"/>
+        android:gravity="center" android:padding="16dp" android:textColor="#660099"
+        android:textSize="16sp" android:background="?attr/selectableItemBackground"
+        android:visibility="gone" android:text="Hava bilgisi alınamadı!\nTekrar denemek için dokunun."/>
 
 
 </RelativeLayout>

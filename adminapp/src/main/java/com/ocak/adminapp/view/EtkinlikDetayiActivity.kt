@@ -214,14 +214,14 @@ class EtkinlikDetayiActivity : AppCompatActivity() {
 
                         for( document in documents){
 
-                            val etkinlikAd = document.get("etkinlikad") as String
-                            val  etkinlikAlani = document.get("etkinlikalani") as String
-                            val etkinlikAciklama = document.get("etkinlikaciklama") as String
-                            val etkinlikGorseli = document.get("etkinlikgorsel") as String
-                            latitude = document.get("latitude") as String
-                            longitude = document.get("longitude") as String
-                            val etkinlikBaslangic = document.get("etkinlikbaslangic") as String
-                            val etkinlikBitis = document.get("etkinlikbitis") as String
+                            val etkinlikAd = document.getString("etkinlikad").orEmpty()
+                            val  etkinlikAlani = document.getString("etkinlikalani").orEmpty()
+                            val etkinlikAciklama = document.getString("etkinlikaciklama").orEmpty()
+                            val etkinlikGorseli = document.getString("etkinlikgorsel").orEmpty()
+                            latitude = document.getString("latitude").orEmpty()
+                            longitude = document.getString("longitude").orEmpty()
+                            val etkinlikBaslangic = document.getString("etkinlikbaslangic").orEmpty()
+                            val etkinlikBitis = document.getString("etkinlikbitis").orEmpty()
 
                             binding.etkinlikdetayiAd.text = etkinlikAd
                             binding.etkinlikdetayiAlani.text = "Etkinliğin alanı:"+" "+etkinlikAlani

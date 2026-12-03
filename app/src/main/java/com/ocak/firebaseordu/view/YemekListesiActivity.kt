@@ -13,12 +13,14 @@ import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.adapter.YemekListesiAdapter
 import com.ocak.firebaseordu.model.Yemek
 import com.ocak.firebaseordu.databinding.ActivityYemekListesiBinding
+import com.ocak.firebaseordu.util.ListeAramasi
 
 class YemekListesiActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityYemekListesiBinding
 
     var yemekListesi = ArrayList<Yemek>()
+    private lateinit var arama: ListeAramasi<Yemek>
 
     private lateinit var database : FirebaseFirestore
     private  lateinit var recyclerAdapter: YemekListesiAdapter
@@ -36,6 +38,7 @@ class YemekListesiActivity : AppCompatActivity() {
         val layoutManager = LinearLayoutManager(this)
         binding.recyclerViewYemekler.layoutManager = layoutManager
         recyclerAdapter = YemekListesiAdapter(yemekListesi)
+        arama = ListeAramasi(yemekListesi, recyclerAdapter) { it.yemekAdi }
         binding.recyclerViewYemekler.adapter = recyclerAdapter
 
 
@@ -69,8 +72,8 @@ class YemekListesiActivity : AppCompatActivity() {
                         for ( document in documents){
 
 
-                            val name = document.get("yemekadi") as String
-                            val gorsel = document.get("yemekgorseli") as String
+                            val name = document.getString("yemekadi").orEmpty()
+                            val gorsel = document.getString("yemekgorseli").orEmpty()
                             val yemekId =document.id
 
                             val indirilen = Yemek(name,gorsel,yemekId)
@@ -80,7 +83,7 @@ class YemekListesiActivity : AppCompatActivity() {
 
                         }
 
-                        recyclerAdapter.notifyDataSetChanged()
+                        arama.veriGuncellendi()
 
 
                     }
@@ -95,4 +98,8 @@ class YemekListesiActivity : AppCompatActivity() {
 
     }
 
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        arama.menuyeEkle(menu, menuInflater, "Yemek ara…")
+        return true
+    }
 }

@@ -13,12 +13,14 @@ import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.adapter.SporListesiAdapter
 import com.ocak.firebaseordu.model.Spor
 import com.ocak.firebaseordu.databinding.ActivitySporListesiBinding
+import com.ocak.firebaseordu.util.ListeAramasi
 
 class SporListesiActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivitySporListesiBinding
 
     var sporListesi = ArrayList<Spor>()
+    private lateinit var arama: ListeAramasi<Spor>
 
     private lateinit var database : FirebaseFirestore
     private  lateinit var recyclerAdapter: SporListesiAdapter
@@ -36,6 +38,7 @@ class SporListesiActivity : AppCompatActivity() {
         val layoutManager = LinearLayoutManager(this)
         binding.recyclerViewSporListesi.layoutManager = layoutManager
         recyclerAdapter = SporListesiAdapter(sporListesi)
+        arama = ListeAramasi(sporListesi, recyclerAdapter) { it.sporAdi }
         binding.recyclerViewSporListesi.adapter = recyclerAdapter
 
 
@@ -71,8 +74,8 @@ class SporListesiActivity : AppCompatActivity() {
                         for ( document in documents){
 
 
-                            val name = document.get("sporadi") as String
-                            val gorsel = document.get("sporgorseli") as String
+                            val name = document.getString("sporadi").orEmpty()
+                            val gorsel = document.getString("sporgorseli").orEmpty()
                             val sporId =document.id
 
                             val indirilen = Spor(name,gorsel,sporId)
@@ -82,7 +85,7 @@ class SporListesiActivity : AppCompatActivity() {
 
                         }
 
-                        recyclerAdapter.notifyDataSetChanged()
+                        arama.veriGuncellendi()
 
 
                     }
@@ -97,5 +100,8 @@ class SporListesiActivity : AppCompatActivity() {
 
     }
 
-
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        arama.menuyeEkle(menu, menuInflater, "Spor ara…")
+        return true
+    }
 }

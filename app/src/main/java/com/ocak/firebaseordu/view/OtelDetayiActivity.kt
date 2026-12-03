@@ -237,28 +237,28 @@ class OtelDetayiActivity : AppCompatActivity()  {
 
                         for( document in documents){
 
-                            val otelAdi = document.get("otelAdi") as String
-                            latitude = document.get("latitude") as String
-                            longitude = document.get("longitude") as String
-                            val otelGorseli = document.get("otelGorseli") as String
-                            otelTelefon=document.get("otelTelefon") as String
-                            val otelAciklama = document.get("otelAciklama") as String
-                            otelWeb = document.get("otelWeb") as String
-                            val otelYildizSayisi =document.get("otelYildizSayisi") as String
-                            val otelHavuzBilgisi=document.get("otelhavuz") as String
-                            val otelAcikBufeKahvaltiBilgisi= document.get("otelacikbufekahvalti") as String
-                            val otelCamasirhaneBilgisi = document.get("otelcamasirhane") as String
-                            val otelBarBilgisi = document.get("otelbar") as String
-                            val otelParkBilgisi = document.get("otelpark") as String
-                            val otelCocukBilgisi = document.get("otelcocuk") as String
-                            val otelEngelliBilgisi = document.get("otelcocuk") as String
-                            val otelEvcilHayvanBilgisi = document.get("otelevcilhayvan") as String
-                            val otelRestorantBilgisi = document.get("otelrestorant") as String
-                            val otelSaunaBilgisi = document.get("otelsauna") as String
-                            val otelSpaMasajBilgisi = document.get("otelspamasaj") as String
-                            val otelSporSalonuBilgisi = document.get("otelsporsalonu") as String
-                            val otelToplantiOdasiBilgisi = document.get("oteltoplantiodasi") as String
-                            val otelWifiBilgisi = document.get("otelwifi") as String
+                            val otelAdi = document.getString("otelAdi").orEmpty()
+                            latitude = document.getString("latitude").orEmpty()
+                            longitude = document.getString("longitude").orEmpty()
+                            val otelGorseli = document.getString("otelGorseli").orEmpty()
+                            otelTelefon=document.getString("otelTelefon").orEmpty()
+                            val otelAciklama = document.getString("otelAciklama").orEmpty()
+                            otelWeb = document.getString("otelWeb").orEmpty()
+                            val otelYildizSayisi =document.getString("otelYildizSayisi").orEmpty()
+                            val otelHavuzBilgisi=document.getString("otelhavuz").orEmpty()
+                            val otelAcikBufeKahvaltiBilgisi= document.getString("otelacikbufekahvalti").orEmpty()
+                            val otelCamasirhaneBilgisi = document.getString("otelcamasirhane").orEmpty()
+                            val otelBarBilgisi = document.getString("otelbar").orEmpty()
+                            val otelParkBilgisi = document.getString("otelpark").orEmpty()
+                            val otelCocukBilgisi = document.getString("otelcocuk").orEmpty()
+                            val otelEngelliBilgisi = document.getString("otelcocuk").orEmpty()
+                            val otelEvcilHayvanBilgisi = document.getString("otelevcilhayvan").orEmpty()
+                            val otelRestorantBilgisi = document.getString("otelrestorant").orEmpty()
+                            val otelSaunaBilgisi = document.getString("otelsauna").orEmpty()
+                            val otelSpaMasajBilgisi = document.getString("otelspamasaj").orEmpty()
+                            val otelSporSalonuBilgisi = document.getString("otelsporsalonu").orEmpty()
+                            val otelToplantiOdasiBilgisi = document.getString("oteltoplantiodasi").orEmpty()
+                            val otelWifiBilgisi = document.getString("otelwifi").orEmpty()
 
 
                             binding.otelDetayiAd.text=otelAdi

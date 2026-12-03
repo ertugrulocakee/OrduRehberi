@@ -233,15 +233,15 @@ class OkulDetayiActivity : AppCompatActivity() {
 
                         for( document in documents){
 
-                            val okulAd = document.get("okulad") as String
-                            val okulSeviyesi = document.get("okulseviyesi") as String
-                            val okulAciklama = document.get("okulaciklama") as String
-                            val okulTuru = document.get("okulturu") as String
-                            val okulGorseli = document.get("okulgorsel") as String
-                            latitude = document.get("latitude") as String
-                            longitude = document.get("longitude") as String
-                            okulTelefonu = document.get("okultelefon") as String
-                            okulWebi=document.get("okulweb") as String
+                            val okulAd = document.getString("okulad").orEmpty()
+                            val okulSeviyesi = document.getString("okulseviyesi").orEmpty()
+                            val okulAciklama = document.getString("okulaciklama").orEmpty()
+                            val okulTuru = document.getString("okulturu").orEmpty()
+                            val okulGorseli = document.getString("okulgorsel").orEmpty()
+                            latitude = document.getString("latitude").orEmpty()
+                            longitude = document.getString("longitude").orEmpty()
+                            okulTelefonu = document.getString("okultelefon").orEmpty()
+                            okulWebi=document.getString("okulweb").orEmpty()
 
                             binding.okuldetayiAd.text = okulAd
                             binding.okuldetayiSeviye.text = "Okulun eğitim seviyesi:"+" "+okulSeviyesi

@@ -13,6 +13,7 @@ import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.adapter.OkulListesiAdapter
 import com.ocak.firebaseordu.model.Okul
 import com.ocak.firebaseordu.databinding.ActivityEgitimListesiBinding
+import com.ocak.firebaseordu.util.ListeAramasi
 
 class OkulListesiActivity : AppCompatActivity() {
 
@@ -20,6 +21,7 @@ class OkulListesiActivity : AppCompatActivity() {
 
 
     var okulListesi = ArrayList<Okul>()
+    private lateinit var arama: ListeAramasi<Okul>
 
     private lateinit var database : FirebaseFirestore
     private  lateinit var recyclerAdapter: OkulListesiAdapter
@@ -41,6 +43,7 @@ class OkulListesiActivity : AppCompatActivity() {
         val layoutManager = LinearLayoutManager(this)
         binding.recyclerViewEgitim.layoutManager = layoutManager
         recyclerAdapter = OkulListesiAdapter(okulListesi)
+        arama = ListeAramasi(okulListesi, recyclerAdapter) { it.okulAdi }
         binding.recyclerViewEgitim.adapter = recyclerAdapter
 
 
@@ -76,8 +79,8 @@ class OkulListesiActivity : AppCompatActivity() {
                         for ( document in documents){
 
 
-                            val name = document.get("okulad") as String
-                            val gorsel = document.get("okulgorsel") as String
+                            val name = document.getString("okulad").orEmpty()
+                            val gorsel = document.getString("okulgorsel").orEmpty()
                             val okulId =document.id
 
                             val indirilen = Okul(name,gorsel,okulId)
@@ -87,7 +90,7 @@ class OkulListesiActivity : AppCompatActivity() {
 
                         }
 
-                        recyclerAdapter.notifyDataSetChanged()
+                        arama.veriGuncellendi()
 
 
                     }
@@ -102,9 +105,8 @@ class OkulListesiActivity : AppCompatActivity() {
 
     }
 
-
-
-
-
-
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        arama.menuyeEkle(menu, menuInflater, "Okul ara…")
+        return true
+    }
 }

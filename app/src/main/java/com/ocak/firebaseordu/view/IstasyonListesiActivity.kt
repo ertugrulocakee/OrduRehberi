@@ -13,12 +13,14 @@ import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.adapter.IstasyonAdapter
 import com.ocak.firebaseordu.model.IstasyonTanitim
 import com.ocak.firebaseordu.databinding.ActivityUlasimListBinding
+import com.ocak.firebaseordu.util.ListeAramasi
 
 class IstasyonListesiActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityUlasimListBinding
 
     var istasyonArray = ArrayList<IstasyonTanitim>()
+    private lateinit var arama: ListeAramasi<IstasyonTanitim>
 
     private lateinit var database : FirebaseFirestore
     private  lateinit var recyclerAdapter: IstasyonAdapter
@@ -37,6 +39,7 @@ class IstasyonListesiActivity : AppCompatActivity() {
         val layoutManager = LinearLayoutManager(this)
         binding.ulasimList.layoutManager = layoutManager
         recyclerAdapter = IstasyonAdapter(istasyonArray)
+        arama = ListeAramasi(istasyonArray, recyclerAdapter) { it.istasyonAdi }
         binding.ulasimList.adapter = recyclerAdapter
 
 
@@ -71,8 +74,8 @@ class IstasyonListesiActivity : AppCompatActivity() {
                         for ( document in documents){
 
 
-                            val name = document.get("stationad") as String
-                            val gorsel = document.get("gorselstation") as String
+                            val name = document.getString("stationad").orEmpty()
+                            val gorsel = document.getString("gorselstation").orEmpty()
                             val istasyonId =document.id
 
                             val indirilen = IstasyonTanitim(name,gorsel,istasyonId)
@@ -82,7 +85,7 @@ class IstasyonListesiActivity : AppCompatActivity() {
 
                         }
 
-                        recyclerAdapter.notifyDataSetChanged()
+                        arama.veriGuncellendi()
 
 
                     }
@@ -97,5 +100,8 @@ class IstasyonListesiActivity : AppCompatActivity() {
 
     }
 
-
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        arama.menuyeEkle(menu, menuInflater, "İstasyon ara…")
+        return true
+    }
 }

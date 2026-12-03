@@ -101,8 +101,8 @@ class SanayiListesiActivity : AppCompatActivity() {
                         for ( document in documents){
 
 
-                            val name = document.get("sanayiad") as String
-                            val gorsel = document.get("sanayigorsel") as String
+                            val name = document.getString("sanayiad").orEmpty()
+                            val gorsel = document.getString("sanayigorsel").orEmpty()
                             val sanayiId =document.id
 
                             val indirilen = Sanayi(name,gorsel,sanayiId)

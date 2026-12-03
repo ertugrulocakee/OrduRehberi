@@ -10,6 +10,8 @@ import android.net.Uri
 import android.os.Build
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import android.provider.MediaStore
 import android.view.View
 import android.widget.Toast
@@ -101,70 +103,27 @@ class KullaniciKaydiActivity : AppCompatActivity() {
     }
 
 
+    // Android 13+ ile uyumlu sistem fotograf secici: depolama izni gerektirmez.
+    private val gorselSecici =
+        registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+            if (uri != null) {
+                secilenGorsel = uri
+                secilenBitmap = runCatching {
+                    if (Build.VERSION.SDK_INT >= 28) {
+                        ImageDecoder.decodeBitmap(ImageDecoder.createSource(contentResolver, uri))
+                    } else {
+                        @Suppress("DEPRECATION")
+                        MediaStore.Images.Media.getBitmap(contentResolver, uri)
+                    }
+                }.getOrNull()
+                binding.userimageView.setImageURI(uri)
+            }
+        }
+
     fun gorselEkle(view: View) {
-
-
-        if (ContextCompat.checkSelfPermission(
-                this,
-                Manifest.permission.READ_EXTERNAL_STORAGE
-            ) != PackageManager.PERMISSION_GRANTED
-        ) {
-            ActivityCompat.requestPermissions(
-                this,
-                arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE),
-                1
-            )
-        } else {
-            val galeriIntent =
-                Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
-            startActivityForResult(galeriIntent, 2)
-
-        }
-
-    }
-
-
-    override fun onRequestPermissionsResult(
-        requestCode: Int,
-        permissions: Array<out String>,
-        grantResults: IntArray
-    ) {
-        if (requestCode == 1) {
-            if (grantResults.size > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                val galeriIntent =
-                    Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
-                startActivityForResult(galeriIntent, 2)
-
-            }
-
-        }
-
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        if (requestCode == 2 && resultCode == Activity.RESULT_OK && data != null) {
-            secilenGorsel = data.data
-
-            if (secilenGorsel != null) {
-                if (Build.VERSION.SDK_INT >= 28) {
-                    val source = ImageDecoder.createSource(this.contentResolver, secilenGorsel!!)
-                    secilenBitmap = ImageDecoder.decodeBitmap(source)
-                    binding.userimageView.setImageBitmap(secilenBitmap)
-
-
-                } else {
-                    secilenBitmap =
-                        MediaStore.Images.Media.getBitmap(this.contentResolver, secilenGorsel)
-                    binding.userimageView.setImageBitmap(secilenBitmap)
-                }
-
-            }
-
-        }
-
-
-        super.onActivityResult(requestCode, resultCode, data)
+        gorselSecici.launch(
+            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+        )
     }
 
     fun veritabaninaKullaniciyiKaydet() {

@@ -97,8 +97,8 @@ class YetkiliListesiActivity : AppCompatActivity() {
                         for ( document in documents){
 
 
-                            val name = document.get("yetkiliadi") as String
-                            val gorsel = document.get("yetkiligorseli") as String
+                            val name = document.getString("yetkiliadi").orEmpty()
+                            val gorsel = document.getString("yetkiligorseli").orEmpty()
                             val yetkiliId =document.id
 
                             val indirilen = Yetkili(name,gorsel,yetkiliId)

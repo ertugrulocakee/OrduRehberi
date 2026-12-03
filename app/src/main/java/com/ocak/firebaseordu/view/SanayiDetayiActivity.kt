@@ -241,14 +241,14 @@ class SanayiDetayiActivity : AppCompatActivity() {
 
                         for( document in documents){
 
-                            val firmaAd = document.get("sanayiad") as String
-                            val firmaAlani = document.get("sanayialani") as String
-                            val firmaAciklama = document.get("sanayiaciklama") as String
-                            val firmaGorseli = document.get("sanayigorsel") as String
-                            latitude = document.get("latitude") as String
-                            longitude = document.get("longitude") as String
-                            firmaTelefonu = document.get("sanayitelefon") as String
-                            firmaWebi=document.get("sanayiWeb") as String
+                            val firmaAd = document.getString("sanayiad").orEmpty()
+                            val firmaAlani = document.getString("sanayialani").orEmpty()
+                            val firmaAciklama = document.getString("sanayiaciklama").orEmpty()
+                            val firmaGorseli = document.getString("sanayigorsel").orEmpty()
+                            latitude = document.getString("latitude").orEmpty()
+                            longitude = document.getString("longitude").orEmpty()
+                            firmaTelefonu = document.getString("sanayitelefon").orEmpty()
+                            firmaWebi=document.getString("sanayiWeb").orEmpty()
 
                             binding.sanayidetayiAd.text = firmaAd
                             binding.sanayidetayiAlani.text = "Firmanın icraat alanı:"+" "+firmaAlani

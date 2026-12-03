@@ -14,6 +14,7 @@ import com.ocak.firebaseordu.adapter.HayvanListesiAdapter
 import com.ocak.firebaseordu.model.Hayvan
 import java.util.ArrayList
 import com.ocak.firebaseordu.databinding.ActivityHayvanListesiBinding
+import com.ocak.firebaseordu.util.ListeAramasi
 
 class HayvanIsiListesiActivity : AppCompatActivity() {
 
@@ -22,6 +23,7 @@ class HayvanIsiListesiActivity : AppCompatActivity() {
 
 
     var hayvanListesi = ArrayList<Hayvan>()
+    private lateinit var arama: ListeAramasi<Hayvan>
 
     private lateinit var database : FirebaseFirestore
     private  lateinit var recyclerAdapter: HayvanListesiAdapter
@@ -41,6 +43,7 @@ class HayvanIsiListesiActivity : AppCompatActivity() {
         val layoutManager = LinearLayoutManager(this)
         binding.recyclerViewHayvanlar.layoutManager = layoutManager
         recyclerAdapter = HayvanListesiAdapter(hayvanListesi)
+        arama = ListeAramasi(hayvanListesi, recyclerAdapter) { it.hayvanTuru }
         binding.recyclerViewHayvanlar.adapter = recyclerAdapter
 
 
@@ -76,8 +79,8 @@ class HayvanIsiListesiActivity : AppCompatActivity() {
                         for ( document in documents){
 
 
-                            val tur = document.get("hayvanturu") as String
-                            val gorsel = document.get("hayvangorseli") as String
+                            val tur = document.getString("hayvanturu").orEmpty()
+                            val gorsel = document.getString("hayvangorseli").orEmpty()
                             val hayvanId =document.id
 
                             val indirilen = Hayvan(tur,gorsel,hayvanId)
@@ -87,7 +90,7 @@ class HayvanIsiListesiActivity : AppCompatActivity() {
 
                         }
 
-                        recyclerAdapter.notifyDataSetChanged()
+                        arama.veriGuncellendi()
 
 
                     }
@@ -102,7 +105,8 @@ class HayvanIsiListesiActivity : AppCompatActivity() {
 
     }
 
-
-
-
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        arama.menuyeEkle(menu, menuInflater, "Hayvan türü ara…")
+        return true
+    }
 }

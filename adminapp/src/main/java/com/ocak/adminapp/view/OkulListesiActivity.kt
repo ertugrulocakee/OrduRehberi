@@ -99,8 +99,8 @@ class OkulListesiActivity : AppCompatActivity() {
                         for ( document in documents){
 
 
-                            val name = document.get("okulad") as String
-                            val gorsel = document.get("okulgorsel") as String
+                            val name = document.getString("okulad").orEmpty()
+                            val gorsel = document.getString("okulgorsel").orEmpty()
                             val okulId =document.id
 
                             val indirilen = Okul(name,gorsel,okulId)

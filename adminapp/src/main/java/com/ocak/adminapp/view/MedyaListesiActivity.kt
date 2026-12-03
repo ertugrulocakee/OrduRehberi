@@ -101,8 +101,8 @@ class MedyaListesiActivity : AppCompatActivity() {
                         for ( document in documents){
 
 
-                            val ad = document.get("medyaadi") as String
-                            val gorsel = document.get("medyagorseli") as String
+                            val ad = document.getString("medyaadi").orEmpty()
+                            val gorsel = document.getString("medyagorseli").orEmpty()
                             val medyaId =document.id
 
                             val indirilen = Medya(ad,gorsel,medyaId)

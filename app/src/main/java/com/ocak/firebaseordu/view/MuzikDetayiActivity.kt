@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.os.Handler
+import android.os.Looper
 import android.widget.SeekBar
 import android.widget.Toast
 import com.google.firebase.firestore.FirebaseFirestore
@@ -104,7 +105,7 @@ class MuzikDetayiActivity : AppCompatActivity() {
 
 
         binding.muzikIlerleme.max = mediaPlayer!!.duration
-        val handler = Handler()
+        val handler = Handler(Looper.getMainLooper())
         handler.postDelayed(object : Runnable{
 
             override fun run() {
@@ -148,10 +149,10 @@ class MuzikDetayiActivity : AppCompatActivity() {
 
                         for( document in documents){
 
-                            val muzikAdi = document.get("muzikadi") as String
-                            muzikDosyasi = document.get("muzikdosyasi") as String
-                            val muzikTuru = document.get("muzikturu") as String
-                            val muzikSeslendiren = document.get("muzikseslendiren") as String
+                            val muzikAdi = document.getString("muzikadi").orEmpty()
+                            muzikDosyasi = document.getString("muzikdosyasi").orEmpty()
+                            val muzikTuru = document.getString("muzikturu").orEmpty()
+                            val muzikSeslendiren = document.getString("muzikseslendiren").orEmpty()
 
 
                             binding.muzikDetayiAd.text = "Parçanın adı:"+" "+muzikAdi

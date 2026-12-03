@@ -10,6 +10,8 @@ import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.adapter.OtelAdapter
 import com.ocak.firebaseordu.model.Otel
 import com.ocak.firebaseordu.databinding.ActivityOtelListesiBinding
+import com.ocak.firebaseordu.util.ListeAramasi
+import android.view.Menu
 
 class OtelListesiActivity : AppCompatActivity() {
 
@@ -17,6 +19,7 @@ class OtelListesiActivity : AppCompatActivity() {
 
 
     var otelListesi = ArrayList<Otel>()
+    private lateinit var arama: ListeAramasi<Otel>
 
 
     private lateinit var database : FirebaseFirestore
@@ -35,6 +38,7 @@ class OtelListesiActivity : AppCompatActivity() {
         val layoutManager = LinearLayoutManager(this)
         binding.recyclerViewOtelListesi.layoutManager = layoutManager
         recyclerAdapter = OtelAdapter(otelListesi)
+        arama = ListeAramasi(otelListesi, recyclerAdapter) { it.otelAdi }
         binding.recyclerViewOtelListesi.adapter = recyclerAdapter
 
 
@@ -70,8 +74,8 @@ class OtelListesiActivity : AppCompatActivity() {
                         for ( document in documents){
 
 
-                            val name = document.get("otelAdi") as String
-                            val gorsel = document.get("otelGorseli") as String
+                            val name = document.getString("otelAdi").orEmpty()
+                            val gorsel = document.getString("otelGorseli").orEmpty()
                             val otelId =document.id
 
                             val indirilen = Otel(name,gorsel,otelId)
@@ -81,7 +85,7 @@ class OtelListesiActivity : AppCompatActivity() {
 
                         }
 
-                        recyclerAdapter.notifyDataSetChanged()
+                        arama.veriGuncellendi()
 
 
                     }
@@ -96,10 +100,8 @@ class OtelListesiActivity : AppCompatActivity() {
 
     }
 
-
-
-
-
-
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        arama.menuyeEkle(menu, menuInflater, "Otel ara…")
+        return true
+    }
 }
-

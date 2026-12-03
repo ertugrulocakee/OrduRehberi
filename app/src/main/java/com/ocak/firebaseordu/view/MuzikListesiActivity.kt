@@ -13,6 +13,7 @@ import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.adapter.MuzikListesiAdapter
 import com.ocak.firebaseordu.model.Muzik
 import com.ocak.firebaseordu.databinding.ActivityMuzikListesiBinding
+import com.ocak.firebaseordu.util.ListeAramasi
 
 class MuzikListesiActivity : AppCompatActivity() {
 
@@ -20,6 +21,7 @@ class MuzikListesiActivity : AppCompatActivity() {
 
 
     var muzikListesi = ArrayList<Muzik>()
+    private lateinit var arama: ListeAramasi<Muzik>
 
     private lateinit var database : FirebaseFirestore
     private  lateinit var recyclerAdapter: MuzikListesiAdapter
@@ -39,6 +41,7 @@ class MuzikListesiActivity : AppCompatActivity() {
         val layoutManager = LinearLayoutManager(this)
         binding.recyclerViewMuzik.layoutManager = layoutManager
         recyclerAdapter = MuzikListesiAdapter(muzikListesi)
+        arama = ListeAramasi(muzikListesi, recyclerAdapter) { it.muzikAdi }
         binding.recyclerViewMuzik.adapter = recyclerAdapter
 
 
@@ -74,7 +77,7 @@ class MuzikListesiActivity : AppCompatActivity() {
                         for ( document in documents){
 
 
-                            val name = document.get("muzikadi") as String
+                            val name = document.getString("muzikadi").orEmpty()
                             val muzikId =document.id
 
                             val indirilen = Muzik(name,muzikId)
@@ -84,7 +87,7 @@ class MuzikListesiActivity : AppCompatActivity() {
 
                         }
 
-                        recyclerAdapter.notifyDataSetChanged()
+                        arama.veriGuncellendi()
 
 
                     }
@@ -99,5 +102,8 @@ class MuzikListesiActivity : AppCompatActivity() {
 
     }
 
-
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        arama.menuyeEkle(menu, menuInflater, "Türkü / müzik ara…")
+        return true
+    }
 }

@@ -13,12 +13,14 @@ import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.adapter.EtkinlikListesiAdapter
 import com.ocak.firebaseordu.model.Etkinlik
 import com.ocak.firebaseordu.databinding.ActivityKulturelSanatListesiBinding
+import com.ocak.firebaseordu.util.ListeAramasi
 
 class EtkinlikListesiActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityKulturelSanatListesiBinding
 
     var etkinlikListesi = ArrayList<Etkinlik>()
+    private lateinit var arama: ListeAramasi<Etkinlik>
 
     private lateinit var database : FirebaseFirestore
     private  lateinit var recyclerAdapter: EtkinlikListesiAdapter
@@ -39,6 +41,7 @@ class EtkinlikListesiActivity : AppCompatActivity() {
         val layoutManager = LinearLayoutManager(this)
         binding.recyclerViewKulturelSanat.layoutManager = layoutManager
         recyclerAdapter = EtkinlikListesiAdapter(etkinlikListesi)
+        arama = ListeAramasi(etkinlikListesi, recyclerAdapter) { it.etkinlikAdi }
         binding.recyclerViewKulturelSanat.adapter = recyclerAdapter
 
 
@@ -77,8 +80,8 @@ class EtkinlikListesiActivity : AppCompatActivity() {
                         for ( document in documents){
 
 
-                            val name = document.get("etkinlikad") as String
-                            val gorsel = document.get("etkinlikgorsel") as String
+                            val name = document.getString("etkinlikad").orEmpty()
+                            val gorsel = document.getString("etkinlikgorsel").orEmpty()
                             val etkinlikId =document.id
 
                             val indirilen =Etkinlik(name,gorsel,etkinlikId)
@@ -88,7 +91,7 @@ class EtkinlikListesiActivity : AppCompatActivity() {
 
                         }
 
-                        recyclerAdapter.notifyDataSetChanged()
+                        arama.veriGuncellendi()
 
 
                     }
@@ -103,5 +106,8 @@ class EtkinlikListesiActivity : AppCompatActivity() {
 
     }
 
-
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        arama.menuyeEkle(menu, menuInflater, "Etkinlik ara…")
+        return true
+    }
 }

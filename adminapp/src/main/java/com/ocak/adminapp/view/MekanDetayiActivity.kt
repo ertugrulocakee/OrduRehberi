@@ -213,12 +213,12 @@ class MekanDetayiActivity : AppCompatActivity()  {
 
                         for( document in documents){
 
-                            val mekanAdi = document.get("mekanAd") as String
-                            latitude = document.get("latitude") as String
-                            longitude = document.get("longitude") as String
-                            val mekanGorseli = document.get("mekanGorseli") as String
-                            val mekanAciklama = document.get("mekanAciklama") as String
-                            val mekanTipi = document.get("mekanTipi") as String
+                            val mekanAdi = document.getString("mekanAd").orEmpty()
+                            latitude = document.getString("latitude").orEmpty()
+                            longitude = document.getString("longitude").orEmpty()
+                            val mekanGorseli = document.getString("mekanGorseli").orEmpty()
+                            val mekanAciklama = document.getString("mekanAciklama").orEmpty()
+                            val mekanTipi = document.getString("mekanTipi").orEmpty()
 
                             binding.mekanDetayiAd.text = mekanAdi
                             binding.mekanDetayiTip.text="Mekanın niteliği:"+" "+mekanTipi

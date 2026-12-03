@@ -14,6 +14,7 @@ import com.ocak.firebaseordu.adapter.MedyaListesiAdapter
 import com.ocak.firebaseordu.model.Medya
 import java.util.ArrayList
 import com.ocak.firebaseordu.databinding.ActivityMedyaListesiBinding
+import com.ocak.firebaseordu.util.ListeAramasi
 
 class MedyaListesiActivity : AppCompatActivity() {
 
@@ -21,6 +22,7 @@ class MedyaListesiActivity : AppCompatActivity() {
 
 
     var medyaListesi = ArrayList<Medya>()
+    private lateinit var arama: ListeAramasi<Medya>
 
     private lateinit var database : FirebaseFirestore
     private  lateinit var recyclerAdapter: MedyaListesiAdapter
@@ -43,6 +45,7 @@ class MedyaListesiActivity : AppCompatActivity() {
         val layoutManager = LinearLayoutManager(this)
         binding.recyclerViewMedyalar.layoutManager = layoutManager
         recyclerAdapter = MedyaListesiAdapter(medyaListesi)
+        arama = ListeAramasi(medyaListesi, recyclerAdapter) { it.medyaAdi }
         binding.recyclerViewMedyalar.adapter = recyclerAdapter
 
 
@@ -77,8 +80,8 @@ class MedyaListesiActivity : AppCompatActivity() {
                         for ( document in documents){
 
 
-                            val ad = document.get("medyaadi") as String
-                            val gorsel = document.get("medyagorseli") as String
+                            val ad = document.getString("medyaadi").orEmpty()
+                            val gorsel = document.getString("medyagorseli").orEmpty()
                             val medyaId =document.id
 
                             val indirilen = Medya(ad,gorsel,medyaId)
@@ -88,7 +91,7 @@ class MedyaListesiActivity : AppCompatActivity() {
 
                         }
 
-                        recyclerAdapter.notifyDataSetChanged()
+                        arama.veriGuncellendi()
 
 
                     }
@@ -103,6 +106,8 @@ class MedyaListesiActivity : AppCompatActivity() {
 
     }
 
-
-
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        arama.menuyeEkle(menu, menuInflater, "Medya ara…")
+        return true
+    }
 }

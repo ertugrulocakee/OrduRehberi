@@ -10,12 +10,15 @@ import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.adapter.SanayiListesiAdapter
 import com.ocak.firebaseordu.model.Sanayi
 import com.ocak.firebaseordu.databinding.ActivitySanayiListesiBinding
+import com.ocak.firebaseordu.util.ListeAramasi
+import android.view.Menu
 
 class SanayiListesiActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivitySanayiListesiBinding
 
     var sanayiListesi = ArrayList<Sanayi>()
+    private lateinit var arama: ListeAramasi<Sanayi>
 
     private lateinit var database : FirebaseFirestore
     private  lateinit var recyclerAdapter: SanayiListesiAdapter
@@ -36,6 +39,7 @@ class SanayiListesiActivity : AppCompatActivity() {
         val layoutManager = LinearLayoutManager(this)
         binding.recyclerViewSanayiListesi.layoutManager = layoutManager
         recyclerAdapter = SanayiListesiAdapter(sanayiListesi)
+        arama = ListeAramasi(sanayiListesi, recyclerAdapter) { it.sanayiAdi }
         binding.recyclerViewSanayiListesi.adapter = recyclerAdapter
 
 
@@ -72,8 +76,8 @@ class SanayiListesiActivity : AppCompatActivity() {
                         for ( document in documents){
 
 
-                            val name = document.get("sanayiad") as String
-                            val gorsel = document.get("sanayigorsel") as String
+                            val name = document.getString("sanayiad").orEmpty()
+                            val gorsel = document.getString("sanayigorsel").orEmpty()
                             val sanayiId =document.id
 
                             val indirilen = Sanayi(name,gorsel,sanayiId)
@@ -83,7 +87,7 @@ class SanayiListesiActivity : AppCompatActivity() {
 
                         }
 
-                        recyclerAdapter.notifyDataSetChanged()
+                        arama.veriGuncellendi()
 
 
                     }
@@ -98,7 +102,8 @@ class SanayiListesiActivity : AppCompatActivity() {
 
     }
 
-
-
-
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        arama.menuyeEkle(menu, menuInflater, "Sanayi ara…")
+        return true
+    }
 }

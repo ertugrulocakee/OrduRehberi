@@ -67,12 +67,12 @@ class MedyaDetayiActivity : AppCompatActivity() {
                         for( document in documents){
 
 
-                            val medyaGorseli = document.get("medyagorseli") as String
-                            medyaTuru = document.get("medyaturu") as String
-                            val medyaAdi = document.get("medyaadi") as String
-                            val medyaFrekans=  document.get("medyafrekans") as String
-                            val medyaAciklama = document.get("medyaaciklama") as String
-                            medyaWeb= document.get("medyaweb") as String
+                            val medyaGorseli = document.getString("medyagorseli").orEmpty()
+                            medyaTuru = document.getString("medyaturu").orEmpty()
+                            val medyaAdi = document.getString("medyaadi").orEmpty()
+                            val medyaFrekans=  document.getString("medyafrekans").orEmpty()
+                            val medyaAciklama = document.getString("medyaaciklama").orEmpty()
+                            medyaWeb= document.getString("medyaweb").orEmpty()
 
                             if (medyaTuru == "Televizyon" || medyaTuru == "Radyo")
                             {

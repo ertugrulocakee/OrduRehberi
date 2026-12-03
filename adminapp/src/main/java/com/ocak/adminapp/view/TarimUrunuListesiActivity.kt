@@ -103,8 +103,8 @@ class TarimUrunuListesiActivity : AppCompatActivity() {
                         for ( document in documents){
 
 
-                            val tur = document.get("tarimurunuturu") as String
-                            val gorsel = document.get("tarimurunugorseli") as String
+                            val tur = document.getString("tarimurunuturu").orEmpty()
+                            val gorsel = document.getString("tarimurunugorseli").orEmpty()
                             val tarimUrunuId =document.id
 
                             val indirilen = TarimUrunu(tur,gorsel,tarimUrunuId)

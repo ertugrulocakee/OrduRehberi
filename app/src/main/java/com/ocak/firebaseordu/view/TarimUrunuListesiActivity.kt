@@ -14,6 +14,7 @@ import com.ocak.firebaseordu.adapter.TarimUrunuListesiAdapter
 import com.ocak.firebaseordu.model.TarimUrunu
 import java.util.ArrayList
 import com.ocak.firebaseordu.databinding.ActivityTarimListesiBinding
+import com.ocak.firebaseordu.util.ListeAramasi
 
 class TarimUrunuListesiActivity : AppCompatActivity() {
 
@@ -21,6 +22,7 @@ class TarimUrunuListesiActivity : AppCompatActivity() {
 
 
     var tarimUrunuListesi = ArrayList<TarimUrunu>()
+    private lateinit var arama: ListeAramasi<TarimUrunu>
 
     private lateinit var database : FirebaseFirestore
     private  lateinit var recyclerAdapter: TarimUrunuListesiAdapter
@@ -39,6 +41,7 @@ class TarimUrunuListesiActivity : AppCompatActivity() {
         val layoutManager = LinearLayoutManager(this)
         binding.recyclerViewTarimUrunleri.layoutManager = layoutManager
         recyclerAdapter = TarimUrunuListesiAdapter(tarimUrunuListesi)
+        arama = ListeAramasi(tarimUrunuListesi, recyclerAdapter) { it.tarimTuru }
         binding.recyclerViewTarimUrunleri.adapter = recyclerAdapter
 
 
@@ -76,8 +79,8 @@ class TarimUrunuListesiActivity : AppCompatActivity() {
                         for ( document in documents){
 
 
-                            val tur = document.get("tarimurunuturu") as String
-                            val gorsel = document.get("tarimurunugorseli") as String
+                            val tur = document.getString("tarimurunuturu").orEmpty()
+                            val gorsel = document.getString("tarimurunugorseli").orEmpty()
                             val tarimUrunuId =document.id
 
                             val indirilen = TarimUrunu(tur,gorsel,tarimUrunuId)
@@ -87,7 +90,7 @@ class TarimUrunuListesiActivity : AppCompatActivity() {
 
                         }
 
-                        recyclerAdapter.notifyDataSetChanged()
+                        arama.veriGuncellendi()
 
 
                     }
@@ -102,9 +105,8 @@ class TarimUrunuListesiActivity : AppCompatActivity() {
 
     }
 
-
-
-
-
-
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        arama.menuyeEkle(menu, menuInflater, "Tarım ürünü ara…")
+        return true
+    }
 }

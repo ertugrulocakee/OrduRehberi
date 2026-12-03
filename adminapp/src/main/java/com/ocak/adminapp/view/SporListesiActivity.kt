@@ -95,8 +95,8 @@ class SporListesiActivity : AppCompatActivity() {
                         for ( document in documents){
 
 
-                            val name = document.get("sporadi") as String
-                            val gorsel = document.get("sporgorseli") as String
+                            val name = document.getString("sporadi").orEmpty()
+                            val gorsel = document.getString("sporgorseli").orEmpty()
                             val sporId =document.id
 
                             val indirilen = Spor(name,gorsel,sporId)

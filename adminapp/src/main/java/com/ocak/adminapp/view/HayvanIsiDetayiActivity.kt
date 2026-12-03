@@ -58,9 +58,9 @@ class HayvanIsiDetayiActivity : AppCompatActivity() {
                         for( document in documents){
 
 
-                            val hayvanGorseli = document.get("hayvangorseli") as String
-                            val hayvanTuru = document.get("hayvanturu") as String
-                            val hayvanBakimi = document.get("hayvanbakimi") as String
+                            val hayvanGorseli = document.getString("hayvangorseli").orEmpty()
+                            val hayvanTuru = document.getString("hayvanturu").orEmpty()
+                            val hayvanBakimi = document.getString("hayvanbakimi").orEmpty()
 
 
                             binding.hayvanDetayiTuru.text="Hayvanın türü:"+" "+hayvanTuru

@@ -240,15 +240,15 @@ class IstasyonDetayActivity : AppCompatActivity(){
 
                         for( document in documents){
 
-                            val istasyonAd = document.get("stationad") as String
-                            val istasyonKapasite = document.get("stationkapasite") as String
-                            val faaliyetTarihi = document.get("faaliyettarihi") as String
-                            val istasyonResmi = document.get("gorselstation") as String
-                            latitude = document.get("latitude") as String
-                            longitude = document.get("longitude") as String
-                            val istasyonTipi = document.get("istasyonTipi") as String
-                            istasyonTelefonu = document.get("istasyonTelefonu") as String
-                            istasyonWebi=document.get("istasyonWeb") as String
+                            val istasyonAd = document.getString("stationad").orEmpty()
+                            val istasyonKapasite = document.getString("stationkapasite").orEmpty()
+                            val faaliyetTarihi = document.getString("faaliyettarihi").orEmpty()
+                            val istasyonResmi = document.getString("gorselstation").orEmpty()
+                            latitude = document.getString("latitude").orEmpty()
+                            longitude = document.getString("longitude").orEmpty()
+                            val istasyonTipi = document.getString("istasyonTipi").orEmpty()
+                            istasyonTelefonu = document.getString("istasyonTelefonu").orEmpty()
+                            istasyonWebi=document.getString("istasyonWeb").orEmpty()
 
                             binding.istasyonAd.text = istasyonAd
                             binding.istasyonKapasite.text = "İstasyonun yolcu kapasitesi:"+" "+istasyonKapasite

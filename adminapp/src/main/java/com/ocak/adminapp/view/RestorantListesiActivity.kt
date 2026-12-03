@@ -96,8 +96,8 @@ class RestorantListesiActivity : AppCompatActivity() {
                         for ( document in documents){
 
 
-                            val name = document.get("restorantAdi") as String
-                            val gorsel = document.get("restorantGorseli") as String
+                            val name = document.getString("restorantAdi").orEmpty()
+                            val gorsel = document.getString("restorantGorseli").orEmpty()
                             val restorantId =document.id
 
                             val indirilen = Restorant(name,gorsel,restorantId)

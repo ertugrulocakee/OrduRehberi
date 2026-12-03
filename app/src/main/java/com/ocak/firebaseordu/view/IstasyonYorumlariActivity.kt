@@ -59,11 +59,11 @@ class IstasyonYorumlariActivity : AppCompatActivity() {
                         for ( document in documents){
 
 
-                            val kullaniciAdi = document.get("yorumuYapanKullanici") as String
-                            val kullaniciYorum = document.get("istasyonYorumu") as String
-                            val istasyonPuani = document.get("istasyonPuan") as String
+                            val kullaniciAdi = document.getString("yorumuYapanKullanici").orEmpty()
+                            val kullaniciYorum = document.getString("istasyonYorumu").orEmpty()
+                            val istasyonPuani = document.getString("istasyonPuan").orEmpty()
                             val istasyonYorumId =document.id
-                            val kullanici = document.get("kullaniciUid") as String
+                            val kullanici = document.getString("kullaniciUid").orEmpty()
 
                             val puan ="Puanım:"+" "+istasyonPuani
 

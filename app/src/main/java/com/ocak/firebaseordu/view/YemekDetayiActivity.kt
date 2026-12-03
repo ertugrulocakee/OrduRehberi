@@ -56,11 +56,11 @@ class YemekDetayiActivity : AppCompatActivity() {
 
                         for( document in documents){
 
-                            val yemekAdi = document.get("yemekadi") as String
-                            val yemekGorseli = document.get("yemekgorseli") as String
-                            val yemekTuru = document.get("yemekturu") as String
-                            val yemekTarifi = document.get("yemektarifi") as String
-                            val yemekMalzemesi = document.get("yemekmalzemesi") as String
+                            val yemekAdi = document.getString("yemekadi").orEmpty()
+                            val yemekGorseli = document.getString("yemekgorseli").orEmpty()
+                            val yemekTuru = document.getString("yemekturu").orEmpty()
+                            val yemekTarifi = document.getString("yemektarifi").orEmpty()
+                            val yemekMalzemesi = document.getString("yemekmalzemesi").orEmpty()
 
                             binding.yemekDetayiAd.text = yemekAdi
                             binding.yemekDetayiTuru.text="Yemeğin çeşidi:"+" "+yemekTuru

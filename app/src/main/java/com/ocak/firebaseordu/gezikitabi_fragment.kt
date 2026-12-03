@@ -113,14 +113,14 @@ class gezikitabi_fragment : Fragment() {
 
                             for (document in documents){
 
-                                val yorum = document.get("yorum") as String
-                                val puan = document.get("puan") as String
-                                val gorselUrl = document.get("gorselurl") as String
-                                val kullaniciAdi  = document.get("kullaniciadi") as String
-                                val kullaniciGorseli = document.get("kullaniciresmi") as String
-                                val kullaniciOnay = document.get("onaykutusu") as String
+                                val yorum = document.getString("yorum").orEmpty()
+                                val puan = document.getString("puan").orEmpty()
+                                val gorselUrl = document.getString("gorselurl").orEmpty()
+                                val kullaniciAdi  = document.getString("kullaniciadi").orEmpty()
+                                val kullaniciGorseli = document.getString("kullaniciresmi").orEmpty()
+                                val kullaniciOnay = document.getString("onaykutusu").orEmpty()
                                 val kullaniciPuan = "Deneyim puanım:"+" "+puan
-                                val kullaniciUid = document.get("uid") as String
+                                val kullaniciUid = document.getString("uid").orEmpty()
                                 val postId = document.id
 
                                 val indirilenPost = Post(kullaniciOnay, kullaniciAdi, gorselUrl, kullaniciGorseli, yorum,kullaniciPuan,kullaniciUid,postId)

@@ -13,12 +13,14 @@ import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.adapter.YetkiliListesiAdapter
 import com.ocak.firebaseordu.model.Yetkili
 import com.ocak.firebaseordu.databinding.ActivityYetkiliListesiBinding
+import com.ocak.firebaseordu.util.ListeAramasi
 
 class YetkiliListesiActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityYetkiliListesiBinding
 
     var yetkiliListesi = ArrayList<Yetkili>()
+    private lateinit var arama: ListeAramasi<Yetkili>
 
     private lateinit var database : FirebaseFirestore
     private  lateinit var recyclerAdapter: YetkiliListesiAdapter
@@ -38,6 +40,7 @@ class YetkiliListesiActivity : AppCompatActivity() {
         val layoutManager = LinearLayoutManager(this)
         binding.recyclerViewYetkili.layoutManager = layoutManager
         recyclerAdapter = YetkiliListesiAdapter(yetkiliListesi)
+        arama = ListeAramasi(yetkiliListesi, recyclerAdapter) { it.yetkiliAdi }
         binding.recyclerViewYetkili.adapter = recyclerAdapter
 
 
@@ -72,8 +75,8 @@ class YetkiliListesiActivity : AppCompatActivity() {
                         for ( document in documents){
 
 
-                            val name = document.get("yetkiliadi") as String
-                            val gorsel = document.get("yetkiligorseli") as String
+                            val name = document.getString("yetkiliadi").orEmpty()
+                            val gorsel = document.getString("yetkiligorseli").orEmpty()
                             val yetkiliId =document.id
 
                             val indirilen = Yetkili(name,gorsel,yetkiliId)
@@ -83,7 +86,7 @@ class YetkiliListesiActivity : AppCompatActivity() {
 
                         }
 
-                        recyclerAdapter.notifyDataSetChanged()
+                        arama.veriGuncellendi()
 
 
                     }
@@ -98,5 +101,8 @@ class YetkiliListesiActivity : AppCompatActivity() {
 
     }
 
-
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        arama.menuyeEkle(menu, menuInflater, "Yetkili ara…")
+        return true
+    }
 }

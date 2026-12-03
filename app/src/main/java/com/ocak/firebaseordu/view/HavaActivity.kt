@@ -1,147 +1,117 @@
 package com.ocak.firebaseordu.view
 
-import android.os.AsyncTask
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-
 import android.view.View
-import android.widget.ProgressBar
-import android.widget.RelativeLayout
-import android.widget.TextView
-import com.ocak.firebaseordu.R
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import com.ocak.firebaseordu.BuildConfig
+import com.ocak.firebaseordu.databinding.ActivityHavaBinding
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import java.net.HttpURLConnection
 import java.net.URL
 import java.text.SimpleDateFormat
-import java.util.*
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
+import kotlin.math.roundToInt
 
-
+/**
+ * Ordu icin anlik hava durumunu OpenWeatherMap uzerinden gosterir.
+ *
+ * API anahtari kaynak koda gomulu degildir; proje kokundeki local.properties
+ * dosyasina `OPENWEATHER_API_KEY=...` satiri eklenerek BuildConfig'e aktarilir.
+ */
 class HavaActivity : AppCompatActivity() {
 
+    private lateinit var binding: ActivityHavaBinding
 
-    val CITY: String = "Ordu, TR"
-    val API: String = "4f8f38ff3efb6d963ec1d2ae3e9dda04"
-    val engWeatherList  = arrayOf("clear sky", "few clouds","overcast clouds", "scattered clouds", "broken clouds", "shower rain", "rain", "thunderstorm","snow","mist")
-    val trWeatherList = arrayOf("Güneşli", "Az Bulutlu","Çok Bulutlu(Kapalı)", "Alçak Bulutlu", "Yer Yer Açık Bulutlu", "Sağanak Yağmurlu", "Yağmurlu", "Gök Gürültülü Fırtına", "Karlı", "Puslu")
-
+    private val turkce = Locale("tr", "TR")
+    private val istanbulSaati = TimeZone.getTimeZone("Europe/Istanbul")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_hava)
+        binding = ActivityHavaBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        supportActionBar?.title = "Ordu Hava Durumu"
 
-        weatherTask().execute()
-
+        binding.errorText.setOnClickListener { havaDurumunuYukle() }
+        havaDurumunuYukle()
     }
 
-    inner class weatherTask() : AsyncTask<String, Void, String>() {
-        override fun onPreExecute() {
-            super.onPreExecute()
+    private fun havaDurumunuYukle() {
+        binding.loader.visibility = View.VISIBLE
+        binding.mainContainer.visibility = View.GONE
+        binding.errorText.visibility = View.GONE
 
-            findViewById<ProgressBar>(R.id.loader).visibility = View.VISIBLE
-            findViewById<RelativeLayout>(R.id.mainContainer).visibility = View.GONE
-            findViewById<TextView>(R.id.errorText).visibility = View.GONE
+        if (BuildConfig.OPENWEATHER_API_KEY.isBlank()) {
+            hataGoster("Hava durumu servisi yapılandırılmamış.\n(OPENWEATHER_API_KEY eksik)")
+            return
         }
 
-        override fun doInBackground(vararg params: String?): String? {
-            var response:String?
-            try{
-                response = URL("https://api.openweathermap.org/data/2.5/weather?q=$CITY&units=metric&appid=$API").readText(
-                    Charsets.UTF_8
-                )
-            }catch (e: Exception){
-                response = null
+        lifecycleScope.launch {
+            val sonuc = runCatching { withContext(Dispatchers.IO) { veriIndir() } }
+            sonuc.onSuccess { json ->
+                runCatching { ekranaYaz(json) }
+                    .onFailure { hataGoster("Hava bilgisi okunamadı.\nTekrar denemek için dokunun.") }
+            }.onFailure {
+                hataGoster("Hava bilgisi alınamadı!\nİnternet bağlantınızı kontrol edip tekrar denemek için dokunun.")
             }
-            return response
-        }
-
-        override fun onPostExecute(result: String?) {
-            super.onPostExecute(result)
-            try {
-
-
-                val jsonObj = JSONObject(result)
-                val main = jsonObj.getJSONObject("main")
-                val sys = jsonObj.getJSONObject("sys")
-                val wind = jsonObj.getJSONObject("wind")
-                val weather = jsonObj.getJSONArray("weather").getJSONObject(0)
-
-                val updatedAt:Long = jsonObj.getLong("dt")
-                val updatedAtText = SimpleDateFormat("dd/MM/yyyy hh:mm a", Locale.ENGLISH).format(
-                    Date(updatedAt*1000)
-                )+" "+"anında güncellendi."
-                val temp = main.getString("temp")+"°C"
-                val tempMin = "En Düşük Sıcaklık: "+ main.getString("temp_min")+"°C"
-                val tempMax = "En Yüksek Sıcaklık: " + main.getString("temp_max")+"°C"
-                val pressure = main.getString("pressure")
-                val humidity = main.getString("humidity")
-
-                val sunrise:Long = sys.getLong("sunrise")
-                val sunset:Long = sys.getLong("sunset")
-                val windSpeed = wind.getString("speed")
-                var weatherDescription = weather.getString("description")
-
-                println(weatherDescription)
-
-                if (weatherDescription == engWeatherList.get(0)){
-                    weatherDescription = trWeatherList.get(0)
-                }
-                if (weatherDescription == engWeatherList.get(1)){
-                    weatherDescription = trWeatherList.get(1)
-                }
-                if (weatherDescription == engWeatherList.get(2)){
-                    weatherDescription = trWeatherList.get(2)
-                }
-                if (weatherDescription == engWeatherList.get(3)){
-                    weatherDescription = trWeatherList.get(3)
-                }
-                if (weatherDescription == engWeatherList.get(4)){
-                    weatherDescription = trWeatherList.get(4)
-                }
-                if (weatherDescription == engWeatherList.get(5)){
-                    weatherDescription = trWeatherList.get(5)
-                }
-                if (weatherDescription == engWeatherList.get(6)){
-                    weatherDescription = trWeatherList.get(6)
-                }
-                if (weatherDescription == engWeatherList.get(7)){
-                    weatherDescription = trWeatherList.get(7)
-                }
-                if (weatherDescription == engWeatherList.get(8)){
-                    weatherDescription = trWeatherList.get(8)
-                }
-                if (weatherDescription == engWeatherList.get(9)){
-                    weatherDescription = trWeatherList.get(9)
-                }
-
-                val address = jsonObj.getString("name")+", "+sys.getString("country")
-
-
-                findViewById<TextView>(R.id.address).text = address
-                findViewById<TextView>(R.id.updated_at).text =  updatedAtText
-                findViewById<TextView>(R.id.status).text = weatherDescription.capitalize(Locale.getDefault())
-                findViewById<TextView>(R.id.temp).text = temp
-                findViewById<TextView>(R.id.temp_min).text = tempMin
-                findViewById<TextView>(R.id.temp_max).text = tempMax
-                findViewById<TextView>(R.id.sunrise).text = SimpleDateFormat("hh:mm a", Locale.ENGLISH).format(
-                    Date(sunrise*1000)
-                )
-                findViewById<TextView>(R.id.sunset).text = SimpleDateFormat("hh:mm a", Locale.ENGLISH).format(
-                    Date(sunset*1000)
-                )
-                findViewById<TextView>(R.id.wind).text = windSpeed
-                findViewById<TextView>(R.id.pressure).text = pressure
-                findViewById<TextView>(R.id.humidity).text = humidity
-
-
-                findViewById<ProgressBar>(R.id.loader).visibility = View.GONE
-                findViewById<RelativeLayout>(R.id.mainContainer).visibility = View.VISIBLE
-
-            } catch (e: Exception) {
-                findViewById<ProgressBar>(R.id.loader).visibility = View.GONE
-                findViewById<TextView>(R.id.errorText).visibility = View.VISIBLE
-            }
-
         }
     }
 
+    private fun veriIndir(): JSONObject {
+        val adres = "https://api.openweathermap.org/data/2.5/weather" +
+                "?q=Ordu,TR&units=metric&lang=tr&appid=${BuildConfig.OPENWEATHER_API_KEY}"
+        val baglanti = URL(adres).openConnection() as HttpURLConnection
+        try {
+            baglanti.connectTimeout = 10_000
+            baglanti.readTimeout = 10_000
+            if (baglanti.responseCode != HttpURLConnection.HTTP_OK) {
+                throw IllegalStateException("HTTP ${baglanti.responseCode}")
+            }
+            return JSONObject(baglanti.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() })
+        } finally {
+            baglanti.disconnect()
+        }
+    }
 
+    private fun ekranaYaz(json: JSONObject) {
+        val main = json.getJSONObject("main")
+        val sys = json.getJSONObject("sys")
+        val wind = json.getJSONObject("wind")
+        val weather = json.getJSONArray("weather").getJSONObject(0)
+
+        val tarihBicimi = SimpleDateFormat("d MMMM yyyy, HH:mm", turkce).apply { timeZone = istanbulSaati }
+        val saatBicimi = SimpleDateFormat("HH:mm", turkce).apply { timeZone = istanbulSaati }
+
+        val aciklama = weather.getString("description")
+            .replaceFirstChar { if (it.isLowerCase()) it.titlecase(turkce) else it.toString() }
+        val hissedilen = main.optDouble("feels_like", Double.NaN)
+
+        binding.address.text = "${json.getString("name")}, ${sys.getString("country")}"
+        binding.updatedAt.text = "Son güncelleme: ${tarihBicimi.format(Date(json.getLong("dt") * 1000))}"
+        binding.status.text = if (hissedilen.isNaN()) aciklama
+        else "$aciklama • Hissedilen ${hissedilen.roundToInt()}°C"
+        binding.temp.text = "${main.getDouble("temp").roundToInt()}°C"
+        binding.tempMin.text = "En düşük: ${main.getDouble("temp_min").roundToInt()}°C"
+        binding.tempMax.text = "En yüksek: ${main.getDouble("temp_max").roundToInt()}°C"
+        binding.sunrise.text = saatBicimi.format(Date(sys.getLong("sunrise") * 1000))
+        binding.sunset.text = saatBicimi.format(Date(sys.getLong("sunset") * 1000))
+        binding.wind.text = "${(wind.getDouble("speed") * 3.6).roundToInt()} km/sa"
+        binding.pressure.text = "${main.getInt("pressure")} hPa"
+        binding.humidity.text = "%${main.getInt("humidity")}"
+
+        binding.loader.visibility = View.GONE
+        binding.mainContainer.visibility = View.VISIBLE
+    }
+
+    private fun hataGoster(mesaj: String) {
+        binding.loader.visibility = View.GONE
+        binding.mainContainer.visibility = View.GONE
+        binding.errorText.text = mesaj
+        binding.errorText.visibility = View.VISIBLE
+    }
 }
