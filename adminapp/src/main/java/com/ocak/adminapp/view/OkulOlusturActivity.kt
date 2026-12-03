@@ -19,10 +19,12 @@ import androidx.core.content.ContextCompat
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.storage.FirebaseStorage
 import com.ocak.adminapp.R
-import kotlinx.android.synthetic.main.activity_egitim_olustur.*
+import com.ocak.adminapp.databinding.ActivityEgitimOlusturBinding
 
 
 class OkulOlusturActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityEgitimOlusturBinding
 
 
 
@@ -49,7 +51,8 @@ class OkulOlusturActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_egitim_olustur)
+        binding = ActivityEgitimOlusturBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         storage = FirebaseStorage.getInstance()
         database = FirebaseFirestore.getInstance()
@@ -81,10 +84,10 @@ class OkulOlusturActivity : AppCompatActivity() {
 
 
         okulGorseli = secilenGorsel
-        okulAdi = okulAdiOlustur.text.toString()
-        okulTelefon= okulTelefonOlustur.text.toString()
-        okulWeb= okulWebOlustur.text.toString()
-        okulAciklama= okulAciklamaOlustur.text.toString()
+        okulAdi = binding.okulAdiOlustur.text.toString()
+        okulTelefon= binding.okulTelefonOlustur.text.toString()
+        okulWeb= binding.okulWebOlustur.text.toString()
+        okulAciklama= binding.okulAciklamaOlustur.text.toString()
 
         if (okulGorseli !=null && okulAdi!="" && okulTelefon !="" && okulSeviyesi != "" && okulWeb != ""  && okulAciklama !="" && okulTuru !=""){
 
@@ -132,12 +135,12 @@ class OkulOlusturActivity : AppCompatActivity() {
                 if (Build.VERSION.SDK_INT >= 28) {
                     val source = ImageDecoder.createSource(this.contentResolver, secilenGorsel!!)
                     secilenBitmap = ImageDecoder.decodeBitmap(source)
-                    egitimResmiOlustur.setImageBitmap(secilenBitmap)
+                    binding.egitimResmiOlustur.setImageBitmap(secilenBitmap)
 
 
                 } else {
                     secilenBitmap = MediaStore.Images.Media.getBitmap(this.contentResolver, secilenGorsel)
-                    egitimResmiOlustur.setImageBitmap(secilenBitmap)
+                    binding.egitimResmiOlustur.setImageBitmap(secilenBitmap)
                 }
 
             }
@@ -151,7 +154,7 @@ class OkulOlusturActivity : AppCompatActivity() {
 
     fun okulTuruSec(view: View){
 
-        val id = okulturuAlani.checkedRadioButtonId
+        val id = binding.okulturuAlani.checkedRadioButtonId
 
         if(id == R.id.ilkokulButonu){
 
@@ -182,7 +185,7 @@ class OkulOlusturActivity : AppCompatActivity() {
 
     fun okulSec(view: View){
 
-        val id = devletOzelAlani.checkedRadioButtonId
+        val id = binding.devletOzelAlani.checkedRadioButtonId
 
         if ( id == R.id.devletButonu){
 

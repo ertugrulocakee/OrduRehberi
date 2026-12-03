@@ -35,7 +35,7 @@ class HesapSilmeActivity() : AppCompatActivity() {
 
             var user = auth.currentUser
 
-            user.delete().addOnCompleteListener {
+            user?.delete()?.addOnCompleteListener {
                 if (it.isSuccessful) {
 
                     Toast.makeText(this, "Kullanıcı silindi!", Toast.LENGTH_LONG).show()
@@ -43,7 +43,7 @@ class HesapSilmeActivity() : AppCompatActivity() {
                     startActivity(intent)
                     finish()
                 }
-            }.addOnFailureListener {
+            }?.addOnFailureListener {
                 Toast.makeText(this, it.localizedMessage, Toast.LENGTH_LONG).show()
             }
         }

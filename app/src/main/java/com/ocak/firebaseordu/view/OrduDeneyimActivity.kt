@@ -11,22 +11,25 @@ import android.widget.Toast
 import com.google.firebase.auth.FirebaseAuth
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.adapter.ViewPagerAdapter
-import kotlinx.android.synthetic.main.activity_share.*
+import com.ocak.firebaseordu.databinding.ActivityShareBinding
 
 class OrduDeneyimActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityShareBinding
 
 
     lateinit var auth: FirebaseAuth
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_share)
+        binding = ActivityShareBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         auth= FirebaseAuth.getInstance()
 
         val adapter = ViewPagerAdapter(supportFragmentManager)
-        viewPager.adapter = adapter
-        tabLayout.setupWithViewPager(viewPager)
+        binding.viewPager.adapter = adapter
+        binding.tabLayout.setupWithViewPager(binding.viewPager)
 
 
 

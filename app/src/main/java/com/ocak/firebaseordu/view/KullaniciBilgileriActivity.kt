@@ -6,9 +6,11 @@ import android.os.Bundle
 import com.google.firebase.auth.FirebaseAuth
 import com.ocak.firebaseordu.R
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.activity_change_picture.*
+import com.ocak.firebaseordu.databinding.ActivityChangePictureBinding
 
 class KullaniciBilgileriActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityChangePictureBinding
 
 
     var secilenBitmap : Bitmap? =null
@@ -18,7 +20,8 @@ class KullaniciBilgileriActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_change_picture)
+        binding = ActivityChangePictureBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
 
         auth = FirebaseAuth.getInstance()
@@ -34,10 +37,10 @@ class KullaniciBilgileriActivity : AppCompatActivity() {
                 val photoUrl = profile.photoUrl
 
 
-                kullaniciadigoster.text = name
-                kullaniciemailgoster.text = "E-mail: ${email}"
+                binding.kullaniciadigoster.text = name
+                binding.kullaniciemailgoster.text = "E-mail: ${email}"
 
-                Picasso.get().load(photoUrl).into(profilresmigoster)
+                Picasso.get().load(photoUrl).into(binding.profilresmigoster)
 
 
 

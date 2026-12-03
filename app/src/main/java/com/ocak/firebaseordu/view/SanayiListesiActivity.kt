@@ -9,9 +9,11 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.adapter.SanayiListesiAdapter
 import com.ocak.firebaseordu.model.Sanayi
-import kotlinx.android.synthetic.main.activity_sanayi_listesi.*
+import com.ocak.firebaseordu.databinding.ActivitySanayiListesiBinding
 
 class SanayiListesiActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivitySanayiListesiBinding
 
     var sanayiListesi = ArrayList<Sanayi>()
 
@@ -23,7 +25,8 @@ class SanayiListesiActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_sanayi_listesi)
+        binding = ActivitySanayiListesiBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         database= FirebaseFirestore.getInstance()
 
@@ -31,16 +34,16 @@ class SanayiListesiActivity : AppCompatActivity() {
 
 
         val layoutManager = LinearLayoutManager(this)
-        recyclerViewSanayiListesi.layoutManager = layoutManager
+        binding.recyclerViewSanayiListesi.layoutManager = layoutManager
         recyclerAdapter = SanayiListesiAdapter(sanayiListesi)
-        recyclerViewSanayiListesi.adapter = recyclerAdapter
+        binding.recyclerViewSanayiListesi.adapter = recyclerAdapter
 
 
-        swipeRefreshLayout13.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
+        binding.swipeRefreshLayout13.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
 
             verileriAl()
 
-            swipeRefreshLayout13.isRefreshing = false
+            binding.swipeRefreshLayout13.isRefreshing = false
 
         })
 

@@ -11,7 +11,9 @@ import com.ocak.adminapp.R
 import com.ocak.adminapp.model.Hayvan
 import com.ocak.adminapp.view.HayvanIsiDetayiActivity
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.recycler_view_hayvan.view.*
+import android.widget.Button
+import android.widget.TextView
+import androidx.appcompat.widget.AppCompatImageView
 
 class HayvanListesiAdapter (var hayvanList : ArrayList<Hayvan>) : RecyclerView.Adapter<HayvanListesiAdapter.HayvanListesiViewHolder>(){
 
@@ -31,8 +33,8 @@ class HayvanListesiAdapter (var hayvanList : ArrayList<Hayvan>) : RecyclerView.A
 
     override fun onBindViewHolder(holder: HayvanListesiViewHolder, position: Int) {
 
-        holder.itemView.recycler_row_hayvan_ad.text = hayvanList.get(position).hayvanTuru
-        Picasso.get().load(hayvanList.get(position).hayvanGorseli).into(holder.itemView.recycler_row_hayvan_resim)
+        holder.itemView.findViewById<TextView>(R.id.recycler_row_hayvan_ad).text = hayvanList.get(position).hayvanTuru
+        Picasso.get().load(hayvanList.get(position).hayvanGorseli).into(holder.itemView.findViewById<AppCompatImageView>(R.id.recycler_row_hayvan_resim))
 
         holder.itemView.setOnClickListener {
             val intent = Intent(holder.itemView.context, HayvanIsiDetayiActivity::class.java)
@@ -43,7 +45,7 @@ class HayvanListesiAdapter (var hayvanList : ArrayList<Hayvan>) : RecyclerView.A
         }
 
 
-        holder.itemView.silHayvanButonu.setOnClickListener {
+        holder.itemView.findViewById<Button>(R.id.silHayvanButonu).setOnClickListener {
 
             val string = hayvanList.get(position).hayvanId
 

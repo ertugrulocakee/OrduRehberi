@@ -20,10 +20,12 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.firebaseordu.R
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.activity_etkinlik_detayi.*
 import java.util.*
+import com.ocak.firebaseordu.databinding.ActivityEtkinlikDetayiBinding
 
 class EtkinlikDetayiActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityEtkinlikDetayiBinding
 
 
     var secilenEtkinlik = ""
@@ -43,7 +45,8 @@ class EtkinlikDetayiActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_etkinlik_detayi)
+        binding = ActivityEtkinlikDetayiBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
 
         database = FirebaseFirestore.getInstance()
@@ -58,7 +61,7 @@ class EtkinlikDetayiActivity : AppCompatActivity() {
         verileriAl()
 
 
-        etkinligeRotaYap.setOnClickListener {
+        binding.etkinligeRotaYap.setOnClickListener {
             if (ContextCompat.checkSelfPermission(
                     applicationContext,
                     Manifest.permission.ACCESS_FINE_LOCATION
@@ -136,7 +139,7 @@ class EtkinlikDetayiActivity : AppCompatActivity() {
                         userLatitude = locationResult.locations.get(locIndex).latitude.toString()
                         userLongitude = locationResult.locations.get(locIndex).longitude.toString()
 
-                        adresler = geocoder.getFromLocation(userLatitude.toDouble(),userLongitude.toDouble(),1)
+                        adresler = geocoder.getFromLocation(userLatitude.toDouble(),userLongitude.toDouble(),1) ?: emptyList()
 
                         var adres : String = adresler.get(0).getAddressLine(0)
 
@@ -218,13 +221,13 @@ class EtkinlikDetayiActivity : AppCompatActivity() {
                             val etkinlikBaslangic = document.get("etkinlikbaslangic") as String
                             val etkinlikBitis = document.get("etkinlikbitis") as String
 
-                            etkinlikdetayi_ad.text = etkinlikAd
-                            etkinlikdetayi_alani.text = "Etkinliğin alanı:"+" "+etkinlikAlani
-                            etkinlikdetayi_aciklama.text= etkinlikAciklama
-                            etkinlikdetayi_baslangic.text = "Etkinliğin başlangıç tarihi:"+" "+etkinlikBaslangic
-                            etkinlikdetayi_bitis.text = "Etkinliğin bitiş tarihi:"+" "+etkinlikBitis
+                            binding.etkinlikdetayiAd.text = etkinlikAd
+                            binding.etkinlikdetayiAlani.text = "Etkinliğin alanı:"+" "+etkinlikAlani
+                            binding.etkinlikdetayiAciklama.text= etkinlikAciklama
+                            binding.etkinlikdetayiBaslangic.text = "Etkinliğin başlangıç tarihi:"+" "+etkinlikBaslangic
+                            binding.etkinlikdetayiBitis.text = "Etkinliğin bitiş tarihi:"+" "+etkinlikBitis
 
-                            Picasso.get().load(etkinlikGorseli).into(etkinlik_detayi_resim)
+                            Picasso.get().load(etkinlikGorseli).into(binding.etkinlikDetayiResim)
 
 
                         }

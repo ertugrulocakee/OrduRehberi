@@ -19,12 +19,14 @@ import androidx.core.view.isVisible
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.storage.FirebaseStorage
 import com.ocak.adminapp.R
-import kotlinx.android.synthetic.main.activity_medya_olustur.*
 
 
 import java.util.*
+import com.ocak.adminapp.databinding.ActivityMedyaOlusturBinding
 
 class MedyaOlusturActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMedyaOlusturBinding
 
     var medyaAdi = ""
     var medyaTuru = ""
@@ -49,13 +51,14 @@ class MedyaOlusturActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_medya_olustur)
+        binding = ActivityMedyaOlusturBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         storage = FirebaseStorage.getInstance()
         database = FirebaseFirestore.getInstance()
 
-        televizyonAlani.visibility = View.GONE
-        radyofrekansOlustur.visibility = View.GONE
+        binding.televizyonAlani.visibility = View.GONE
+        binding.radyofrekansOlustur.visibility = View.GONE
 
 
 
@@ -66,9 +69,9 @@ class MedyaOlusturActivity : AppCompatActivity() {
     fun medyaOlustur(view: View){
 
         medyaGorseli = secilenGorsel
-        medyaAdi = medyaAdiOlustur.text.toString()
-        medyaAciklama= medyaAciklamaOlustur.text.toString()
-        medyaWeb = internetWebSitesiOlustur.text.toString()
+        medyaAdi = binding.medyaAdiOlustur.text.toString()
+        medyaAciklama= binding.medyaAciklamaOlustur.text.toString()
+        medyaWeb = binding.internetWebSitesiOlustur.text.toString()
 
 
 
@@ -77,8 +80,8 @@ class MedyaOlusturActivity : AppCompatActivity() {
 
             if (medyaTuru=="Televizyon"){
 
-                tvFrekans=tvfrekansOlustur.text.toString()
-                tvSR = tvSrOlustur.text.toString()
+                tvFrekans=binding.tvfrekansOlustur.text.toString()
+                tvSR = binding.tvSrOlustur.text.toString()
 
                 if (tvFrekans != "" && tvSR != "" && fec != "" && polarizasyon!=""){
 
@@ -93,7 +96,7 @@ class MedyaOlusturActivity : AppCompatActivity() {
 
             if (medyaTuru=="Radyo"){
 
-                radyoFrekans=radyofrekansOlustur.text.toString()
+                radyoFrekans=binding.radyofrekansOlustur.text.toString()
 
                 if (radyoFrekans!=""){
 
@@ -219,12 +222,12 @@ class MedyaOlusturActivity : AppCompatActivity() {
 
                     val source = ImageDecoder.createSource(this.contentResolver, secilenGorsel!!)
                     secilenBitmap = ImageDecoder.decodeBitmap(source)
-                    medyaResmiOlustur.setImageBitmap(secilenBitmap)
+                    binding.medyaResmiOlustur.setImageBitmap(secilenBitmap)
 
 
                 } else {
                     secilenBitmap = MediaStore.Images.Media.getBitmap(this.contentResolver, secilenGorsel)
-                    medyaResmiOlustur.setImageBitmap(secilenBitmap)
+                    binding.medyaResmiOlustur.setImageBitmap(secilenBitmap)
                 }
 
             }
@@ -238,15 +241,15 @@ class MedyaOlusturActivity : AppCompatActivity() {
 
     fun medyaTuruSec (view: View){
 
-        val radioId = medyaAlani.checkedRadioButtonId
+        val radioId = binding.medyaAlani.checkedRadioButtonId
 
         if (radioId == R.id.televizyonButonu){
 
 
             medyaTuru="Televizyon"
 
-            televizyonAlani.visibility = View.VISIBLE
-            radyofrekansOlustur.visibility = View.GONE
+            binding.televizyonAlani.visibility = View.VISIBLE
+            binding.radyofrekansOlustur.visibility = View.GONE
 
 
         }
@@ -255,8 +258,8 @@ class MedyaOlusturActivity : AppCompatActivity() {
 
             medyaTuru="Radyo"
 
-            radyofrekansOlustur.visibility = View.VISIBLE
-            televizyonAlani.visibility=View.GONE
+            binding.radyofrekansOlustur.visibility = View.VISIBLE
+            binding.televizyonAlani.visibility=View.GONE
 
 
         }
@@ -265,8 +268,8 @@ class MedyaOlusturActivity : AppCompatActivity() {
 
             medyaTuru="Gazete"
 
-            radyofrekansOlustur.visibility = View.GONE
-            televizyonAlani.visibility = View.GONE
+            binding.radyofrekansOlustur.visibility = View.GONE
+            binding.televizyonAlani.visibility = View.GONE
 
         }
 
@@ -275,8 +278,8 @@ class MedyaOlusturActivity : AppCompatActivity() {
 
             medyaTuru="İnternet"
 
-            radyofrekansOlustur.visibility = View.GONE
-            televizyonAlani.visibility = View.GONE
+            binding.radyofrekansOlustur.visibility = View.GONE
+            binding.televizyonAlani.visibility = View.GONE
 
         }
 
@@ -287,7 +290,7 @@ class MedyaOlusturActivity : AppCompatActivity() {
 
     fun fecSec (view: View){
 
-        val radioId = fecAlani.checkedRadioButtonId
+        val radioId = binding.fecAlani.checkedRadioButtonId
 
         if (radioId == R.id.fec1){
 
@@ -316,7 +319,7 @@ class MedyaOlusturActivity : AppCompatActivity() {
     fun vhSec(view: View){
 
 
-        val radioId = vhAlani.checkedRadioButtonId
+        val radioId = binding.vhAlani.checkedRadioButtonId
 
         if (radioId == R.id.vh1){
 

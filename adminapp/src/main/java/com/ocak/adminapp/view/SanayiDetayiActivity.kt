@@ -21,12 +21,13 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.adminapp.R
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.activity_istasyon_detay.*
 
-import kotlinx.android.synthetic.main.activity_sanayi_detayi.*
 import java.util.*
+import com.ocak.adminapp.databinding.ActivitySanayiDetayiBinding
 
 class SanayiDetayiActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivitySanayiDetayiBinding
 
 
     var secilenFirma = ""
@@ -48,7 +49,8 @@ class SanayiDetayiActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_sanayi_detayi)
+        binding = ActivitySanayiDetayiBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
 
         database = FirebaseFirestore.getInstance()
@@ -63,7 +65,7 @@ class SanayiDetayiActivity : AppCompatActivity() {
         verileriAl()
 
 
-        sanayiyeRotaYap.setOnClickListener {
+        binding.sanayiyeRotaYap.setOnClickListener {
             if (ContextCompat.checkSelfPermission(
                     applicationContext,
                     Manifest.permission.ACCESS_FINE_LOCATION
@@ -82,7 +84,7 @@ class SanayiDetayiActivity : AppCompatActivity() {
             }
         }
 
-        sanayidetayi_Web.setOnClickListener {
+        binding.sanayidetayiWeb.setOnClickListener {
 
             val intent = Intent(this,WebActivity::class.java)
             intent.putExtra("web",firmaWebi)
@@ -92,7 +94,7 @@ class SanayiDetayiActivity : AppCompatActivity() {
         }
 
 
-        sanayidetayi_Telefon.setOnClickListener {
+        binding.sanayidetayiTelefon.setOnClickListener {
 
             val intent = Intent(Intent.ACTION_DIAL)
             intent.setData(Uri.parse("tel:"+firmaTelefonu))
@@ -162,7 +164,7 @@ class SanayiDetayiActivity : AppCompatActivity() {
                         userLatitude = locationResult.locations.get(locIndex).latitude.toString()
                         userLongitude = locationResult.locations.get(locIndex).longitude.toString()
 
-                        adresler = geocoder.getFromLocation(userLatitude.toDouble(),userLongitude.toDouble(),1)
+                        adresler = geocoder.getFromLocation(userLatitude.toDouble(),userLongitude.toDouble(),1) ?: emptyList()
 
                         var adres : String = adresler.get(0).getAddressLine(0)
 
@@ -244,11 +246,11 @@ class SanayiDetayiActivity : AppCompatActivity() {
                             firmaTelefonu = document.get("sanayitelefon") as String
                             firmaWebi=document.get("sanayiWeb") as String
 
-                            sanayidetayi_ad.text = firmaAd
-                            sanayidetayi_alani.text = "Firmanın icraat alanı:"+" "+firmaAlani
-                            sanayidetayi_aciklama.text=firmaAciklama
+                            binding.sanayidetayiAd.text = firmaAd
+                            binding.sanayidetayiAlani.text = "Firmanın icraat alanı:"+" "+firmaAlani
+                            binding.sanayidetayiAciklama.text=firmaAciklama
 
-                            Picasso.get().load(firmaGorseli).into(sanayi_detayi_resim)
+                            Picasso.get().load(firmaGorseli).into(binding.sanayiDetayiResim)
 
 
                         }

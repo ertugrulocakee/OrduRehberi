@@ -20,10 +20,12 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.storage.FirebaseStorage
 import com.ocak.adminapp.R
 
-import kotlinx.android.synthetic.main.activity_yetkili_olustur.*
 import java.util.*
+import com.ocak.adminapp.databinding.ActivityYetkiliOlusturBinding
 
 class YetkiliOlusturActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityYetkiliOlusturBinding
 
     var yetkiliAdi = ""
     var yetkiliUniversite = ""
@@ -48,7 +50,8 @@ class YetkiliOlusturActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_yetkili_olustur)
+        binding = ActivityYetkiliOlusturBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         storage = FirebaseStorage.getInstance()
         database = FirebaseFirestore.getInstance()
@@ -59,7 +62,7 @@ class YetkiliOlusturActivity : AppCompatActivity() {
         val ay = takvim.get(Calendar.MONTH)
         val gun = takvim.get(Calendar.DATE)
 
-        yetkiliDogumTarihiOlustur.setOnClickListener {
+        binding.yetkiliDogumTarihiOlustur.setOnClickListener {
 
             val dpd= DatePickerDialog(this, DatePickerDialog.OnDateSetListener { view, yil, ay, gun ->
 
@@ -68,7 +71,7 @@ class YetkiliOlusturActivity : AppCompatActivity() {
             dpd.show()
         }
 
-        yetkiliGoreveBaslangicOlustur.setOnClickListener {
+        binding.yetkiliGoreveBaslangicOlustur.setOnClickListener {
 
             val dpd= DatePickerDialog(this, DatePickerDialog.OnDateSetListener { view, yil, ay, gun ->
 
@@ -108,12 +111,12 @@ class YetkiliOlusturActivity : AppCompatActivity() {
     fun yetkiliOlustur(view: View){
 
         yetkiliGorseli = secilenGorsel
-        yetkiliAdi = yetkiliAdSoyadOlustur.text.toString()
-        yetkiliUniversite = yetkiliUniversiteOlustur.text.toString()
-        yetkiliBolum= yetkiliBolumOlustur.text.toString()
-        yetkiliAciklama = yetkiliAciklamaOlustur.text.toString()
-        yetkiliMakam = yetkiliMakamOlustur.text.toString()
-        yetkiliMemleket = yetkiliNereliOlustur.text.toString()
+        yetkiliAdi = binding.yetkiliAdSoyadOlustur.text.toString()
+        yetkiliUniversite = binding.yetkiliUniversiteOlustur.text.toString()
+        yetkiliBolum= binding.yetkiliBolumOlustur.text.toString()
+        yetkiliAciklama = binding.yetkiliAciklamaOlustur.text.toString()
+        yetkiliMakam = binding.yetkiliMakamOlustur.text.toString()
+        yetkiliMemleket = binding.yetkiliNereliOlustur.text.toString()
 
 
         if (yetkiliGorseli !=null && yetkiliAdi!="" && yetkiliUniversite !="" && yetkiliBolum != "" && yetkiliAciklama != "" && yetkiliMakam !="" && yetkiliMemleket !="" && yetkiliGoreveBaslangicTarihi !="" && yetkiliDogumTarihi!=""){
@@ -204,12 +207,12 @@ class YetkiliOlusturActivity : AppCompatActivity() {
 
                     val source = ImageDecoder.createSource(this.contentResolver, secilenGorsel!!)
                     secilenBitmap = ImageDecoder.decodeBitmap(source)
-                    yetkiliResmiOlustur.setImageBitmap(secilenBitmap)
+                    binding.yetkiliResmiOlustur.setImageBitmap(secilenBitmap)
 
 
                 } else {
                     secilenBitmap = MediaStore.Images.Media.getBitmap(this.contentResolver, secilenGorsel)
-                    yetkiliResmiOlustur.setImageBitmap(secilenBitmap)
+                    binding.yetkiliResmiOlustur.setImageBitmap(secilenBitmap)
                 }
 
             }

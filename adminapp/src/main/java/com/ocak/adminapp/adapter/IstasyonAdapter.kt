@@ -11,7 +11,9 @@ import com.ocak.adminapp.view.IstasyonDetayActivity
 import com.ocak.adminapp.model.IstasyonTanitim
 import com.ocak.adminapp.R
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.recycler_istasyon.view.*
+import android.widget.Button
+import android.widget.TextView
+import androidx.appcompat.widget.AppCompatImageView
 
 class IstasyonAdapter(var istasyonDizisi : ArrayList<IstasyonTanitim>) : RecyclerView.Adapter<IstasyonAdapter.IstasyonViewHolder>(){
     private lateinit var database : FirebaseFirestore
@@ -37,8 +39,8 @@ class IstasyonAdapter(var istasyonDizisi : ArrayList<IstasyonTanitim>) : Recycle
 
         database= FirebaseFirestore.getInstance()
 
-        holder.itemView.recycler_istasyon_ad.text = istasyonDizisi.get(position).istasyonAdi
-        Picasso.get().load(istasyonDizisi.get(position).istasyonResmi).into(holder.itemView.recycler_istasyon_resim)
+        holder.itemView.findViewById<TextView>(R.id.recycler_istasyon_ad).text = istasyonDizisi.get(position).istasyonAdi
+        Picasso.get().load(istasyonDizisi.get(position).istasyonResmi).into(holder.itemView.findViewById<AppCompatImageView>(R.id.recycler_istasyon_resim))
 
         holder.itemView.setOnClickListener {
             val intent = Intent(holder.itemView.context, IstasyonDetayActivity::class.java)
@@ -49,7 +51,7 @@ class IstasyonAdapter(var istasyonDizisi : ArrayList<IstasyonTanitim>) : Recycle
         }
 
 
-       holder.itemView.buttonistasyonSil.setOnClickListener {
+       holder.itemView.findViewById<Button>(R.id.buttonistasyonSil).setOnClickListener {
 
            val string = istasyonDizisi.get(position).istasyonId
 

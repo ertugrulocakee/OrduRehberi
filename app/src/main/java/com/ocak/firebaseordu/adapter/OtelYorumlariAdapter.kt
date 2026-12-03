@@ -9,7 +9,8 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.model.OtelYorumlari
-import kotlinx.android.synthetic.main.recycler_row_otel_yorumlari.view.*
+import android.widget.Button
+import android.widget.TextView
 
 
 class OtelYorumlariAdapter (var otelYorumlari : ArrayList<OtelYorumlari>) : RecyclerView.Adapter<OtelYorumlariAdapter.OtelYorumlariViewHolder>(){
@@ -33,17 +34,17 @@ class OtelYorumlariAdapter (var otelYorumlari : ArrayList<OtelYorumlari>) : Recy
 
     override fun onBindViewHolder(holder: OtelYorumlariViewHolder, position: Int) {
 
-        holder.itemView.reycler_row_otel_yorumlari_kullanici.text=otelYorumlari.get(position).kullaniciAdi
-        holder.itemView.reycler_row_otel_yorumlari_yorum.text=otelYorumlari.get(position).otelYorumu
-        holder.itemView.reycler_row_otel_yorumlari_puan.text=otelYorumlari.get(position).otelPuan
+        holder.itemView.findViewById<TextView>(R.id.reycler_row_otel_yorumlari_kullanici).text=otelYorumlari.get(position).kullaniciAdi
+        holder.itemView.findViewById<TextView>(R.id.reycler_row_otel_yorumlari_yorum).text=otelYorumlari.get(position).otelYorumu
+        holder.itemView.findViewById<TextView>(R.id.reycler_row_otel_yorumlari_puan).text=otelYorumlari.get(position).otelPuan
 
         val guncelKullanici = auth.currentUser?.uid.toString()
 
         if (guncelKullanici.equals(otelYorumlari.get(position).kullaniciUid)) {
 
-            holder.itemView.otelYorumuSil.visibility = View.VISIBLE
+            holder.itemView.findViewById<Button>(R.id.otelYorumuSil).visibility = View.VISIBLE
 
-            holder.itemView.otelYorumuSil.setOnClickListener {
+            holder.itemView.findViewById<Button>(R.id.otelYorumuSil).setOnClickListener {
 
                 val otelYorumKimligi = otelYorumlari.get(position).otelYorumId
                 val otelKimligi = otelYorumlari.get(position).otelId
@@ -69,7 +70,7 @@ class OtelYorumlariAdapter (var otelYorumlari : ArrayList<OtelYorumlari>) : Recy
 
             }
         }else{
-            holder.itemView.otelYorumuSil.visibility = View.GONE
+            holder.itemView.findViewById<Button>(R.id.otelYorumuSil).visibility = View.GONE
         }
 
 

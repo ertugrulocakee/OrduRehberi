@@ -11,7 +11,8 @@ import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.model.Yemek
 import com.ocak.firebaseordu.view.YemekDetayiActivity
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.recycler_row_yemek.view.*
+import android.widget.TextView
+import androidx.appcompat.widget.AppCompatImageView
 
 
 class YemekListesiAdapter (var yemekList : ArrayList<Yemek>) : RecyclerView.Adapter<YemekListesiAdapter.YemekListesiViewHolder>(){
@@ -32,8 +33,8 @@ class YemekListesiAdapter (var yemekList : ArrayList<Yemek>) : RecyclerView.Adap
 
     override fun onBindViewHolder(holder: YemekListesiViewHolder, position: Int) {
 
-        holder.itemView.recycler_row_yemek_ad.text = yemekList.get(position).yemekAdi
-        Picasso.get().load(yemekList.get(position).yemekGorsel).into(holder.itemView.recycler_row_yemek_resim)
+        holder.itemView.findViewById<TextView>(R.id.recycler_row_yemek_ad).text = yemekList.get(position).yemekAdi
+        Picasso.get().load(yemekList.get(position).yemekGorsel).into(holder.itemView.findViewById<AppCompatImageView>(R.id.recycler_row_yemek_resim))
 
         holder.itemView.setOnClickListener {
             val intent = Intent(holder.itemView.context, YemekDetayiActivity::class.java)

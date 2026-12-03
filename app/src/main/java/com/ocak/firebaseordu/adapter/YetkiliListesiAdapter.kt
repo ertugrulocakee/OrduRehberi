@@ -11,7 +11,8 @@ import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.model.Yetkili
 import com.ocak.firebaseordu.view.YetkiliDetayiActivity
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.recycler_row_yetkili.view.*
+import android.widget.TextView
+import androidx.appcompat.widget.AppCompatImageView
 
 class YetkiliListesiAdapter (var yetkiliList : ArrayList<Yetkili>) : RecyclerView.Adapter<YetkiliListesiAdapter.YetkiliListesiViewHolder>(){
 
@@ -31,8 +32,8 @@ class YetkiliListesiAdapter (var yetkiliList : ArrayList<Yetkili>) : RecyclerVie
 
     override fun onBindViewHolder(holder: YetkiliListesiViewHolder, position: Int) {
 
-        holder.itemView.recycler_row_yetkili_ad.text = yetkiliList.get(position).yetkiliAdi
-        Picasso.get().load(yetkiliList.get(position).yetkiliGorseli).into(holder.itemView.recycler_row_yetkili_resim)
+        holder.itemView.findViewById<TextView>(R.id.recycler_row_yetkili_ad).text = yetkiliList.get(position).yetkiliAdi
+        Picasso.get().load(yetkiliList.get(position).yetkiliGorseli).into(holder.itemView.findViewById<AppCompatImageView>(R.id.recycler_row_yetkili_resim))
 
         holder.itemView.setOnClickListener {
             val intent = Intent(holder.itemView.context, YetkiliDetayiActivity::class.java)

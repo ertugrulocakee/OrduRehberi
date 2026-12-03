@@ -19,10 +19,12 @@ import androidx.core.content.ContextCompat
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.storage.FirebaseStorage
 import com.ocak.adminapp.R
-import kotlinx.android.synthetic.main.activity_restorant_olustur.*
 import java.util.*
+import com.ocak.adminapp.databinding.ActivityRestorantOlusturBinding
 
 class RestorantOlusturActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityRestorantOlusturBinding
 
 
     var restorantAdi =""
@@ -75,7 +77,8 @@ class RestorantOlusturActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_restorant_olustur)
+        binding = ActivityRestorantOlusturBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         storage = FirebaseStorage.getInstance()
         database = FirebaseFirestore.getInstance()
@@ -166,12 +169,12 @@ class RestorantOlusturActivity : AppCompatActivity() {
                 if (Build.VERSION.SDK_INT >= 28) {
                     val source = ImageDecoder.createSource(this.contentResolver, secilenGorselRestorant!!)
                     secilenBitmap = ImageDecoder.decodeBitmap(source)
-                    restorantGorseli.setImageBitmap(secilenBitmap)
+                    binding.restorantGorseli.setImageBitmap(secilenBitmap)
 
 
                 } else {
                     secilenBitmap = MediaStore.Images.Media.getBitmap(this.contentResolver, secilenGorselRestorant)
-                    restorantGorseli.setImageBitmap(secilenBitmap)
+                    binding.restorantGorseli.setImageBitmap(secilenBitmap)
                 }
 
             }
@@ -185,12 +188,12 @@ class RestorantOlusturActivity : AppCompatActivity() {
                 if (Build.VERSION.SDK_INT >= 28) {
                     val source = ImageDecoder.createSource(this.contentResolver, secilenGorselMenu!!)
                     secilenBitmap = ImageDecoder.decodeBitmap(source)
-                    restorantMenu.setImageBitmap(secilenBitmap)
+                    binding.restorantMenu.setImageBitmap(secilenBitmap)
 
 
                 } else {
                     secilenBitmap = MediaStore.Images.Media.getBitmap(this.contentResolver, secilenGorselMenu)
-                    restorantMenu.setImageBitmap(secilenBitmap)
+                    binding.restorantMenu.setImageBitmap(secilenBitmap)
                 }
 
             }
@@ -205,61 +208,61 @@ class RestorantOlusturActivity : AppCompatActivity() {
 
     fun restorantOlustur (view: View){
 
-        restorantAdi = restorantAdiOlustur.text.toString()
-        restorantTipi = restorantTipiOlustur.text.toString()
+        restorantAdi = binding.restorantAdiOlustur.text.toString()
+        restorantTipi = binding.restorantTipiOlustur.text.toString()
         restorantResmi = secilenGorselRestorant
         menuResmi = secilenGorselMenu
-        restorantTelefonu = restorantTelefonuOlustur.text.toString()
-        ortalamaTutar = restorantTutariOlustur.text.toString()
+        restorantTelefonu = binding.restorantTelefonuOlustur.text.toString()
+        ortalamaTutar = binding.restorantTutariOlustur.text.toString()
 
 
-       if( wifi.isChecked){
+       if( binding.wifi.isChecked){
             wifiBilgisi = "Restorantımızda Wİ-Fİ hizmeti mevcuttur. "
 
         }else{
             wifiBilgisi = "Restorantımızda Wİ-Fİ hizmeti mevcut değildir."
         }
 
-       if (icMekan.isChecked){
+       if (binding.icMekan.isChecked){
            icMekanBilgisi="Restorantımızda iç mekan bulunmaktadır."
        }else{
            icMekanBilgisi="Restorantımızda iç mekan bulunmamaktadır."
        }
 
-      if (disMekan.isChecked){
+      if (binding.disMekan.isChecked){
           disMekanBilgisi="Restorantımızda dış mekan bulunmaktadır."
 
       }else{
           disMekanBilgisi="Restorantımızda dış mekan bulunmamaktadır."
       }
 
-      if (sigaraAlani.isChecked){
+      if (binding.sigaraAlani.isChecked){
           sigaraAlaniBilgisi="Restorantımızda sigara içme alanı bulunmaktadır."
       }else{
           sigaraAlaniBilgisi="Restorantımızda sigara içme alanı bulunmamaktadır."
 
       }
 
-      if (cocukAlani.isChecked){
+      if (binding.cocukAlani.isChecked){
           cocukAlaniBilgisi="Restorantımızda çocuk alanı bulunmaktadır."
       }else{
           cocukAlaniBilgisi="Restorantımızda çocuk alanı bulunmamaktadır."
       }
 
-      if(paketServis.isChecked){
+      if(binding.paketServis.isChecked){
           paketServisBilgisi = "Restorantımızda paket servis hizmeti bulunmaktadır."
       }else{
           paketServisBilgisi = "Restorantımızda paket servis hizmeti bulunmamaktadır."
       }
 
-      if (yerindeServis.isChecked){
+      if (binding.yerindeServis.isChecked){
           yerindeServisBilgisi="Restorantımızda yerinde servis hizmeti bulunmaktadır."
       }else{
           yerindeServisBilgisi="Restorantımızda yerinde servis hizmeti bulunmamaktadır."
 
       }
 
-      if (gelAl.isChecked){
+      if (binding.gelAl.isChecked){
           gelAlBilgisi="Restorantımızda gel-al hizmeti bulunmaktadır."
       }else{
           gelAlBilgisi="Restorantımızda  gel-al hizmeti bulunmamaktadır."

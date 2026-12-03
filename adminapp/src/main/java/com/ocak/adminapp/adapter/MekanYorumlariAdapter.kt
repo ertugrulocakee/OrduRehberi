@@ -8,8 +8,9 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.adminapp.R
 import com.ocak.adminapp.model.MekanYorumlari
+import android.widget.Button
+import android.widget.TextView
 
-import kotlinx.android.synthetic.main.recycler_row_mekan_yorumlari.view.*
 
 
 class MekanYorumlariAdapter (var mekanYorumlari : ArrayList<MekanYorumlari>) : RecyclerView.Adapter<MekanYorumlariAdapter.MekanYorumlariViewHolder>(){
@@ -32,11 +33,11 @@ class MekanYorumlariAdapter (var mekanYorumlari : ArrayList<MekanYorumlari>) : R
 
     override fun onBindViewHolder(holder: MekanYorumlariViewHolder, position: Int) {
 
-        holder.itemView.reycler_row_mekan_yorumlari_kullanici.text=mekanYorumlari.get(position).kullaniciAdi
-        holder.itemView.reycler_row_mekan_yorumlari_yorum.text=mekanYorumlari.get(position).mekanYorumu
-        holder.itemView.reycler_row_mekan_yorumlari_puan.text=mekanYorumlari.get(position).mekanPuan
+        holder.itemView.findViewById<TextView>(R.id.reycler_row_mekan_yorumlari_kullanici).text=mekanYorumlari.get(position).kullaniciAdi
+        holder.itemView.findViewById<TextView>(R.id.reycler_row_mekan_yorumlari_yorum).text=mekanYorumlari.get(position).mekanYorumu
+        holder.itemView.findViewById<TextView>(R.id.reycler_row_mekan_yorumlari_puan).text=mekanYorumlari.get(position).mekanPuan
 
-        holder.itemView.mekanYorumuSil.setOnClickListener {
+        holder.itemView.findViewById<Button>(R.id.mekanYorumuSil).setOnClickListener {
 
             val mekanYorumKimligi = mekanYorumlari.get(position).mekanYorumId
             val mekanKimligi =mekanYorumlari.get(position).mekanId

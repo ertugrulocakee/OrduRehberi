@@ -12,10 +12,12 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.adapter.RestorantAdapter
 import com.ocak.firebaseordu.model.Restorant
-import kotlinx.android.synthetic.main.activity_restorant_listesi.*
+import com.ocak.firebaseordu.databinding.ActivityRestorantListesiBinding
 
 
 class RestorantListesiActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityRestorantListesiBinding
 
     var restorantListesi = ArrayList<Restorant>()
 
@@ -24,7 +26,8 @@ class RestorantListesiActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_restorant_listesi)
+        binding = ActivityRestorantListesiBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         database= FirebaseFirestore.getInstance()
 
@@ -32,16 +35,16 @@ class RestorantListesiActivity : AppCompatActivity() {
 
 
         val layoutManager = LinearLayoutManager(this)
-        recyclerViewRestorant.layoutManager = layoutManager
+        binding.recyclerViewRestorant.layoutManager = layoutManager
         recyclerAdapter = RestorantAdapter(restorantListesi)
-        recyclerViewRestorant.adapter = recyclerAdapter
+        binding.recyclerViewRestorant.adapter = recyclerAdapter
 
 
-        swipeRefreshLayout4.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
+        binding.swipeRefreshLayout4.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
 
             verileriAl()
 
-            swipeRefreshLayout4.isRefreshing = false
+            binding.swipeRefreshLayout4.isRefreshing = false
 
         })
 

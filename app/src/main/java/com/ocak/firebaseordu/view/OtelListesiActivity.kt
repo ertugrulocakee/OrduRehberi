@@ -9,9 +9,11 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.adapter.OtelAdapter
 import com.ocak.firebaseordu.model.Otel
-import kotlinx.android.synthetic.main.activity_otel_listesi.*
+import com.ocak.firebaseordu.databinding.ActivityOtelListesiBinding
 
 class OtelListesiActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityOtelListesiBinding
 
 
     var otelListesi = ArrayList<Otel>()
@@ -22,7 +24,8 @@ class OtelListesiActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_otel_listesi)
+        binding = ActivityOtelListesiBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
 
         database= FirebaseFirestore.getInstance()
@@ -30,16 +33,16 @@ class OtelListesiActivity : AppCompatActivity() {
         verileriAl()
 
         val layoutManager = LinearLayoutManager(this)
-        recyclerViewOtelListesi.layoutManager = layoutManager
+        binding.recyclerViewOtelListesi.layoutManager = layoutManager
         recyclerAdapter = OtelAdapter(otelListesi)
-        recyclerViewOtelListesi.adapter = recyclerAdapter
+        binding.recyclerViewOtelListesi.adapter = recyclerAdapter
 
 
-        swipeRefreshLayout5.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
+        binding.swipeRefreshLayout5.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
 
             verileriAl()
 
-            swipeRefreshLayout5.isRefreshing = false
+            binding.swipeRefreshLayout5.isRefreshing = false
 
         })
 

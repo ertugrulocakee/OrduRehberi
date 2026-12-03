@@ -11,7 +11,8 @@ import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.model.Medya
 import com.ocak.firebaseordu.view.MedyaDetayiActivity
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.reycler_row_medya.view.*
+import android.widget.TextView
+import androidx.appcompat.widget.AppCompatImageView
 
 class MedyaListesiAdapter (var medyaList : ArrayList<Medya>) : RecyclerView.Adapter<MedyaListesiAdapter.MedyaListesiViewHolder>(){
 
@@ -31,8 +32,8 @@ class MedyaListesiAdapter (var medyaList : ArrayList<Medya>) : RecyclerView.Adap
 
     override fun onBindViewHolder(holder: MedyaListesiViewHolder, position: Int) {
 
-        holder.itemView.recycler_row_medya_ad.text = medyaList.get(position).medyaAdi
-        Picasso.get().load(medyaList.get(position).medyaGorsel).into(holder.itemView.recycler_row_medya_resim)
+        holder.itemView.findViewById<TextView>(R.id.recycler_row_medya_ad).text = medyaList.get(position).medyaAdi
+        Picasso.get().load(medyaList.get(position).medyaGorsel).into(holder.itemView.findViewById<AppCompatImageView>(R.id.recycler_row_medya_resim))
 
         holder.itemView.setOnClickListener {
             val intent = Intent(holder.itemView.context, MedyaDetayiActivity::class.java)

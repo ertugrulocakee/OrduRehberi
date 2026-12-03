@@ -12,10 +12,12 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.adapter.TarimUrunuListesiAdapter
 import com.ocak.firebaseordu.model.TarimUrunu
-import kotlinx.android.synthetic.main.activity_tarim_listesi.*
 import java.util.ArrayList
+import com.ocak.firebaseordu.databinding.ActivityTarimListesiBinding
 
 class TarimUrunuListesiActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityTarimListesiBinding
 
 
     var tarimUrunuListesi = ArrayList<TarimUrunu>()
@@ -25,7 +27,8 @@ class TarimUrunuListesiActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_tarim_listesi)
+        binding = ActivityTarimListesiBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
 
         database = FirebaseFirestore.getInstance()
@@ -34,16 +37,16 @@ class TarimUrunuListesiActivity : AppCompatActivity() {
 
 
         val layoutManager = LinearLayoutManager(this)
-        recyclerViewTarimUrunleri.layoutManager = layoutManager
+        binding.recyclerViewTarimUrunleri.layoutManager = layoutManager
         recyclerAdapter = TarimUrunuListesiAdapter(tarimUrunuListesi)
-        recyclerViewTarimUrunleri.adapter = recyclerAdapter
+        binding.recyclerViewTarimUrunleri.adapter = recyclerAdapter
 
 
-        swipeRefreshLayout9.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
+        binding.swipeRefreshLayout9.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
 
             verileriAl()
 
-            swipeRefreshLayout9.isRefreshing = false
+            binding.swipeRefreshLayout9.isRefreshing = false
 
         })
 

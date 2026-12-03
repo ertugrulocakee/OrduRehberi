@@ -10,12 +10,13 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.adminapp.R
-import kotlinx.android.synthetic.main.activity_muzik_detayi.*
-import kotlinx.android.synthetic.main.activity_yemek_detayi.*
 import java.io.IOException
+import com.ocak.adminapp.databinding.ActivityMuzikDetayiBinding
 
 
 class MuzikDetayiActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMuzikDetayiBinding
 
 
     var mediaPlayer : MediaPlayer? = null
@@ -29,7 +30,8 @@ class MuzikDetayiActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_muzik_detayi)
+        binding = ActivityMuzikDetayiBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
 
 
@@ -50,7 +52,7 @@ class MuzikDetayiActivity : AppCompatActivity() {
 
     fun sesKontrol(){
 
-        idBtnPlay.setOnClickListener {
+        binding.idBtnPlay.setOnClickListener {
 
             if (mediaPlayer == null){
 
@@ -65,12 +67,12 @@ class MuzikDetayiActivity : AppCompatActivity() {
 
         }
 
-        idBtnPause.setOnClickListener {
+        binding.idBtnPause.setOnClickListener {
             if (mediaPlayer!==null) mediaPlayer?.pause()
         }
 
 
-        idBtnStop.setOnClickListener {
+        binding.idBtnStop.setOnClickListener {
 
             if (mediaPlayer!==null){
                 mediaPlayer?.stop()
@@ -80,7 +82,7 @@ class MuzikDetayiActivity : AppCompatActivity() {
             }
         }
 
-        muzikIlerleme.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+        binding.muzikIlerleme.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
                 if (fromUser) mediaPlayer?.seekTo(progress)
             }
@@ -104,19 +106,19 @@ class MuzikDetayiActivity : AppCompatActivity() {
     fun ilklendirSeekBar(){
 
 
-        muzikIlerleme.max = mediaPlayer!!.duration
+        binding.muzikIlerleme.max = mediaPlayer!!.duration
         val handler = Handler()
         handler.postDelayed(object : Runnable{
 
             override fun run() {
             try {
 
-                muzikIlerleme.progress = mediaPlayer!!.currentPosition
+                binding.muzikIlerleme.progress = mediaPlayer!!.currentPosition
                 handler.postDelayed(this, 1000)
 
             }catch (e:Exception){
 
-                muzikIlerleme.progress = 0
+                binding.muzikIlerleme.progress = 0
 
             }
             }
@@ -155,9 +157,9 @@ class MuzikDetayiActivity : AppCompatActivity() {
                             val muzikSeslendiren = document.get("muzikseslendiren") as String
 
 
-                            muzikDetayiAd.text = "Parçanın adı:"+" "+muzikAdi
-                            muzikDetayiTur.text ="Parçanın türü:"+" "+muzikTuru
-                            muzikDetayiSeslendiren.text ="Parçayı seslendiren sanatçı:"+" "+muzikSeslendiren
+                            binding.muzikDetayiAd.text = "Parçanın adı:"+" "+muzikAdi
+                            binding.muzikDetayiTur.text ="Parçanın türü:"+" "+muzikTuru
+                            binding.muzikDetayiSeslendiren.text ="Parçayı seslendiren sanatçı:"+" "+muzikSeslendiren
 
 
                         }

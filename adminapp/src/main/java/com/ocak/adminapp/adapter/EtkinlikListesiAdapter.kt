@@ -13,7 +13,9 @@ import com.ocak.adminapp.model.Etkinlik
 import com.ocak.adminapp.view.EtkinlikDetayiActivity
 
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.recycler_row_etkinlik.view.*
+import android.widget.Button
+import android.widget.TextView
+import androidx.appcompat.widget.AppCompatImageView
 
 
 class EtkinlikListesiAdapter (var etkinlikList : ArrayList<Etkinlik>) : RecyclerView.Adapter<EtkinlikListesiAdapter.EtkinlikListesiViewHolder>(){
@@ -34,8 +36,8 @@ class EtkinlikListesiAdapter (var etkinlikList : ArrayList<Etkinlik>) : Recycler
 
     override fun onBindViewHolder(holder: EtkinlikListesiViewHolder, position: Int) {
 
-        holder.itemView.recycler_row_etkinlik_ad.text = etkinlikList.get(position).etkinlikAdi
-        Picasso.get().load(etkinlikList.get(position).etkinlikGorseli).into(holder.itemView.recycler_row_etkinlik_resim)
+        holder.itemView.findViewById<TextView>(R.id.recycler_row_etkinlik_ad).text = etkinlikList.get(position).etkinlikAdi
+        Picasso.get().load(etkinlikList.get(position).etkinlikGorseli).into(holder.itemView.findViewById<AppCompatImageView>(R.id.recycler_row_etkinlik_resim))
 
         holder.itemView.setOnClickListener {
             val intent = Intent(holder.itemView.context, EtkinlikDetayiActivity::class.java)
@@ -46,7 +48,7 @@ class EtkinlikListesiAdapter (var etkinlikList : ArrayList<Etkinlik>) : Recycler
         }
 
 
-        holder.itemView.silEtkinlikButonu.setOnClickListener {
+        holder.itemView.findViewById<Button>(R.id.silEtkinlikButonu).setOnClickListener {
 
             val string = etkinlikList.get(position).etkinlikId
 

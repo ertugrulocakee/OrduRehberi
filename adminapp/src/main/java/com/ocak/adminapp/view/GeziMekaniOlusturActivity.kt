@@ -18,9 +18,11 @@ import androidx.core.content.ContextCompat
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.storage.FirebaseStorage
 import com.ocak.adminapp.R
-import kotlinx.android.synthetic.main.activity_gezi_mekani_olustur.*
+import com.ocak.adminapp.databinding.ActivityGeziMekaniOlusturBinding
 
 class GeziMekaniOlusturActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityGeziMekaniOlusturBinding
 
     var secilenGorsel: Uri? = null
     var secilenBitmap : Bitmap?= null
@@ -35,7 +37,8 @@ class GeziMekaniOlusturActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_gezi_mekani_olustur)
+        binding = ActivityGeziMekaniOlusturBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
 
         storage = FirebaseStorage.getInstance()
@@ -71,9 +74,9 @@ class GeziMekaniOlusturActivity : AppCompatActivity() {
     fun geziMekaniOlustur(view: View){
 
         geziMekaniGorseli=secilenGorsel
-        geziMekaniAdi=gezi_Mekani_Ekle_Ad.text.toString()
-        geziMekaniAciklama=gezi_Mekani_Ekle_Aciklama.text.toString()
-        geziMekaniTipi=gezi_Mekani_Ekle_Nitelik.text.toString()
+        geziMekaniAdi=binding.geziMekaniEkleAd.text.toString()
+        geziMekaniAciklama=binding.geziMekaniEkleAciklama.text.toString()
+        geziMekaniTipi=binding.geziMekaniEkleNitelik.text.toString()
 
 
 
@@ -127,12 +130,12 @@ class GeziMekaniOlusturActivity : AppCompatActivity() {
                 if (Build.VERSION.SDK_INT >= 28) {
                     val source = ImageDecoder.createSource(this.contentResolver, secilenGorsel!!)
                     secilenBitmap = ImageDecoder.decodeBitmap(source)
-                    gezi_mekani_ekle_resim.setImageBitmap(secilenBitmap)
+                    binding.geziMekaniEkleResim.setImageBitmap(secilenBitmap)
 
 
                 } else {
                     secilenBitmap = MediaStore.Images.Media.getBitmap(this.contentResolver, secilenGorsel)
-                    gezi_mekani_ekle_resim.setImageBitmap(secilenBitmap)
+                    binding.geziMekaniEkleResim.setImageBitmap(secilenBitmap)
                 }
 
             }

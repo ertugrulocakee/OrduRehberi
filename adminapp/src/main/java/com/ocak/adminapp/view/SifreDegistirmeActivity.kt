@@ -8,15 +8,18 @@ import android.view.View
 import android.widget.Toast
 import com.google.firebase.auth.FirebaseAuth
 import com.ocak.adminapp.R
-import kotlinx.android.synthetic.main.activity_change_password.*
+import com.ocak.adminapp.databinding.ActivityChangePasswordBinding
 
 class SifreDegistirmeActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityChangePasswordBinding
 
     private lateinit var auth: FirebaseAuth
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_change_password)
+        binding = ActivityChangePasswordBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         auth = FirebaseAuth.getInstance()
 
@@ -34,8 +37,8 @@ class SifreDegistirmeActivity : AppCompatActivity() {
 
         alert.setPositiveButton("Evet") { dialogInterface: DialogInterface, i: Int ->
 
-            val sifrebir = editNewPasswordText.text.toString()
-            val sifreiki = editNewPasswordTextTwo.text.toString()
+            val sifrebir = binding.editNewPasswordText.text.toString()
+            val sifreiki = binding.editNewPasswordTextTwo.text.toString()
 
             if (sifreiki.equals(sifrebir) == false) {
                 Toast.makeText(this, "Lütfen dikkatli şifre gir!", Toast.LENGTH_LONG).show()

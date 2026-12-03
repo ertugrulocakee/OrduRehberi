@@ -15,10 +15,12 @@ import com.ocak.adminapp.adapter.MedyaListesiAdapter
 
 import com.ocak.adminapp.model.Medya
 
-import kotlinx.android.synthetic.main.activity_medya_listesi.*
 import java.util.ArrayList
+import com.ocak.adminapp.databinding.ActivityMedyaListesiBinding
 
 class MedyaListesiActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMedyaListesiBinding
 
 
     var medyaListesi = ArrayList<Medya>()
@@ -31,7 +33,8 @@ class MedyaListesiActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_medya_listesi)
+        binding = ActivityMedyaListesiBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
 
 
@@ -41,16 +44,16 @@ class MedyaListesiActivity : AppCompatActivity() {
 
 
         val layoutManager = LinearLayoutManager(this)
-        recyclerViewMedyalar.layoutManager = layoutManager
+        binding.recyclerViewMedyalar.layoutManager = layoutManager
         recyclerAdapter = MedyaListesiAdapter(medyaListesi)
-        recyclerViewMedyalar.adapter = recyclerAdapter
+        binding.recyclerViewMedyalar.adapter = recyclerAdapter
 
 
-        swipeRefreshLayout10.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
+        binding.swipeRefreshLayout10.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
 
             verileriAl()
 
-            swipeRefreshLayout10.isRefreshing = false
+            binding.swipeRefreshLayout10.isRefreshing = false
 
         })
 

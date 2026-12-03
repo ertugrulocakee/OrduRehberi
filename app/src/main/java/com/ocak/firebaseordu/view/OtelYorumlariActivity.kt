@@ -9,9 +9,11 @@ import com.google.firebase.firestore.Query
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.adapter.OtelYorumlariAdapter
 import com.ocak.firebaseordu.model.OtelYorumlari
-import kotlinx.android.synthetic.main.activity_otel_yorumlari.*
+import com.ocak.firebaseordu.databinding.ActivityOtelYorumlariBinding
 
 class OtelYorumlariActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityOtelYorumlariBinding
 
     var otelYorumlariListesi = ArrayList<OtelYorumlari>()
     private lateinit var database : FirebaseFirestore
@@ -20,7 +22,8 @@ class OtelYorumlariActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_otel_yorumlari)
+        binding = ActivityOtelYorumlariBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         database= FirebaseFirestore.getInstance()
 
@@ -30,9 +33,9 @@ class OtelYorumlariActivity : AppCompatActivity() {
 
 
         val layoutManager = LinearLayoutManager(this)
-        recyclerViewOtelYorumlari.layoutManager = layoutManager
+        binding.recyclerViewOtelYorumlari.layoutManager = layoutManager
         recyclerAdapter = OtelYorumlariAdapter(otelYorumlariListesi)
-        recyclerViewOtelYorumlari.adapter = recyclerAdapter
+        binding.recyclerViewOtelYorumlari.adapter = recyclerAdapter
 
 
 

@@ -13,7 +13,9 @@ import com.ocak.adminapp.model.Okul
 import com.ocak.adminapp.view.OkulDetayiActivity
 
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.recycler_row_okul.view.*
+import android.widget.Button
+import android.widget.TextView
+import androidx.appcompat.widget.AppCompatImageView
 
 
 class OkulListesiAdapter(var okulList : ArrayList<Okul>) : RecyclerView.Adapter<OkulListesiAdapter.OkulListesiViewHolder>(){
@@ -34,8 +36,8 @@ class OkulListesiAdapter(var okulList : ArrayList<Okul>) : RecyclerView.Adapter<
 
     override fun onBindViewHolder(holder: OkulListesiViewHolder, position: Int) {
 
-        holder.itemView.recycler_row_okul_ad.text = okulList.get(position).okulAdi
-        Picasso.get().load(okulList.get(position).okulGorseli).into(holder.itemView.recycler_row_okul_resim)
+        holder.itemView.findViewById<TextView>(R.id.recycler_row_okul_ad).text = okulList.get(position).okulAdi
+        Picasso.get().load(okulList.get(position).okulGorseli).into(holder.itemView.findViewById<AppCompatImageView>(R.id.recycler_row_okul_resim))
 
         holder.itemView.setOnClickListener {
             val intent = Intent(holder.itemView.context, OkulDetayiActivity::class.java)
@@ -46,7 +48,7 @@ class OkulListesiAdapter(var okulList : ArrayList<Okul>) : RecyclerView.Adapter<
         }
 
 
-        holder.itemView.silOkulButonu.setOnClickListener {
+        holder.itemView.findViewById<Button>(R.id.silOkulButonu).setOnClickListener {
 
             val string = okulList.get(position).okulId
 

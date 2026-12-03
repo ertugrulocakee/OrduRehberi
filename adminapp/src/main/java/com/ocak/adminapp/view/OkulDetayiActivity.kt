@@ -21,12 +21,13 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.adminapp.R
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.activity_okul_detayi.*
-import kotlinx.android.synthetic.main.activity_sanayi_detayi.*
 
 import java.util.*
+import com.ocak.adminapp.databinding.ActivityOkulDetayiBinding
 
 class OkulDetayiActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityOkulDetayiBinding
 
 
     var secilenOkul = ""
@@ -48,7 +49,8 @@ class OkulDetayiActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_okul_detayi)
+        binding = ActivityOkulDetayiBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
 
         database = FirebaseFirestore.getInstance()
@@ -63,7 +65,7 @@ class OkulDetayiActivity : AppCompatActivity() {
         verileriAl()
 
 
-        okulaRotaYap.setOnClickListener {
+        binding.okulaRotaYap.setOnClickListener {
             if (ContextCompat.checkSelfPermission(
                     applicationContext,
                     Manifest.permission.ACCESS_FINE_LOCATION
@@ -82,7 +84,7 @@ class OkulDetayiActivity : AppCompatActivity() {
             }
         }
 
-        okuldetayi_Web.setOnClickListener {
+        binding.okuldetayiWeb.setOnClickListener {
 
             val intent = Intent(this,WebActivity::class.java)
             intent.putExtra("web",okulWebi)
@@ -92,7 +94,7 @@ class OkulDetayiActivity : AppCompatActivity() {
         }
 
 
-        okuldetayi_Telefon.setOnClickListener {
+        binding.okuldetayiTelefon.setOnClickListener {
 
             val intent = Intent(Intent.ACTION_DIAL)
             intent.setData(Uri.parse("tel:"+okulTelefonu))
@@ -159,7 +161,7 @@ class OkulDetayiActivity : AppCompatActivity() {
                         userLatitude = locationResult.locations.get(locIndex).latitude.toString()
                         userLongitude = locationResult.locations.get(locIndex).longitude.toString()
 
-                        adresler = geocoder.getFromLocation(userLatitude.toDouble(),userLongitude.toDouble(),1)
+                        adresler = geocoder.getFromLocation(userLatitude.toDouble(),userLongitude.toDouble(),1) ?: emptyList()
 
                         var adres : String = adresler.get(0).getAddressLine(0)
 
@@ -242,12 +244,12 @@ class OkulDetayiActivity : AppCompatActivity() {
                             okulTelefonu = document.get("okultelefon") as String
                             okulWebi=document.get("okulweb") as String
 
-                            okuldetayi_ad.text = okulAd
-                            okuldetayi_seviye.text = "Okulun eğitim seviyesi:"+" "+okulSeviyesi
-                            okuldetayi_tur.text ="Okulun tipi:"+" "+okulTuru
-                            okuldetayi_aciklama.text=okulAciklama
+                            binding.okuldetayiAd.text = okulAd
+                            binding.okuldetayiSeviye.text = "Okulun eğitim seviyesi:"+" "+okulSeviyesi
+                            binding.okuldetayiTur.text ="Okulun tipi:"+" "+okulTuru
+                            binding.okuldetayiAciklama.text=okulAciklama
 
-                            Picasso.get().load(okulGorseli).into(okul_detayi_resim)
+                            Picasso.get().load(okulGorseli).into(binding.okulDetayiResim)
 
 
                         }

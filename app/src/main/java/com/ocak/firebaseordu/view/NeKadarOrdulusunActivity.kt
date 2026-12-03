@@ -9,9 +9,11 @@ import android.view.View
 import android.widget.Toast
 import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.firebaseordu.R
-import kotlinx.android.synthetic.main.activity_sinav_giris.*
+import com.ocak.firebaseordu.databinding.ActivitySinavGirisBinding
 
 class NeKadarOrdulusunActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivitySinavGirisBinding
 
     var testSoruBir=""
     var testSoruIki =""
@@ -92,11 +94,12 @@ class NeKadarOrdulusunActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_sinav_giris)
+        binding = ActivitySinavGirisBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         database= FirebaseFirestore.getInstance()
 
-        sinavSonucBilgisi.visibility = View.GONE
+        binding.sinavSonucBilgisi.visibility = View.GONE
         verileriAl()
 
     }
@@ -151,8 +154,8 @@ class NeKadarOrdulusunActivity : AppCompatActivity() {
 
             }
 
-            sinavSonucBilgisi.text = puan.toString()+" "+"puan aldınız."
-            sinavSonucBilgisi.visibility = View.VISIBLE
+            binding.sinavSonucBilgisi.text = puan.toString()+" "+"puan aldınız."
+            binding.sinavSonucBilgisi.visibility = View.VISIBLE
 
 
 
@@ -242,58 +245,58 @@ class NeKadarOrdulusunActivity : AppCompatActivity() {
                     soruTestOnC = snapshot.getString("soruOnC").toString()
                     soruTestOnD = snapshot.getString("soruOnD").toString()
 
-                    testBir.text = "1) "+testSoruBir
-                    testIki.text ="2) "+testSoruIki
-                    testUc.text = "3) "+testSoruUc
-                    testDort.text ="4) "+testSoruDort
-                    testBes.text ="5) "+testSoruBes
-                    testAlti.text ="6) "+testSoruAlti
-                    testYedi.text ="7) "+ testSoruYedi
-                    testSekiz.text ="8) "+testSoruSekiz
-                    testDokuz.text ="9) "+testSoruDokuz
-                    testOn.text ="10) "+ testSoruOn
+                    binding.testBir.text = "1) "+testSoruBir
+                    binding.testIki.text ="2) "+testSoruIki
+                    binding.testUc.text = "3) "+testSoruUc
+                    binding.testDort.text ="4) "+testSoruDort
+                    binding.testBes.text ="5) "+testSoruBes
+                    binding.testAlti.text ="6) "+testSoruAlti
+                    binding.testYedi.text ="7) "+ testSoruYedi
+                    binding.testSekiz.text ="8) "+testSoruSekiz
+                    binding.testDokuz.text ="9) "+testSoruDokuz
+                    binding.testOn.text ="10) "+ testSoruOn
 
 
-                    testBirAText.text ="A) "+soruTestBirA
-                    testBirBText.text="B) "+soruTestBirB
-                    testBirCText.text="C) "+soruTestBirC
-                    testBirDText.text="D) "+soruTestBirD
-                    testIkiAText.text ="A) "+soruTestIkiA
-                    testIkiBText.text="B) "+soruTestIkiB
-                    testIkiCText.text="C) "+soruTestIkiC
-                    testIkiDText.text="D) "+soruTestIkiD
-                    testUcAText.text ="A) "+soruTestUcA
-                    testUcBText.text="B) "+soruTestUcB
-                    testUcCText.text="C) "+soruTestUcC
-                    testUcDText.text="D) "+soruTestUcD
-                    testDortAText.text ="A) "+soruTestDortA
-                    testDortBText.text="B) "+soruTestDortB
-                    testDortCText.text="C) "+soruTestDortC
-                    testDortDText.text="D) "+soruTestDortD
-                    testBesAText.text ="A) "+soruTestBesA
-                    testBesBText.text="B) "+soruTestBesB
-                    testBesCText.text="C) "+soruTestBesC
-                    testBesDText.text="D) "+soruTestBesD
-                    testAltiAText.text ="A) "+soruTestAltiA
-                    testAltiBText.text="B) "+soruTestAltiB
-                    testAltiCText.text="C) "+soruTestAltiC
-                    testAltiDText.text="D) "+soruTestAltiD
-                    testYediAText.text ="A) "+soruTestYediA
-                    testYediBText.text="B) "+soruTestYediB
-                    testYediCText.text="C) "+soruTestYediC
-                    testYediDText.text="D) "+soruTestYediD
-                    testSekizAText.text ="A) "+soruTestSekizA
-                    testSekizBText.text="B) "+soruTestSekizB
-                    testSekizCText.text="C) "+soruTestSekizC
-                    testSekizDText.text="D) "+soruTestSekizD
-                    testDokuzAText.text ="A) "+soruTestDokuzA
-                    testDokuzBText.text="B) "+soruTestDokuzB
-                    testDokuzCText.text="C) "+soruTestDokuzC
-                    testDokuzDText.text="D) "+soruTestDokuzD
-                    testOnAText.text ="A) "+soruTestOnA
-                    testOnBText.text="B) "+soruTestOnB
-                    testOnCText.text="C) "+soruTestOnC
-                    testOnDText.text="D) "+soruTestOnD
+                    binding.testBirAText.text ="A) "+soruTestBirA
+                    binding.testBirBText.text="B) "+soruTestBirB
+                    binding.testBirCText.text="C) "+soruTestBirC
+                    binding.testBirDText.text="D) "+soruTestBirD
+                    binding.testIkiAText.text ="A) "+soruTestIkiA
+                    binding.testIkiBText.text="B) "+soruTestIkiB
+                    binding.testIkiCText.text="C) "+soruTestIkiC
+                    binding.testIkiDText.text="D) "+soruTestIkiD
+                    binding.testUcAText.text ="A) "+soruTestUcA
+                    binding.testUcBText.text="B) "+soruTestUcB
+                    binding.testUcCText.text="C) "+soruTestUcC
+                    binding.testUcDText.text="D) "+soruTestUcD
+                    binding.testDortAText.text ="A) "+soruTestDortA
+                    binding.testDortBText.text="B) "+soruTestDortB
+                    binding.testDortCText.text="C) "+soruTestDortC
+                    binding.testDortDText.text="D) "+soruTestDortD
+                    binding.testBesAText.text ="A) "+soruTestBesA
+                    binding.testBesBText.text="B) "+soruTestBesB
+                    binding.testBesCText.text="C) "+soruTestBesC
+                    binding.testBesDText.text="D) "+soruTestBesD
+                    binding.testAltiAText.text ="A) "+soruTestAltiA
+                    binding.testAltiBText.text="B) "+soruTestAltiB
+                    binding.testAltiCText.text="C) "+soruTestAltiC
+                    binding.testAltiDText.text="D) "+soruTestAltiD
+                    binding.testYediAText.text ="A) "+soruTestYediA
+                    binding.testYediBText.text="B) "+soruTestYediB
+                    binding.testYediCText.text="C) "+soruTestYediC
+                    binding.testYediDText.text="D) "+soruTestYediD
+                    binding.testSekizAText.text ="A) "+soruTestSekizA
+                    binding.testSekizBText.text="B) "+soruTestSekizB
+                    binding.testSekizCText.text="C) "+soruTestSekizC
+                    binding.testSekizDText.text="D) "+soruTestSekizD
+                    binding.testDokuzAText.text ="A) "+soruTestDokuzA
+                    binding.testDokuzBText.text="B) "+soruTestDokuzB
+                    binding.testDokuzCText.text="C) "+soruTestDokuzC
+                    binding.testDokuzDText.text="D) "+soruTestDokuzD
+                    binding.testOnAText.text ="A) "+soruTestOnA
+                    binding.testOnBText.text="B) "+soruTestOnB
+                    binding.testOnCText.text="C) "+soruTestOnC
+                    binding.testOnDText.text="D) "+soruTestOnD
 
 
                 }
@@ -307,7 +310,7 @@ class NeKadarOrdulusunActivity : AppCompatActivity() {
 
     fun testBirCevap(view: View){
 
-        val id = testBirCevapAlani.checkedRadioButtonId
+        val id = binding.testBirCevapAlani.checkedRadioButtonId
 
         if (id==R.id.testBirA){
             kullaniciBirCevap ="A"
@@ -331,7 +334,7 @@ class NeKadarOrdulusunActivity : AppCompatActivity() {
 
     fun testIkiCevap(view: View){
 
-        val id = testIkiCevapAlani.checkedRadioButtonId
+        val id = binding.testIkiCevapAlani.checkedRadioButtonId
 
         if (id==R.id.testIkiA){
             kullaniciIkiCevap ="A"
@@ -355,7 +358,7 @@ class NeKadarOrdulusunActivity : AppCompatActivity() {
 
     fun testUcCevap(view: View){
 
-        val id = testUcCevapAlani.checkedRadioButtonId
+        val id = binding.testUcCevapAlani.checkedRadioButtonId
 
         if (id==R.id.testUcA){
             kullaniciUcCevap ="A"
@@ -379,7 +382,7 @@ class NeKadarOrdulusunActivity : AppCompatActivity() {
 
     fun testDortCevap(view: View){
 
-        val id = testDortCevapAlani.checkedRadioButtonId
+        val id = binding.testDortCevapAlani.checkedRadioButtonId
 
         if (id==R.id.testDortA){
             kullaniciDortCevap ="A"
@@ -403,7 +406,7 @@ class NeKadarOrdulusunActivity : AppCompatActivity() {
 
     fun testBesCevap(view: View){
 
-        val id = testBesCevapAlani.checkedRadioButtonId
+        val id = binding.testBesCevapAlani.checkedRadioButtonId
 
         if (id==R.id.testBesA){
             kullaniciBesCevap ="A"
@@ -427,7 +430,7 @@ class NeKadarOrdulusunActivity : AppCompatActivity() {
 
     fun testAltiCevap(view: View){
 
-        val id = testAltiCevapAlani.checkedRadioButtonId
+        val id = binding.testAltiCevapAlani.checkedRadioButtonId
 
         if (id==R.id.testAltiA){
             kullaniciAltiCevap ="A"
@@ -451,7 +454,7 @@ class NeKadarOrdulusunActivity : AppCompatActivity() {
 
     fun testYediCevap(view: View){
 
-        val id = testYediCevapAlani.checkedRadioButtonId
+        val id = binding.testYediCevapAlani.checkedRadioButtonId
 
         if (id==R.id.testYediA){
             kullaniciYediCevap ="A"
@@ -475,7 +478,7 @@ class NeKadarOrdulusunActivity : AppCompatActivity() {
 
     fun testSekizCevap(view: View){
 
-        val id = testSekizCevapAlani.checkedRadioButtonId
+        val id = binding.testSekizCevapAlani.checkedRadioButtonId
 
         if (id==R.id.testSekizA){
             kullaniciSekizCevap ="A"
@@ -499,7 +502,7 @@ class NeKadarOrdulusunActivity : AppCompatActivity() {
 
     fun testDokuzCevap(view: View){
 
-        val id = testDokuzCevapAlani.checkedRadioButtonId
+        val id = binding.testDokuzCevapAlani.checkedRadioButtonId
 
         if (id==R.id.testDokuzA){
             kullaniciDokuzCevap ="A"
@@ -523,7 +526,7 @@ class NeKadarOrdulusunActivity : AppCompatActivity() {
 
     fun testOnCevap(view: View){
 
-        val id = testOnCevapAlani.checkedRadioButtonId
+        val id = binding.testOnCevapAlani.checkedRadioButtonId
 
         if (id==R.id.testOnA){
             kullaniciOnCevap ="A"

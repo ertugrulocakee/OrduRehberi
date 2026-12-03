@@ -20,10 +20,12 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.storage.FirebaseStorage
 import com.ocak.adminapp.R
 
-import kotlinx.android.synthetic.main.activity_yemek_olustur.*
 import java.util.*
+import com.ocak.adminapp.databinding.ActivityYemekOlusturBinding
 
 class YemekOlusturActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityYemekOlusturBinding
 
 
     var yemekAdi = ""
@@ -45,7 +47,8 @@ class YemekOlusturActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_yemek_olustur)
+        binding = ActivityYemekOlusturBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         storage = FirebaseStorage.getInstance()
         database = FirebaseFirestore.getInstance()
@@ -80,10 +83,10 @@ class YemekOlusturActivity : AppCompatActivity() {
     fun yemekOlustur(view: View){
 
         yemekGorseli = secilenGorsel
-        yemekAdi = yemekAdiOlustur.text.toString()
-        yemekTuru = yemekTuruOlustur.text.toString()
-        yemekMalzemesi= yemekMalzemesiOlustur.text.toString()
-        yemekTarifi = yemekTarifiOlustur.text.toString()
+        yemekAdi = binding.yemekAdiOlustur.text.toString()
+        yemekTuru = binding.yemekTuruOlustur.text.toString()
+        yemekMalzemesi= binding.yemekMalzemesiOlustur.text.toString()
+        yemekTarifi = binding.yemekTarifiOlustur.text.toString()
 
 
         if (yemekGorseli !=null && yemekAdi!="" && yemekTuru !="" && yemekMalzemesi != "" && yemekTarifi != "" ){
@@ -169,12 +172,12 @@ class YemekOlusturActivity : AppCompatActivity() {
 
                     val source = ImageDecoder.createSource(this.contentResolver, secilenGorsel!!)
                     secilenBitmap = ImageDecoder.decodeBitmap(source)
-                    yemekResmiOlustur.setImageBitmap(secilenBitmap)
+                    binding.yemekResmiOlustur.setImageBitmap(secilenBitmap)
 
 
                 } else {
                     secilenBitmap = MediaStore.Images.Media.getBitmap(this.contentResolver, secilenGorsel)
-                    yemekResmiOlustur.setImageBitmap(secilenBitmap)
+                    binding.yemekResmiOlustur.setImageBitmap(secilenBitmap)
                 }
 
             }

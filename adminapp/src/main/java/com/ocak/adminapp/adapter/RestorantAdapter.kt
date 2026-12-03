@@ -13,8 +13,10 @@ import com.ocak.adminapp.model.Restorant
 
 import com.ocak.adminapp.view.RestorantDetayiActivity
 import com.squareup.picasso.Picasso
+import android.widget.Button
+import android.widget.TextView
+import androidx.appcompat.widget.AppCompatImageView
 
-import kotlinx.android.synthetic.main.recyler_row_restorant.view.*
 
 class RestorantAdapter(var restorantListesi:ArrayList<Restorant>):RecyclerView.Adapter<RestorantAdapter.RestorantViewHolder>() {
      var database = FirebaseFirestore.getInstance()
@@ -33,8 +35,8 @@ class RestorantAdapter(var restorantListesi:ArrayList<Restorant>):RecyclerView.A
     override fun onBindViewHolder(holder: RestorantViewHolder, position: Int) {
 
 
-        holder.itemView.recycler_row_restorantad.text = restorantListesi.get(position).restorantAdi
-        Picasso.get().load(restorantListesi.get(position).restorantGorseli).into(holder.itemView.recycler_row_restorantresim)
+        holder.itemView.findViewById<TextView>(R.id.recycler_row_restorantad).text = restorantListesi.get(position).restorantAdi
+        Picasso.get().load(restorantListesi.get(position).restorantGorseli).into(holder.itemView.findViewById<AppCompatImageView>(R.id.recycler_row_restorantresim))
 
         holder.itemView.setOnClickListener {
             val intent = Intent(holder.itemView.context, RestorantDetayiActivity::class.java)
@@ -45,7 +47,7 @@ class RestorantAdapter(var restorantListesi:ArrayList<Restorant>):RecyclerView.A
         }
 
 
-        holder.itemView.silRestorantiButonu.setOnClickListener {
+        holder.itemView.findViewById<Button>(R.id.silRestorantiButonu).setOnClickListener {
 
             val string = restorantListesi.get(position).restorantId
 

@@ -11,7 +11,8 @@ import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.model.IstasyonTanitim
 import com.ocak.firebaseordu.view.IstasyonDetayActivity
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.recycler_istasyon.view.*
+import android.widget.TextView
+import androidx.appcompat.widget.AppCompatImageView
 
 
 class IstasyonAdapter(var istasyonDizisi : ArrayList<IstasyonTanitim>) : RecyclerView.Adapter<IstasyonAdapter.IstasyonViewHolder>(){
@@ -38,8 +39,8 @@ class IstasyonAdapter(var istasyonDizisi : ArrayList<IstasyonTanitim>) : Recycle
 
         database= FirebaseFirestore.getInstance()
 
-        holder.itemView.recycler_istasyon_ad.text = istasyonDizisi.get(position).istasyonAdi
-        Picasso.get().load(istasyonDizisi.get(position).istasyonResmi).into(holder.itemView.recycler_istasyon_resim)
+        holder.itemView.findViewById<TextView>(R.id.recycler_istasyon_ad).text = istasyonDizisi.get(position).istasyonAdi
+        Picasso.get().load(istasyonDizisi.get(position).istasyonResmi).into(holder.itemView.findViewById<AppCompatImageView>(R.id.recycler_istasyon_resim))
 
         holder.itemView.setOnClickListener {
             val intent = Intent(holder.itemView.context, IstasyonDetayActivity::class.java)

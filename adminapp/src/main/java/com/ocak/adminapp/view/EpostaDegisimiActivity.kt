@@ -9,17 +9,20 @@ import android.view.View
 import android.widget.Toast
 import com.google.firebase.auth.FirebaseAuth
 import com.ocak.adminapp.R
-import kotlinx.android.synthetic.main.activity_new_email.*
+import com.ocak.adminapp.databinding.ActivityNewEmailBinding
 
 
 class EpostaDegisimiActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityNewEmailBinding
 
     private  lateinit var  auth: FirebaseAuth
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_new_email)
+        binding = ActivityNewEmailBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         auth = FirebaseAuth.getInstance()
 
@@ -36,7 +39,7 @@ class EpostaDegisimiActivity : AppCompatActivity() {
         alert.setCancelable(false);
         alert.setPositiveButton("Evet") { dialogInterface: DialogInterface, i: Int ->
 
-            val guncelEmail = editNewEmailText.text.toString()
+            val guncelEmail = binding.editNewEmailText.text.toString()
 
             val guncelKullanici = auth.currentUser
             if (guncelKullanici != null) {

@@ -10,7 +10,8 @@ import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.model.Otel
 import com.ocak.firebaseordu.view.OtelDetayiActivity
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.recycler_row_otel.view.*
+import android.widget.TextView
+import androidx.appcompat.widget.AppCompatImageView
 
 
 class OtelAdapter(var otelListesi : ArrayList<Otel>) : RecyclerView.Adapter<OtelAdapter.OtelViewHolder>(){
@@ -31,8 +32,8 @@ class OtelAdapter(var otelListesi : ArrayList<Otel>) : RecyclerView.Adapter<Otel
 
     override fun onBindViewHolder(holder: OtelViewHolder, position: Int) {
 
-        holder.itemView.recycler_row_otelad.text = otelListesi.get(position).otelAdi
-        Picasso.get().load(otelListesi.get(position).otelGorseli).into(holder.itemView.recycler_row_otelresim)
+        holder.itemView.findViewById<TextView>(R.id.recycler_row_otelad).text = otelListesi.get(position).otelAdi
+        Picasso.get().load(otelListesi.get(position).otelGorseli).into(holder.itemView.findViewById<AppCompatImageView>(R.id.recycler_row_otelresim))
 
         holder.itemView.setOnClickListener {
             val intent = Intent(holder.itemView.context, OtelDetayiActivity::class.java)

@@ -14,10 +14,12 @@ import com.ocak.adminapp.R
 import com.ocak.adminapp.adapter.YemekListesiAdapter
 
 import com.ocak.adminapp.model.Yemek
+import com.ocak.adminapp.databinding.ActivityYemekListesiBinding
 
-import kotlinx.android.synthetic.main.activity_yemek_listesi.*
 
 class YemekListesiActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityYemekListesiBinding
 
     var yemekListesi = ArrayList<Yemek>()
 
@@ -26,7 +28,8 @@ class YemekListesiActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_yemek_listesi)
+        binding = ActivityYemekListesiBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         database= FirebaseFirestore.getInstance()
 
@@ -34,16 +37,16 @@ class YemekListesiActivity : AppCompatActivity() {
 
 
         val layoutManager = LinearLayoutManager(this)
-        recyclerViewYemekler.layoutManager = layoutManager
+        binding.recyclerViewYemekler.layoutManager = layoutManager
         recyclerAdapter = YemekListesiAdapter(yemekListesi)
-        recyclerViewYemekler.adapter = recyclerAdapter
+        binding.recyclerViewYemekler.adapter = recyclerAdapter
 
 
-        swipeRefreshLayout6.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
+        binding.swipeRefreshLayout6.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
 
             verileriAl()
 
-            swipeRefreshLayout6.isRefreshing = false
+            binding.swipeRefreshLayout6.isRefreshing = false
 
         })
 

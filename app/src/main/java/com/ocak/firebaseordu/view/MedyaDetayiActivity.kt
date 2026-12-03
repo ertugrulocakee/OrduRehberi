@@ -8,9 +8,11 @@ import android.widget.Toast
 import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.firebaseordu.R
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.activity_medya_detayi.*
+import com.ocak.firebaseordu.databinding.ActivityMedyaDetayiBinding
 
 class MedyaDetayiActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMedyaDetayiBinding
 
     var secilenMedya = ""
     var medyaId = ""
@@ -23,9 +25,10 @@ class MedyaDetayiActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_medya_detayi)
+        binding = ActivityMedyaDetayiBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-        medya_detayi_frekans.visibility = View.GONE
+        binding.medyaDetayiFrekans.visibility = View.GONE
 
         database = FirebaseFirestore.getInstance()
 
@@ -73,16 +76,16 @@ class MedyaDetayiActivity : AppCompatActivity() {
 
                             if (medyaTuru == "Televizyon" || medyaTuru == "Radyo")
                             {
-                                medya_detayi_frekans.visibility = View.VISIBLE
+                                binding.medyaDetayiFrekans.visibility = View.VISIBLE
                             }
 
 
-                            medya_detayi_turu.text="Medyanın türü:"+" "+medyaTuru
-                            medya_detayi_ad.text=medyaAdi
-                            medya_detayi_frekans.text="$medyaAdi"+" "+medyaFrekans
-                            medya_detayi_aciklama.text=medyaAciklama
+                            binding.medyaDetayiTuru.text="Medyanın türü:"+" "+medyaTuru
+                            binding.medyaDetayiAd.text=medyaAdi
+                            binding.medyaDetayiFrekans.text="$medyaAdi"+" "+medyaFrekans
+                            binding.medyaDetayiAciklama.text=medyaAciklama
 
-                            Picasso.get().load(medyaGorseli).into(medya_detayi_resim)
+                            Picasso.get().load(medyaGorseli).into(binding.medyaDetayiResim)
 
 
                         }

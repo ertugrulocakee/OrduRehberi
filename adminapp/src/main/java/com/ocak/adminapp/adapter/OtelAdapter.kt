@@ -11,7 +11,9 @@ import com.ocak.adminapp.R
 import com.ocak.adminapp.model.Otel
 import com.ocak.adminapp.view.OtelDetayiActivity
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.recycler_row_otel.view.*
+import android.widget.Button
+import android.widget.TextView
+import androidx.appcompat.widget.AppCompatImageView
 
 class OtelAdapter(var otelListesi : ArrayList<Otel>) :RecyclerView.Adapter<OtelAdapter.OtelViewHolder>(){
 
@@ -31,8 +33,8 @@ class OtelAdapter(var otelListesi : ArrayList<Otel>) :RecyclerView.Adapter<OtelA
 
     override fun onBindViewHolder(holder: OtelViewHolder, position: Int) {
 
-        holder.itemView.recycler_row_otelad.text = otelListesi.get(position).otelAdi
-        Picasso.get().load(otelListesi.get(position).otelGorseli).into(holder.itemView.recycler_row_otelresim)
+        holder.itemView.findViewById<TextView>(R.id.recycler_row_otelad).text = otelListesi.get(position).otelAdi
+        Picasso.get().load(otelListesi.get(position).otelGorseli).into(holder.itemView.findViewById<AppCompatImageView>(R.id.recycler_row_otelresim))
 
         holder.itemView.setOnClickListener {
             val intent = Intent(holder.itemView.context, OtelDetayiActivity::class.java)
@@ -43,7 +45,7 @@ class OtelAdapter(var otelListesi : ArrayList<Otel>) :RecyclerView.Adapter<OtelA
         }
 
 
-        holder.itemView.silOtelButonu.setOnClickListener {
+        holder.itemView.findViewById<Button>(R.id.silOtelButonu).setOnClickListener {
 
             val string = otelListesi.get(position).otelId
 

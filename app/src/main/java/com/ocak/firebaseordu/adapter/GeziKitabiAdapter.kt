@@ -11,7 +11,8 @@ import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.model.GeziKitabi
 import com.ocak.firebaseordu.view.MekanDetayiActivity
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.recycler_row_gezikitabi.view.*
+import android.widget.TextView
+import androidx.appcompat.widget.AppCompatImageView
 
 
 class GeziKitabiAdapter(var geziKitabiDizisi : ArrayList<GeziKitabi>) : RecyclerView.Adapter<GeziKitabiAdapter.GeziKitabiViewHolder>(){
@@ -29,8 +30,8 @@ class GeziKitabiAdapter(var geziKitabiDizisi : ArrayList<GeziKitabi>) : Recycler
 
         database= FirebaseFirestore.getInstance()
 
-        holder.itemView.recycler_row_mekanad.text = geziKitabiDizisi.get(position).mekanAdi
-        Picasso.get().load(geziKitabiDizisi.get(position).mekanGorseli).into(holder.itemView.recycler_row_mekanresim)
+        holder.itemView.findViewById<TextView>(R.id.recycler_row_mekanad).text = geziKitabiDizisi.get(position).mekanAdi
+        Picasso.get().load(geziKitabiDizisi.get(position).mekanGorseli).into(holder.itemView.findViewById<AppCompatImageView>(R.id.recycler_row_mekanresim))
 
         holder.itemView.setOnClickListener {
             val intent = Intent(holder.itemView.context, MekanDetayiActivity::class.java)

@@ -24,10 +24,12 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.firebaseordu.R
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.activity_mekan_detayi.*
 import java.util.*
+import com.ocak.firebaseordu.databinding.ActivityMekanDetayiBinding
 
 class MekanDetayiActivity : AppCompatActivity()  {
+
+    private lateinit var binding: ActivityMekanDetayiBinding
 
     var secilenMekan = ""
     var mekanId = ""
@@ -43,7 +45,8 @@ class MekanDetayiActivity : AppCompatActivity()  {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_mekan_detayi)
+        binding = ActivityMekanDetayiBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         database = FirebaseFirestore.getInstance()
         auth = FirebaseAuth.getInstance()
@@ -58,7 +61,7 @@ class MekanDetayiActivity : AppCompatActivity()  {
         verileriAl()
 
 
-        mekanaRotaYap.setOnClickListener {
+        binding.mekanaRotaYap.setOnClickListener {
             if (ContextCompat.checkSelfPermission(
                     applicationContext,
                     Manifest.permission.ACCESS_FINE_LOCATION
@@ -136,7 +139,7 @@ class MekanDetayiActivity : AppCompatActivity()  {
                         userLatitude = locationResult.locations.get(locIndex).latitude.toString()
                         userLongitude = locationResult.locations.get(locIndex).longitude.toString()
 
-                        adresler = geocoder.getFromLocation(userLatitude.toDouble(),userLongitude.toDouble(),1)
+                        adresler = geocoder.getFromLocation(userLatitude.toDouble(),userLongitude.toDouble(),1) ?: emptyList()
 
                         var adres : String = adresler.get(0).getAddressLine(0)
 
@@ -213,12 +216,12 @@ class MekanDetayiActivity : AppCompatActivity()  {
                             val mekanAciklama = document.get("mekanAciklama") as String
                             val mekanTipi = document.get("mekanTipi") as String
 
-                            mekan_detayi_ad.text = mekanAdi
-                            mekan_detayi_tip.text="Mekanın niteliği:"+" "+mekanTipi
-                            mekan_detayi_aciklama.text = mekanAciklama
+                            binding.mekanDetayiAd.text = mekanAdi
+                            binding.mekanDetayiTip.text="Mekanın niteliği:"+" "+mekanTipi
+                            binding.mekanDetayiAciklama.text = mekanAciklama
 
 
-                            Picasso.get().load(mekanGorseli).into(mekan_detayi_resim)
+                            Picasso.get().load(mekanGorseli).into(binding.mekanDetayiResim)
 
 
                         }
@@ -239,8 +242,8 @@ class MekanDetayiActivity : AppCompatActivity()  {
 
     fun mekanaYorumYap(view: View){
 
-        val mekanYorumu = mekanYorumYapText.text.toString()
-        val mekanPuani = ratingBarMekan.rating.toString()
+        val mekanYorumu = binding.mekanYorumYapText.text.toString()
+        val mekanPuani = binding.ratingBarMekan.rating.toString()
         val kullaniciAdi = auth.currentUser!!.displayName
         val kullaniciUid = auth.currentUser!!.uid
         val mekanYorumTarihi = Timestamp.now()
@@ -250,7 +253,7 @@ class MekanDetayiActivity : AppCompatActivity()  {
             val postHashMap = hashMapOf<String,Any>()
 
             postHashMap.put("mekanYorumu",mekanYorumu)
-            postHashMap.put("yorumuYapanKullanici",kullaniciAdi)
+            postHashMap.put("yorumuYapanKullanici", kullaniciAdi ?: "Anonim")
             postHashMap.put("tarih",mekanYorumTarihi)
             postHashMap.put("mekanPuan",mekanPuani)
             postHashMap.put("kullaniciUid",kullaniciUid)

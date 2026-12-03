@@ -25,11 +25,13 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.firebaseordu.R
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.activity_otel_detayi.*
 import java.util.*
+import com.ocak.firebaseordu.databinding.ActivityOtelDetayiBinding
 
 
 class OtelDetayiActivity : AppCompatActivity()  {
+
+    private lateinit var binding: ActivityOtelDetayiBinding
 
     var secilenOtel=""
     var otelId = ""
@@ -50,7 +52,8 @@ class OtelDetayiActivity : AppCompatActivity()  {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_otel_detayi)
+        binding = ActivityOtelDetayiBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
 
         database = FirebaseFirestore.getInstance()
@@ -66,7 +69,7 @@ class OtelDetayiActivity : AppCompatActivity()  {
         verileriAl()
 
 
-        oteleRotaYap.setOnClickListener {
+        binding.oteleRotaYap.setOnClickListener {
 
             if (ContextCompat.checkSelfPermission(
                     applicationContext,
@@ -88,7 +91,7 @@ class OtelDetayiActivity : AppCompatActivity()  {
         }
 
 
-        otelDetayiTelefonButonu.setOnClickListener {
+        binding.otelDetayiTelefonButonu.setOnClickListener {
 
             val intent = Intent(Intent.ACTION_DIAL)
             intent.setData(Uri.parse("tel:"+otelTelefon))
@@ -98,7 +101,7 @@ class OtelDetayiActivity : AppCompatActivity()  {
         }
 
 
-        otelDetayiWebButonu.setOnClickListener {
+        binding.otelDetayiWebButonu.setOnClickListener {
 
             val intent = Intent(this,WebActivity::class.java)
             intent.putExtra("web",otelWeb)
@@ -167,7 +170,7 @@ class OtelDetayiActivity : AppCompatActivity()  {
                         userLatitude = locationResult.locations.get(locIndex).latitude.toString()
                         userLongitude = locationResult.locations.get(locIndex).longitude.toString()
 
-                        adresler = geocoder.getFromLocation(userLatitude.toDouble(),userLongitude.toDouble(),1)
+                        adresler = geocoder.getFromLocation(userLatitude.toDouble(),userLongitude.toDouble(),1) ?: emptyList()
 
                         var adres : String = adresler.get(0).getAddressLine(0)
 
@@ -258,25 +261,25 @@ class OtelDetayiActivity : AppCompatActivity()  {
                             val otelWifiBilgisi = document.get("otelwifi") as String
 
 
-                            otelDetayiAd.text=otelAdi
-                            otelDetayiAciklama.text=otelAciklama
-                            otelDetayiYildiz.text="Otel"+" "+otelYildizSayisi+" "+"yıldızlı bir oteldir."
-                            otelDetayiHavuz.text=otelHavuzBilgisi
-                            otelDetayiAcikBufeKahvalti.text=otelAcikBufeKahvaltiBilgisi
-                            otelDetayiBar.text=otelBarBilgisi
-                            otelDetayiCamasirhane.text=otelCamasirhaneBilgisi
-                            otelDetayiCocukBilgisi.text=otelCocukBilgisi
-                            otelDetayiEngelliUygunluk.text=otelEngelliBilgisi
-                            otelDetayiEvcilHayvanUygunluk.text=otelEvcilHayvanBilgisi
-                            otelDetayiParkAlani.text=otelParkBilgisi
-                            otelDetayiRestorant.text=otelRestorantBilgisi
-                            otelDetayiSauna.text=otelSaunaBilgisi
-                            otelDetayiSpaMasaj.text=otelSpaMasajBilgisi
-                            otelDetayiSporSalonu.text=otelSporSalonuBilgisi
-                            otelDetayiToplantiOdasi.text=otelToplantiOdasiBilgisi
-                            otelDetayiWifi.text=otelWifiBilgisi
+                            binding.otelDetayiAd.text=otelAdi
+                            binding.otelDetayiAciklama.text=otelAciklama
+                            binding.otelDetayiYildiz.text="Otel"+" "+otelYildizSayisi+" "+"yıldızlı bir oteldir."
+                            binding.otelDetayiHavuz.text=otelHavuzBilgisi
+                            binding.otelDetayiAcikBufeKahvalti.text=otelAcikBufeKahvaltiBilgisi
+                            binding.otelDetayiBar.text=otelBarBilgisi
+                            binding.otelDetayiCamasirhane.text=otelCamasirhaneBilgisi
+                            binding.otelDetayiCocukBilgisi.text=otelCocukBilgisi
+                            binding.otelDetayiEngelliUygunluk.text=otelEngelliBilgisi
+                            binding.otelDetayiEvcilHayvanUygunluk.text=otelEvcilHayvanBilgisi
+                            binding.otelDetayiParkAlani.text=otelParkBilgisi
+                            binding.otelDetayiRestorant.text=otelRestorantBilgisi
+                            binding.otelDetayiSauna.text=otelSaunaBilgisi
+                            binding.otelDetayiSpaMasaj.text=otelSpaMasajBilgisi
+                            binding.otelDetayiSporSalonu.text=otelSporSalonuBilgisi
+                            binding.otelDetayiToplantiOdasi.text=otelToplantiOdasiBilgisi
+                            binding.otelDetayiWifi.text=otelWifiBilgisi
 
-                            Picasso.get().load(otelGorseli).into(otelDetayiGorseli)
+                            Picasso.get().load(otelGorseli).into(binding.otelDetayiGorseli)
 
                         }
 
@@ -294,8 +297,8 @@ class OtelDetayiActivity : AppCompatActivity()  {
 
     fun oteleYorumYap(view: View){
 
-        val otelYorumu = oteleYorumYapText.text.toString()
-        val otelPuani = ratingBarOtel.rating.toString()
+        val otelYorumu = binding.oteleYorumYapText.text.toString()
+        val otelPuani = binding.ratingBarOtel.rating.toString()
         val kullaniciAdi = auth.currentUser!!.displayName
         val otelYorumTarihi = Timestamp.now()
         val kullaniciUid = auth.currentUser!!.uid
@@ -305,7 +308,7 @@ class OtelDetayiActivity : AppCompatActivity()  {
             val postHashMap = hashMapOf<String,Any>()
 
             postHashMap.put("otelYorumu",otelYorumu)
-            postHashMap.put("yorumuYapanKullanici",kullaniciAdi)
+            postHashMap.put("yorumuYapanKullanici", kullaniciAdi ?: "Anonim")
             postHashMap.put("tarih",otelYorumTarihi)
             postHashMap.put("otelPuan",otelPuani)
             postHashMap.put("kullaniciUid",kullaniciUid)

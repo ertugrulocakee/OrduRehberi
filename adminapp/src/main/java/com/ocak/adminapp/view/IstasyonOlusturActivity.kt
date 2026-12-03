@@ -19,11 +19,13 @@ import androidx.core.content.ContextCompat
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.storage.FirebaseStorage
 import com.ocak.adminapp.R
-import kotlinx.android.synthetic.main.activity_istasyon_olustur.*
 import java.util.*
+import com.ocak.adminapp.databinding.ActivityIstasyonOlusturBinding
 
 
 class IstasyonOlusturActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityIstasyonOlusturBinding
 
     var istasyonAdi =""
     var istasyonKapasite =""
@@ -46,7 +48,8 @@ class IstasyonOlusturActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_istasyon_olustur)
+        binding = ActivityIstasyonOlusturBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         storage = FirebaseStorage.getInstance()
         database = FirebaseFirestore.getInstance()
@@ -57,7 +60,7 @@ class IstasyonOlusturActivity : AppCompatActivity() {
         val ay = takvim.get(Calendar.MONTH)
         val gun = takvim.get(Calendar.DATE)
 
-        faaliyetgun.setOnClickListener {
+        binding.faaliyetgun.setOnClickListener {
 
             val dpd=DatePickerDialog(this,DatePickerDialog.OnDateSetListener { view, yil, ay, gun ->
 
@@ -95,11 +98,11 @@ class IstasyonOlusturActivity : AppCompatActivity() {
     fun istasyonuEkle(view: View){
 
         istasyonGorseli = secilenGorsel
-        istasyonAdi = istasyonadi.text.toString()
-        istasyonKapasite = istasyon_kapasite.text.toString()
-        istasyonTelefonu=istasyon_Telefonu.text.toString()
-        istasyonTipi=istasyontipi.text.toString()
-        istasyonWeb=istasyonOlusturWeb.text.toString()
+        istasyonAdi = binding.istasyonadi.text.toString()
+        istasyonKapasite = binding.istasyonKapasite.text.toString()
+        istasyonTelefonu=binding.istasyonTelefonu.text.toString()
+        istasyonTipi=binding.istasyontipi.text.toString()
+        istasyonWeb=binding.istasyonOlusturWeb.text.toString()
 
         if (istasyonGorseli !=null && istasyonAdi!="" && istasyonTelefonu !="" &&faaliyetTarihi != "" && istasyonTipi != "" && istasyonKapasite != "" && istasyonWeb !=""){
 
@@ -150,12 +153,12 @@ class IstasyonOlusturActivity : AppCompatActivity() {
                 if (Build.VERSION.SDK_INT >= 28) {
                     val source = ImageDecoder.createSource(this.contentResolver, secilenGorsel!!)
                     secilenBitmap = ImageDecoder.decodeBitmap(source)
-                    istasyongorsel.setImageBitmap(secilenBitmap)
+                    binding.istasyongorsel.setImageBitmap(secilenBitmap)
 
 
                 } else {
                     secilenBitmap = MediaStore.Images.Media.getBitmap(this.contentResolver, secilenGorsel)
-                    istasyongorsel.setImageBitmap(secilenBitmap)
+                    binding.istasyongorsel.setImageBitmap(secilenBitmap)
                 }
 
             }

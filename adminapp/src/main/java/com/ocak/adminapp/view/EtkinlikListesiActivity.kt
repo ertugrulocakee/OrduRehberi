@@ -12,9 +12,11 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.adminapp.R
 import com.ocak.adminapp.adapter.EtkinlikListesiAdapter
 import com.ocak.adminapp.model.Etkinlik
-import kotlinx.android.synthetic.main.activity_kulturel_sanat_listesi.*
+import com.ocak.adminapp.databinding.ActivityKulturelSanatListesiBinding
 
 class EtkinlikListesiActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityKulturelSanatListesiBinding
 
     var etkinlikListesi = ArrayList<Etkinlik>()
 
@@ -26,7 +28,8 @@ class EtkinlikListesiActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_kulturel_sanat_listesi)
+        binding = ActivityKulturelSanatListesiBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         database= FirebaseFirestore.getInstance()
 
@@ -34,16 +37,16 @@ class EtkinlikListesiActivity : AppCompatActivity() {
 
 
         val layoutManager = LinearLayoutManager(this)
-        recyclerViewKulturelSanat.layoutManager = layoutManager
+        binding.recyclerViewKulturelSanat.layoutManager = layoutManager
         recyclerAdapter = EtkinlikListesiAdapter(etkinlikListesi)
-        recyclerViewKulturelSanat.adapter = recyclerAdapter
+        binding.recyclerViewKulturelSanat.adapter = recyclerAdapter
 
 
-        swipeRefreshLayout14.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
+        binding.swipeRefreshLayout14.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
 
             verileriAl()
 
-            swipeRefreshLayout14.isRefreshing = false
+            binding.swipeRefreshLayout14.isRefreshing = false
 
         })
 

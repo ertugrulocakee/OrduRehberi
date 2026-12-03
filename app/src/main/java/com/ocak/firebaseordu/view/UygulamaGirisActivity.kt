@@ -10,10 +10,12 @@ import com.google.firebase.auth.ktx.auth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.ktx.Firebase
 import com.ocak.firebaseordu.R
-import kotlinx.android.synthetic.main.activity_main.*
+import com.ocak.firebaseordu.databinding.ActivityMainBinding
 
 
 class UygulamaGirisActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMainBinding
 
     private lateinit var auth: FirebaseAuth
     private lateinit var database : FirebaseFirestore
@@ -23,7 +25,8 @@ class UygulamaGirisActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         auth = Firebase.auth
         database = FirebaseFirestore.getInstance()
@@ -59,15 +62,15 @@ class UygulamaGirisActivity : AppCompatActivity() {
     fun girisYap(view: View){
 
 
-        val email = eMailText.text.toString()
-        val sifre = sifreText.text.toString()
+        val email = binding.eMailText.text.toString()
+        val sifre = binding.sifreText.text.toString()
 
         if (sifre != "" && email != "") {
 
 
             auth.signInWithEmailAndPassword(email, sifre).addOnCompleteListener {
                 if (it.isSuccessful) {
-                    if(auth.currentUser.isEmailVerified == true){
+                    if(auth.currentUser?.isEmailVerified == true){
 
                         val guncelKullanici = auth.currentUser!!.displayName
 
@@ -99,16 +102,16 @@ class UygulamaGirisActivity : AppCompatActivity() {
     fun unutma(view: View) {
 
 
-        if(eMailText.text.toString() == "" && sifreText.text.toString() == "" ){
+        if(binding.eMailText.text.toString() == "" && binding.sifreText.text.toString() == "" ){
             Toast.makeText(this,"E-mail adresinizi yazdıktan sonra bu butona tıklayınız! ", Toast.LENGTH_LONG).show()
             return
         }
 
-        if (eMailText.text.toString() != null) {
+        if (binding.eMailText.text.toString() != null) {
 
 
             val guncelKullanici = auth
-            guncelKullanici.sendPasswordResetEmail(eMailText.text.toString()).addOnCompleteListener {
+            guncelKullanici.sendPasswordResetEmail(binding.eMailText.text.toString()).addOnCompleteListener {
                 if (it.isSuccessful) {
                     Toast.makeText(this, "Şifre sıfırlama e-postası gönderildi!", Toast.LENGTH_LONG).show()
                 }

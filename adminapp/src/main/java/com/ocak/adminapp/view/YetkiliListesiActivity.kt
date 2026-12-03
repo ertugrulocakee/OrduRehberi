@@ -14,10 +14,12 @@ import com.ocak.adminapp.R
 import com.ocak.adminapp.adapter.YetkiliListesiAdapter
 
 import com.ocak.adminapp.model.Yetkili
+import com.ocak.adminapp.databinding.ActivityYetkiliListesiBinding
 
-import kotlinx.android.synthetic.main.activity_yetkili_listesi.*
 
 class YetkiliListesiActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityYetkiliListesiBinding
 
     var yetkiliListesi = ArrayList<Yetkili>()
 
@@ -28,7 +30,8 @@ class YetkiliListesiActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_yetkili_listesi)
+        binding = ActivityYetkiliListesiBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         database= FirebaseFirestore.getInstance()
 
@@ -36,16 +39,16 @@ class YetkiliListesiActivity : AppCompatActivity() {
 
 
         val layoutManager = LinearLayoutManager(this)
-        recyclerViewYetkili.layoutManager = layoutManager
+        binding.recyclerViewYetkili.layoutManager = layoutManager
         recyclerAdapter = YetkiliListesiAdapter(yetkiliListesi)
-        recyclerViewYetkili.adapter = recyclerAdapter
+        binding.recyclerViewYetkili.adapter = recyclerAdapter
 
 
-        swipeRefreshLayout12.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
+        binding.swipeRefreshLayout12.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
 
             verileriAl()
 
-            swipeRefreshLayout12.isRefreshing = false
+            binding.swipeRefreshLayout12.isRefreshing = false
 
         })
 

@@ -20,9 +20,11 @@ import com.google.firebase.auth.ktx.userProfileChangeRequest
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.storage.FirebaseStorage
 import com.ocak.firebaseordu.R
-import kotlinx.android.synthetic.main.activity_create.*
+import com.ocak.firebaseordu.databinding.ActivityCreateBinding
 
 class KullaniciKaydiActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityCreateBinding
 
     var secilenGorsel: Uri? = null
     var secilenBitmap: Bitmap? = null
@@ -34,7 +36,8 @@ class KullaniciKaydiActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_create)
+        binding = ActivityCreateBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         storage = FirebaseStorage.getInstance()
         auth = FirebaseAuth.getInstance()
@@ -44,11 +47,11 @@ class KullaniciKaydiActivity : AppCompatActivity() {
 
     fun createUser(view: View) {
 
-        val kullaniciAdi = createuserNameText.text.toString()
-        val kullaniciSoyad = soyadText.text.toString()
-        val kullaniciEmail = createEmailText.text.toString()
-        val kullaniciSifre = createPasswordText.text.toString()
-        val kullaniciSifreTwo = createPasswordTwoText.text.toString()
+        val kullaniciAdi = binding.createuserNameText.text.toString()
+        val kullaniciSoyad = binding.soyadText.text.toString()
+        val kullaniciEmail = binding.createEmailText.text.toString()
+        val kullaniciSifre = binding.createPasswordText.text.toString()
+        val kullaniciSifreTwo = binding.createPasswordTwoText.text.toString()
         val kullanici = kullaniciAdi + " " + kullaniciSoyad
 
 
@@ -64,7 +67,7 @@ class KullaniciKaydiActivity : AppCompatActivity() {
             auth.createUserWithEmailAndPassword(kullaniciEmail, kullaniciSifre)
                 .addOnCompleteListener {
                     if (it.isSuccessful) {
-                        auth.currentUser.sendEmailVerification().addOnCompleteListener {
+                        auth.currentUser?.sendEmailVerification()?.addOnCompleteListener {
 
                             if (it.isSuccessful) {
 
@@ -81,7 +84,7 @@ class KullaniciKaydiActivity : AppCompatActivity() {
 
                             }
 
-                        }.addOnFailureListener {
+                        }?.addOnFailureListener {
                             Toast.makeText(this, it.localizedMessage, Toast.LENGTH_LONG).show()
                         }
                     }
@@ -147,13 +150,13 @@ class KullaniciKaydiActivity : AppCompatActivity() {
                 if (Build.VERSION.SDK_INT >= 28) {
                     val source = ImageDecoder.createSource(this.contentResolver, secilenGorsel!!)
                     secilenBitmap = ImageDecoder.decodeBitmap(source)
-                    userimageView.setImageBitmap(secilenBitmap)
+                    binding.userimageView.setImageBitmap(secilenBitmap)
 
 
                 } else {
                     secilenBitmap =
                         MediaStore.Images.Media.getBitmap(this.contentResolver, secilenGorsel)
-                    userimageView.setImageBitmap(secilenBitmap)
+                    binding.userimageView.setImageBitmap(secilenBitmap)
                 }
 
             }
@@ -178,7 +181,7 @@ class KullaniciKaydiActivity : AppCompatActivity() {
                         .child("avatar.jpg")
                 yuklenenGorselReference.downloadUrl.addOnSuccessListener {
                     val downloadUrl = it
-                    val guncelKullaniciAdi = createuserNameText.text.toString() + " " + soyadText.text.toString()
+                    val guncelKullaniciAdi = binding.createuserNameText.text.toString() + " " + binding.soyadText.text.toString()
 
                     val guncelKullanici = auth.currentUser
 

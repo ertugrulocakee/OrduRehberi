@@ -6,9 +6,11 @@ import android.widget.Toast
 import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.firebaseordu.R
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.activity_spor_detayi.*
+import com.ocak.firebaseordu.databinding.ActivitySporDetayiBinding
 
 class SporDetayiActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivitySporDetayiBinding
 
 
     var secilenSpor = ""
@@ -21,7 +23,8 @@ class SporDetayiActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_spor_detayi)
+        binding = ActivitySporDetayiBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         database = FirebaseFirestore.getInstance()
 
@@ -62,13 +65,13 @@ class SporDetayiActivity : AppCompatActivity() {
                             val sporAlani = document.get("sporAlani") as String
                             val sporAciklama = document.get("sporAciklama") as String
 
-                            spor_detayi_ad.text = sporAdi
-                            spor_detayi_turu.text = sporTuru
-                            spor_detayi_alan.text = "İlgilenilen spor dalı:"+" "+sporAlani
-                            spor_detayi_aciklama.text = sporAciklama
+                            binding.sporDetayiAd.text = sporAdi
+                            binding.sporDetayiTuru.text = sporTuru
+                            binding.sporDetayiAlan.text = "İlgilenilen spor dalı:"+" "+sporAlani
+                            binding.sporDetayiAciklama.text = sporAciklama
 
 
-                            Picasso.get().load(sporGorseli).into(spor_detayi_resim)
+                            Picasso.get().load(sporGorseli).into(binding.sporDetayiResim)
 
 
                         }

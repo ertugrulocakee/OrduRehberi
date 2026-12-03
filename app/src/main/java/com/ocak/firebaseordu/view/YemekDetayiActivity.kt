@@ -6,10 +6,12 @@ import android.widget.Toast
 import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.firebaseordu.R
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.activity_yemek_detayi.*
+import com.ocak.firebaseordu.databinding.ActivityYemekDetayiBinding
 
 
 class YemekDetayiActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityYemekDetayiBinding
 
     var secilenYemek = ""
     var yemekId = ""
@@ -18,7 +20,8 @@ class YemekDetayiActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_yemek_detayi)
+        binding = ActivityYemekDetayiBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         database = FirebaseFirestore.getInstance()
 
@@ -59,13 +62,13 @@ class YemekDetayiActivity : AppCompatActivity() {
                             val yemekTarifi = document.get("yemektarifi") as String
                             val yemekMalzemesi = document.get("yemekmalzemesi") as String
 
-                            yemek_detayi_ad.text = yemekAdi
-                            yemek_detayi_turu.text="Yemeğin çeşidi:"+" "+yemekTuru
-                            yemek_detayi_malzeme.text = yemekMalzemesi
-                            yemek_detayi_tarif.text = yemekTarifi
+                            binding.yemekDetayiAd.text = yemekAdi
+                            binding.yemekDetayiTuru.text="Yemeğin çeşidi:"+" "+yemekTuru
+                            binding.yemekDetayiMalzeme.text = yemekMalzemesi
+                            binding.yemekDetayiTarif.text = yemekTarifi
 
 
-                            Picasso.get().load(yemekGorseli).into(yemek_detayi_resim)
+                            Picasso.get().load(yemekGorseli).into(binding.yemekDetayiResim)
 
 
                         }

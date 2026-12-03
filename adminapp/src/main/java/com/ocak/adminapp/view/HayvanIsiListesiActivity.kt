@@ -12,10 +12,12 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.adminapp.R
 import com.ocak.adminapp.adapter.HayvanListesiAdapter
 import com.ocak.adminapp.model.Hayvan
-import kotlinx.android.synthetic.main.activity_hayvan_listesi.*
 import java.util.*
+import com.ocak.adminapp.databinding.ActivityHayvanListesiBinding
 
 class HayvanIsiListesiActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityHayvanListesiBinding
 
 
 
@@ -27,7 +29,8 @@ class HayvanIsiListesiActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_hayvan_listesi)
+        binding = ActivityHayvanListesiBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
 
         database = FirebaseFirestore.getInstance()
@@ -36,16 +39,16 @@ class HayvanIsiListesiActivity : AppCompatActivity() {
 
 
         val layoutManager = LinearLayoutManager(this)
-        recyclerViewHayvanlar.layoutManager = layoutManager
+        binding.recyclerViewHayvanlar.layoutManager = layoutManager
         recyclerAdapter = HayvanListesiAdapter(hayvanListesi)
-        recyclerViewHayvanlar.adapter = recyclerAdapter
+        binding.recyclerViewHayvanlar.adapter = recyclerAdapter
 
 
-        swipeRefreshLayout8.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
+        binding.swipeRefreshLayout8.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
 
             verileriAl()
 
-            swipeRefreshLayout8.isRefreshing = false
+            binding.swipeRefreshLayout8.isRefreshing = false
 
         })
 

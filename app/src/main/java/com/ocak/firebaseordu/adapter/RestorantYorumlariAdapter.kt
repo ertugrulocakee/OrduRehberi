@@ -9,7 +9,8 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.model.RestorantYorumlari
-import kotlinx.android.synthetic.main.recycler_restorant_yorumlari.view.*
+import android.widget.Button
+import android.widget.TextView
 
 
 class RestorantYorumlariAdapter (var restorantYorumlari : ArrayList<RestorantYorumlari>) : RecyclerView.Adapter<RestorantYorumlariAdapter.RestorantYorumlariViewHolder>(){
@@ -33,17 +34,17 @@ class RestorantYorumlariAdapter (var restorantYorumlari : ArrayList<RestorantYor
 
     override fun onBindViewHolder(holder: RestorantYorumlariViewHolder, position: Int) {
 
-        holder.itemView.reycler_row_restorant_yorumlari_kullanici.text=restorantYorumlari.get(position).kullaniciAdi
-        holder.itemView.reycler_row_restorant_yorumlari_yorum.text=restorantYorumlari.get(position).restorantYorumu
-        holder.itemView.reycler_row_restorant_yorumlari_puan.text=restorantYorumlari.get(position).restorantPuan
+        holder.itemView.findViewById<TextView>(R.id.reycler_row_restorant_yorumlari_kullanici).text=restorantYorumlari.get(position).kullaniciAdi
+        holder.itemView.findViewById<TextView>(R.id.reycler_row_restorant_yorumlari_yorum).text=restorantYorumlari.get(position).restorantYorumu
+        holder.itemView.findViewById<TextView>(R.id.reycler_row_restorant_yorumlari_puan).text=restorantYorumlari.get(position).restorantPuan
 
 
         val guncelKullanici = auth.currentUser?.uid.toString()
         if (guncelKullanici.equals(restorantYorumlari.get(position).kullaniciUid)) {
 
-            holder.itemView.restorantYorumuSil.visibility = View.VISIBLE
+            holder.itemView.findViewById<Button>(R.id.restorantYorumuSil).visibility = View.VISIBLE
 
-            holder.itemView.restorantYorumuSil.setOnClickListener {
+            holder.itemView.findViewById<Button>(R.id.restorantYorumuSil).setOnClickListener {
 
                 val restorantYorumKimligi = restorantYorumlari.get(position).restorantYorumId
                 val restorantKimligi = restorantYorumlari.get(position).restorantId
@@ -70,7 +71,7 @@ class RestorantYorumlariAdapter (var restorantYorumlari : ArrayList<RestorantYor
 
             }
         }else{
-            holder.itemView.restorantYorumuSil.visibility = View.GONE
+            holder.itemView.findViewById<Button>(R.id.restorantYorumuSil).visibility = View.GONE
         }
 
 

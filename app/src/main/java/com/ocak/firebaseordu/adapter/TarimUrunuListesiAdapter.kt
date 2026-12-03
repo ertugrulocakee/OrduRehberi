@@ -11,7 +11,8 @@ import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.model.TarimUrunu
 import com.ocak.firebaseordu.view.TarimUrunuDetayiActivity
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.recycler_row_tarimurunu.view.*
+import android.widget.TextView
+import androidx.appcompat.widget.AppCompatImageView
 
 class TarimUrunuListesiAdapter (var tarimUrunuList : ArrayList<TarimUrunu>) : RecyclerView.Adapter<TarimUrunuListesiAdapter.TarimUrunuListesiViewHolder>(){
 
@@ -31,8 +32,8 @@ class TarimUrunuListesiAdapter (var tarimUrunuList : ArrayList<TarimUrunu>) : Re
 
     override fun onBindViewHolder(holder: TarimUrunuListesiViewHolder, position: Int) {
 
-        holder.itemView.recycler_row_tarimurunu_ad.text = tarimUrunuList.get(position).tarimTuru
-        Picasso.get().load(tarimUrunuList.get(position).tarimUrunuGorseli).into(holder.itemView.recycler_row_tarimurunu_resim)
+        holder.itemView.findViewById<TextView>(R.id.recycler_row_tarimurunu_ad).text = tarimUrunuList.get(position).tarimTuru
+        Picasso.get().load(tarimUrunuList.get(position).tarimUrunuGorseli).into(holder.itemView.findViewById<AppCompatImageView>(R.id.recycler_row_tarimurunu_resim))
 
         holder.itemView.setOnClickListener {
             val intent = Intent(holder.itemView.context, TarimUrunuDetayiActivity::class.java)

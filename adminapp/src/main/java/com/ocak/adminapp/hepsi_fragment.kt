@@ -15,10 +15,13 @@ import com.google.firebase.firestore.Query
 import com.ocak.adminapp.adapter.OrduDeneyimleriRecyclerAdapter
 import com.ocak.adminapp.model.Post
 import com.ocak.adminapp.view.OrduDeneyimPaylasmaActivity
-import kotlinx.android.synthetic.main.fragment_hepsi_fragment.*
+import com.ocak.adminapp.databinding.FragmentHepsiFragmentBinding
 
 
 class hepsi_fragment : Fragment() {
+
+    private var _binding: FragmentHepsiFragmentBinding? = null
+    private val binding get() = _binding!!
 
     private  lateinit var  auth : FirebaseAuth
     private  lateinit var database : FirebaseFirestore
@@ -38,7 +41,8 @@ class hepsi_fragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_hepsi_fragment, container, false)
+        _binding = FragmentHepsiFragmentBinding.inflate(inflater, container, false)
+        return binding.root
     }
 
 
@@ -53,23 +57,23 @@ class hepsi_fragment : Fragment() {
 
         activity?.let {
             val layoutManager = LinearLayoutManager(it)
-            recyclerView.layoutManager = layoutManager
+            binding.recyclerView.layoutManager = layoutManager
             recyclerAdapter = OrduDeneyimleriRecyclerAdapter(it,postListesi)
-            recyclerView.adapter = recyclerAdapter
+            binding.recyclerView.adapter = recyclerAdapter
         }
 
 
 
-        swipeRefreshLayout.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
+        binding.swipeRefreshLayout.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
 
             verileriAl()
 
-            swipeRefreshLayout.isRefreshing = false
+            binding.swipeRefreshLayout.isRefreshing = false
 
         })
 
 
-        buttonAdd.setOnClickListener{
+        binding.buttonAdd.setOnClickListener{
             activity?.let {
 
                 val intent= Intent(it, OrduDeneyimPaylasmaActivity::class.java)
@@ -141,7 +145,8 @@ class hepsi_fragment : Fragment() {
         }
     }
 
-
-
-
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
 }

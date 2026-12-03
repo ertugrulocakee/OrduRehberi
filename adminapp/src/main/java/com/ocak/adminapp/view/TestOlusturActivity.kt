@@ -7,9 +7,11 @@ import android.view.View
 import android.widget.Toast
 import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.adminapp.R
-import kotlinx.android.synthetic.main.activity_sinav_olustur.*
+import com.ocak.adminapp.databinding.ActivitySinavOlusturBinding
 
 class TestOlusturActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivitySinavOlusturBinding
 
     var soruBir=""
     var soruIki=""
@@ -79,7 +81,8 @@ class TestOlusturActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_sinav_olustur)
+        binding = ActivitySinavOlusturBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         database= FirebaseFirestore.getInstance()
 
@@ -87,57 +90,57 @@ class TestOlusturActivity : AppCompatActivity() {
 
     fun sinavOlusturGuncelle(view: View){
 
-        soruBir = soruBirOlustur.text.toString()
-        soruIki = soruIkiOlustur.text.toString()
-        soruUc = soruUcOlustur.text.toString()
-        soruDort = soruDortOlustur.text.toString()
-        soruBes = soruBesOlustur.text.toString()
-        soruAlti = soruAltiOlustur.text.toString()
-        soruYedi = soruYediOlustur.text.toString()
-        soruSekiz = soruSekizOlustur.text.toString()
-        soruDokuz = soruDokuzOlustur.text.toString()
-        soruOn = soruOnOlustur.text.toString()
+        soruBir = binding.soruBirOlustur.text.toString()
+        soruIki = binding.soruIkiOlustur.text.toString()
+        soruUc = binding.soruUcOlustur.text.toString()
+        soruDort = binding.soruDortOlustur.text.toString()
+        soruBes = binding.soruBesOlustur.text.toString()
+        soruAlti = binding.soruAltiOlustur.text.toString()
+        soruYedi = binding.soruYediOlustur.text.toString()
+        soruSekiz = binding.soruSekizOlustur.text.toString()
+        soruDokuz = binding.soruDokuzOlustur.text.toString()
+        soruOn = binding.soruOnOlustur.text.toString()
 
-        soruBirA= soruBirAOlustur.text.toString()
-        soruBirB= soruBirBOlustur.text.toString()
-        soruBirC = soruBirCOlustur.text.toString()
-        soruBirD= soruBirDOlustur.text.toString()
-        soruIkiA= soruIkiAOlustur.text.toString()
-        soruIkiB= soruIkiBOlustur.text.toString()
-        soruIkiC = soruIkiCOlustur.text.toString()
-        soruIkiD= soruIkiDOlustur.text.toString()
-        soruUcA= soruUcAOlustur.text.toString()
-        soruUcB= soruUcBOlustur.text.toString()
-        soruUcC = soruUcCOlustur.text.toString()
-        soruUcD= soruUcDOlustur.text.toString()
-        soruDortA= soruDortAOlustur.text.toString()
-        soruDortB= soruDortBOlustur.text.toString()
-        soruDortC = soruDortCOlustur.text.toString()
-        soruDortD= soruDortDOlustur.text.toString()
-        soruBesA= soruBesAOlustur.text.toString()
-        soruBesB= soruBesBOlustur.text.toString()
-        soruBesC = soruBesCOlustur.text.toString()
-        soruBesD= soruBesDOlustur.text.toString()
-        soruAltiA= soruAltiAOlustur.text.toString()
-        soruAltiB= soruAltiBOlustur.text.toString()
-        soruAltiC = soruAltiCOlustur.text.toString()
-        soruAltiD= soruAltiDOlustur.text.toString()
-        soruYediA= soruYediAOlustur.text.toString()
-        soruYediB= soruYediBOlustur.text.toString()
-        soruYediC = soruYediCOlustur.text.toString()
-        soruYediD= soruYediDOlustur.text.toString()
-        soruSekizA= soruSekizAOlustur.text.toString()
-        soruSekizB= soruSekizBOlustur.text.toString()
-        soruSekizC = soruSekizCOlustur.text.toString()
-        soruSekizD= soruSekizDOlustur.text.toString()
-        soruDokuzA= soruDokuzAOlustur.text.toString()
-        soruDokuzB= soruDokuzBOlustur.text.toString()
-        soruDokuzC = soruDokuzCOlustur.text.toString()
-        soruDokuzD= soruDokuzDOlustur.text.toString()
-        soruOnA= soruOnAOlustur.text.toString()
-        soruOnB= soruOnBOlustur.text.toString()
-        soruOnC = soruOnCOlustur.text.toString()
-        soruOnD= soruOnDOlustur.text.toString()
+        soruBirA= binding.soruBirAOlustur.text.toString()
+        soruBirB= binding.soruBirBOlustur.text.toString()
+        soruBirC = binding.soruBirCOlustur.text.toString()
+        soruBirD= binding.soruBirDOlustur.text.toString()
+        soruIkiA= binding.soruIkiAOlustur.text.toString()
+        soruIkiB= binding.soruIkiBOlustur.text.toString()
+        soruIkiC = binding.soruIkiCOlustur.text.toString()
+        soruIkiD= binding.soruIkiDOlustur.text.toString()
+        soruUcA= binding.soruUcAOlustur.text.toString()
+        soruUcB= binding.soruUcBOlustur.text.toString()
+        soruUcC = binding.soruUcCOlustur.text.toString()
+        soruUcD= binding.soruUcDOlustur.text.toString()
+        soruDortA= binding.soruDortAOlustur.text.toString()
+        soruDortB= binding.soruDortBOlustur.text.toString()
+        soruDortC = binding.soruDortCOlustur.text.toString()
+        soruDortD= binding.soruDortDOlustur.text.toString()
+        soruBesA= binding.soruBesAOlustur.text.toString()
+        soruBesB= binding.soruBesBOlustur.text.toString()
+        soruBesC = binding.soruBesCOlustur.text.toString()
+        soruBesD= binding.soruBesDOlustur.text.toString()
+        soruAltiA= binding.soruAltiAOlustur.text.toString()
+        soruAltiB= binding.soruAltiBOlustur.text.toString()
+        soruAltiC = binding.soruAltiCOlustur.text.toString()
+        soruAltiD= binding.soruAltiDOlustur.text.toString()
+        soruYediA= binding.soruYediAOlustur.text.toString()
+        soruYediB= binding.soruYediBOlustur.text.toString()
+        soruYediC = binding.soruYediCOlustur.text.toString()
+        soruYediD= binding.soruYediDOlustur.text.toString()
+        soruSekizA= binding.soruSekizAOlustur.text.toString()
+        soruSekizB= binding.soruSekizBOlustur.text.toString()
+        soruSekizC = binding.soruSekizCOlustur.text.toString()
+        soruSekizD= binding.soruSekizDOlustur.text.toString()
+        soruDokuzA= binding.soruDokuzAOlustur.text.toString()
+        soruDokuzB= binding.soruDokuzBOlustur.text.toString()
+        soruDokuzC = binding.soruDokuzCOlustur.text.toString()
+        soruDokuzD= binding.soruDokuzDOlustur.text.toString()
+        soruOnA= binding.soruOnAOlustur.text.toString()
+        soruOnB= binding.soruOnBOlustur.text.toString()
+        soruOnC = binding.soruOnCOlustur.text.toString()
+        soruOnD= binding.soruOnDOlustur.text.toString()
 
 
 
@@ -255,7 +258,7 @@ class TestOlusturActivity : AppCompatActivity() {
 
     fun cevapBir(view: View){
 
-       val id = soruBirAlani.checkedRadioButtonId
+       val id = binding.soruBirAlani.checkedRadioButtonId
 
        if (id==R.id.soruBirA){
 
@@ -279,7 +282,7 @@ class TestOlusturActivity : AppCompatActivity() {
 
     fun cevapIki(view: View){
 
-        val id = soruIkiAlani.checkedRadioButtonId
+        val id = binding.soruIkiAlani.checkedRadioButtonId
 
         if (id==R.id.soruIkiA){
 
@@ -303,7 +306,7 @@ class TestOlusturActivity : AppCompatActivity() {
 
     fun cevapUc(view: View){
 
-        val id = soruUcAlani.checkedRadioButtonId
+        val id = binding.soruUcAlani.checkedRadioButtonId
 
         if (id==R.id.soruUcA){
 
@@ -327,7 +330,7 @@ class TestOlusturActivity : AppCompatActivity() {
 
     fun cevapDort(view: View){
 
-        val id = soruDortAlani.checkedRadioButtonId
+        val id = binding.soruDortAlani.checkedRadioButtonId
 
         if (id==R.id.soruDortA){
 
@@ -351,7 +354,7 @@ class TestOlusturActivity : AppCompatActivity() {
 
     fun cevapBes(view: View){
 
-        val id = soruBesAlani.checkedRadioButtonId
+        val id = binding.soruBesAlani.checkedRadioButtonId
 
         if (id==R.id.soruBesA){
 
@@ -375,7 +378,7 @@ class TestOlusturActivity : AppCompatActivity() {
 
     fun cevapAlti(view: View){
 
-        val id = soruAltiAlani.checkedRadioButtonId
+        val id = binding.soruAltiAlani.checkedRadioButtonId
 
         if (id==R.id.soruAltiA){
 
@@ -399,7 +402,7 @@ class TestOlusturActivity : AppCompatActivity() {
 
     fun cevapYedi(view: View){
 
-        val id = soruYediAlani.checkedRadioButtonId
+        val id = binding.soruYediAlani.checkedRadioButtonId
 
         if (id==R.id.soruYediA){
 
@@ -423,7 +426,7 @@ class TestOlusturActivity : AppCompatActivity() {
 
     fun cevapSekiz(view: View){
 
-        val id = soruSekizAlani.checkedRadioButtonId
+        val id = binding.soruSekizAlani.checkedRadioButtonId
 
         if (id==R.id.soruSekizA){
 
@@ -447,7 +450,7 @@ class TestOlusturActivity : AppCompatActivity() {
 
     fun cevapDokuz(view: View){
 
-        val id = soruDokuzAlani.checkedRadioButtonId
+        val id = binding.soruDokuzAlani.checkedRadioButtonId
 
         if (id==R.id.soruDokuzA){
 
@@ -471,7 +474,7 @@ class TestOlusturActivity : AppCompatActivity() {
 
     fun cevapOn(view: View){
 
-        val id = soruOnAlani.checkedRadioButtonId
+        val id = binding.soruOnAlani.checkedRadioButtonId
 
         if (id==R.id.soruOnA){
 

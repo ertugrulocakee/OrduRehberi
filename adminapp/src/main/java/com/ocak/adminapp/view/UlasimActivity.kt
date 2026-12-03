@@ -10,9 +10,11 @@ import android.widget.Toast
 import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.adminapp.R
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.activity_ulasim.*
+import com.ocak.adminapp.databinding.ActivityUlasimBinding
 
 class UlasimActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityUlasimBinding
 
     private val dokuman = "N06fB0gksEIAZuEPSf8d"
 
@@ -21,7 +23,8 @@ class UlasimActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_ulasim)
+        binding = ActivityUlasimBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
 
         database = FirebaseFirestore.getInstance()
@@ -73,8 +76,8 @@ class UlasimActivity : AppCompatActivity() {
                      val nasilGidilirGorseli =snapshot.getString("ulasimgorseli")
 
 
-                    orduNasilGidilirText.text = nasilGidilirYazisi
-                    Picasso.get().load(nasilGidilirGorseli).into(orduNasilGidilirResim)
+                    binding.orduNasilGidilirText.text = nasilGidilirYazisi
+                    Picasso.get().load(nasilGidilirGorseli).into(binding.orduNasilGidilirResim)
 
 
                 }

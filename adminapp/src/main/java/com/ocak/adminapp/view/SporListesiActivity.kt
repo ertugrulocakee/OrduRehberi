@@ -13,11 +13,13 @@ import com.ocak.adminapp.R
 import com.ocak.adminapp.adapter.SporListesiAdapter
 
 import com.ocak.adminapp.model.Spor
+import com.ocak.adminapp.databinding.ActivitySporListesiBinding
 
-import kotlinx.android.synthetic.main.activity_spor_listesi.*
 
 
 class SporListesiActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivitySporListesiBinding
 
     var sporListesi = ArrayList<Spor>()
 
@@ -26,7 +28,8 @@ class SporListesiActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_spor_listesi)
+        binding = ActivitySporListesiBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         database= FirebaseFirestore.getInstance()
 
@@ -34,16 +37,16 @@ class SporListesiActivity : AppCompatActivity() {
 
 
         val layoutManager = LinearLayoutManager(this)
-        recyclerViewSporListesi.layoutManager = layoutManager
+        binding.recyclerViewSporListesi.layoutManager = layoutManager
         recyclerAdapter = SporListesiAdapter(sporListesi)
-        recyclerViewSporListesi.adapter = recyclerAdapter
+        binding.recyclerViewSporListesi.adapter = recyclerAdapter
 
 
-        swipeRefreshLayout11.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
+        binding.swipeRefreshLayout11.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
 
             verileriAl()
 
-            swipeRefreshLayout11.isRefreshing = false
+            binding.swipeRefreshLayout11.isRefreshing = false
 
         })
 

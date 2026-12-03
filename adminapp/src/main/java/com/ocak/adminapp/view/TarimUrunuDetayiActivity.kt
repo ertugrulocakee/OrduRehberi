@@ -6,10 +6,12 @@ import android.widget.Toast
 import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.adminapp.R
 import com.squareup.picasso.Picasso
+import com.ocak.adminapp.databinding.ActivityTarimUrunuDetayiBinding
 
-import kotlinx.android.synthetic.main.activity_tarim_urunu_detayi.*
 
 class TarimUrunuDetayiActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityTarimUrunuDetayiBinding
 
 
     var secilenTarimUrunu = ""
@@ -21,7 +23,8 @@ class TarimUrunuDetayiActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_tarim_urunu_detayi)
+        binding = ActivityTarimUrunuDetayiBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         database = FirebaseFirestore.getInstance()
 
@@ -64,9 +67,9 @@ class TarimUrunuDetayiActivity : AppCompatActivity() {
                             val tarimUrunuBakimi = document.get("tarimurunubakimi") as String
 
 
-                            tarim_detayi_turu.text="Tarım ürününün türü:"+" "+tarimUrunuTuru
-                            tarim_detayi_bakim.text=tarimUrunuBakimi
-                            Picasso.get().load(tarimUrunuGorseli).into(tarim_detayi_resim)
+                            binding.tarimDetayiTuru.text="Tarım ürününün türü:"+" "+tarimUrunuTuru
+                            binding.tarimDetayiBakim.text=tarimUrunuBakimi
+                            Picasso.get().load(tarimUrunuGorseli).into(binding.tarimDetayiResim)
 
 
                         }

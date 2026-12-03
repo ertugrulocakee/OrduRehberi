@@ -20,11 +20,13 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.storage.FirebaseStorage
 import com.ocak.adminapp.R
 
-import kotlinx.android.synthetic.main.activity_kulturel_sanat_olustur.*
 
 import java.util.*
+import com.ocak.adminapp.databinding.ActivityKulturelSanatOlusturBinding
 
 class EtkinlikOlusturActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityKulturelSanatOlusturBinding
 
     var etkinlikAdi = ""
     var etkinlikGorseli : Uri? = null
@@ -46,7 +48,8 @@ class EtkinlikOlusturActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_kulturel_sanat_olustur)
+        binding = ActivityKulturelSanatOlusturBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         storage = FirebaseStorage.getInstance()
         database = FirebaseFirestore.getInstance()
@@ -58,7 +61,7 @@ class EtkinlikOlusturActivity : AppCompatActivity() {
         val ay = takvim.get(Calendar.MONTH)
         val gun = takvim.get(Calendar.DATE)
 
-        etkinlikBaslangicTarihiOlusturButonu.setOnClickListener {
+        binding.etkinlikBaslangicTarihiOlusturButonu.setOnClickListener {
 
             val dpd= DatePickerDialog(this, DatePickerDialog.OnDateSetListener { view, yil, ay, gun ->
 
@@ -68,7 +71,7 @@ class EtkinlikOlusturActivity : AppCompatActivity() {
             dpd.show()
         }
 
-        etkinlikBitisTarihiOlusturButonu.setOnClickListener {
+        binding.etkinlikBitisTarihiOlusturButonu.setOnClickListener {
 
             val dpd= DatePickerDialog(this, DatePickerDialog.OnDateSetListener { view, yil, ay, gun ->
 
@@ -108,9 +111,9 @@ class EtkinlikOlusturActivity : AppCompatActivity() {
 
 
         etkinlikGorseli = secilenGorsel
-        etkinlikAdi = kulturelSanatAdiOlustur.text.toString()
-        etkinlikAlani = kulturelSanatTuruOlustur.text.toString()
-        etkinlikAciklama= kulturelSanatAciklamaOlustur.text.toString()
+        etkinlikAdi = binding.kulturelSanatAdiOlustur.text.toString()
+        etkinlikAlani = binding.kulturelSanatTuruOlustur.text.toString()
+        etkinlikAciklama= binding.kulturelSanatAciklamaOlustur.text.toString()
 
         if (etkinlikGorseli !=null && etkinlikAdi!="" && etkinlikAlani !="" && etkinlikAciklama != "" && etkinlikBaslangicTarihi != ""  && etkinlikBitisTarihi !=""){
 
@@ -161,12 +164,12 @@ class EtkinlikOlusturActivity : AppCompatActivity() {
                 if (Build.VERSION.SDK_INT >= 28) {
                     val source = ImageDecoder.createSource(this.contentResolver, secilenGorsel!!)
                     secilenBitmap = ImageDecoder.decodeBitmap(source)
-                    kulturelSanatResmiOlustur.setImageBitmap(secilenBitmap)
+                    binding.kulturelSanatResmiOlustur.setImageBitmap(secilenBitmap)
 
 
                 } else {
                     secilenBitmap = MediaStore.Images.Media.getBitmap(this.contentResolver, secilenGorsel)
-                    kulturelSanatResmiOlustur.setImageBitmap(secilenBitmap)
+                    binding.kulturelSanatResmiOlustur.setImageBitmap(secilenBitmap)
                 }
 
             }

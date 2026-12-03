@@ -18,10 +18,12 @@ import androidx.core.content.ContextCompat
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.storage.FirebaseStorage
 import com.ocak.adminapp.R
-import kotlinx.android.synthetic.main.activity_tarim_urunu_olustur.*
 import java.util.*
+import com.ocak.adminapp.databinding.ActivityTarimUrunuOlusturBinding
 
 class TarimUrunuOlusturActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityTarimUrunuOlusturBinding
 
     var tarimUrunuTuru = ""
     var tarimUrunuGorseli : Uri? = null
@@ -39,7 +41,8 @@ class TarimUrunuOlusturActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_tarim_urunu_olustur)
+        binding = ActivityTarimUrunuOlusturBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         storage = FirebaseStorage.getInstance()
         database = FirebaseFirestore.getInstance()
@@ -76,8 +79,8 @@ class TarimUrunuOlusturActivity : AppCompatActivity() {
 
 
         tarimUrunuGorseli = secilenGorsel
-        tarimUrunuTuru = tarimTuruOlustur.text.toString()
-        tarimUrunuBakimi= tarimBakimiOlustur.text.toString()
+        tarimUrunuTuru = binding.tarimTuruOlustur.text.toString()
+        tarimUrunuBakimi= binding.tarimBakimiOlustur.text.toString()
 
 
 
@@ -163,12 +166,12 @@ class TarimUrunuOlusturActivity : AppCompatActivity() {
 
                     val source = ImageDecoder.createSource(this.contentResolver, secilenGorsel!!)
                     secilenBitmap = ImageDecoder.decodeBitmap(source)
-                    tarimUrunuResmiOlustur.setImageBitmap(secilenBitmap)
+                    binding.tarimUrunuResmiOlustur.setImageBitmap(secilenBitmap)
 
 
                 } else {
                     secilenBitmap = MediaStore.Images.Media.getBitmap(this.contentResolver, secilenGorsel)
-                    tarimUrunuResmiOlustur.setImageBitmap(secilenBitmap)
+                    binding.tarimUrunuResmiOlustur.setImageBitmap(secilenBitmap)
                 }
 
             }

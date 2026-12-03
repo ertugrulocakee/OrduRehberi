@@ -18,11 +18,13 @@ import androidx.core.content.ContextCompat
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.storage.FirebaseStorage
 import com.ocak.adminapp.R
-import kotlinx.android.synthetic.main.activity_spor_olustur.*
 
 import java.util.*
+import com.ocak.adminapp.databinding.ActivitySporOlusturBinding
 
 class SporOlusturActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivitySporOlusturBinding
 
     var sporTakimAdi = ""
     var sporTakimTuru = ""
@@ -43,7 +45,8 @@ class SporOlusturActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_spor_olustur)
+        binding = ActivitySporOlusturBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         storage = FirebaseStorage.getInstance()
         database = FirebaseFirestore.getInstance()
@@ -77,9 +80,9 @@ class SporOlusturActivity : AppCompatActivity() {
     fun sporOlustur(view: View){
 
         sporTakimGorseli = secilenGorsel
-        sporTakimAdi = sporAdiOlustur.text.toString()
-        sporTakimAlani= sporTuruOlustur.text.toString()
-        sporTakimAciklama = sporAciklamaOlustur.text.toString()
+        sporTakimAdi = binding.sporAdiOlustur.text.toString()
+        sporTakimAlani= binding.sporTuruOlustur.text.toString()
+        sporTakimAciklama = binding.sporAciklamaOlustur.text.toString()
 
 
         if (sporTakimGorseli !=null && sporTakimAdi!="" && sporTakimTuru !="" && sporTakimAlani != "" && sporTakimAciklama != "" ){
@@ -165,12 +168,12 @@ class SporOlusturActivity : AppCompatActivity() {
 
                     val source = ImageDecoder.createSource(this.contentResolver, secilenGorsel!!)
                     secilenBitmap = ImageDecoder.decodeBitmap(source)
-                    sporResmiOlustur.setImageBitmap(secilenBitmap)
+                    binding.sporResmiOlustur.setImageBitmap(secilenBitmap)
 
 
                 } else {
                     secilenBitmap = MediaStore.Images.Media.getBitmap(this.contentResolver, secilenGorsel)
-                    sporResmiOlustur.setImageBitmap(secilenBitmap)
+                    binding.sporResmiOlustur.setImageBitmap(secilenBitmap)
                 }
 
             }
@@ -183,7 +186,7 @@ class SporOlusturActivity : AppCompatActivity() {
 
    fun bireyselTakimSec(view: View){
 
-       val id = sporAlani.checkedRadioButtonId
+       val id = binding.sporAlani.checkedRadioButtonId
 
        if (id==R.id.bireyselButonu){
            sporTakimTuru="Bireysel"

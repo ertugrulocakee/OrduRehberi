@@ -11,10 +11,12 @@ import com.ocak.adminapp.R
 import com.ocak.adminapp.adapter.MekanYorumlariAdapter
 
 import com.ocak.adminapp.model.MekanYorumlari
+import com.ocak.adminapp.databinding.ActivityMekanYorumlariBinding
 
-import kotlinx.android.synthetic.main.activity_mekan_yorumlari.*
 
 class MekanYorumlariActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMekanYorumlariBinding
 
     var mekanYorumlariListesi = ArrayList<MekanYorumlari>()
     private lateinit var database : FirebaseFirestore
@@ -24,7 +26,8 @@ class MekanYorumlariActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_mekan_yorumlari)
+        binding = ActivityMekanYorumlariBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
 
         database = FirebaseFirestore.getInstance()
@@ -36,9 +39,9 @@ class MekanYorumlariActivity : AppCompatActivity() {
 
 
         val layoutManager = LinearLayoutManager(this)
-        recyclerViewMekanYorumlari.layoutManager = layoutManager
+        binding.recyclerViewMekanYorumlari.layoutManager = layoutManager
         recyclerAdapter = MekanYorumlariAdapter(mekanYorumlariListesi)
-        recyclerViewMekanYorumlari.adapter = recyclerAdapter
+        binding.recyclerViewMekanYorumlari.adapter = recyclerAdapter
 
 
 

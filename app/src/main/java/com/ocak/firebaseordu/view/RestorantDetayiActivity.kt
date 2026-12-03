@@ -25,11 +25,12 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.firebaseordu.R
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.activity_istasyon_detay.*
-import kotlinx.android.synthetic.main.activity_restorant_detayi.*
 import java.util.*
+import com.ocak.firebaseordu.databinding.ActivityRestorantDetayiBinding
 
 class RestorantDetayiActivity : AppCompatActivity(){
+
+    private lateinit var binding: ActivityRestorantDetayiBinding
 
 
     var secilenRestorant = ""
@@ -50,7 +51,8 @@ class RestorantDetayiActivity : AppCompatActivity(){
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_restorant_detayi)
+        binding = ActivityRestorantDetayiBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
 
         database = FirebaseFirestore.getInstance()
@@ -64,7 +66,7 @@ class RestorantDetayiActivity : AppCompatActivity(){
         verileriAl()
 
 
-        restorantaRotaYap.setOnClickListener {
+        binding.restorantaRotaYap.setOnClickListener {
 
             if (ContextCompat.checkSelfPermission(
                     applicationContext,
@@ -87,7 +89,7 @@ class RestorantDetayiActivity : AppCompatActivity(){
 
 
 
-        restorantDetayiTelefonButonu.setOnClickListener {
+        binding.restorantDetayiTelefonButonu.setOnClickListener {
 
             val intent = Intent(Intent.ACTION_DIAL)
             intent.setData(Uri.parse("tel:"+restorantTelefon))
@@ -155,7 +157,7 @@ class RestorantDetayiActivity : AppCompatActivity(){
                         userLatitude = locationResult.locations.get(locIndex).latitude.toString()
                         userLongitude = locationResult.locations.get(locIndex).longitude.toString()
 
-                        adresler = geocoder.getFromLocation(userLatitude.toDouble(),userLongitude.toDouble(),1)
+                        adresler = geocoder.getFromLocation(userLatitude.toDouble(),userLongitude.toDouble(),1) ?: emptyList()
 
                         var adres : String = adresler.get(0).getAddressLine(0)
 
@@ -250,29 +252,29 @@ class RestorantDetayiActivity : AppCompatActivity(){
                             val icMekanBilgisi = document.get("icmekan") as String
                             val gelAlBilgisi = document.get("gelal") as String
 
-                            restorantDetayiAd.text = restorantAdi
-                            restorantDetayiTipi.text = "Mutfak türü:"+" "+restorantTipi
-                            restorantDetayiOrtalamaTutar.text ="2 kişi için ortalama tutar"+" "+ortalamaTutar+" "+"TL."
-                            restorantDetayiPazartesi.text="Pazartesi:"+" "+pazartesi
-                            restorantDetayiSali.text="Salı:"+" "+sali
-                            restorantDetayiCarsamba.text="Çarşamba:"+" "+carsamba
-                            restorantDetayiPersembe.text="Perşembe:"+" "+persembe
-                            restorantDetayiCuma.text="Cuma:"+" "+cuma
-                            restorantDetayiCumartesi.text="Cumartesi:"+" "+cumartesi
-                            restorantDetayiPazar.text="Pazar:"+" "+pazar
+                            binding.restorantDetayiAd.text = restorantAdi
+                            binding.restorantDetayiTipi.text = "Mutfak türü:"+" "+restorantTipi
+                            binding.restorantDetayiOrtalamaTutar.text ="2 kişi için ortalama tutar"+" "+ortalamaTutar+" "+"TL."
+                            binding.restorantDetayiPazartesi.text="Pazartesi:"+" "+pazartesi
+                            binding.restorantDetayiSali.text="Salı:"+" "+sali
+                            binding.restorantDetayiCarsamba.text="Çarşamba:"+" "+carsamba
+                            binding.restorantDetayiPersembe.text="Perşembe:"+" "+persembe
+                            binding.restorantDetayiCuma.text="Cuma:"+" "+cuma
+                            binding.restorantDetayiCumartesi.text="Cumartesi:"+" "+cumartesi
+                            binding.restorantDetayiPazar.text="Pazar:"+" "+pazar
 
-                            restorantDetayiCocukAlani.text=cocukAlaniBilgisi
-                            restorantDetayiDisMekan.text=disMekanBilgisi
-                            restorantDetayiGelAl.text=gelAlBilgisi
-                            restorantDetayiIcMekan.text=icMekanBilgisi
-                            restorantDetayiPaketServis.text=paketServisBilgisi
-                            restorantDetayiSigaraAlani.text=sigaraAlaniBilgisi
-                            restorantDetayiWifi.text=wifiBilgisi
-                            restorantDetayiYerindeServis.text=yerindeServisBilgisi
+                            binding.restorantDetayiCocukAlani.text=cocukAlaniBilgisi
+                            binding.restorantDetayiDisMekan.text=disMekanBilgisi
+                            binding.restorantDetayiGelAl.text=gelAlBilgisi
+                            binding.restorantDetayiIcMekan.text=icMekanBilgisi
+                            binding.restorantDetayiPaketServis.text=paketServisBilgisi
+                            binding.restorantDetayiSigaraAlani.text=sigaraAlaniBilgisi
+                            binding.restorantDetayiWifi.text=wifiBilgisi
+                            binding.restorantDetayiYerindeServis.text=yerindeServisBilgisi
 
 
-                            Picasso.get().load(restorantGorseli).into(restorantDetayiResim)
-                            Picasso.get().load(menuGorseli).into(restorantDetayiMenu)
+                            Picasso.get().load(restorantGorseli).into(binding.restorantDetayiResim)
+                            Picasso.get().load(menuGorseli).into(binding.restorantDetayiMenu)
 
                         }
 
@@ -290,8 +292,8 @@ class RestorantDetayiActivity : AppCompatActivity(){
 
     fun restorantaYorumYap(view: View){
 
-        val restorantYorumu = restorantYorumYapText.text.toString()
-        val restorantPuani = ratingBarRestorant.rating.toString()
+        val restorantYorumu = binding.restorantYorumYapText.text.toString()
+        val restorantPuani = binding.ratingBarRestorant.rating.toString()
         val kullaniciAdi = auth.currentUser!!.displayName
         val restorantYorumTarihi = Timestamp.now()
         val kullaniciUid = auth.currentUser!!.uid
@@ -301,7 +303,7 @@ class RestorantDetayiActivity : AppCompatActivity(){
             val postHashMap = hashMapOf<String,Any>()
 
             postHashMap.put("restorantYorumu",restorantYorumu)
-            postHashMap.put("yorumuYapanKullanici",kullaniciAdi)
+            postHashMap.put("yorumuYapanKullanici", kullaniciAdi ?: "Anonim")
             postHashMap.put("tarih",restorantYorumTarihi)
             postHashMap.put("restorantPuan",restorantPuani)
             postHashMap.put("kullaniciUid",kullaniciUid)

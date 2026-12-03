@@ -18,11 +18,13 @@ import androidx.core.content.ContextCompat
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.storage.FirebaseStorage
 import com.ocak.adminapp.R
-import kotlinx.android.synthetic.main.activity_ulasim_olustur_guncelle.*
 
 import java.util.*
+import com.ocak.adminapp.databinding.ActivityUlasimOlusturGuncelleBinding
 
 class UlasimOlusturGuncelleActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityUlasimOlusturGuncelleBinding
 
 
     var orduNasilGidilirText =""
@@ -40,7 +42,8 @@ class UlasimOlusturGuncelleActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_ulasim_olustur_guncelle)
+        binding = ActivityUlasimOlusturGuncelleBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
 
 
@@ -82,7 +85,7 @@ class UlasimOlusturGuncelleActivity : AppCompatActivity() {
 
 
         orduUlasimGorseli = secilenGorsel
-        orduNasilGidilirText = orduNasilGidilirTextDuzenle.text.toString()
+        orduNasilGidilirText = binding.orduNasilGidilirTextDuzenle.text.toString()
 
 
 
@@ -173,12 +176,12 @@ class UlasimOlusturGuncelleActivity : AppCompatActivity() {
 
                     val source = ImageDecoder.createSource(this.contentResolver, secilenGorsel!!)
                     secilenBitmap = ImageDecoder.decodeBitmap(source)
-                    orduNasilGidilirResimOlustur.setImageBitmap(secilenBitmap)
+                    binding.orduNasilGidilirResimOlustur.setImageBitmap(secilenBitmap)
 
 
                 } else {
                     secilenBitmap = MediaStore.Images.Media.getBitmap(this.contentResolver, secilenGorsel)
-                    orduNasilGidilirResimOlustur.setImageBitmap(secilenBitmap)
+                    binding.orduNasilGidilirResimOlustur.setImageBitmap(secilenBitmap)
                 }
 
             }

@@ -8,8 +8,9 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.adminapp.R
 import com.ocak.adminapp.model.IstasyonYorumlari
+import android.widget.Button
+import android.widget.TextView
 
-import kotlinx.android.synthetic.main.recycler_view_istasyon_yorumlari.view.*
 
 class IstasyonYorumlariAdapter (var istasyonYorumlari : ArrayList<IstasyonYorumlari>) : RecyclerView.Adapter<IstasyonYorumlariAdapter.IstasyonYorumlariViewHolder>(){
 
@@ -31,11 +32,11 @@ class IstasyonYorumlariAdapter (var istasyonYorumlari : ArrayList<IstasyonYoruml
 
     override fun onBindViewHolder(holder: IstasyonYorumlariViewHolder, position: Int) {
 
-        holder.itemView.reycler_row_istasyon_yorumlari_kullanici.text=istasyonYorumlari.get(position).kullaniciAdi
-        holder.itemView.reycler_row_istasyon_yorumlari_yorum.text=istasyonYorumlari.get(position).istasyonYorumu
-        holder.itemView.reycler_row_istasyon_yorumlari_puan.text=istasyonYorumlari.get(position).istasyonPuan
+        holder.itemView.findViewById<TextView>(R.id.reycler_row_istasyon_yorumlari_kullanici).text=istasyonYorumlari.get(position).kullaniciAdi
+        holder.itemView.findViewById<TextView>(R.id.reycler_row_istasyon_yorumlari_yorum).text=istasyonYorumlari.get(position).istasyonYorumu
+        holder.itemView.findViewById<TextView>(R.id.reycler_row_istasyon_yorumlari_puan).text=istasyonYorumlari.get(position).istasyonPuan
 
-        holder.itemView.istasyonYorumuSil.setOnClickListener {
+        holder.itemView.findViewById<Button>(R.id.istasyonYorumuSil).setOnClickListener {
 
             val istasyonYorumKimligi = istasyonYorumlari.get(position).istasyonYorumId
             val istasyonKimligi =istasyonYorumlari.get(position).istasyonId

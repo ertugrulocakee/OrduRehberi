@@ -11,7 +11,8 @@ import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.model.Spor
 import com.ocak.firebaseordu.view.SporDetayiActivity
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.recycler_row_spor.view.*
+import android.widget.TextView
+import androidx.appcompat.widget.AppCompatImageView
 
 class SporListesiAdapter (var sporList : ArrayList<Spor>) : RecyclerView.Adapter<SporListesiAdapter.SporListesiViewHolder>(){
 
@@ -31,8 +32,8 @@ class SporListesiAdapter (var sporList : ArrayList<Spor>) : RecyclerView.Adapter
 
     override fun onBindViewHolder(holder: SporListesiViewHolder, position: Int) {
 
-        holder.itemView.recycler_row_spor_ad.text = sporList.get(position).sporAdi
-        Picasso.get().load(sporList.get(position).sporGorseli).into(holder.itemView.recycler_row_spor_resim)
+        holder.itemView.findViewById<TextView>(R.id.recycler_row_spor_ad).text = sporList.get(position).sporAdi
+        Picasso.get().load(sporList.get(position).sporGorseli).into(holder.itemView.findViewById<AppCompatImageView>(R.id.recycler_row_spor_resim))
 
         holder.itemView.setOnClickListener {
             val intent = Intent(holder.itemView.context, SporDetayiActivity::class.java)

@@ -12,9 +12,11 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.adminapp.R
 import com.ocak.adminapp.adapter.OkulListesiAdapter
 import com.ocak.adminapp.model.Okul
-import kotlinx.android.synthetic.main.activity_egitim_listesi.*
+import com.ocak.adminapp.databinding.ActivityEgitimListesiBinding
 
 class OkulListesiActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityEgitimListesiBinding
 
 
     var okulListesi = ArrayList<Okul>()
@@ -27,7 +29,8 @@ class OkulListesiActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_egitim_listesi)
+        binding = ActivityEgitimListesiBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
 
         database= FirebaseFirestore.getInstance()
@@ -36,16 +39,16 @@ class OkulListesiActivity : AppCompatActivity() {
 
 
         val layoutManager = LinearLayoutManager(this)
-        recyclerViewEgitim.layoutManager = layoutManager
+        binding.recyclerViewEgitim.layoutManager = layoutManager
         recyclerAdapter = OkulListesiAdapter(okulListesi)
-        recyclerViewEgitim.adapter = recyclerAdapter
+        binding.recyclerViewEgitim.adapter = recyclerAdapter
 
 
-        swipeRefreshLayout15.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
+        binding.swipeRefreshLayout15.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
 
             verileriAl()
 
-            swipeRefreshLayout15.isRefreshing = false
+            binding.swipeRefreshLayout15.isRefreshing = false
 
         })
 

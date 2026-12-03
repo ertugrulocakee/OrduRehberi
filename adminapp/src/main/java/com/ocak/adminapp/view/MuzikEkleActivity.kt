@@ -17,11 +17,13 @@ import androidx.core.content.ContextCompat
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.storage.FirebaseStorage
 import com.ocak.adminapp.R
-import kotlinx.android.synthetic.main.activity_muzik_ekle.*
 
 import java.util.*
+import com.ocak.adminapp.databinding.ActivityMuzikEkleBinding
 
 class MuzikEkleActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMuzikEkleBinding
 
     var muzikUri : Uri? = null
     var muzikAdi =""
@@ -33,7 +35,8 @@ class MuzikEkleActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_muzik_ekle)
+        binding = ActivityMuzikEkleBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         storage = FirebaseStorage.getInstance()
         database = FirebaseFirestore.getInstance()
@@ -106,9 +109,9 @@ class MuzikEkleActivity : AppCompatActivity() {
 
     fun muzikEkle(view:View){
 
-        muzikAdi = parcaAdiOlustur.text.toString()
-        muzikTuru = parcaTuruOlustur.text.toString()
-        muzikSeslendirenSanatci= parcaSeslendirenOlustur.text.toString()
+        muzikAdi = binding.parcaAdiOlustur.text.toString()
+        muzikTuru = binding.parcaTuruOlustur.text.toString()
+        muzikSeslendirenSanatci= binding.parcaSeslendirenOlustur.text.toString()
 
 
 

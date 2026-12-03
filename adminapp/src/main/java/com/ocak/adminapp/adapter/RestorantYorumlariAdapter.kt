@@ -9,7 +9,8 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.adminapp.R
 
 import com.ocak.adminapp.model.RestorantYorumlari
-import kotlinx.android.synthetic.main.recycler_restorant_yorumlari.view.*
+import android.widget.Button
+import android.widget.TextView
 
 
 class RestorantYorumlariAdapter (var restorantYorumlari : ArrayList<RestorantYorumlari>) : RecyclerView.Adapter<RestorantYorumlariAdapter.RestorantYorumlariViewHolder>(){
@@ -32,11 +33,11 @@ class RestorantYorumlariAdapter (var restorantYorumlari : ArrayList<RestorantYor
 
     override fun onBindViewHolder(holder: RestorantYorumlariViewHolder, position: Int) {
 
-        holder.itemView.reycler_row_restorant_yorumlari_kullanici.text=restorantYorumlari.get(position).kullaniciAdi
-        holder.itemView.reycler_row_restorant_yorumlari_yorum.text=restorantYorumlari.get(position).restorantYorumu
-        holder.itemView.reycler_row_restorant_yorumlari_puan.text=restorantYorumlari.get(position).restorantPuan
+        holder.itemView.findViewById<TextView>(R.id.reycler_row_restorant_yorumlari_kullanici).text=restorantYorumlari.get(position).kullaniciAdi
+        holder.itemView.findViewById<TextView>(R.id.reycler_row_restorant_yorumlari_yorum).text=restorantYorumlari.get(position).restorantYorumu
+        holder.itemView.findViewById<TextView>(R.id.reycler_row_restorant_yorumlari_puan).text=restorantYorumlari.get(position).restorantPuan
 
-        holder.itemView.restorantYorumuSil.setOnClickListener {
+        holder.itemView.findViewById<Button>(R.id.restorantYorumuSil).setOnClickListener {
 
             val restorantYorumKimligi = restorantYorumlari.get(position).restorantYorumId
             val restorantKimligi =restorantYorumlari.get(position).restorantId

@@ -12,9 +12,11 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.adminapp.R
 import com.ocak.adminapp.adapter.IstasyonAdapter
 import com.ocak.adminapp.model.IstasyonTanitim
-import kotlinx.android.synthetic.main.activity_ulasim_list.*
+import com.ocak.adminapp.databinding.ActivityUlasimListBinding
 
 class IstasyonListesiActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityUlasimListBinding
 
     var istasyonArray = ArrayList<IstasyonTanitim>()
 
@@ -24,7 +26,8 @@ class IstasyonListesiActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_ulasim_list)
+        binding = ActivityUlasimListBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         database= FirebaseFirestore.getInstance()
 
@@ -32,16 +35,16 @@ class IstasyonListesiActivity : AppCompatActivity() {
 
 
         val layoutManager = LinearLayoutManager(this)
-        ulasimList.layoutManager = layoutManager
+        binding.ulasimList.layoutManager = layoutManager
         recyclerAdapter = IstasyonAdapter(istasyonArray)
-        ulasimList.adapter = recyclerAdapter
+        binding.ulasimList.adapter = recyclerAdapter
 
 
-        swipeRefreshLayout2.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
+        binding.swipeRefreshLayout2.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
 
             verileriAl()
 
-            swipeRefreshLayout2.isRefreshing = false
+            binding.swipeRefreshLayout2.isRefreshing = false
 
         })
 

@@ -63,14 +63,14 @@ class MapsActivity5 : AppCompatActivity(){
 
 
             val location1 = LatLng(userLatitudeDouble,userLongitudeDouble)
-            googleMap.addMarker(MarkerOptions().position(location1).title("Konumunuz")).setIcon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_RED))
+            googleMap.addMarker(MarkerOptions().position(location1).title("Konumunuz"))?.setIcon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_RED))
             googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(location1,10f))
 
             val latitudeDouble = latitude.toDouble()
             val longitudeDouble = longitude.toDouble()
 
             val location3 = LatLng(latitudeDouble,longitudeDouble)
-            googleMap.addMarker(MarkerOptions().position(location3).title(varisAdi)).setIcon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_GREEN))
+            googleMap.addMarker(MarkerOptions().position(location3).title(varisAdi))?.setIcon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_GREEN))
 
             val URL = getDirectionURL(location1,location3)
             GetDirection(URL).execute()
@@ -87,7 +87,7 @@ class MapsActivity5 : AppCompatActivity(){
             val client = OkHttpClient()
             val request = Request.Builder().url(url).build()
             val response = client.newCall(request).execute()
-            val data = response.body()!!.string()
+            val data = response.body!!.string()
             val result =  ArrayList<List<LatLng>>()
             try{
                 val respObj = Gson().fromJson(data, GoogleMapDTO::class.java)

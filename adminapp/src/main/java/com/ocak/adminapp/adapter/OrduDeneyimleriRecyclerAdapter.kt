@@ -10,7 +10,10 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.adminapp.model.Post
 import com.ocak.adminapp.R
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.recycler_row_share.view.*
+import android.widget.ImageButton
+import android.widget.ImageView
+import android.widget.TextView
+import de.hdodenhof.circleimageview.CircleImageView
 
 
 class OrduDeneyimleriRecyclerAdapter : RecyclerView.Adapter<OrduDeneyimleriRecyclerAdapter.PaylasimlarVH> {
@@ -46,17 +49,17 @@ class OrduDeneyimleriRecyclerAdapter : RecyclerView.Adapter<OrduDeneyimleriRecyc
         auth= FirebaseAuth.getInstance()
         database= FirebaseFirestore.getInstance()
 
-        holder.itemView.onayrecycler.text = postList.get(position).kullaniciOnay
-        holder.itemView.kullaniciadirecycler.text=postList.get(position).kullaniciAdi
-        holder.itemView.puanrecycler.text=postList.get(position).kullaniciPuan
-        holder.itemView.yorumrecycler.text=postList.get(position).kullaniciYorum
-        Picasso.get().load(postList.get(position).gorselUrl).into(holder.itemView.gorselrecycler)
-        Picasso.get().load(postList.get(position).kullaniciGorseli).into(holder.itemView.userPicture)
+        holder.itemView.findViewById<TextView>(R.id.onayrecycler).text = postList.get(position).kullaniciOnay
+        holder.itemView.findViewById<TextView>(R.id.kullaniciadirecycler).text=postList.get(position).kullaniciAdi
+        holder.itemView.findViewById<TextView>(R.id.puanrecycler).text=postList.get(position).kullaniciPuan
+        holder.itemView.findViewById<TextView>(R.id.yorumrecycler).text=postList.get(position).kullaniciYorum
+        Picasso.get().load(postList.get(position).gorselUrl).into(holder.itemView.findViewById<ImageView>(R.id.gorselrecycler))
+        Picasso.get().load(postList.get(position).kullaniciGorseli).into(holder.itemView.findViewById<CircleImageView>(R.id.userPicture))
 
 
 
 
-            holder.itemView.recycler_guncelle.setOnClickListener {
+            holder.itemView.findViewById<ImageButton>(R.id.recycler_guncelle).setOnClickListener {
 
                 val popupMenu = PopupMenu(mContext,it)
                 popupMenu.setOnMenuItemClickListener { item  ->

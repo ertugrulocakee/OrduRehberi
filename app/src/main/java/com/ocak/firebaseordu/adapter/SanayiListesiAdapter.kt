@@ -11,7 +11,8 @@ import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.model.Sanayi
 import com.ocak.firebaseordu.view.SanayiDetayiActivity
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.recycler_row_sanayi.view.*
+import android.widget.TextView
+import androidx.appcompat.widget.AppCompatImageView
 
 class SanayiListesiAdapter (var sanayiList : ArrayList<Sanayi>) : RecyclerView.Adapter<SanayiListesiAdapter.SanayiListesiViewHolder>(){
 
@@ -31,8 +32,8 @@ class SanayiListesiAdapter (var sanayiList : ArrayList<Sanayi>) : RecyclerView.A
 
     override fun onBindViewHolder(holder: SanayiListesiViewHolder, position: Int) {
 
-        holder.itemView.recycler_row_sanayi_ad.text = sanayiList.get(position).sanayiAdi
-        Picasso.get().load(sanayiList.get(position).sanayiGorseli).into(holder.itemView.recycler_row_sanayi_resim)
+        holder.itemView.findViewById<TextView>(R.id.recycler_row_sanayi_ad).text = sanayiList.get(position).sanayiAdi
+        Picasso.get().load(sanayiList.get(position).sanayiGorseli).into(holder.itemView.findViewById<AppCompatImageView>(R.id.recycler_row_sanayi_resim))
 
         holder.itemView.setOnClickListener {
             val intent = Intent(holder.itemView.context, SanayiDetayiActivity::class.java)

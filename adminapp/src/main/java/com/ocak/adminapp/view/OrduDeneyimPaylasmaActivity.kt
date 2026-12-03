@@ -19,11 +19,13 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.storage.FirebaseStorage
 import com.ocak.adminapp.R
-import kotlinx.android.synthetic.main.activity_share_post.*
 import java.util.*
+import com.ocak.adminapp.databinding.ActivitySharePostBinding
 
 
 class OrduDeneyimPaylasmaActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivitySharePostBinding
 
     var secilenGorsel : Uri? = null
     var secilenBitmap : Bitmap? = null
@@ -37,7 +39,8 @@ class OrduDeneyimPaylasmaActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_share_post)
+        binding = ActivitySharePostBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         storage = FirebaseStorage.getInstance()
         auth = FirebaseAuth.getInstance()
@@ -87,12 +90,12 @@ class OrduDeneyimPaylasmaActivity : AppCompatActivity() {
                 if (Build.VERSION.SDK_INT >= 28){
                     val source = ImageDecoder.createSource(this.contentResolver,secilenGorsel!!)
                     secilenBitmap = ImageDecoder.decodeBitmap(source)
-                    imageViewLokasyon.setImageBitmap(secilenBitmap)
+                    binding.imageViewLokasyon.setImageBitmap(secilenBitmap)
 
 
                 }else{
                     secilenBitmap = MediaStore.Images.Media.getBitmap(this.contentResolver,secilenGorsel)
-                    imageViewLokasyon.setImageBitmap(secilenBitmap)
+                    binding.imageViewLokasyon.setImageBitmap(secilenBitmap)
 
                 }
 
@@ -108,8 +111,8 @@ class OrduDeneyimPaylasmaActivity : AppCompatActivity() {
     fun paylas(view: View){
 
 
-            val kullaniciYorumu = yorumText.text.toString()
-            val kullaniciPuani = ratingBar.rating.toString()
+            val kullaniciYorumu = binding.yorumText.text.toString()
+            val kullaniciPuani = binding.ratingBar.rating.toString()
 
 
             if (kullaniciPuani.isEmpty() == false && kullaniciYorumu.isEmpty() == false && secilenGorsel != null && deneyimTuru!="") {
@@ -135,7 +138,7 @@ class OrduDeneyimPaylasmaActivity : AppCompatActivity() {
 
                         var check = ""
 
-                        if (checkbox.isChecked) {
+                        if (binding.checkbox.isChecked) {
 
                             check = "Bu deneyimi tekrar yaşamak isterim."
                         } else {
@@ -198,7 +201,7 @@ class OrduDeneyimPaylasmaActivity : AppCompatActivity() {
 
     fun sec(view: View){
 
-        val radioId = deneyimAlani.checkedRadioButtonId
+        val radioId = binding.deneyimAlani.checkedRadioButtonId
 
         if (radioId == R.id.geziKitabiButonu){
 

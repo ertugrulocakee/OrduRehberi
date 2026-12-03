@@ -18,9 +18,11 @@ import androidx.core.content.ContextCompat
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.storage.FirebaseStorage
 import com.ocak.adminapp.R
-import kotlinx.android.synthetic.main.activity_otel_olustur.*
+import com.ocak.adminapp.databinding.ActivityOtelOlusturBinding
 
 class OtelOlusturActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityOtelOlusturBinding
 
     var otelAdi=""
     var otelGorseli:Uri? =null
@@ -60,7 +62,8 @@ class OtelOlusturActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_otel_olustur)
+        binding = ActivityOtelOlusturBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         storage = FirebaseStorage.getInstance()
         database = FirebaseFirestore.getInstance()
@@ -117,12 +120,12 @@ class OtelOlusturActivity : AppCompatActivity() {
                 if (Build.VERSION.SDK_INT >= 28) {
                     val source = ImageDecoder.createSource(this.contentResolver, secilenGorsel!!)
                     secilenBitmap = ImageDecoder.decodeBitmap(source)
-                    otelOlusturResim.setImageBitmap(secilenBitmap)
+                    binding.otelOlusturResim.setImageBitmap(secilenBitmap)
 
 
                 } else {
                     secilenBitmap = MediaStore.Images.Media.getBitmap(this.contentResolver, secilenGorsel)
-                    otelOlusturResim.setImageBitmap(secilenBitmap)
+                    binding.otelOlusturResim.setImageBitmap(secilenBitmap)
                 }
 
             }
@@ -136,94 +139,94 @@ class OtelOlusturActivity : AppCompatActivity() {
 
     fun otelEkle(view: View){
 
-       otelAdi=otelOlusturAd.text.toString()
-       otelAciklama=otelOlusturAciklama.text.toString()
-       otelTelefon=otelOlusturTelefon.text.toString()
+       otelAdi=binding.otelOlusturAd.text.toString()
+       otelAciklama=binding.otelOlusturAciklama.text.toString()
+       otelTelefon=binding.otelOlusturTelefon.text.toString()
        otelGorseli=secilenGorsel
-       otelWeb=otelOlusturWeb.text.toString()
-       otelYildizSayisi=otelOlusturYildiz.rating.toInt().toString()
+       otelWeb=binding.otelOlusturWeb.text.toString()
+       otelYildizSayisi=binding.otelOlusturYildiz.rating.toInt().toString()
 
-       if (otelOlusturAcikBufeKahvalti.isChecked){
+       if (binding.otelOlusturAcikBufeKahvalti.isChecked){
          acikBufeKahvaltiBilgisi="Otelde açık büfe kahvaltı hizmeti bulunmaktadır."
        }else{
            acikBufeKahvaltiBilgisi="Otelde açık büfe kahvaltı hizmeti bulunmamaktadır."
        }
 
-       if (otelOlusturCamasirhane.isChecked){
+       if (binding.otelOlusturCamasirhane.isChecked){
            camasirhaneBilgisi="Otelde çamaşırhane bulunmaktadır."
        }else{
            camasirhaneBilgisi="Otelde çamaşırhane bulunmamaktadır."
        }
 
-       if (otelOlusturBar.isChecked){
+       if (binding.otelOlusturBar.isChecked){
            barBilgisi="Otelde bar bulunmaktadır."
        }else{
            barBilgisi="Otelde bar bulunmamaktadır."
        }
 
-       if (otelOlusturHavuz.isChecked){
+       if (binding.otelOlusturHavuz.isChecked){
            havuzBilgisi="Otelde havuz bulunmaktadır."
        }else{
            havuzBilgisi="Otelde havuz bulunmamaktadır."
        }
 
-      if(otelOlusturParkAlani.isChecked){
+      if(binding.otelOlusturParkAlani.isChecked){
           parkAlaniBilgisi="Otelde araç park alanı bulunmaktadır."
       }else{
           parkAlaniBilgisi="Otelde araç park alanı bulunmamaktadır."
       }
 
 
-      if (otelOlusturCocukUygunluk.isChecked){
+      if (binding.otelOlusturCocukUygunluk.isChecked){
           cocukBilgisi="Otel çocuk bireyler için uygundur."
 
       }else{
           cocukBilgisi="Otel çocuk bireyler için uygun değildir."
       }
 
-      if (otelOlusturEngelliUygunluk.isChecked){
+      if (binding.otelOlusturEngelliUygunluk.isChecked){
           engelliBilgisi="Otel engelli bireyler için uygundur."
       }else{
           engelliBilgisi="Otel engelli bireyler için uygun değildir."
       }
 
-      if(otelOlusturEvcilHayvanUygunluk.isChecked){
+      if(binding.otelOlusturEvcilHayvanUygunluk.isChecked){
           evcilHayvanBilgisi="Otel evcil hayvanlar için uygundur."
       }else{
           evcilHayvanBilgisi="Otel evcil hayvanlar için uygun değildir."
       }
 
-     if (otelOlusturRestorant.isChecked){
+     if (binding.otelOlusturRestorant.isChecked){
          restorantBilgisi="Otelde restorant bulunmaktadır."
      }else{
          restorantBilgisi="Otelde restorant bulunmamaktadır."
      }
 
-     if (otelOlusturSauna.isChecked){
+     if (binding.otelOlusturSauna.isChecked){
          saunaBilgisi="Otelde sauna bulunmaktadır."
      }else{
          saunaBilgisi="Otelde sauna bulunmamaktadır."
      }
 
-     if (otelOlusturSpaMasaj.isChecked){
+     if (binding.otelOlusturSpaMasaj.isChecked){
          spaMasajBilgisi="Otelde spa ve masaj hizmeti bulunmaktadır."
      }else{
          spaMasajBilgisi="Otelde spa ve masaj hizmeti bulunmamaktadır."
      }
 
-     if (otelOlusturSporSalonu.isChecked){
+     if (binding.otelOlusturSporSalonu.isChecked){
          sporSalonuBilgisi="Otelde spor salonu bulunmaktadır."
      }else{
          sporSalonuBilgisi="Otelde spor salonu bulunmamaktadır."
      }
 
-     if (otelOlusturToplantiOdasi.isChecked){
+     if (binding.otelOlusturToplantiOdasi.isChecked){
          toplantiOdasiBilgisi="Otelde toplantı odaları bulunmaktadır."
      }else{
          toplantiOdasiBilgisi="Otelde toplantı odası bulunmamaktadır."
      }
 
-     if (otelOlusturWifi.isChecked){
+     if (binding.otelOlusturWifi.isChecked){
          wifiBilgisi="Otelde Wi-Fi hizmeti bulunmaktadır."
      }else{
          wifiBilgisi="Otelde Wi-Fi hizmeti bulunmamaktadır."

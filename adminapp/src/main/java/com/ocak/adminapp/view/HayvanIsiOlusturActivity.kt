@@ -18,10 +18,12 @@ import androidx.core.content.ContextCompat
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.storage.FirebaseStorage
 import com.ocak.adminapp.R
-import kotlinx.android.synthetic.main.activity_hayvan_olustur.*
 import java.util.*
+import com.ocak.adminapp.databinding.ActivityHayvanOlusturBinding
 
 class HayvanIsiOlusturActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityHayvanOlusturBinding
 
     var hayvanTuru = ""
     var hayvanGorseli : Uri? = null
@@ -37,7 +39,8 @@ class HayvanIsiOlusturActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_hayvan_olustur)
+        binding = ActivityHayvanOlusturBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         storage = FirebaseStorage.getInstance()
         database = FirebaseFirestore.getInstance()
@@ -100,12 +103,12 @@ class HayvanIsiOlusturActivity : AppCompatActivity() {
 
                     val source = ImageDecoder.createSource(this.contentResolver, secilenGorsel!!)
                     secilenBitmap = ImageDecoder.decodeBitmap(source)
-                    hayvanResmiOlustur.setImageBitmap(secilenBitmap)
+                    binding.hayvanResmiOlustur.setImageBitmap(secilenBitmap)
 
 
                 } else {
                     secilenBitmap = MediaStore.Images.Media.getBitmap(this.contentResolver, secilenGorsel)
-                    hayvanResmiOlustur.setImageBitmap(secilenBitmap)
+                    binding.hayvanResmiOlustur.setImageBitmap(secilenBitmap)
                 }
 
             }
@@ -121,8 +124,8 @@ class HayvanIsiOlusturActivity : AppCompatActivity() {
 
 
         hayvanGorseli = secilenGorsel
-        hayvanTuru = hayvanTuruOlustur.text.toString()
-        hayvanBakimi= hayvanBakimiOlustur.text.toString()
+        hayvanTuru = binding.hayvanTuruOlustur.text.toString()
+        hayvanBakimi= binding.hayvanBakimiOlustur.text.toString()
 
 
 

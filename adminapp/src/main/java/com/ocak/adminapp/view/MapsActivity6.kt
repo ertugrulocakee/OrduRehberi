@@ -92,7 +92,7 @@ class MapsActivity6 : AppCompatActivity(), OnMapReadyCallback {
 
     val mylistener = object : GoogleMap.OnMapLongClickListener{
 
-        override fun onMapLongClick(p0: LatLng?) {
+        override fun onMapLongClick(p0: LatLng) {
 
             mMap.clear()
             mMap.addMarker(MarkerOptions().position(p0!!).title(sanayi_Adi))

@@ -6,10 +6,12 @@ import android.widget.Toast
 import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.adminapp.R
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.activity_hayvan_detayi.*
+import com.ocak.adminapp.databinding.ActivityHayvanDetayiBinding
 
 
 class HayvanIsiDetayiActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityHayvanDetayiBinding
 
     var secilenHayvan = ""
     var hayvanId = ""
@@ -19,7 +21,8 @@ class HayvanIsiDetayiActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_hayvan_detayi)
+        binding = ActivityHayvanDetayiBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         database = FirebaseFirestore.getInstance()
 
@@ -60,9 +63,9 @@ class HayvanIsiDetayiActivity : AppCompatActivity() {
                             val hayvanBakimi = document.get("hayvanbakimi") as String
 
 
-                            hayvan_detayi_turu.text="Hayvanın türü:"+" "+hayvanTuru
-                            hayvan_detayi_bakim.text=hayvanBakimi
-                            Picasso.get().load(hayvanGorseli).into(hayvan_detayi_resim)
+                            binding.hayvanDetayiTuru.text="Hayvanın türü:"+" "+hayvanTuru
+                            binding.hayvanDetayiBakim.text=hayvanBakimi
+                            Picasso.get().load(hayvanGorseli).into(binding.hayvanDetayiResim)
 
 
                         }

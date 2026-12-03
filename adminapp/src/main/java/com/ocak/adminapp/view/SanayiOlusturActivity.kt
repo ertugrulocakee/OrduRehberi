@@ -18,10 +18,12 @@ import androidx.core.content.ContextCompat
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.storage.FirebaseStorage
 import com.ocak.adminapp.R
+import com.ocak.adminapp.databinding.ActivitySanayiOlusturBinding
 
-import kotlinx.android.synthetic.main.activity_sanayi_olustur.*
 
 class SanayiOlusturActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivitySanayiOlusturBinding
 
     var sanayiAdi = ""
     var sanayiGorseli : Uri? = null
@@ -42,7 +44,8 @@ class SanayiOlusturActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_sanayi_olustur)
+        binding = ActivitySanayiOlusturBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         storage = FirebaseStorage.getInstance()
         database = FirebaseFirestore.getInstance()
@@ -77,11 +80,11 @@ class SanayiOlusturActivity : AppCompatActivity() {
     fun sanayiOlustur(view: View){
 
         sanayiGorseli = secilenGorsel
-        sanayiAdi = sanayiAdiOlustur.text.toString()
-        sanayiAlani = sanayiTuruOlustur.text.toString()
-        sanayiTelefon=sanayiTelefonOlustur.text.toString()
-        sanayiWeb=sanayiWebOlustur.text.toString()
-        sanayiAciklama=sanayiAciklamaOlustur.text.toString()
+        sanayiAdi = binding.sanayiAdiOlustur.text.toString()
+        sanayiAlani = binding.sanayiTuruOlustur.text.toString()
+        sanayiTelefon=binding.sanayiTelefonOlustur.text.toString()
+        sanayiWeb=binding.sanayiWebOlustur.text.toString()
+        sanayiAciklama=binding.sanayiAciklamaOlustur.text.toString()
 
         if (sanayiGorseli !=null && sanayiAdi!="" && sanayiTelefon !="" && sanayiAlani != "" && sanayiWeb != ""  && sanayiAciklama !=""){
 
@@ -129,12 +132,12 @@ class SanayiOlusturActivity : AppCompatActivity() {
                 if (Build.VERSION.SDK_INT >= 28) {
                     val source = ImageDecoder.createSource(this.contentResolver, secilenGorsel!!)
                     secilenBitmap = ImageDecoder.decodeBitmap(source)
-                    sanayiResmiOlustur.setImageBitmap(secilenBitmap)
+                    binding.sanayiResmiOlustur.setImageBitmap(secilenBitmap)
 
 
                 } else {
                     secilenBitmap = MediaStore.Images.Media.getBitmap(this.contentResolver, secilenGorsel)
-                    sanayiResmiOlustur.setImageBitmap(secilenBitmap)
+                    binding.sanayiResmiOlustur.setImageBitmap(secilenBitmap)
                 }
 
             }

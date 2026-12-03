@@ -23,10 +23,12 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.adminapp.R
 import com.squareup.picasso.Picasso
-import kotlinx.android.synthetic.main.activity_istasyon_detay.*
 import java.util.*
+import com.ocak.adminapp.databinding.ActivityIstasyonDetayBinding
 
 class IstasyonDetayActivity : AppCompatActivity(){
+
+    private lateinit var binding: ActivityIstasyonDetayBinding
 
 
 
@@ -51,7 +53,8 @@ class IstasyonDetayActivity : AppCompatActivity(){
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_istasyon_detay)
+        binding = ActivityIstasyonDetayBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
 
 
@@ -68,7 +71,7 @@ class IstasyonDetayActivity : AppCompatActivity(){
         verileriAl()
 
 
-        istasyonaRotaYap.setOnClickListener {
+        binding.istasyonaRotaYap.setOnClickListener {
             if (ContextCompat.checkSelfPermission(
                     applicationContext,
                     Manifest.permission.ACCESS_FINE_LOCATION
@@ -87,7 +90,7 @@ class IstasyonDetayActivity : AppCompatActivity(){
             }
         }
 
-        istasyonDetayiWebButonu.setOnClickListener {
+        binding.istasyonDetayiWebButonu.setOnClickListener {
 
             val intent = Intent(this,WebActivity::class.java)
             intent.putExtra("web",istasyonWebi)
@@ -97,7 +100,7 @@ class IstasyonDetayActivity : AppCompatActivity(){
         }
 
 
-        button_istasyonArama.setOnClickListener {
+        binding.buttonIstasyonArama.setOnClickListener {
 
             val intent = Intent(Intent.ACTION_DIAL)
             intent.setData(Uri.parse("tel:"+istasyonTelefonu))
@@ -165,7 +168,7 @@ class IstasyonDetayActivity : AppCompatActivity(){
                         userLatitude = locationResult.locations.get(locIndex).latitude.toString()
                         userLongitude = locationResult.locations.get(locIndex).longitude.toString()
 
-                        adresler = geocoder.getFromLocation(userLatitude.toDouble(),userLongitude.toDouble(),1)
+                        adresler = geocoder.getFromLocation(userLatitude.toDouble(),userLongitude.toDouble(),1) ?: emptyList()
 
                         var adres : String = adresler.get(0).getAddressLine(0)
 
@@ -247,13 +250,13 @@ class IstasyonDetayActivity : AppCompatActivity(){
                             istasyonTelefonu = document.get("istasyonTelefonu") as String
                             istasyonWebi=document.get("istasyonWeb") as String
 
-                            istasyon_ad.text = istasyonAd
-                            istasyon_kapasite.text = "İstasyonun yolcu kapasitesi:"+" "+istasyonKapasite
-                            istasyon_faaliyet.text = "İstasyonun faaliyete giriş tarihi:"+" "+faaliyetTarihi
-                            istasyon_tipi.text = "İstasyonun tipi:"+" "+istasyonTipi
+                            binding.istasyonAd.text = istasyonAd
+                            binding.istasyonKapasite.text = "İstasyonun yolcu kapasitesi:"+" "+istasyonKapasite
+                            binding.istasyonFaaliyet.text = "İstasyonun faaliyete giriş tarihi:"+" "+faaliyetTarihi
+                            binding.istasyonTipi.text = "İstasyonun tipi:"+" "+istasyonTipi
 
 
-                            Picasso.get().load(istasyonResmi).into(image_istasyon)
+                            Picasso.get().load(istasyonResmi).into(binding.imageIstasyon)
 
 
                         }
@@ -274,8 +277,8 @@ class IstasyonDetayActivity : AppCompatActivity(){
 
     fun istasyonaYorumYap(view: View){
 
-        val istasyonYorumu = istasyonYorumYapText.text.toString()
-        val istasyonPuani = ratingBarIstasyon.rating.toString()
+        val istasyonYorumu = binding.istasyonYorumYapText.text.toString()
+        val istasyonPuani = binding.ratingBarIstasyon.rating.toString()
         val kullaniciAdi = auth.currentUser!!.displayName
         val kullaniciUid = auth.currentUser!!.uid
         val istasyonYorumTarihi = Timestamp.now()
@@ -285,7 +288,7 @@ class IstasyonDetayActivity : AppCompatActivity(){
             val postHashMap = hashMapOf<String,Any>()
 
             postHashMap.put("istasyonYorumu",istasyonYorumu)
-            postHashMap.put("yorumuYapanKullanici",kullaniciAdi)
+            postHashMap.put("yorumuYapanKullanici", kullaniciAdi ?: "Anonim")
             postHashMap.put("tarih",istasyonYorumTarihi)
             postHashMap.put("istasyonPuan",istasyonPuani)
             postHashMap.put("kullaniciUid",kullaniciUid)

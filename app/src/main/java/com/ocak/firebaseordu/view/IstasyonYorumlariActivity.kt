@@ -9,9 +9,11 @@ import com.google.firebase.firestore.Query
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.adapter.IstasyonYorumlariAdapter
 import com.ocak.firebaseordu.model.IstasyonYorumlari
-import kotlinx.android.synthetic.main.activity_istasyon_yorumlari.*
+import com.ocak.firebaseordu.databinding.ActivityIstasyonYorumlariBinding
 
 class IstasyonYorumlariActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityIstasyonYorumlariBinding
 
     var istasyonYorumlariListesi = ArrayList<IstasyonYorumlari>()
     private lateinit var database : FirebaseFirestore
@@ -20,7 +22,8 @@ class IstasyonYorumlariActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_istasyon_yorumlari)
+        binding = ActivityIstasyonYorumlariBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         database= FirebaseFirestore.getInstance()
 
@@ -30,9 +33,9 @@ class IstasyonYorumlariActivity : AppCompatActivity() {
 
 
         val layoutManager = LinearLayoutManager(this)
-        recyclerViewIstasyonYorumlari.layoutManager = layoutManager
+        binding.recyclerViewIstasyonYorumlari.layoutManager = layoutManager
         recyclerAdapter = IstasyonYorumlariAdapter(istasyonYorumlariListesi)
-        recyclerViewIstasyonYorumlari.adapter = recyclerAdapter
+        binding.recyclerViewIstasyonYorumlari.adapter = recyclerAdapter
 
 
     }

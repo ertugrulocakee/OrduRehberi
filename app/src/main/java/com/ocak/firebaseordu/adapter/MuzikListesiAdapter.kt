@@ -10,7 +10,7 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.model.Muzik
 import com.ocak.firebaseordu.view.MuzikDetayiActivity
-import kotlinx.android.synthetic.main.recycler_row_muzik.view.*
+import android.widget.TextView
 
 class MuzikListesiAdapter (var muzikList : ArrayList<Muzik>) : RecyclerView.Adapter<MuzikListesiAdapter.MuzikListesiViewHolder>(){
 
@@ -30,7 +30,7 @@ class MuzikListesiAdapter (var muzikList : ArrayList<Muzik>) : RecyclerView.Adap
 
     override fun onBindViewHolder(holder: MuzikListesiViewHolder, position: Int) {
 
-        holder.itemView.recycler_row_muzik_ad.text = muzikList.get(position).muzikAdi
+        holder.itemView.findViewById<TextView>(R.id.recycler_row_muzik_ad).text = muzikList.get(position).muzikAdi
 
         holder.itemView.setOnClickListener {
             val intent = Intent(holder.itemView.context, MuzikDetayiActivity::class.java)

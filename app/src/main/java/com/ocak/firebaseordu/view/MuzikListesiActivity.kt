@@ -12,9 +12,11 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.adapter.MuzikListesiAdapter
 import com.ocak.firebaseordu.model.Muzik
-import kotlinx.android.synthetic.main.activity_muzik_listesi.*
+import com.ocak.firebaseordu.databinding.ActivityMuzikListesiBinding
 
 class MuzikListesiActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMuzikListesiBinding
 
 
     var muzikListesi = ArrayList<Muzik>()
@@ -25,7 +27,8 @@ class MuzikListesiActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_muzik_listesi)
+        binding = ActivityMuzikListesiBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
 
         database= FirebaseFirestore.getInstance()
@@ -34,16 +37,16 @@ class MuzikListesiActivity : AppCompatActivity() {
 
 
         val layoutManager = LinearLayoutManager(this)
-        recyclerViewMuzik.layoutManager = layoutManager
+        binding.recyclerViewMuzik.layoutManager = layoutManager
         recyclerAdapter = MuzikListesiAdapter(muzikListesi)
-        recyclerViewMuzik.adapter = recyclerAdapter
+        binding.recyclerViewMuzik.adapter = recyclerAdapter
 
 
-        swipeRefreshLayout7.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
+        binding.swipeRefreshLayout7.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
 
             verileriAl()
 
-            swipeRefreshLayout7.isRefreshing = false
+            binding.swipeRefreshLayout7.isRefreshing = false
 
         })
 

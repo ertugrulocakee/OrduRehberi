@@ -9,9 +9,11 @@ import com.google.firebase.firestore.Query
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.adapter.RestorantYorumlariAdapter
 import com.ocak.firebaseordu.model.RestorantYorumlari
-import kotlinx.android.synthetic.main.activity_restorant_yorumlari.*
+import com.ocak.firebaseordu.databinding.ActivityRestorantYorumlariBinding
 
 class RestorantYorumlariActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityRestorantYorumlariBinding
 
     var restorantYorumlariListesi = ArrayList<RestorantYorumlari>()
     private lateinit var database : FirebaseFirestore
@@ -20,7 +22,8 @@ class RestorantYorumlariActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_restorant_yorumlari)
+        binding = ActivityRestorantYorumlariBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         database= FirebaseFirestore.getInstance()
 
@@ -30,9 +33,9 @@ class RestorantYorumlariActivity : AppCompatActivity() {
 
 
         val layoutManager = LinearLayoutManager(this)
-        recyclerViewRestorantYorumlari.layoutManager = layoutManager
+        binding.recyclerViewRestorantYorumlari.layoutManager = layoutManager
         recyclerAdapter = RestorantYorumlariAdapter(restorantYorumlariListesi)
-        recyclerViewRestorantYorumlari.adapter = recyclerAdapter
+        binding.recyclerViewRestorantYorumlari.adapter = recyclerAdapter
 
 
 

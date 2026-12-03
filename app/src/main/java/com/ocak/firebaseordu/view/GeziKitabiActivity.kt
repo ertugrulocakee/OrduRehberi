@@ -14,9 +14,11 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.adapter.GeziKitabiAdapter
 import com.ocak.firebaseordu.model.GeziKitabi
-import kotlinx.android.synthetic.main.activity_gezi_kitabi.*
+import com.ocak.firebaseordu.databinding.ActivityGeziKitabiBinding
 
 class GeziKitabiActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityGeziKitabiBinding
 
     var geziKitabiDizisi = ArrayList<GeziKitabi>()
 
@@ -26,7 +28,8 @@ class GeziKitabiActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_gezi_kitabi)
+        binding = ActivityGeziKitabiBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         database= FirebaseFirestore.getInstance()
 
@@ -34,17 +37,17 @@ class GeziKitabiActivity : AppCompatActivity() {
 
 
         val layoutManager = LinearLayoutManager(this)
-        recyclerViewGezi.layoutManager = layoutManager
+        binding.recyclerViewGezi.layoutManager = layoutManager
         recyclerAdapter = GeziKitabiAdapter(geziKitabiDizisi)
-        recyclerViewGezi.adapter = recyclerAdapter
+        binding.recyclerViewGezi.adapter = recyclerAdapter
 
 
-        swipeRefreshLayout3.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
+        binding.swipeRefreshLayout3.setOnRefreshListener(SwipeRefreshLayout.OnRefreshListener {
 
 
             verileriAl()
 
-            swipeRefreshLayout3.isRefreshing = false
+            binding.swipeRefreshLayout3.isRefreshing = false
 
         })
 
