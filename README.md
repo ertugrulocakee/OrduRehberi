@@ -13,17 +13,42 @@ Depoda iki uygulama bulunur:
 
 ## Özellikler
 
-- **Ordu Tanıtım:** yemekler, türküler, hayvancılık, tarım ürünleri, medya, spor,
-  yetkililer, sanayi, okullar ve etkinlikler
-- **Ordu Seyahat:** gezi kitabı, oteller, restoranlar, istasyonlar; harita üzerinde
-  yol tarifi, arama ve yorumlar
-- **Tüm listelerde anlık arama** – Türkçe karakter ve büyük/küçük harf duyarsız
-  ("cambasi" yazmak "Çambaşı Yaylası"nı bulur)
-- **Ordu hava durumu** – Türkçe açıklama, hissedilen sıcaklık, km/sa rüzgâr,
-  24 saat biçimi, dokunarak yeniden deneme
-- **Ordu Deneyimleri** – kullanıcıların fotoğraflı deneyim paylaşımı
-  (Android 13+ uyumlu sistem fotoğraf seçici; depolama izni gerekmez)
-- "Ne kadar Ordulusun?" bilgi yarışması, kullanıcı hesabı yönetimi
+Ordu Rehberi, Ordu için **kültürel bir sosyal ağ** ile **TripAdvisor tarzı bir gezi rehberini**
+birleştirir. Giriş yaptıktan sonra alt menüde dört sekme bulunur:
+
+### Akış — Ordu deneyimleri
+- Gezginlerin fotoğraflı, puanlı deneyim paylaşımları (isteğe bağlı mekan adıyla)
+- **Beğeni** (fotoğrafa çift dokunarak da beğenilebilir), **yorumlar** ve dışarıya **paylaşım**
+- Filtreler: Hepsi · **Takip Ettiklerim** · Gezilecek Yerler · Restoran · Otel · İstasyon
+- Paylaşan kişiye dokununca profiline gidilir
+
+### Keşfet — Ordu'nun en iyi yerleri
+- Gezilecek yerler, restoranlar, oteller ve istasyonlar tek listede
+- Her mekan için gezgin yorumlarından hesaplanan **ortalama puan** ve **yorum sayısı**
+- **"Ordu'nun En İyileri"** vitrini; az yorumlu mekanların sırayı bozmaması için
+  Bayes ortalamasıyla sıralama
+- Sıralama: En yüksek puan · En çok yorumlanan · **Yakınımda** (konuma göre mesafe) · A–Z
+- Türkçe karakter duyarsız arama ve kategori filtreleri
+- Mekanları **favorilere** kaydetme
+
+### Kültür — Ordu'yu tanı
+- Her gün değişen **"Günün Ordu Bilgisi"**
+- "Ne Kadar Ordulusun?" bilgi yarışması
+- Yöresel lezzetler, türküler, kültür-sanat etkinlikleri, fındık ve tarım, hayvancılık,
+  yerel medya, spor, eğitim, sanayi, yönetim, hava durumu ve ulaşım
+
+### Profil — gezgin kimliği
+- Paylaşım, alınan beğeni, takipçi ve takip sayıları
+- Katkıya göre **gezgin unvanı** (Yeni Gezgin → Ordu Elçisi) ve **7 rozet**
+  (İlk Adım, Ordu Gezgini, Kâşif, Sevilen Kalem, Fındık Yıldızı, Hemşehri, Ordu Elçisi)
+- Diğer gezginleri **takip etme**, paylaşım ızgarası ve favori mekanlar
+
+### Diğer
+- Tüm eski liste ekranlarında anlık arama, Türkçe hava durumu ekranı
+- Android 13+ uyumlu fotoğraf seçici (depolama izni gerekmez)
+
+> **Önemli:** Beğeni, yorum, takip ve favoriler için Firestore güvenlik kurallarının bu
+> yazmalara izin vermesi gerekir. Ayrıntılar: [docs/firestore-kurallari.md](docs/firestore-kurallari.md)
 
 ## Gereksinimler
 

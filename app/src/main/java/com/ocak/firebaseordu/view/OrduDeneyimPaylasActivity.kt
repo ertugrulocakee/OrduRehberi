@@ -122,6 +122,9 @@ class OrduDeneyimPaylasActivity : AppCompatActivity() {
                     postHashMap.put("onaykutusu", check)
                     postHashMap.put("uid", kullaniciUid)
                     postHashMap.put("deneyimTuru",deneyimTuru)
+                    postHashMap.put("mekanAdi", binding.mekanAdiText.text.toString().trim())
+                    postHashMap.put("begenenler", emptyList<String>())
+                    postHashMap.put("yorumSayisi", 0L)
 
 
 

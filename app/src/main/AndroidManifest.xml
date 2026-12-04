@@ -19,7 +19,14 @@
         android:roundIcon="@mipmap/uygulama_resmi_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.FirebaseOrdu">
-        <activity android:name=".view.NeKadarOrdulusunActivity"></activity>
+        <activity
+            android:name=".sosyal.AnaSayfaActivity"
+            android:label="Ordu Rehberi" />
+        <activity
+            android:name=".sosyal.GonderiYorumlariActivity"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".sosyal.ProfilActivity" />
+        <activity android:name=".view.NeKadarOrdulusunActivity" />
         <activity android:name=".view.YetkiliListesiActivity" />
         <activity android:name=".view.YetkiliDetayiActivity" />
         <activity android:name=".view.YemekListesiActivity" />

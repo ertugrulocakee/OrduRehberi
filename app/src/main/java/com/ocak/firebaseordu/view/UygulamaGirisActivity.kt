@@ -1,5 +1,6 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.sosyal.AnaSayfaActivity
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -37,7 +38,7 @@ class UygulamaGirisActivity : AppCompatActivity() {
 
         if(currentUser != null){
             if (currentUser.isEmailVerified == true){
-                val intent = Intent(this, OrduDeneyimActivity::class.java)
+                val intent = Intent(this, AnaSayfaActivity::class.java)
                 startActivity(intent)
                 finish()
 
@@ -76,7 +77,7 @@ class UygulamaGirisActivity : AppCompatActivity() {
 
                         Toast.makeText(this, "Hoşgeldiniz ${guncelKullanici} !", Toast.LENGTH_LONG).show()
 
-                        val intent = Intent(this, OrduDeneyimActivity::class.java)
+                        val intent = Intent(this, AnaSayfaActivity::class.java)
                         startActivity(intent)
                         finish()
 

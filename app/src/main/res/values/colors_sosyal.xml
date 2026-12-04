@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ordu Rehberi sosyal arayuz paleti -->
+    <color name="ordu_mor">#660099</color>
+    <color name="ordu_mor_acik">#F3E5F5</color>
+    <color name="ordu_findik">#8D5B2E</color>
+    <color name="ordu_deniz">#00838F</color>
+    <color name="ordu_yesil">#2E7D32</color>
+    <color name="ordu_kalp">#E53935</color>
+    <color name="ordu_yildiz">#F9A825</color>
+    <color name="ordu_gri">#757575</color>
+    <color name="ordu_arka_plan">#FAF7FC</color>
+</resources>

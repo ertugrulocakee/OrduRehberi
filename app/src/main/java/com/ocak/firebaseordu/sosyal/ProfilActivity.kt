@@ -1,0 +1,31 @@
+package com.ocak.firebaseordu.sosyal
+
+import android.os.Bundle
+import android.widget.FrameLayout
+import androidx.appcompat.app.AppCompatActivity
+import com.ocak.firebaseordu.R
+
+/** Baska bir gezginin profilini tam ekran gosterir. */
+class ProfilActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val kap = FrameLayout(this).apply { id = R.id.profilKap }
+        setContentView(kap)
+        supportActionBar?.title = "Gezgin Profili"
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        if (savedInstanceState == null) {
+            supportFragmentManager.beginTransaction()
+                .add(kap.id, ProfilFragment.yeni(intent.getStringExtra(UID).orEmpty()))
+                .commit()
+        }
+    }
+
+    override fun onSupportNavigateUp(): Boolean {
+        finish(); return true
+    }
+
+    companion object {
+        const val UID = "uid"
+    }
+}

@@ -134,13 +134,24 @@
 
 
             <EditText
+                android:id="@+id/mekanAdiText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:hint="Neredeydin? (ör. Boztepe, Yason Burnu) — isteğe bağlı"
+                android:importantForAutofill="no"
+                android:inputType="textCapWords"
+                android:maxLength="60"
+                android:textSize="14sp" />
+
+            <EditText
                 android:id="@+id/yorumText"
                 android:layout_width="match_parent"
                 android:layout_height="100dp"
                 android:ems="10"
                 android:hint="@string/yorum"
                 android:inputType="textMultiLine"
-                android:maxLength="120"
+                android:maxLength="500"
                 android:textSize="14sp"
                 android:layout_marginTop="20dp"
                 />
