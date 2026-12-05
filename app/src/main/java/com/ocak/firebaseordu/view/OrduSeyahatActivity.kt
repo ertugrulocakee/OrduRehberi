@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.util.TemelActivity
+
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -7,7 +9,7 @@ import android.view.View
 import com.ocak.firebaseordu.R
 
 
-class OrduSeyahatActivity : AppCompatActivity() {
+class OrduSeyahatActivity : TemelActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

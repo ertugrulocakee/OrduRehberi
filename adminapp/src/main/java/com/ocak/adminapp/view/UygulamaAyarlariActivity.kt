@@ -1,12 +1,14 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.View
 import com.ocak.adminapp.R
 
-class UygulamaAyarlariActivity : AppCompatActivity() {
+class UygulamaAyarlariActivity : TemelActivity() {
 
 
     override fun onCreate(savedInstanceState: Bundle?) {

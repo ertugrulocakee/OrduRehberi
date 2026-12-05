@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -17,7 +19,7 @@ import com.ocak.adminapp.model.Sanayi
 import com.ocak.adminapp.databinding.ActivitySanayiListesiBinding
 
 
-class SanayiListesiActivity : AppCompatActivity() {
+class SanayiListesiActivity : TemelActivity() {
 
     private lateinit var binding: ActivitySanayiListesiBinding
 

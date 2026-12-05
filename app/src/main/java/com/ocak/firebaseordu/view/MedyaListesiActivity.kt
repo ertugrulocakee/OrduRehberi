@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.util.TemelActivity
+
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -16,7 +18,7 @@ import java.util.ArrayList
 import com.ocak.firebaseordu.databinding.ActivityMedyaListesiBinding
 import com.ocak.firebaseordu.util.ListeAramasi
 
-class MedyaListesiActivity : AppCompatActivity() {
+class MedyaListesiActivity : TemelActivity() {
 
     private lateinit var binding: ActivityMedyaListesiBinding
 
@@ -46,6 +48,7 @@ class MedyaListesiActivity : AppCompatActivity() {
         binding.recyclerViewMedyalar.layoutManager = layoutManager
         recyclerAdapter = MedyaListesiAdapter(medyaListesi)
         arama = ListeAramasi(medyaListesi, recyclerAdapter) { it.medyaAdi }
+        arama.puanlariBagla(this, "Medyalar") { it.medyaId }
         binding.recyclerViewMedyalar.adapter = recyclerAdapter
 
 

@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.util.TemelActivity
+
 import android.Manifest
 import com.ocak.firebaseordu.util.gorselYukle
 import android.content.Intent
@@ -29,7 +31,7 @@ import com.squareup.picasso.Picasso
 import java.util.*
 import com.ocak.firebaseordu.databinding.ActivityMekanDetayiBinding
 
-class MekanDetayiActivity : AppCompatActivity()  {
+class MekanDetayiActivity : TemelActivity()  {
 
     private lateinit var binding: ActivityMekanDetayiBinding
 

@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import android.Manifest
 import android.app.Activity
 import android.app.TimePickerDialog
@@ -22,7 +24,7 @@ import com.ocak.adminapp.R
 import java.util.*
 import com.ocak.adminapp.databinding.ActivityRestorantOlusturBinding
 
-class RestorantOlusturActivity : AppCompatActivity() {
+class RestorantOlusturActivity : TemelActivity() {
 
     private lateinit var binding: ActivityRestorantOlusturBinding
 

@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.util.TemelActivity
+
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.Toast
@@ -11,7 +13,7 @@ import com.ocak.firebaseordu.adapter.OtelYorumlariAdapter
 import com.ocak.firebaseordu.model.OtelYorumlari
 import com.ocak.firebaseordu.databinding.ActivityOtelYorumlariBinding
 
-class OtelYorumlariActivity : AppCompatActivity() {
+class OtelYorumlariActivity : TemelActivity() {
 
     private lateinit var binding: ActivityOtelYorumlariBinding
 

@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import android.app.AlertDialog
 import android.content.DialogInterface
 import android.content.Intent
@@ -12,7 +14,7 @@ import com.ocak.adminapp.R
 import com.ocak.adminapp.databinding.ActivityNewEmailBinding
 
 
-class EpostaDegisimiActivity : AppCompatActivity() {
+class EpostaDegisimiActivity : TemelActivity() {
 
     private lateinit var binding: ActivityNewEmailBinding
 

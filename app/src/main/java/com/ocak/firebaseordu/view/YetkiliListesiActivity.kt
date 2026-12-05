@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.util.TemelActivity
+
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -15,7 +17,7 @@ import com.ocak.firebaseordu.model.Yetkili
 import com.ocak.firebaseordu.databinding.ActivityYetkiliListesiBinding
 import com.ocak.firebaseordu.util.ListeAramasi
 
-class YetkiliListesiActivity : AppCompatActivity() {
+class YetkiliListesiActivity : TemelActivity() {
 
     private lateinit var binding: ActivityYetkiliListesiBinding
 
@@ -41,6 +43,7 @@ class YetkiliListesiActivity : AppCompatActivity() {
         binding.recyclerViewYetkili.layoutManager = layoutManager
         recyclerAdapter = YetkiliListesiAdapter(yetkiliListesi)
         arama = ListeAramasi(yetkiliListesi, recyclerAdapter) { it.yetkiliAdi }
+        arama.puanlariBagla(this, "Yetkililer") { it.yetkiliId }
         binding.recyclerViewYetkili.adapter = recyclerAdapter
 
 

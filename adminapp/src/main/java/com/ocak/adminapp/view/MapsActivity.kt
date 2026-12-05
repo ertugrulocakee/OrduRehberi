@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -19,7 +21,7 @@ import com.google.firebase.storage.FirebaseStorage
 import com.ocak.adminapp.R
 import java.util.*
 
-class MapsActivity : AppCompatActivity(), OnMapReadyCallback {
+class MapsActivity : TemelActivity(), OnMapReadyCallback {
 
     private lateinit var mMap: GoogleMap
     var latitude =""

@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.util.TemelActivity
+
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -24,7 +26,7 @@ import com.ocak.firebaseordu.R
 import java.util.*
 import com.ocak.firebaseordu.databinding.ActivitySharePostBinding
 
-class OrduDeneyimPaylasActivity : AppCompatActivity() {
+class OrduDeneyimPaylasActivity : TemelActivity() {
 
     private lateinit var binding: ActivitySharePostBinding
 

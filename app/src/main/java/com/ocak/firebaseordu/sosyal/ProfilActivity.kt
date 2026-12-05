@@ -1,12 +1,14 @@
 package com.ocak.firebaseordu.sosyal
 
+import com.ocak.firebaseordu.util.TemelActivity
+
 import android.os.Bundle
 import android.widget.FrameLayout
 import androidx.appcompat.app.AppCompatActivity
 import com.ocak.firebaseordu.R
 
 /** Baska bir gezginin profilini tam ekran gosterir. */
-class ProfilActivity : AppCompatActivity() {
+class ProfilActivity : TemelActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.util.TemelActivity
+
 import com.ocak.firebaseordu.sosyal.YorumBolumuFragment
 
 import android.Manifest
@@ -26,7 +28,7 @@ import com.squareup.picasso.Picasso
 import java.util.*
 import com.ocak.firebaseordu.databinding.ActivityEtkinlikDetayiBinding
 
-class EtkinlikDetayiActivity : AppCompatActivity() {
+class EtkinlikDetayiActivity : TemelActivity() {
 
     private lateinit var binding: ActivityEtkinlikDetayiBinding
 

@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -27,7 +29,7 @@ import java.util.*
 import com.ocak.adminapp.databinding.ActivityOtelDetayiBinding
 
 
-class OtelDetayiActivity : AppCompatActivity()  {
+class OtelDetayiActivity : TemelActivity()  {
 
     private lateinit var binding: ActivityOtelDetayiBinding
 

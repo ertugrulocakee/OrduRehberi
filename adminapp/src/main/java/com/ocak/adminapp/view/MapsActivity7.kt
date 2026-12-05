@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
@@ -19,7 +21,7 @@ import com.ocak.adminapp.R
 import com.ocak.adminapp.databinding.ActivityMaps7Binding
 import java.util.*
 
-class MapsActivity7 : AppCompatActivity(), OnMapReadyCallback {
+class MapsActivity7 : TemelActivity(), OnMapReadyCallback {
 
     private lateinit var mMap: GoogleMap
     private lateinit var binding: ActivityMaps7Binding

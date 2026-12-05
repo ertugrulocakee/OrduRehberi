@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -14,7 +16,7 @@ import com.ocak.adminapp.adapter.OkulListesiAdapter
 import com.ocak.adminapp.model.Okul
 import com.ocak.adminapp.databinding.ActivityEgitimListesiBinding
 
-class OkulListesiActivity : AppCompatActivity() {
+class OkulListesiActivity : TemelActivity() {
 
     private lateinit var binding: ActivityEgitimListesiBinding
 

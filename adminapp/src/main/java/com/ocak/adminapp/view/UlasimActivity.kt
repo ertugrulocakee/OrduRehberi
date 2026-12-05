@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -12,7 +14,7 @@ import com.ocak.adminapp.R
 import com.squareup.picasso.Picasso
 import com.ocak.adminapp.databinding.ActivityUlasimBinding
 
-class UlasimActivity : AppCompatActivity() {
+class UlasimActivity : TemelActivity() {
 
     private lateinit var binding: ActivityUlasimBinding
 

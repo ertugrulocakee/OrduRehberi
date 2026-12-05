@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -60,6 +61,15 @@
                     tools:text="Çok iyi · 2 gün önce" />
             </LinearLayout>
         </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/dahaButonu"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Diğer seçenekler"
+            android:src="@drawable/ic_k_daha"
+            app:tint="?attr/colorOnSurfaceVariant" />
     </LinearLayout>
 
     <TextView
@@ -72,4 +82,31 @@
         android:textAppearance="?attr/textAppearanceBodyMedium"
         android:textColor="?attr/colorOnSurface"
         tools:text="Annemin yaptığı gibi! Mutlaka mısır ekmeğiyle deneyin." />
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/foto"
+        android:layout_width="match_parent"
+        android:layout_height="180dp"
+        android:layout_marginStart="52dp"
+        android:layout_marginTop="10dp"
+        android:contentDescription="Yorum fotoğrafı"
+        android:scaleType="centerCrop"
+        android:visibility="gone"
+        app:shapeAppearanceOverlay="@style/Ordu.Sekil.Orta"
+        tools:visibility="visible" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/faydaliButonu"
+        style="@style/Widget.Material3.Button.TextButton.Icon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="44dp"
+        android:minHeight="36dp"
+        android:text="Faydalı"
+        android:textAllCaps="false"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        app:icon="@drawable/ic_k_faydali"
+        app:iconSize="16dp"
+        app:iconTint="?attr/colorOnSurfaceVariant"
+        tools:text="Faydalı · 3" />
 </LinearLayout>

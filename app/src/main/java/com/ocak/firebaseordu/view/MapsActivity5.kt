@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.util.TemelActivity
+
 import android.graphics.Color
 import android.os.AsyncTask
 import android.os.Bundle
@@ -19,7 +21,7 @@ import com.ocak.firebaseordu.databinding.ActivityMaps5Binding
 import okhttp3.OkHttpClient
 import okhttp3.Request
 
-class MapsActivity5 : AppCompatActivity(){
+class MapsActivity5 : TemelActivity(){
 
     lateinit var mapFragment : SupportMapFragment
     private lateinit var googleMap: GoogleMap

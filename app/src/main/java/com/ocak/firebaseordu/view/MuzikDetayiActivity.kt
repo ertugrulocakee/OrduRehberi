@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.util.TemelActivity
+
 import com.ocak.firebaseordu.sosyal.YorumBolumuFragment
 
 import android.media.AudioAttributes
@@ -19,7 +21,7 @@ import com.ocak.firebaseordu.databinding.ActivityMuzikDetayiBinding
  * Yoresel muzik calar. Ses dosyasi arka planda hazirlanir (prepareAsync);
  * dosya henuz gelmemisse ya da acilamiyorsa uygulama cokmez, kullaniciya bilgi verilir.
  */
-class MuzikDetayiActivity : AppCompatActivity() {
+class MuzikDetayiActivity : TemelActivity() {
 
     private lateinit var binding: ActivityMuzikDetayiBinding
 

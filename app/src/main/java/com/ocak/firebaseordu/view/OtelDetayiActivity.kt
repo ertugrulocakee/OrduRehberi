@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.util.TemelActivity
+
 import android.Manifest
 import com.ocak.firebaseordu.util.gorselYukle
 import android.content.Intent
@@ -31,7 +33,7 @@ import java.util.*
 import com.ocak.firebaseordu.databinding.ActivityOtelDetayiBinding
 
 
-class OtelDetayiActivity : AppCompatActivity()  {
+class OtelDetayiActivity : TemelActivity()  {
 
     private lateinit var binding: ActivityOtelDetayiBinding
 

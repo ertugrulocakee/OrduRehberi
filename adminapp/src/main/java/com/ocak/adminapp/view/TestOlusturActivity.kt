@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -9,7 +11,7 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.adminapp.R
 import com.ocak.adminapp.databinding.ActivitySinavOlusturBinding
 
-class TestOlusturActivity : AppCompatActivity() {
+class TestOlusturActivity : TemelActivity() {
 
     private lateinit var binding: ActivitySinavOlusturBinding
 

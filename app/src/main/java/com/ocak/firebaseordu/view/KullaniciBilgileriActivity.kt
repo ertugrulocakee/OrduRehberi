@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.util.TemelActivity
+
 import android.graphics.Bitmap
 import com.ocak.firebaseordu.util.gorselYukle
 import androidx.appcompat.app.AppCompatActivity
@@ -9,7 +11,7 @@ import com.ocak.firebaseordu.R
 import com.squareup.picasso.Picasso
 import com.ocak.firebaseordu.databinding.ActivityChangePictureBinding
 
-class KullaniciBilgileriActivity : AppCompatActivity() {
+class KullaniciBilgileriActivity : TemelActivity() {
 
     private lateinit var binding: ActivityChangePictureBinding
 

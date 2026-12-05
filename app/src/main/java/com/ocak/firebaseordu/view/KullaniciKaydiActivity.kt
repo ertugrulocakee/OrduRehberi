@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.util.TemelActivity
+
 import android.Manifest
 import android.app.Activity
 import android.content.Intent
@@ -24,7 +26,7 @@ import com.google.firebase.storage.FirebaseStorage
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.databinding.ActivityCreateBinding
 
-class KullaniciKaydiActivity : AppCompatActivity() {
+class KullaniciKaydiActivity : TemelActivity() {
 
     private lateinit var binding: ActivityCreateBinding
 

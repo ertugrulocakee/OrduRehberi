@@ -30,6 +30,12 @@
             android:name=".sosyal.TumDegerlendirmelerActivity"
             android:label="Tüm Yorumlar" />
         <activity
+            android:name=".sosyal.BildirimlerActivity"
+            android:label="Bildirimler" />
+        <activity
+            android:name=".sosyal.KullaniciYorumlariActivity"
+            android:label="Yorumlarım" />
+        <activity
             android:name=".sosyal.ProfilActivity"
             android:label="Gezgin Profili" />
         <activity

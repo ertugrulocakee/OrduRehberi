@@ -84,6 +84,9 @@ object Hesaplamalar {
         Rozet("Fındık Yıldızı", "Paylaşımların toplam 50 beğeni alsın", i.alinanBegeni >= 50),
         Rozet("Hemşehri", "10 takipçiye ulaş", i.takipciSayisi >= 10),
         Rozet("Ordu Elçisi", "20 deneyim paylaş", i.paylasimSayisi >= 20),
+        Rozet("Eleştirmen", "İlk değerlendirmeni yaz", i.degerlendirmeSayisi >= 1),
+        Rozet("Usta Eleştirmen", "10 farklı içeriği değerlendir", i.degerlendirmeSayisi >= 10),
+        Rozet("Faydalı Kalem", "Yorumların toplam 10 faydalı oyu alsın", i.alinanFaydali >= 10),
     )
 
     /** Paylasim sayisina gore gezgin unvani. */
@@ -99,6 +102,7 @@ object Hesaplamalar {
         gonderiler: List<AkisGonderisi>,
         takipciSayisi: Int,
         takipEdilenSayisi: Int,
+        degerlendirmeler: List<Degerlendirme> = emptyList(),
     ) = ProfilIstatistikleri(
         paylasimSayisi = gonderiler.size,
         alinanBegeni = gonderiler.sumOf { it.begenenler.size },
@@ -106,5 +110,7 @@ object Hesaplamalar {
         takipEdilenSayisi = takipEdilenSayisi,
         farkliDeneyimTuru = gonderiler.map { it.deneyimTuru }.filter { it.isNotBlank() }.toSet().size,
         ortalamaVerilenPuan = ortalama(gonderiler.map { it.puan }.filter { it > 0f }),
+        degerlendirmeSayisi = degerlendirmeler.size,
+        alinanFaydali = degerlendirmeler.sumOf { it.faydaliSayisi },
     )
 }

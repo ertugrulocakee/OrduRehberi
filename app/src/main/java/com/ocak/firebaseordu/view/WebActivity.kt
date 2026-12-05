@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.util.TemelActivity
+
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.webkit.WebSettings
@@ -7,7 +9,7 @@ import android.webkit.WebViewClient
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.databinding.ActivityWebBinding
 
-class WebActivity : AppCompatActivity() {
+class WebActivity : TemelActivity() {
 
     private lateinit var binding: ActivityWebBinding
     override fun onCreate(savedInstanceState: Bundle?) {

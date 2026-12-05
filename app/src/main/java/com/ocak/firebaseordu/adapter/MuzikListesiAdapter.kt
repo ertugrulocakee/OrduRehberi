@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.adapter
 
+import com.ocak.firebaseordu.sosyal.PuanRozeti
+
 import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
@@ -31,6 +33,7 @@ class MuzikListesiAdapter (var muzikList : ArrayList<Muzik>) : RecyclerView.Adap
     override fun onBindViewHolder(holder: MuzikListesiViewHolder, position: Int) {
 
         holder.itemView.findViewById<TextView>(R.id.recycler_row_muzik_ad).text = muzikList.get(position).muzikAdi
+        PuanRozeti.goster(holder.itemView, "Muzik", muzikList.get(position).muzikId)
 
         holder.itemView.setOnClickListener {
             val intent = Intent(holder.itemView.context, MuzikDetayiActivity::class.java)

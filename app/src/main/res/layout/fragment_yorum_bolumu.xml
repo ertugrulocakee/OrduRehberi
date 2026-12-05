@@ -289,6 +289,53 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <FrameLayout
+                    android:id="@+id/fotoOnizlemeKutusu"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:layout_marginEnd="8dp"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/fotoOnizleme"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="Eklenen fotoğraf"
+                        android:scaleType="centerCrop"
+                        app:shapeAppearanceOverlay="@style/Ordu.Sekil.KucukGorsel" />
+
+                    <ImageButton
+                        android:id="@+id/fotoKaldir"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="top|end"
+                        android:layout_margin="2dp"
+                        android:background="@drawable/arka_plan_koyu_daire"
+                        android:contentDescription="Fotoğrafı kaldır"
+                        android:padding="3dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_k_kapat"
+                        app:tint="@android:color/white" />
+                </FrameLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/fotoEkle"
+                    style="@style/Widget.Material3.Button.TextButton.Icon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Fotoğraf ekle"
+                    android:textAllCaps="false"
+                    app:icon="@drawable/ic_k_foto_ekle" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:gravity="center_vertical|end"
                 android:orientation="horizontal">

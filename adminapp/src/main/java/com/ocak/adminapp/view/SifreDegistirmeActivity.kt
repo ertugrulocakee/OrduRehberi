@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import android.app.AlertDialog
 import android.content.DialogInterface
 import androidx.appcompat.app.AppCompatActivity
@@ -10,7 +12,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.ocak.adminapp.R
 import com.ocak.adminapp.databinding.ActivityChangePasswordBinding
 
-class SifreDegistirmeActivity : AppCompatActivity() {
+class SifreDegistirmeActivity : TemelActivity() {
 
     private lateinit var binding: ActivityChangePasswordBinding
 

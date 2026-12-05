@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.util.TemelActivity
+
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
@@ -24,7 +26,7 @@ import kotlin.math.roundToInt
  * API anahtari kaynak koda gomulu degildir; proje kokundeki local.properties
  * dosyasina `OPENWEATHER_API_KEY=...` satiri eklenerek BuildConfig'e aktarilir.
  */
-class HavaActivity : AppCompatActivity() {
+class HavaActivity : TemelActivity() {
 
     private lateinit var binding: ActivityHavaBinding
 

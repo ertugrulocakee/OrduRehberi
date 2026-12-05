@@ -24,6 +24,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FirebaseOrdu">
         <activity android:name=".view.OrdusporYonetimiActivity" />
+        <activity
+            android:name=".view.YorumDenetimiActivity"
+            android:label="Yorum Denetimi" />
         <activity android:name=".view.TestOlusturActivity" />
         <activity android:name=".view.NeKadarOrdulusunActivity" />
         <activity android:name=".view.OkulDetayiActivity" />

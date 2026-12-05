@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.adapter
 
+import com.ocak.firebaseordu.sosyal.PuanRozeti
+
 import android.content.Intent
 import com.ocak.firebaseordu.util.gorselYukle
 import android.view.LayoutInflater
@@ -34,6 +36,7 @@ class TarimUrunuListesiAdapter (var tarimUrunuList : ArrayList<TarimUrunu>) : Re
     override fun onBindViewHolder(holder: TarimUrunuListesiViewHolder, position: Int) {
 
         holder.itemView.findViewById<TextView>(R.id.recycler_row_tarimurunu_ad).text = tarimUrunuList.get(position).tarimTuru
+        PuanRozeti.goster(holder.itemView, "TarimUrunleri", tarimUrunuList.get(position).tarimUrunuId)
         holder.itemView.findViewById<AppCompatImageView>(R.id.recycler_row_tarimurunu_resim).gorselYukle(tarimUrunuList.get(position).tarimUrunuGorseli)
 
         holder.itemView.setOnClickListener {

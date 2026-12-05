@@ -55,6 +55,7 @@ object SosyalDepo {
             .set(db.collection("Kullanicilar").document(benim), mapOf("takipEdilenler" to islem), SetOptions.merge())
             .set(db.collection("Kullanicilar").document(hedefUid), mapOf("takipciler" to islem2), SetOptions.merge())
             .commit().await()
+        if (takipEt) BildirimDepo.gonder(hedefUid, BildirimTuru.TAKIP, "", benim)
     }
 
     // ---------------------------------------------------------------- akis
@@ -94,6 +95,12 @@ object SosyalDepo {
         val uid = aktifUid ?: return
         val islem = if (begen) FieldValue.arrayUnion(uid) else FieldValue.arrayRemove(uid)
         db.collection("Post").document(gonderiId).update("begenenler", islem).await()
+        if (begen) gonderiSahibineBildir(gonderiId, BildirimTuru.BEGENI, "")
+    }
+
+    private suspend fun gonderiSahibineBildir(gonderiId: String, tur: BildirimTuru, metin: String) {
+        val sahip = runCatching { db.collection("Post").document(gonderiId).get().await().getString("uid") }.getOrNull()
+        if (!sahip.isNullOrBlank()) BildirimDepo.gonder(sahip, tur, metin, gonderiId)
     }
 
     suspend fun gonderiSil(gonderiId: String) {
@@ -132,6 +139,7 @@ object SosyalDepo {
             ))
             .update(gonderi, "yorumSayisi", FieldValue.increment(1))
             .commit().await()
+        gonderiSahibineBildir(gonderiId, BildirimTuru.YORUM, metin.take(60))
     }
 
     suspend fun yorumSil(gonderiId: String, yorumId: String) {

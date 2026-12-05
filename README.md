@@ -36,6 +36,14 @@ birleştirir. Giriş yaptıktan sonra alt menüde beş sekme bulunur:
   firmaları, okullar ve kültür-sanat etkinliklerinin detay ekranlarında **Yorumlar ve Puanlar** bölümü
 - Ortalama puan, 5'ten 1 yıldıza **puan dağılımı**, son yorumlar ve **Tüm yorumlar** ekranı
 - Herkesin bir içeriğe tek değerlendirmesi olur; yeniden yazınca güncellenir, istenirse silinir
+- Yoruma **fotoğraf** eklenebilir; yorumlar **"Faydalı"** oylanabilir ve "En faydalı"ya göre sıralanabilir
+- Uygunsuz yorumlar **şikâyet** edilir; yönetici uygulamasındaki **Yorum Denetimi** ekranından silinir
+- Liste satırlarında **★ puan rozeti**; "En yüksek puan / En çok yorumlanan / A–Z" sıralaması
+- Kültür sekmesinde **Topluluğun Favorileri** vitrini (Bayes ortalamasıyla)
+- Profilde **Değerlendirmeleri** ekranı ve yeni rozetler (Eleştirmen, Usta Eleştirmen, Faydalı Kalem)
+
+### Bildirimler
+- Beğeni, yorum, takip ve "faydalı" oyları için uygulama içi bildirimler; ana sayfadaki zilde okunmamış sayısı
 
 ### Orduspor — taraftar merkezi
 - **Sıradaki maç** ve canlı geri sayım

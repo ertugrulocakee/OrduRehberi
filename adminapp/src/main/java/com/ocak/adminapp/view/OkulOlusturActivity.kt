@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import android.Manifest
 import android.app.Activity
 import android.content.Intent
@@ -22,7 +24,7 @@ import com.ocak.adminapp.R
 import com.ocak.adminapp.databinding.ActivityEgitimOlusturBinding
 
 
-class OkulOlusturActivity : AppCompatActivity() {
+class OkulOlusturActivity : TemelActivity() {
 
     private lateinit var binding: ActivityEgitimOlusturBinding
 

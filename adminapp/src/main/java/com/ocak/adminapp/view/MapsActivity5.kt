@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
@@ -33,7 +35,7 @@ import com.ocak.adminapp.databinding.ActivityMaps5Binding
 import okhttp3.OkHttpClient
 import okhttp3.Request
 
-class MapsActivity5 : AppCompatActivity(){
+class MapsActivity5 : TemelActivity(){
 
     lateinit var mapFragment : SupportMapFragment
     private lateinit var googleMap: GoogleMap

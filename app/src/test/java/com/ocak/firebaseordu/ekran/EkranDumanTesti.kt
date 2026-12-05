@@ -59,6 +59,9 @@ object EkranDumanTesti {
             .putExtra("latitude", "40.98").putExtra("longitude", "37.88")
             .putExtra("userLatitude", "40.98").putExtra("userLongitude", "37.88")
             .putExtra("web", "https://www.ordu.gov.tr")
+            // Tum yorumlar / Yorumlarim ekranlari
+            .putExtra("koleksiyon", "Yemekler").putExtra("belgeId", "deneme").putExtra("baslik", "Deneme")
+            .putExtra("uid", runCatching { com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.uid }.getOrNull().orEmpty())
         picassoKur()
         ShadowToast.reset()
         val uyarilar = ArrayList<String>()

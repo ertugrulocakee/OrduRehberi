@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import android.graphics.Bitmap
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -8,7 +10,7 @@ import com.ocak.adminapp.R
 import com.squareup.picasso.Picasso
 import com.ocak.adminapp.databinding.ActivityChangePictureBinding
 
-class KullaniciBilgileriActivity : AppCompatActivity() {
+class KullaniciBilgileriActivity : TemelActivity() {
 
     private lateinit var binding: ActivityChangePictureBinding
 

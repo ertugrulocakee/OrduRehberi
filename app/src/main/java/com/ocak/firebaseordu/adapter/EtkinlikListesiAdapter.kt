@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.adapter
 
+import com.ocak.firebaseordu.sosyal.PuanRozeti
+
 import android.content.Intent
 import com.ocak.firebaseordu.util.gorselYukle
 import android.view.LayoutInflater
@@ -35,6 +37,7 @@ class EtkinlikListesiAdapter (var etkinlikList : ArrayList<Etkinlik>) : Recycler
     override fun onBindViewHolder(holder: EtkinlikListesiViewHolder, position: Int) {
 
         holder.itemView.findViewById<TextView>(R.id.recycler_row_etkinlik_ad).text = etkinlikList.get(position).etkinlikAdi
+        PuanRozeti.goster(holder.itemView, "KulturSanatEtkinlikleri", etkinlikList.get(position).etkinlikId)
         holder.itemView.findViewById<AppCompatImageView>(R.id.recycler_row_etkinlik_resim).gorselYukle(etkinlikList.get(position).etkinlikGorseli)
 
         holder.itemView.setOnClickListener {

@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.webkit.WebSettings
@@ -7,7 +9,7 @@ import android.webkit.WebViewClient
 import com.ocak.adminapp.R
 import com.ocak.adminapp.databinding.ActivityWebBinding
 
-class WebActivity : AppCompatActivity() {
+class WebActivity : TemelActivity() {
 
     private lateinit var binding: ActivityWebBinding
     override fun onCreate(savedInstanceState: Bundle?) {

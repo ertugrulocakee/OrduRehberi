@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import android.Manifest
 import android.app.Activity
 import android.app.DatePickerDialog
@@ -23,7 +25,7 @@ import java.util.*
 import com.ocak.adminapp.databinding.ActivityIstasyonOlusturBinding
 
 
-class IstasyonOlusturActivity : AppCompatActivity() {
+class IstasyonOlusturActivity : TemelActivity() {
 
     private lateinit var binding: ActivityIstasyonOlusturBinding
 

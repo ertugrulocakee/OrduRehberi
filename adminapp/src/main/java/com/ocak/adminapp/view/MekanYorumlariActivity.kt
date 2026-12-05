@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.Toast
@@ -14,7 +16,7 @@ import com.ocak.adminapp.model.MekanYorumlari
 import com.ocak.adminapp.databinding.ActivityMekanYorumlariBinding
 
 
-class MekanYorumlariActivity : AppCompatActivity() {
+class MekanYorumlariActivity : TemelActivity() {
 
     private lateinit var binding: ActivityMekanYorumlariBinding
 

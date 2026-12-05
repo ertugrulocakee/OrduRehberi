@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.util.TemelActivity
+
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.Toast
@@ -13,7 +15,7 @@ import com.ocak.firebaseordu.databinding.ActivitySanayiListesiBinding
 import com.ocak.firebaseordu.util.ListeAramasi
 import android.view.Menu
 
-class SanayiListesiActivity : AppCompatActivity() {
+class SanayiListesiActivity : TemelActivity() {
 
     private lateinit var binding: ActivitySanayiListesiBinding
 
@@ -40,6 +42,7 @@ class SanayiListesiActivity : AppCompatActivity() {
         binding.recyclerViewSanayiListesi.layoutManager = layoutManager
         recyclerAdapter = SanayiListesiAdapter(sanayiListesi)
         arama = ListeAramasi(sanayiListesi, recyclerAdapter) { it.sanayiAdi }
+        arama.puanlariBagla(this, "SanayiFirmalari") { it.sanayiId }
         binding.recyclerViewSanayiListesi.adapter = recyclerAdapter
 
 

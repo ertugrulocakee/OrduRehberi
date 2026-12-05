@@ -113,7 +113,17 @@ for i, (ad, puan, metin) in enumerate([("Ayşe", 5, "Annemin yaptığı gibi, m�
                                        ("Zeynep", 5, "Ordu'ya gelen mutlaka denemeli!"),
                                        ("Can", 3, "Fena değil.")]):
     belge(f"Yemekler/deneme/Degerlendirmeler/u{i}", {"uid": f"u{i}", "ad": ad, "resim": "", "metin": metin,
-          "puan": puan, "tarih": simdi - (i + 1) * gun})
+          "puan": puan, "tarih": simdi - (i + 1) * gun, "icerikAdi": "Deneme", "faydali": ["u9"] * (i == 0) + [uid] * (i == 1),
+          "foto": G if i == 2 else ""})
 belge("Okullar/deneme/Degerlendirmeler/u9", {"uid": "u9", "ad": "Veli", "resim": "", "metin": "Öğretmenler ilgili.",
-      "puan": 4, "tarih": simdi - gun})
+      "puan": 4, "tarih": simdi - gun, "icerikAdi": "Deneme"})
+# Test kullanicisinin kendi degerlendirmesi (Yorumlarim / profil) ve ona gelen bildirimler
+belge(f"Muzik/deneme/Degerlendirmeler/{uid}", {"uid": uid, "ad": "Test Gezgin", "resim": "", "metin": "Dinledikçe içim açılıyor.",
+      "puan": 5, "tarih": simdi - 2 * gun, "icerikAdi": "Deneme", "faydali": ["u1", "u2"]})
+belge("Sikayetler/s1", {"koleksiyon": "Yemekler", "belgeId": "deneme", "yorumUid": "u3", "yorumAd": "Can",
+      "yorumMetni": "Fena değil.", "icerikAdi": "Deneme", "sebep": "Reklam veya spam", "sikayetEden": uid, "tarih": simdi})
+for i, (tur, ad, metin, hedef) in enumerate([("begeni", "Ali", "", "p1"), ("yorum", "Ali", "Harika!", "p1"),
+                                              ("takip", "Zeynep", "", "u2"), ("faydali", "Mehmet", "Deneme", "Muzik/deneme")]):
+    belge(f"Kullanicilar/{uid}/Bildirimler/n{i}", {"tur": tur, "kimden": "u1", "ad": ad, "resim": "", "metin": metin,
+          "hedef": hedef, "okundu": i == 0, "tarih": simdi - i * gun})
 print("Emulator dolduruldu, test kullanicisi uid:", uid)

@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.adapter
 
+import com.ocak.firebaseordu.sosyal.PuanRozeti
+
 import android.content.Intent
 import com.ocak.firebaseordu.util.gorselYukle
 import android.view.LayoutInflater
@@ -34,6 +36,7 @@ class SporListesiAdapter (var sporList : ArrayList<Spor>) : RecyclerView.Adapter
     override fun onBindViewHolder(holder: SporListesiViewHolder, position: Int) {
 
         holder.itemView.findViewById<TextView>(R.id.recycler_row_spor_ad).text = sporList.get(position).sporAdi
+        PuanRozeti.goster(holder.itemView, "Spor", sporList.get(position).sporId)
         holder.itemView.findViewById<AppCompatImageView>(R.id.recycler_row_spor_resim).gorselYukle(sporList.get(position).sporGorseli)
 
         holder.itemView.setOnClickListener {

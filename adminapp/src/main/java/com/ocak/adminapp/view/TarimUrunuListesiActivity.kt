@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -18,7 +20,7 @@ import com.ocak.adminapp.model.TarimUrunu
 import java.util.ArrayList
 import com.ocak.adminapp.databinding.ActivityTarimListesiBinding
 
-class TarimUrunuListesiActivity : AppCompatActivity() {
+class TarimUrunuListesiActivity : TemelActivity() {
 
     private lateinit var binding: ActivityTarimListesiBinding
 

@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -33,7 +35,7 @@ import com.squareup.picasso.Picasso
 import java.util.*
 import com.ocak.adminapp.databinding.ActivityRestorantDetayiBinding
 
-class RestorantDetayiActivity : AppCompatActivity(){
+class RestorantDetayiActivity : TemelActivity(){
 
     private lateinit var binding: ActivityRestorantDetayiBinding
 

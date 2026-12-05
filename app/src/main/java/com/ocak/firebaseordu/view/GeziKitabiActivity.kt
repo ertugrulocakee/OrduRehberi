@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.util.TemelActivity
+
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -16,7 +18,7 @@ import com.ocak.firebaseordu.adapter.GeziKitabiAdapter
 import com.ocak.firebaseordu.model.GeziKitabi
 import com.ocak.firebaseordu.databinding.ActivityGeziKitabiBinding
 
-class GeziKitabiActivity : AppCompatActivity() {
+class GeziKitabiActivity : TemelActivity() {
 
     private lateinit var binding: ActivityGeziKitabiBinding
 

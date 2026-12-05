@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -15,7 +17,7 @@ import com.ocak.adminapp.model.Hayvan
 import java.util.*
 import com.ocak.adminapp.databinding.ActivityHayvanListesiBinding
 
-class HayvanIsiListesiActivity : AppCompatActivity() {
+class HayvanIsiListesiActivity : TemelActivity() {
 
     private lateinit var binding: ActivityHayvanListesiBinding
 

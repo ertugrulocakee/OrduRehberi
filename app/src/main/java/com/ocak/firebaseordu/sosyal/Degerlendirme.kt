@@ -8,7 +8,18 @@ data class Degerlendirme(
     val metin: String,
     val puan: Int,
     val tarihMs: Long,
-)
+    /** Yoruma eklenmis fotografin adresi; yoksa bos. */
+    val foto: String = "",
+    /** Yorumu "faydali" bulan kullanicilarin uid'leri. */
+    val faydali: List<String> = emptyList(),
+    /** Yorumun ait oldugu icerik (koleksiyon toplu okunurken doldurulur). */
+    val koleksiyon: String = "",
+    val belgeId: String = "",
+    val icerikAdi: String = "",
+) {
+    val faydaliSayisi get() = faydali.size
+    fun faydaliBulduMu(uid: String?) = uid != null && uid in faydali
+}
 
 /** Ortalama puan, toplam adet ve 1..5 yildiz dagilimi. */
 data class DegerlendirmeOzeti(
@@ -24,6 +35,9 @@ data class DegerlendirmeOzeti(
         val BOS = DegerlendirmeOzeti(0f, 0, List(5) { 0 })
     }
 }
+
+/** "Toplulugun favorileri" vitrinindeki bir icerik. */
+data class SevilenIcerik(val koleksiyon: String, val belgeId: String, val ad: String, val ozet: DegerlendirmeOzeti)
 
 object Degerlendirmeler {
 
@@ -54,7 +68,42 @@ object Degerlendirmeler {
         else -> null
     }
 
+    /** Bayes ortalamasi: az yorumla tam puan alan icerik, cok yorumla yuksek puan alani gecemez. */
+    fun siralamaSkoru(ozet: DegerlendirmeOzeti?): Float =
+        if (ozet == null || ozet.adet == 0) 0f else (3.5f * 3 + ozet.ortalama * ozet.adet) / (3 + ozet.adet)
+
+    /** Liste satirlarindaki rozet: "★ 4,3 (12)"; puan yoksa null. */
+    fun rozetMetni(ozet: DegerlendirmeOzeti?): String? =
+        if (ozet == null || ozet.adet == 0) null
+        else "★ " + String.format(java.util.Locale("tr", "TR"), "%.1f", ozet.ortalama) + " (${ozet.adet})"
+
+    /** Toplu okunan yorumlari "Koleksiyon/belgeId" anahtariyla ozetler. */
+    fun icerikOzetleri(liste: List<Degerlendirme>): Map<String, DegerlendirmeOzeti> =
+        liste.groupBy { anahtar(it.koleksiyon, it.belgeId) }.mapValues { ozetle(it.value) }
+
+    fun anahtar(koleksiyon: String, belgeId: String) = "$koleksiyon/$belgeId"
+
+    /** Tum turlerden en sevilen icerikler (Bayes skoruna gore); adi bilinmeyenler atlanir. */
+    fun enSevilenler(liste: List<Degerlendirme>, adet: Int = 10): List<SevilenIcerik> =
+        liste.filter { it.koleksiyon.isNotBlank() && it.belgeId.isNotBlank() }
+            .groupBy { anahtar(it.koleksiyon, it.belgeId) }
+            .mapNotNull { (_, grup) ->
+                val ad = grup.sortedByDescending { it.tarihMs }.firstOrNull { it.icerikAdi.isNotBlank() }?.icerikAdi
+                    ?: return@mapNotNull null
+                val ozet = ozetle(grup)
+                if (ozet.adet == 0) null else SevilenIcerik(grup[0].koleksiyon, grup[0].belgeId, ad, ozet)
+            }
+            .sortedWith(compareByDescending<SevilenIcerik> { siralamaSkoru(it.ozet) }.thenByDescending { it.ozet.adet })
+            .take(adet)
+
     /** Kullanicinin kendi yorumu en ustte, digerleri yeniden eskiye. */
     fun sirala(liste: List<Degerlendirme>, benimUid: String?): List<Degerlendirme> =
         liste.sortedWith(compareByDescending<Degerlendirme> { it.uid == benimUid }.thenByDescending { it.tarihMs })
+
+    /** "En faydali" siralamasi: kendi yorumu ustte, sonra faydali oyu, esitlikte yeni olan. */
+    fun faydaliyaGoreSirala(liste: List<Degerlendirme>, benimUid: String?): List<Degerlendirme> =
+        liste.sortedWith(
+            compareByDescending<Degerlendirme> { it.uid == benimUid }
+                .thenByDescending { it.faydaliSayisi }.thenByDescending { it.tarihMs }
+        )
 }

@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import android.Manifest
 import android.app.Activity
 import android.content.Intent
@@ -20,7 +22,7 @@ import com.google.firebase.storage.FirebaseStorage
 import com.ocak.adminapp.R
 import com.ocak.adminapp.databinding.ActivityOtelOlusturBinding
 
-class OtelOlusturActivity : AppCompatActivity() {
+class OtelOlusturActivity : TemelActivity() {
 
     private lateinit var binding: ActivityOtelOlusturBinding
 

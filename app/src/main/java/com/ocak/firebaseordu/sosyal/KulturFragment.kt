@@ -12,7 +12,12 @@ import androidx.annotation.DrawableRes
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.fragment.app.Fragment
+import androidx.core.view.isVisible
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.ocak.firebaseordu.databinding.ItemFavoriIcerikBinding
+import kotlinx.coroutines.launch
 import androidx.recyclerview.widget.RecyclerView
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.databinding.FragmentKulturBinding
@@ -88,6 +93,45 @@ class KulturFragment : Fragment(), EnBasaKaydirilabilir {
                 // Ikon kutusu: ayni rengin %14 opakligi
                 b.ikon.backgroundTintList = ColorStateList.valueOf(ColorUtils.setAlphaComponent(renk, 36))
                 b.root.setOnClickListener { startActivity(Intent(requireContext(), k.hedef)) }
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        favorileriYukle()
+    }
+
+    /** Yorum puanlarina gore "Toplulugun Favorileri" vitrini; hic puan yoksa bolum gizli kalir. */
+    private fun favorileriYukle() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            val liste = runCatching { Degerlendirmeler.enSevilenler(DegerlendirmeDepo.tumu()) }.getOrDefault(emptyList())
+            val b = _binding ?: return@launch
+            b.favorilerBolumu.isVisible = liste.isNotEmpty()
+            if (b.favoriler.layoutManager == null)
+                b.favoriler.layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+            b.favoriler.adapter = object : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+                override fun getItemCount() = liste.size
+                override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+                    val k = ItemFavoriIcerikBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+                    return object : RecyclerView.ViewHolder(k.root) {}.also { it.itemView.tag = k }
+                }
+                override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+                    val k = holder.itemView.tag as ItemFavoriIcerikBinding
+                    val s = liste[position]
+                    val tur = IcerikTuru.bul(s.koleksiyon)
+                    k.sira.text = "#${position + 1}"
+                    k.ad.text = s.ad
+                    k.tur.text = tur?.etiket.orEmpty()
+                    k.puan.text = Degerlendirmeler.rozetMetni(s.ozet)
+                    if (tur != null) {
+                        val renk = ContextCompat.getColor(holder.itemView.context, tur.renk)
+                        k.ikon.setImageResource(tur.ikon)
+                        k.ikon.imageTintList = ColorStateList.valueOf(renk)
+                        k.ikon.backgroundTintList = ColorStateList.valueOf(ColorUtils.setAlphaComponent(renk, 36))
+                    }
+                    k.root.setOnClickListener { tur?.detayiAc(it.context, s.ad, s.belgeId) }
+                }
             }
         }
     }

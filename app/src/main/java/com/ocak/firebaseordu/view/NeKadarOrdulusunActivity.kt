@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.util.TemelActivity
+
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -11,7 +13,7 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.databinding.ActivitySinavGirisBinding
 
-class NeKadarOrdulusunActivity : AppCompatActivity() {
+class NeKadarOrdulusunActivity : TemelActivity() {
 
     private lateinit var binding: ActivitySinavGirisBinding
 

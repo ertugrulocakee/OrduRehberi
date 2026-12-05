@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.util.TemelActivity
+
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -16,7 +18,7 @@ import java.util.ArrayList
 import com.ocak.firebaseordu.databinding.ActivityTarimListesiBinding
 import com.ocak.firebaseordu.util.ListeAramasi
 
-class TarimUrunuListesiActivity : AppCompatActivity() {
+class TarimUrunuListesiActivity : TemelActivity() {
 
     private lateinit var binding: ActivityTarimListesiBinding
 
@@ -42,6 +44,7 @@ class TarimUrunuListesiActivity : AppCompatActivity() {
         binding.recyclerViewTarimUrunleri.layoutManager = layoutManager
         recyclerAdapter = TarimUrunuListesiAdapter(tarimUrunuListesi)
         arama = ListeAramasi(tarimUrunuListesi, recyclerAdapter) { it.tarimTuru }
+        arama.puanlariBagla(this, "TarimUrunleri") { it.tarimUrunuId }
         binding.recyclerViewTarimUrunleri.adapter = recyclerAdapter
 
 

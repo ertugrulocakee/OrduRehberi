@@ -39,6 +39,7 @@ class ProfilFragment : Fragment(), EnBasaKaydirilabilir {
 
     private var dinleyici: ListenerRegistration? = null
     private var gonderiler: List<AkisGonderisi> = emptyList()
+    private var degerlendirmeler: List<Degerlendirme> = emptyList()
     private var takipciler: List<String> = emptyList()
     private var takipEdilenler: List<String> = emptyList()
     private var profilAdi = ""
@@ -60,7 +61,7 @@ class ProfilFragment : Fragment(), EnBasaKaydirilabilir {
             binding.ad.text = "Giriş yapılmadı"
             binding.unvan.text = "Profilini görmek için giriş yap"
             listOf(binding.paylasimSayisi, binding.begeniSayisi, binding.takipciSayisi, binding.takipSayisi,
-                binding.rozetBasligi, binding.rozetler, binding.sekmeler).forEach { it.isVisible = false }
+                binding.rozetBasligi, binding.rozetler, binding.sekmeler, binding.yorumlarButonu).forEach { it.isVisible = false }
             binding.anaButon.text = "Giriş yap"
             binding.anaButon.setOnClickListener {
                 startActivity(Intent(requireContext(), com.ocak.firebaseordu.view.UygulamaGirisActivity::class.java))
@@ -86,6 +87,7 @@ class ProfilFragment : Fragment(), EnBasaKaydirilabilir {
             snap?.getString("resim")?.takeIf { it.isNotBlank() }?.let { profilResmi = it }
             ekraniGuncelle()
         }
+        binding.yorumlarButonu.setOnClickListener { Gezinme.yorumlariniAc(requireContext(), uid) }
         gonderileriYukle()
     }
 
@@ -108,6 +110,7 @@ class ProfilFragment : Fragment(), EnBasaKaydirilabilir {
                     }
                 }
                 .onFailure { uyar(it.localizedMessage) }
+            degerlendirmeler = runCatching { DegerlendirmeDepo.kullanicininkiler(uid) }.getOrDefault(degerlendirmeler)
             _binding?.yenile?.isRefreshing = false
             ekraniGuncelle()
         }
@@ -128,7 +131,10 @@ class ProfilFragment : Fragment(), EnBasaKaydirilabilir {
 
     private fun ekraniGuncelle() {
         val b = _binding ?: return
-        val ist = Hesaplamalar.istatistikHesapla(gonderiler, takipciler.size, takipEdilenler.size)
+        val ist = Hesaplamalar.istatistikHesapla(gonderiler, takipciler.size, takipEdilenler.size, degerlendirmeler)
+        b.yorumlarButonu.isVisible = degerlendirmeler.isNotEmpty() || kendiProfilim
+        b.yorumlarButonu.text = if (degerlendirmeler.isEmpty()) "Değerlendirmeler · henüz yok"
+            else "Değerlendirmeleri · ${degerlendirmeler.size}"
 
         b.ad.text = profilAdi.ifBlank { "Ordu Gezgini" }
         b.unvan.text = Hesaplamalar.gezginUnvani(ist.paylasimSayisi)

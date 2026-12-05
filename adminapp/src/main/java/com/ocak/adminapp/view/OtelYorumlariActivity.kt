@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.Toast
@@ -13,7 +15,7 @@ import com.ocak.adminapp.model.Otel
 import com.ocak.adminapp.model.OtelYorumlari
 import com.ocak.adminapp.databinding.ActivityOtelYorumlariBinding
 
-class OtelYorumlariActivity : AppCompatActivity() {
+class OtelYorumlariActivity : TemelActivity() {
 
     private lateinit var binding: ActivityOtelYorumlariBinding
 

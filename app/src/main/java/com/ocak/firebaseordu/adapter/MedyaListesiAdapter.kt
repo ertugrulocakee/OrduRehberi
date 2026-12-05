@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.adapter
 
+import com.ocak.firebaseordu.sosyal.PuanRozeti
+
 import android.content.Intent
 import com.ocak.firebaseordu.util.gorselYukle
 import android.view.LayoutInflater
@@ -34,6 +36,7 @@ class MedyaListesiAdapter (var medyaList : ArrayList<Medya>) : RecyclerView.Adap
     override fun onBindViewHolder(holder: MedyaListesiViewHolder, position: Int) {
 
         holder.itemView.findViewById<TextView>(R.id.recycler_row_medya_ad).text = medyaList.get(position).medyaAdi
+        PuanRozeti.goster(holder.itemView, "Medyalar", medyaList.get(position).medyaId)
         holder.itemView.findViewById<AppCompatImageView>(R.id.recycler_row_medya_resim).gorselYukle(medyaList.get(position).medyaGorsel)
 
         holder.itemView.setOnClickListener {

@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import android.Manifest
 import android.app.Activity
 import android.content.Intent
@@ -21,7 +23,7 @@ import com.ocak.adminapp.R
 import java.util.*
 import com.ocak.adminapp.databinding.ActivityMuzikEkleBinding
 
-class MuzikEkleActivity : AppCompatActivity() {
+class MuzikEkleActivity : TemelActivity() {
 
     private lateinit var binding: ActivityMuzikEkleBinding
 

@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.sosyal
 
+import com.ocak.firebaseordu.util.TemelActivity
+
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -12,17 +14,24 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.ListenerRegistration
 import com.ocak.firebaseordu.databinding.ActivityTumDegerlendirmelerBinding
 
-class TumDegerlendirmelerActivity : AppCompatActivity() {
+class TumDegerlendirmelerActivity : TemelActivity() {
 
     private lateinit var b: ActivityTumDegerlendirmelerBinding
     private var dinleyici: ListenerRegistration? = null
-    private val adapter = DegerlendirmeAdapter()
+    private lateinit var adapter: DegerlendirmeAdapter
+    private var son: List<Degerlendirme> = emptyList()
+    private var faydaliyaGore = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         b = ActivityTumDegerlendirmelerBinding.inflate(layoutInflater)
         setContentView(b.root)
         intent.getStringExtra(BASLIK)?.takeIf { it.isNotBlank() }?.let { title = "Yorumlar · $it" }
+        adapter = DegerlendirmeAdapter(this)
+        b.siralama.setOnCheckedStateChangeListener { _, secili ->
+            faydaliyaGore = secili.firstOrNull() == com.ocak.firebaseordu.R.id.siralaFaydali
+            goster()
+        }
         b.liste.layoutManager = LinearLayoutManager(this)
         b.liste.addItemDecoration(DividerItemDecoration(this, DividerItemDecoration.VERTICAL))
         b.liste.adapter = adapter
@@ -34,13 +43,22 @@ class TumDegerlendirmelerActivity : AppCompatActivity() {
             return
         }
         dinleyici = DegerlendirmeDepo.dinle(koleksiyon, belgeId, { liste ->
-            adapter.submitList(Degerlendirmeler.sirala(liste, FirebaseAuth.getInstance().currentUser?.uid))
-            b.bosMesaj.isVisible = liste.isEmpty()
+            son = liste
+            goster()
         }) {
             b.bosMesaj.text = "Yorumlar yüklenemedi"
             b.bosMesaj.isVisible = true
             Toast.makeText(this, "Yorumları görmek için giriş yapın", Toast.LENGTH_SHORT).show()
         }
+    }
+
+    private fun goster() {
+        val uid = FirebaseAuth.getInstance().currentUser?.uid
+        adapter.submitList(if (faydaliyaGore) Degerlendirmeler.faydaliyaGoreSirala(son, uid) else Degerlendirmeler.sirala(son, uid))
+        b.bosMesaj.isVisible = son.isEmpty()
+        val ozet = Degerlendirmeler.ozetle(son)
+        b.ozet.text = if (ozet.adet == 0) "" else
+            "★ ${Hesaplamalar.puanMetni(ozet.ortalama)} · ${ozet.adet} değerlendirme · ${son.count { it.foto.isNotBlank() }} fotoğraf"
     }
 
     override fun onDestroy() {

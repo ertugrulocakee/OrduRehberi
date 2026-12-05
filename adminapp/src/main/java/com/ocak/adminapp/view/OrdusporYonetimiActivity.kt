@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import android.os.Bundle
@@ -25,7 +27,7 @@ import java.util.Locale
  * Orduspor bolumunun yonetimi: mac ekleme, skor girme, mac silme ve kulup tarihcesi.
  * Ziyaretci uygulamasi OrdusporMaclari koleksiyonunu ve Orduspor/kulup belgesini okur.
  */
-class OrdusporYonetimiActivity : AppCompatActivity() {
+class OrdusporYonetimiActivity : TemelActivity() {
 
     private lateinit var binding: ActivityOrdusporYonetimiBinding
     private val db = FirebaseFirestore.getInstance()

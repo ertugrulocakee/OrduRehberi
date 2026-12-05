@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -14,7 +16,7 @@ import com.ocak.adminapp.adapter.IstasyonAdapter
 import com.ocak.adminapp.model.IstasyonTanitim
 import com.ocak.adminapp.databinding.ActivityUlasimListBinding
 
-class IstasyonListesiActivity : AppCompatActivity() {
+class IstasyonListesiActivity : TemelActivity() {
 
     private lateinit var binding: ActivityUlasimListBinding
 

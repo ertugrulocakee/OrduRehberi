@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.sosyal
 
+import com.ocak.firebaseordu.util.TemelActivity
+
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -20,7 +22,7 @@ import com.squareup.picasso.Picasso
 import kotlinx.coroutines.launch
 
 /** Bir deneyim paylasimina yazilan yorumlar; anlik guncellenir. */
-class GonderiYorumlariActivity : AppCompatActivity() {
+class GonderiYorumlariActivity : TemelActivity() {
 
     private lateinit var binding: ActivityGonderiYorumlariBinding
     private lateinit var gonderiId: String

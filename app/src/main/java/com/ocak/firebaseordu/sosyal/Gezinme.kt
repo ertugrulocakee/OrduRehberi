@@ -25,6 +25,12 @@ object Gezinme {
         context.startActivity(Intent(context, ProfilActivity::class.java).putExtra(ProfilActivity.UID, uid))
     }
 
+    /** Bir kullanicinin yemek, turku, okul... icin yazdigi tum degerlendirmeler. */
+    fun yorumlariniAc(context: Context, uid: String) {
+        if (uid.isBlank()) return
+        context.startActivity(Intent(context, KullaniciYorumlariActivity::class.java).putExtra(KullaniciYorumlariActivity.UID, uid))
+    }
+
     fun yorumlariAc(context: Context, gonderiId: String) {
         context.startActivity(
             Intent(context, GonderiYorumlariActivity::class.java).putExtra(GonderiYorumlariActivity.GONDERI_ID, gonderiId)

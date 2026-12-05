@@ -110,6 +110,21 @@ service cloud.firestore {
       match /Favoriler/{favoriId} {
         allow read, write: if girisYapti() && request.auth.uid == uid;
       }
+
+      // Uygulama ici bildirimler: islemi yapan alicinin kutusuna kendi adina yazar;
+      // alici okur, "okundu" isaretler ve siler.
+      match /Bildirimler/{bildirimId} {
+        allow read, delete: if girisYapti() && request.auth.uid == uid;
+        allow update: if girisYapti() && request.auth.uid == uid && sadeceSuAlanlar(['okundu']);
+        allow create: if girisYapti() && request.auth.uid != uid
+          && request.resource.data.keys().hasOnly(['tur', 'kimden', 'ad', 'resim', 'metin', 'hedef', 'okundu', 'tarih'])
+          && request.resource.data.kimden == request.auth.uid
+          && request.resource.data.tur in ['begeni', 'yorum', 'takip', 'faydali']
+          && request.resource.data.okundu == false
+          && request.resource.data.metin is string && request.resource.data.metin.size() <= 120
+          && request.resource.data.hedef is string && request.resource.data.hedef.size() <= 300
+          && request.resource.data.tarih == request.time;
+      }
     }
 
     // ------------------------------------------------------------ Orduspor
@@ -137,31 +152,68 @@ service cloud.firestore {
 
     // ------------------------------------------------------------ yorum ve puanlar (her icerik turu)
     // {Koleksiyon}/{belge}/Degerlendirmeler/{uid}: herkesin bir icerige tek degerlendirmesi olur,
-    // belge kimligi kendi uid'sidir. Yalnizca sahibi yazar; sahibi ya da yonetici siler.
+    // belge kimligi kendi uid'sidir. Yorumu yalnizca sahibi yazar; digerleri yalnizca kendi
+    // "faydali" oyunu ekleyip cikarabilir. Sahibi ya da yonetici siler.
+    function degerlendirmeKatalogu() {
+      return ['Yemekler', 'Muzik', 'Hayvanlar', 'TarimUrunleri', 'Medyalar', 'Spor', 'Yetkililer',
+              'SanayiFirmalari', 'Okullar', 'KulturSanatEtkinlikleri'];
+    }
+
     function gecerliDegerlendirme(uid) {
       let d = request.resource.data;
       return girisYapti() && request.auth.uid == uid
-        && d.keys().hasOnly(['uid', 'ad', 'resim', 'metin', 'puan', 'tarih'])
+        && d.keys().hasOnly(['uid', 'ad', 'resim', 'metin', 'puan', 'tarih', 'icerikAdi', 'foto', 'faydali'])
         && d.keys().hasAll(['uid', 'metin', 'puan', 'tarih'])
         && d.uid == request.auth.uid
         && d.puan is int && d.puan >= 1 && d.puan <= 5
         && d.metin is string && d.metin.size() > 0 && d.metin.size() <= 500
         && (!('ad' in d) || (d.ad is string && d.ad.size() <= 100))
         && (!('resim' in d) || (d.resim is string && d.resim.size() <= 1000))
+        && (!('icerikAdi' in d) || (d.icerikAdi is string && d.icerikAdi.size() <= 200))
+        && (!('foto' in d) || (d.foto is string && d.foto.size() <= 1000))
         && d.tarih == request.time;
     }
 
+    // Baskasinin yorumunda yalnizca kendi uid'sini "faydali" listesine ekler ya da cikarir.
+    function sadeceKendiFaydaliOyu(uid) {
+      let once = resource.data.get('faydali', []).toSet();
+      let sonra = request.resource.data.get('faydali', []).toSet();
+      return girisYapti() && request.auth.uid != uid
+        && sadeceSuAlanlar(['faydali'])
+        && request.resource.data.faydali is list
+        && sonra.difference(once).hasOnly([request.auth.uid])
+        && once.difference(sonra).hasOnly([request.auth.uid]);
+    }
+
     match /{koleksiyon}/{belge}/Degerlendirmeler/{uid} {
-      allow read: if girisYapti() && koleksiyon in [
-        'Yemekler', 'Muzik', 'Hayvanlar', 'TarimUrunleri', 'Medyalar', 'Spor', 'Yetkililer',
-        'SanayiFirmalari', 'Okullar', 'KulturSanatEtkinlikleri'
-      ];
-      allow create, update: if koleksiyon in [
-        'Yemekler', 'Muzik', 'Hayvanlar', 'TarimUrunleri', 'Medyalar', 'Spor', 'Yetkililer',
-        'SanayiFirmalari', 'Okullar', 'KulturSanatEtkinlikleri'
-      ] && exists(/databases/$(database)/documents/$(koleksiyon)/$(belge))
-        && gecerliDegerlendirme(uid);
+      allow read: if girisYapti() && koleksiyon in degerlendirmeKatalogu();
+      allow create: if koleksiyon in degerlendirmeKatalogu()
+        && exists(/databases/$(database)/documents/$(koleksiyon)/$(belge))
+        && gecerliDegerlendirme(uid)
+        && !('faydali' in request.resource.data);
+      allow update: if koleksiyon in degerlendirmeKatalogu() && (
+        (gecerliDegerlendirme(uid)
+          && request.resource.data.get('faydali', []) == resource.data.get('faydali', []))
+        || sadeceKendiFaydaliOyu(uid)
+      );
       allow delete: if yonetici() || (girisYapti() && request.auth.uid == uid);
+    }
+
+    // Listelerdeki puan rozetleri, "En sevilenler" ve profildeki "Yorumlari" tum yorumlari birlikte okur.
+    match /{yol=**}/Degerlendirmeler/{uid} {
+      allow read: if girisYapti();
+    }
+
+    // Uygunsuz yorum sikayetleri: herkes kendi adina bildirir, yalnizca yonetici okur ve kapatir.
+    match /Sikayetler/{id} {
+      allow create: if girisYapti()
+        && request.resource.data.keys().hasOnly(['koleksiyon', 'belgeId', 'yorumUid', 'yorumAd', 'yorumMetni',
+                                                 'icerikAdi', 'sebep', 'sikayetEden', 'tarih'])
+        && request.resource.data.sikayetEden == request.auth.uid
+        && request.resource.data.sebep is string && request.resource.data.sebep.size() <= 300
+        && request.resource.data.yorumMetni is string && request.resource.data.yorumMetni.size() <= 500
+        && request.resource.data.tarih == request.time;
+      allow read, delete: if yonetici();
     }
 
     match /OrdusporTribun/{mesajId} {

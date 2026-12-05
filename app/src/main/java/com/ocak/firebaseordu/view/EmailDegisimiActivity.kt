@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.util.TemelActivity
+
 import android.app.AlertDialog
 import android.content.DialogInterface
 import android.content.Intent
@@ -12,7 +14,7 @@ import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.databinding.ActivityNewEmailBinding
 
 
-class EmailDegisimiActivity : AppCompatActivity() {
+class EmailDegisimiActivity : TemelActivity() {
 
     private lateinit var binding: ActivityNewEmailBinding
 

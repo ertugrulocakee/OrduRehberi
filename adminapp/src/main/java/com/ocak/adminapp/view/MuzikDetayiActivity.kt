@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import android.media.AudioManager
 import android.media.MediaPlayer
 import android.net.Uri
@@ -14,7 +16,7 @@ import java.io.IOException
 import com.ocak.adminapp.databinding.ActivityMuzikDetayiBinding
 
 
-class MuzikDetayiActivity : AppCompatActivity() {
+class MuzikDetayiActivity : TemelActivity() {
 
     private lateinit var binding: ActivityMuzikDetayiBinding
 

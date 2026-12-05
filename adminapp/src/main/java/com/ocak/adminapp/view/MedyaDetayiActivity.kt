@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -11,7 +13,7 @@ import com.squareup.picasso.Picasso
 import com.ocak.adminapp.databinding.ActivityMedyaDetayiBinding
 
 
-class MedyaDetayiActivity : AppCompatActivity() {
+class MedyaDetayiActivity : TemelActivity() {
 
     private lateinit var binding: ActivityMedyaDetayiBinding
 

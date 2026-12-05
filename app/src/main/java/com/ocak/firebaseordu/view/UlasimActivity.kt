@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.util.TemelActivity
+
 import android.content.Intent
 import com.ocak.firebaseordu.util.gorselYukle
 import androidx.appcompat.app.AppCompatActivity
@@ -11,7 +13,7 @@ import com.ocak.firebaseordu.R
 import com.squareup.picasso.Picasso
 import com.ocak.firebaseordu.databinding.ActivityUlasimBinding
 
-class UlasimActivity : AppCompatActivity() {
+class UlasimActivity : TemelActivity() {
 
     private lateinit var binding: ActivityUlasimBinding
 

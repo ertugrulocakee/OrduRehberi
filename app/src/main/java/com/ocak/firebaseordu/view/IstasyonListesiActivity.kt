@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.util.TemelActivity
+
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -15,7 +17,7 @@ import com.ocak.firebaseordu.model.IstasyonTanitim
 import com.ocak.firebaseordu.databinding.ActivityUlasimListBinding
 import com.ocak.firebaseordu.util.ListeAramasi
 
-class IstasyonListesiActivity : AppCompatActivity() {
+class IstasyonListesiActivity : TemelActivity() {
 
     private lateinit var binding: ActivityUlasimListBinding
 

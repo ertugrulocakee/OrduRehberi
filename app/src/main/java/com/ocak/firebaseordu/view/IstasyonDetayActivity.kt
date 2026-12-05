@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.util.TemelActivity
+
 import android.Manifest
 import com.ocak.firebaseordu.util.gorselYukle
 import android.app.AlertDialog
@@ -30,7 +32,7 @@ import com.squareup.picasso.Picasso
 import java.util.*
 import com.ocak.firebaseordu.databinding.ActivityIstasyonDetayBinding
 
-class IstasyonDetayActivity : AppCompatActivity(){
+class IstasyonDetayActivity : TemelActivity(){
 
     private lateinit var binding: ActivityIstasyonDetayBinding
 

@@ -25,6 +25,9 @@ import com.ocak.firebaseordu.view.UygulamaGirisActivity
 class AnaSayfaActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityAnaSayfaBinding
+    private var bildirimDinleyici: com.google.firebase.firestore.ListenerRegistration? = null
+    private var okunmamisBildirim = 0
+    private var bildirimRozeti: android.widget.TextView? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -85,7 +88,33 @@ class AnaSayfaActivity : AppCompatActivity() {
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.ana_menu, menu)
+        val zil = menu.findItem(R.id.bildirimler)
+        zil.actionView?.let { v ->
+            bildirimRozeti = v.findViewById(R.id.bildirimSayisi)
+            v.setOnClickListener { onOptionsItemSelected(zil) }
+        }
+        rozetiGuncelle()
         return true
+    }
+
+    override fun onStart() {
+        super.onStart()
+        bildirimDinleyici = BildirimDepo.dinle { liste ->
+            okunmamisBildirim = liste.count { !it.okundu }
+            rozetiGuncelle()
+        }
+    }
+
+    override fun onStop() {
+        bildirimDinleyici?.remove()
+        bildirimDinleyici = null
+        super.onStop()
+    }
+
+    private fun rozetiGuncelle() {
+        val r = bildirimRozeti ?: return
+        r.visibility = if (okunmamisBildirim > 0) android.view.View.VISIBLE else android.view.View.GONE
+        r.text = if (okunmamisBildirim > 9) "9+" else okunmamisBildirim.toString()
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -95,6 +124,10 @@ class AnaSayfaActivity : AppCompatActivity() {
             R.id.useroptions -> UygulamaAyarlariActivity::class.java
             R.id.appOptions -> UygulamaBilgileriActivity::class.java
             R.id.sinav -> NeKadarOrdulusunActivity::class.java
+            R.id.bildirimler -> BildirimlerActivity::class.java
+            R.id.yorumlarim -> {
+                Gezinme.yorumlariniAc(this, SosyalDepo.aktifUid.orEmpty()); return true
+            }
             R.id.cikisYap -> {
                 cikisYap(); return true
             }

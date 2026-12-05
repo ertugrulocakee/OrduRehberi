@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.Toast
@@ -9,7 +11,7 @@ import com.squareup.picasso.Picasso
 import com.ocak.adminapp.databinding.ActivitySporDetayiBinding
 
 
-class SporDetayiActivity : AppCompatActivity() {
+class SporDetayiActivity : TemelActivity() {
 
     private lateinit var binding: ActivitySporDetayiBinding
 

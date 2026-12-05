@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -32,7 +34,7 @@ import com.squareup.picasso.Picasso
 import java.util.*
 import com.ocak.adminapp.databinding.ActivityMekanDetayiBinding
 
-class MekanDetayiActivity : AppCompatActivity()  {
+class MekanDetayiActivity : TemelActivity()  {
 
     private lateinit var binding: ActivityMekanDetayiBinding
 

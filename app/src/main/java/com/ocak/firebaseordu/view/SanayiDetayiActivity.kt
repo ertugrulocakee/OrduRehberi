@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.util.TemelActivity
+
 import com.ocak.firebaseordu.sosyal.YorumBolumuFragment
 
 import android.Manifest
@@ -28,7 +30,7 @@ import java.util.*
 import com.ocak.firebaseordu.databinding.ActivitySanayiDetayiBinding
 
 
-class SanayiDetayiActivity : AppCompatActivity() {
+class SanayiDetayiActivity : TemelActivity() {
 
     private lateinit var binding: ActivitySanayiDetayiBinding
 

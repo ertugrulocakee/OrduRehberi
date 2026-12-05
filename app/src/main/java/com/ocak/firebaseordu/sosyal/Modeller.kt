@@ -76,6 +76,9 @@ data class ProfilIstatistikleri(
     val takipEdilenSayisi: Int,
     val farkliDeneyimTuru: Int,
     val ortalamaVerilenPuan: Float,
+    /** Yemek, turku, okul... icin yazilan degerlendirme sayisi ve bunlarin aldigi "faydali" oylari. */
+    val degerlendirmeSayisi: Int = 0,
+    val alinanFaydali: Int = 0,
 )
 
 data class Rozet(val baslik: String, val aciklama: String, val kazanildi: Boolean)

@@ -1,6 +1,9 @@
 package com.ocak.firebaseordu.sosyal
 
 import android.content.Intent
+import android.net.Uri
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -12,15 +15,11 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.ListAdapter
-import androidx.recyclerview.widget.RecyclerView
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.ListenerRegistration
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.databinding.FragmentYorumBolumuBinding
-import com.ocak.firebaseordu.databinding.ItemDegerlendirmeBinding
 import com.ocak.firebaseordu.util.gorselYukle
 import com.ocak.firebaseordu.view.UygulamaGirisActivity
 import kotlinx.coroutines.launch
@@ -39,7 +38,19 @@ class YorumBolumuFragment : Fragment() {
     private var tumListe: List<Degerlendirme> = emptyList()
     private var benimki: Degerlendirme? = null
     private var gonderiliyor = false
-    private val adapter = DegerlendirmeAdapter()
+    private lateinit var adapter: DegerlendirmeAdapter
+
+    // Fotograf: yeni secilen (henuz yuklenmedi), kayitli olan ve kaldirildi mi
+    private var secilenFoto: Uri? = null
+    private var kayitliFoto: String = ""
+    private var fotoKaldirildi = false
+    private val fotoSecici = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null && _b != null) {
+            secilenFoto = uri
+            fotoKaldirildi = false
+            fotoOnizlemeGuncelle()
+        }
+    }
 
     private val koleksiyon get() = requireArguments().getString(KOLEKSIYON).orEmpty()
     private val baslik get() = requireArguments().getString(BASLIK).orEmpty()
@@ -51,6 +62,7 @@ class YorumBolumuFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, s: Bundle?) {
+        adapter = DegerlendirmeAdapter(requireActivity())
         b.sonYorumlar.layoutManager = LinearLayoutManager(requireContext())
         b.sonYorumlar.adapter = adapter
         b.benimPuanim.setOnRatingBarChangeListener { _, puan, _ ->
@@ -58,6 +70,15 @@ class YorumBolumuFragment : Fragment() {
         }
         b.gonderButonu.setOnClickListener { gonder() }
         b.silButonu.setOnClickListener { silmeyiSor() }
+        b.fotoEkle.setOnClickListener {
+            if (benimUid == null) return@setOnClickListener gonder()
+            fotoSecici.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        }
+        b.fotoKaldir.setOnClickListener {
+            secilenFoto = null
+            fotoKaldirildi = true
+            fotoOnizlemeGuncelle()
+        }
         b.tumunuGor.setOnClickListener {
             val id = belgeId ?: return@setOnClickListener
             startActivity(TumDegerlendirmelerActivity.intent(requireContext(), koleksiyon, id, baslik))
@@ -108,6 +129,8 @@ class YorumBolumuFragment : Fragment() {
         if (oncekiBenimki == null && benimki != null && b.metin.text.isNullOrBlank()) {
             b.benimPuanim.rating = benimki!!.puan.toFloat()
             b.metin.setText(benimki!!.metin)
+            kayitliFoto = benimki!!.foto
+            fotoOnizlemeGuncelle()
         }
         formuGuncelle()
     }
@@ -136,6 +159,17 @@ class YorumBolumuFragment : Fragment() {
             else -> "Paylaş"
         }
         b.gonderButonu.isEnabled = !gonderiliyor
+        b.fotoEkle.isEnabled = girisli && !gonderiliyor
+    }
+
+    private fun fotoOnizlemeGuncelle() {
+        val yeni = secilenFoto
+        when {
+            yeni != null -> { b.fotoOnizleme.setImageURI(yeni); b.fotoOnizlemeKutusu.isVisible = true }
+            !fotoKaldirildi && kayitliFoto.isNotBlank() -> { b.fotoOnizleme.gorselYukle(kayitliFoto); b.fotoOnizlemeKutusu.isVisible = true }
+            else -> b.fotoOnizlemeKutusu.isVisible = false
+        }
+        b.fotoEkle.text = if (b.fotoOnizlemeKutusu.isVisible) "Fotoğrafı değiştir" else "Fotoğraf ekle"
     }
 
     private fun gonder() {
@@ -151,7 +185,18 @@ class YorumBolumuFragment : Fragment() {
         formuGuncelle()
         val guncelleme = benimki != null
         viewLifecycleOwner.lifecycleScope.launch {
-            val sonuc = runCatching { DegerlendirmeDepo.kaydet(koleksiyon, id, puan, metin) }
+            val sonuc = runCatching {
+                val foto = when {
+                    secilenFoto != null -> {
+                        b.gonderButonu.text = "Fotoğraf yükleniyor…"
+                        DegerlendirmeDepo.fotoYukle(requireContext().applicationContext, secilenFoto!!)
+                    }
+                    fotoKaldirildi -> ""
+                    else -> null
+                }
+                DegerlendirmeDepo.kaydet(koleksiyon, id, puan, metin, baslik, foto)
+                if (foto != null) { kayitliFoto = foto; secilenFoto = null; fotoKaldirildi = false }
+            }
             gonderiliyor = false
             if (_b == null) return@launch
             formuGuncelle()
@@ -176,6 +221,8 @@ class YorumBolumuFragment : Fragment() {
                                 b.benimPuanim.rating = 0f
                                 b.puanEtiketi.text = ""
                                 b.metin.setText("")
+                                secilenFoto = null; kayitliFoto = ""; fotoKaldirildi = false
+                                fotoOnizlemeGuncelle()
                                 formuGuncelle()
                             }
                             mesaj("Yorumun silindi")
@@ -220,29 +267,3 @@ class YorumBolumuFragment : Fragment() {
     }
 }
 
-/** Yorum satiri; hem detay ekraninda hem tum yorumlar ekraninda kullanilir. */
-class DegerlendirmeAdapter : ListAdapter<Degerlendirme, DegerlendirmeAdapter.Tutucu>(Fark) {
-
-    class Tutucu(val b: ItemDegerlendirmeBinding) : RecyclerView.ViewHolder(b.root)
-
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
-        Tutucu(ItemDegerlendirmeBinding.inflate(LayoutInflater.from(parent.context), parent, false))
-
-    override fun onBindViewHolder(h: Tutucu, position: Int) {
-        val d = getItem(position)
-        val benim = d.uid == FirebaseAuth.getInstance().currentUser?.uid
-        h.b.ad.text = if (benim) "${d.ad} (sen)" else d.ad
-        h.b.puan.rating = d.puan.toFloat()
-        h.b.zaman.text = "${Degerlendirmeler.puanEtiketi(d.puan)} · ${Hesaplamalar.zamanOnce(System.currentTimeMillis(), d.tarihMs)}"
-        h.b.metin.text = d.metin
-        h.b.metin.isVisible = d.metin.isNotBlank()
-        if (d.resim.isNotBlank()) h.b.avatar.gorselYukle(d.resim) else h.b.avatar.setImageResource(R.drawable.ic_nav_profil)
-        h.b.avatar.setOnClickListener { Gezinme.profiliAc(it.context, d.uid) }
-        h.b.ad.setOnClickListener { Gezinme.profiliAc(it.context, d.uid) }
-    }
-
-    object Fark : DiffUtil.ItemCallback<Degerlendirme>() {
-        override fun areItemsTheSame(a: Degerlendirme, b: Degerlendirme) = a.uid == b.uid
-        override fun areContentsTheSame(a: Degerlendirme, b: Degerlendirme) = a == b
-    }
-}

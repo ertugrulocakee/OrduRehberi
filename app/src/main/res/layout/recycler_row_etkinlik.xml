@@ -26,18 +26,38 @@
             android:scaleType="centerCrop"
             app:shapeAppearanceOverlay="@style/Ordu.Sekil.KucukGorsel" />
 
-        <TextView
-            android:id="@+id/recycler_row_etkinlik_ad"
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:layout_marginEnd="8dp"
             android:layout_weight="1"
-            android:ellipsize="end"
-            android:maxLines="2"
-            android:textAppearance="?attr/textAppearanceTitleMedium"
-            android:textColor="?attr/colorOnSurface"
-            tools:text="Pancar Çorbası" />
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:id="@+id/recycler_row_etkinlik_ad"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="?attr/colorOnSurface"
+                tools:text="Pancar Çorbası" />
+
+            <TextView
+                android:id="@+id/satirPuan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/arka_plan_puan_rozeti"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="2dp"
+                android:textAppearance="?attr/textAppearanceLabelMedium"
+                android:textColor="@color/kategori_sari"
+                android:visibility="gone"
+                tools:text="★ 4,6 (12)"
+                tools:visibility="visible" />
+        </LinearLayout>
 
         <ImageView
             android:layout_width="24dp"

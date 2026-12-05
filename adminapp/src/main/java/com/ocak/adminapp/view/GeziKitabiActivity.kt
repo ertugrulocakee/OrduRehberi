@@ -1,5 +1,7 @@
 package com.ocak.adminapp.view
 
+import com.ocak.adminapp.util.TemelActivity
+
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -15,7 +17,7 @@ import com.ocak.adminapp.R
 import com.ocak.adminapp.model.GeziKitabi
 import com.ocak.adminapp.databinding.ActivityGeziKitabiBinding
 
-class GeziKitabiActivity : AppCompatActivity() {
+class GeziKitabiActivity : TemelActivity() {
 
     private lateinit var binding: ActivityGeziKitabiBinding
 
