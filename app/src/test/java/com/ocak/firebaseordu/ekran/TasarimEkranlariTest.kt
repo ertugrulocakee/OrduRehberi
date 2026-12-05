@@ -109,4 +109,15 @@ class TasarimEkranlariTest {
         v.yazi(R.id.yemek_detayi_tarif, "Fasulyeler bir gece önceden ıslatılır. Karalahana ince doğranır ve haşlanır, ardından mısır unu ile kıvam verilir.")
         kaydet(v, "t_yemek_detayi")
     }
+
+    @Test
+    fun muzikCalar() {
+        val v = sisir(etkinlik(), R.layout.activity_muzik_detayi)
+        v.yazi(R.id.muzikDetayiAd, "Ordu'nun Dereleri")
+        v.yazi(R.id.muzikDetayiSeslendiren, "Yöre sanatçısı")
+        v.yazi(R.id.muzikDetayiTur, "Türkü")
+        v.yazi(R.id.sureGecen, "1:12"); v.yazi(R.id.sureToplam, "3:45")
+        v.findViewById<android.widget.SeekBar>(R.id.muzikIlerleme).apply { max = 225; progress = 72 }
+        kaydet(v, "t_muzik_calar")
+    }
 }

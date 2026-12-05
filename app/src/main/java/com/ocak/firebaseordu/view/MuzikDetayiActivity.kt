@@ -1,198 +1,177 @@
 package com.ocak.firebaseordu.view
 
+import android.media.AudioAttributes
 import android.media.MediaPlayer
-import android.net.Uri
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.widget.SeekBar
 import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import com.google.firebase.firestore.FirebaseFirestore
-import com.ocak.firebaseordu.R
+import com.google.firebase.firestore.ListenerRegistration
 import com.ocak.firebaseordu.databinding.ActivityMuzikDetayiBinding
 
+/**
+ * Yoresel muzik calar. Ses dosyasi arka planda hazirlanir (prepareAsync);
+ * dosya henuz gelmemisse ya da acilamiyorsa uygulama cokmez, kullaniciya bilgi verilir.
+ */
 class MuzikDetayiActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMuzikDetayiBinding
 
+    private var oynatici: MediaPlayer? = null
+    private var hazir = false
+    private var hazirlanincaCal = false
+    private var muzikDosyasi = ""
+    private var dinleyici: ListenerRegistration? = null
+    private val zamanlayici = Handler(Looper.getMainLooper())
 
-    var mediaPlayer : MediaPlayer? = null
-    var secilenMuzik = ""
-    var muzikId = ""
-    var muzikDosyasi =""
-
-
-    private lateinit var database: FirebaseFirestore
-
+    private val ilerlemeGuncelle = object : Runnable {
+        override fun run() {
+            val o = oynatici ?: return
+            if (hazir) {
+                binding.muzikIlerleme.progress = o.currentPosition
+                binding.sureGecen.text = sure(o.currentPosition)
+            }
+            zamanlayici.postDelayed(this, 500)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMuzikDetayiBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        val ad = intent.getStringExtra("ad").orEmpty()
+        val id = intent.getStringExtra("id").orEmpty()
+        title = ad.ifBlank { "Müzik" }
+        binding.muzikDetayiAd.text = ad
 
-
-
-        database = FirebaseFirestore.getInstance()
-
-        val intent = getIntent()
-        secilenMuzik = intent.getStringExtra("ad").toString()
-        muzikId= intent.getStringExtra("id").toString()
-
-        verileriAl()
-
-
-        sesKontrol()
-
-
+        verileriAl(id, ad)
+        kontrolleriBagla()
     }
 
-    fun sesKontrol(){
-
-        binding.idBtnPlay.setOnClickListener {
-
-            if (mediaPlayer == null){
-
-                mediaPlayer = MediaPlayer.create(this@MuzikDetayiActivity, Uri.parse(muzikDosyasi))
-
-                ilklendirSeekBar()
-
+    private fun verileriAl(id: String, ad: String) {
+        val db = FirebaseFirestore.getInstance()
+        val sorgu = if (id.isNotBlank()) db.collection("Muzik").whereEqualTo(com.google.firebase.firestore.FieldPath.documentId(), id)
+        else db.collection("Muzik").whereEqualTo("muzikadi", ad)
+        dinleyici = sorgu.addSnapshotListener { snapshot, hata ->
+            if (hata != null) {
+                uyar(hata.localizedMessage)
+                return@addSnapshotListener
             }
-
-
-            mediaPlayer?.start()
-
+            val d = snapshot?.documents?.firstOrNull() ?: return@addSnapshotListener
+            binding.muzikDetayiAd.text = d.getString("muzikadi").orEmpty().ifBlank { ad }
+            val tur = d.getString("muzikturu").orEmpty()
+            binding.muzikDetayiTur.text = tur
+            binding.muzikDetayiTur.isVisible = tur.isNotBlank()
+            binding.muzikDetayiSeslendiren.text = d.getString("muzikseslendiren").orEmpty()
+            muzikDosyasi = d.getString("muzikdosyasi").orEmpty()
         }
+    }
 
+    private fun kontrolleriBagla() {
+        binding.idBtnPlay.setOnClickListener { cal() }
         binding.idBtnPause.setOnClickListener {
-            if (mediaPlayer!==null) mediaPlayer?.pause()
+            if (hazir && oynatici?.isPlaying == true) oynatici?.pause()
+            hazirlanincaCal = false
         }
-
-
-        binding.idBtnStop.setOnClickListener {
-
-            if (mediaPlayer!==null){
-                mediaPlayer?.stop()
-                mediaPlayer?.reset()
-                mediaPlayer?.release()
-                mediaPlayer = null
-            }
-        }
+        binding.idBtnStop.setOnClickListener { durdur() }
 
         binding.muzikIlerleme.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
-                if (fromUser) mediaPlayer?.seekTo(progress)
+                if (fromUser && hazir) {
+                    oynatici?.seekTo(progress)
+                    binding.sureGecen.text = sure(progress)
+                }
             }
-
-            override fun onStartTrackingTouch(seekBar: SeekBar?) {
-
-
-            }
-
-            override fun onStopTrackingTouch(seekBar: SeekBar?) {
-
-            }
-
+            override fun onStartTrackingTouch(seekBar: SeekBar?) {}
+            override fun onStopTrackingTouch(seekBar: SeekBar?) {}
         })
-
-
     }
 
-
-
-    fun ilklendirSeekBar(){
-
-
-        binding.muzikIlerleme.max = mediaPlayer!!.duration
-        val handler = Handler(Looper.getMainLooper())
-        handler.postDelayed(object : Runnable{
-
-            override fun run() {
-                try {
-
-                    binding.muzikIlerleme.progress = mediaPlayer!!.currentPosition
-                    handler.postDelayed(this, 1000)
-
-                }catch (e:Exception){
-
-                    binding.muzikIlerleme.progress = 0
-
-                }
-            }
-
-
-        },0)
-
-
-
-    }
-
-    fun verileriAl() {
-
-
-
-        database.collection("Muzik").whereEqualTo("muzikadi",secilenMuzik).addSnapshotListener { snapshot, exception ->
-
-            if (exception != null){
-
-                Toast.makeText(this,exception.localizedMessage, Toast.LENGTH_LONG).show()
-
-            }else{
-
-                if (snapshot != null){
-
-                    if(snapshot.isEmpty == false){
-
-
-                        val documents = snapshot.documents
-
-                        for( document in documents){
-
-                            val muzikAdi = document.getString("muzikadi").orEmpty()
-                            muzikDosyasi = document.getString("muzikdosyasi").orEmpty()
-                            val muzikTuru = document.getString("muzikturu").orEmpty()
-                            val muzikSeslendiren = document.getString("muzikseslendiren").orEmpty()
-
-
-                            binding.muzikDetayiAd.text = "Parçanın adı:"+" "+muzikAdi
-                            binding.muzikDetayiTur.text ="Parçanın türü:"+" "+muzikTuru
-                            binding.muzikDetayiSeslendiren.text ="Parçayı seslendiren sanatçı:"+" "+muzikSeslendiren
-
-
-                        }
-
-
-                    }
-                }
-            }
-
-
-
+    private fun cal() {
+        if (muzikDosyasi.isBlank()) {
+            uyar("Parça henüz yükleniyor, birazdan tekrar deneyin")
+            return
         }
-
-
-
-    }
-
-
-    override fun onStop() {
-        super.onStop()
-
-
-        if (mediaPlayer!==null){
-            mediaPlayer?.stop()
-            mediaPlayer?.reset()
-            mediaPlayer?.release()
-            mediaPlayer = null
+        val mevcut = oynatici
+        if (mevcut != null) {
+            if (hazir) mevcut.start() else hazirlanincaCal = true
+            return
         }
-
+        hazir = false
+        hazirlanincaCal = true
+        binding.muzikYukleniyor.isVisible = true
+        val yeni = MediaPlayer()
+        oynatici = yeni
+        try {
+            yeni.setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                    .build()
+            )
+            yeni.setDataSource(muzikDosyasi)
+            yeni.setOnPreparedListener { o ->
+                hazir = true
+                binding.muzikYukleniyor.isVisible = false
+                binding.muzikIlerleme.isEnabled = true
+                binding.muzikIlerleme.max = o.duration.coerceAtLeast(0)
+                binding.sureToplam.text = sure(o.duration)
+                if (hazirlanincaCal) o.start()
+                zamanlayici.removeCallbacks(ilerlemeGuncelle)
+                zamanlayici.post(ilerlemeGuncelle)
+            }
+            yeni.setOnCompletionListener {
+                binding.muzikIlerleme.progress = 0
+                binding.sureGecen.text = sure(0)
+                it.seekTo(0)
+            }
+            yeni.setOnErrorListener { _, _, _ ->
+                uyar("Parça çalınamadı. İnternet bağlantınızı kontrol edin.")
+                durdur()
+                true
+            }
+            yeni.prepareAsync()
+        } catch (e: Exception) {
+            uyar("Parça çalınamadı: ${e.localizedMessage}")
+            durdur()
+        }
     }
+
+    private fun durdur() {
+        zamanlayici.removeCallbacks(ilerlemeGuncelle)
+        oynatici?.let { runCatching { it.reset() }; it.release() }
+        oynatici = null
+        hazir = false
+        hazirlanincaCal = false
+        if (::binding.isInitialized) {
+            binding.muzikYukleniyor.isVisible = false
+            binding.muzikIlerleme.progress = 0
+            binding.muzikIlerleme.isEnabled = false
+            binding.sureGecen.text = sure(0)
+        }
+    }
+
+    private fun sure(ms: Int): String {
+        val sn = (ms.coerceAtLeast(0) / 1000)
+        return "%d:%02d".format(sn / 60, sn % 60)
+    }
+
+    private fun uyar(mesaj: String?) =
+        Toast.makeText(this, mesaj ?: "Bir hata oluştu", Toast.LENGTH_SHORT).show()
 
     override fun onPause() {
         super.onPause()
-        if (mediaPlayer!==null) mediaPlayer?.pause()
+        if (hazir && oynatici?.isPlaying == true) oynatici?.pause()
     }
 
-
+    override fun onDestroy() {
+        dinleyici?.remove()
+        durdur()
+        super.onDestroy()
+    }
 }
