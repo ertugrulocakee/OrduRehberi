@@ -1,12 +1,6 @@
 package com.ocak.firebaseordu.domain
 
 import com.ocak.firebaseordu.domain.model.AkisGonderisi
-import com.ocak.firebaseordu.ui.ortak.ListeAramasi
-import android.text.SpannableString
-import android.text.Spanned
-import android.text.TextPaint
-import android.text.style.ClickableSpan
-import android.view.View
 import java.util.Locale
 import kotlin.math.pow
 
@@ -19,35 +13,16 @@ object Etiketler {
     private val turkce = Locale("tr", "TR")
 
     /** "#Fındık", "#boztepe2024" gibi; harf/rakam/alt cizgi, Turkce harfler dahil. */
-    private val desen = Regex("""#([\p{L}\p{N}_]{2,40})""")
+    val desen = Regex("""#([\p{L}\p{N}_]{2,40})""")
 
     /** Metindeki etiketler, kucuk harfli ve tekrarsiz ("#Fındık #fındık" -> ["fındık"]). */
     fun bul(metin: String?): List<String> =
         desen.findAll(metin.orEmpty()).map { it.groupValues[1].lowercase(turkce) }.distinct().toList()
 
     /** Arama ve eslestirme icin: buyuk/kucuk ve Turkce karakter duyarsiz ("Fındık" == "findik"). */
-    fun anahtar(etiket: String) = ListeAramasi.normallestir(etiket.removePrefix("#"))
+    fun anahtar(etiket: String) = MetinArama.normallestir(etiket.removePrefix("#"))
 
     fun gonderiEtiketleri(g: AkisGonderisi) = bul(g.yorum)
-
-    /** Etiketleri tiklanabilir hale getirir; tiklaninca [tikla] etiketle (# olmadan) cagrilir. */
-    fun tiklanabilir(metin: String, renk: Int, tikla: (String) -> Unit): CharSequence {
-        val eslesmeler = desen.findAll(metin).toList()
-        if (eslesmeler.isEmpty()) return metin
-        val s = SpannableString(metin)
-        eslesmeler.forEach { m ->
-            val etiket = m.groupValues[1].lowercase(turkce)
-            s.setSpan(object : ClickableSpan() {
-                override fun onClick(widget: View) = tikla(etiket)
-                override fun updateDrawState(ds: TextPaint) {
-                    ds.color = renk
-                    ds.isUnderlineText = false
-                    ds.isFakeBoldText = true
-                }
-            }, m.range.first, m.range.last + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-        }
-        return s
-    }
 
     /** En cok kullanilan etiketler (kullanim sayisina, esitlikte alfabetik). */
     fun gundem(gonderiler: List<AkisGonderisi>, adet: Int = 12): List<Pair<String, Int>> =
@@ -67,9 +42,9 @@ object Etiketler {
             val k = anahtar(q)
             return gonderiler.filter { g -> gonderiEtiketleri(g).any { anahtar(it) == k } }
         }
-        val k = ListeAramasi.normallestir(q)
+        val k = MetinArama.normallestir(q)
         return gonderiler.filter { g ->
-            listOf(g.yorum, g.mekanAdi, g.deneyimTuru, g.kullaniciAdi).any { ListeAramasi.normallestir(it).contains(k) }
+            listOf(g.yorum, g.mekanAdi, g.deneyimTuru, g.kullaniciAdi).any { MetinArama.normallestir(it).contains(k) }
         }
     }
 

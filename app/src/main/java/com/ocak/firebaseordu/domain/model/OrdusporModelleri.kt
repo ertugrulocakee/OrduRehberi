@@ -40,3 +40,6 @@ data class TribunMesaji(
     val id: String, val uid: String, val ad: String, val resim: String,
     val metin: String, val tarihMs: Long, val begenenler: List<String>,
 )
+
+/** "Tahmin Krallari" siralamasindaki satir. */
+data class TahminKrali(val uid: String, val ad: String, val puan: Int, val tamSkor: Int)

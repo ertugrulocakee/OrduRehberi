@@ -2,6 +2,7 @@ package com.ocak.firebaseordu.ui.ortak
 
 import com.ocak.firebaseordu.domain.Hesaplamalar
 import com.ocak.firebaseordu.domain.model.AkisGonderisi
+import com.ocak.firebaseordu.domain.model.KatalogTuru
 import com.ocak.firebaseordu.domain.model.Mekan
 import com.ocak.firebaseordu.domain.model.MekanKategorisi
 import com.ocak.firebaseordu.ui.gonderi.GonderiDetayActivity
@@ -9,10 +10,6 @@ import com.ocak.firebaseordu.ui.gonderi.GonderiYorumlariActivity
 import com.ocak.firebaseordu.ui.kesfet.KesfetIzgarasiActivity
 import com.ocak.firebaseordu.ui.profil.KullaniciYorumlariActivity
 import com.ocak.firebaseordu.ui.profil.ProfilActivity
-import com.ocak.firebaseordu.ui.seyahat.IstasyonDetayActivity
-import com.ocak.firebaseordu.ui.seyahat.MekanDetayiActivity
-import com.ocak.firebaseordu.ui.seyahat.OtelDetayiActivity
-import com.ocak.firebaseordu.ui.seyahat.RestorantDetayiActivity
 import android.content.Context
 import android.content.Intent
 
@@ -20,13 +17,13 @@ import android.content.Intent
 object Gezinme {
 
     fun mekanDetayiniAc(context: Context, mekan: Mekan) {
-        val hedef = when (mekan.kategori) {
-            MekanKategorisi.GEZI -> MekanDetayiActivity::class.java
-            MekanKategorisi.RESTORAN -> RestorantDetayiActivity::class.java
-            MekanKategorisi.OTEL -> OtelDetayiActivity::class.java
-            MekanKategorisi.ISTASYON -> IstasyonDetayActivity::class.java
+        val tur = when (mekan.kategori) {
+            MekanKategorisi.GEZI -> KatalogTuru.MEKAN
+            MekanKategorisi.RESTORAN -> KatalogTuru.RESTORAN
+            MekanKategorisi.OTEL -> KatalogTuru.OTEL
+            MekanKategorisi.ISTASYON -> KatalogTuru.ISTASYON
         }
-        context.startActivity(Intent(context, hedef).putExtra("ad", mekan.ad).putExtra("id", mekan.id))
+        KatalogGezinme.detayiAc(context, tur, mekan.id, mekan.ad)
     }
 
     fun profiliAc(context: Context, uid: String) {

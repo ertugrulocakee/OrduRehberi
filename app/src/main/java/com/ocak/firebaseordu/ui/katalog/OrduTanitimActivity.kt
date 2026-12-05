@@ -1,107 +1,28 @@
 package com.ocak.firebaseordu.ui.katalog
 
-import com.ocak.firebaseordu.R
+import android.content.Intent
+import android.os.Bundle
+import com.ocak.firebaseordu.databinding.ActivityInformationBinding
+import com.ocak.firebaseordu.domain.model.KatalogTuru
 import com.ocak.firebaseordu.ui.hava.HavaActivity
+import com.ocak.firebaseordu.ui.ortak.KatalogGezinme
 import com.ocak.firebaseordu.ui.ortak.TemelActivity
 import com.ocak.firebaseordu.ui.seyahat.UlasimActivity
-import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
-import android.os.Bundle
-import android.view.View
 
-
+/** Ordu'yu tanitan kategoriler; her dugme ortak liste ekranini ilgili turle acar. */
 class OrduTanitimActivity : TemelActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_information)
+        val b = ActivityInformationBinding.inflate(layoutInflater)
+        setContentView(b.root)
+        mapOf(
+            b.imageButton to KatalogTuru.YEMEK, b.imageButton3 to KatalogTuru.MUZIK,
+            b.imageButton5 to KatalogTuru.HAYVAN, b.imageButton6 to KatalogTuru.TARIM,
+            b.imageButton7 to KatalogTuru.MEDYA, b.imageButton10 to KatalogTuru.SPOR,
+            b.imageButton13 to KatalogTuru.YETKILI, b.imageButton14 to KatalogTuru.SANAYI,
+            b.imageButton16 to KatalogTuru.OKUL, b.imageButton17 to KatalogTuru.ETKINLIK,
+        ).forEach { (dugme, tur) -> dugme.setOnClickListener { KatalogGezinme.listeyiAc(this, tur) } }
+        b.imageButton8.setOnClickListener { startActivity(Intent(this, UlasimActivity::class.java)) }
+        b.imageButton19.setOnClickListener { startActivity(Intent(this, HavaActivity::class.java)) }
     }
-
-
-    fun yemek(view: View){
-
-        val intent = Intent(this,YemekListesiActivity::class.java)
-        this.startActivity(intent)
-
-    }
-
-    fun music(view: View){
-
-        val intent = Intent(this,MuzikListesiActivity::class.java)
-        this.startActivity(intent)
-    }
-
-    fun farm(view: View){
-
-        val intent = Intent(this,HayvanIsiListesiActivity::class.java)
-        this.startActivity(intent)
-
-    }
-
-    fun tarim(view: View){
-
-        val intent = Intent(this,TarimUrunuListesiActivity::class.java)
-        this.startActivity(intent)
-
-    }
-
-    fun medya(view: View){
-
-        val intent = Intent(this,MedyaListesiActivity::class.java)
-        this.startActivity(intent)
-
-    }
-
-    fun hikaye(view: View){
-
-        val intent = Intent(this,UlasimActivity::class.java)
-        this.startActivity(intent)
-
-
-    }
-
-    fun sport(view: View){
-
-        val intent = Intent(this,SporListesiActivity::class.java)
-        this.startActivity(intent)
-
-
-
-    }
-
-    fun yetkili(view: View){
-
-        val intent = Intent(this,YetkiliListesiActivity::class.java)
-        this.startActivity(intent)
-
-    }
-
-    fun unlu (view: View){
-
-        val intent = Intent(this,SanayiListesiActivity::class.java)
-        this.startActivity(intent)
-
-    }
-
-    fun education(view: View){
-
-        val intent = Intent(this,OkulListesiActivity::class.java)
-        this.startActivity(intent)
-
-
-    }
-
-    fun art(view: View){
-
-        val intent = Intent(this,EtkinlikListesiActivity::class.java)
-        this.startActivity(intent)
-
-    }
-
-    fun hava(view: View){
-
-        val intent = Intent(this,HavaActivity::class.java)
-        this.startActivity(intent)
-
-    }
-
 }

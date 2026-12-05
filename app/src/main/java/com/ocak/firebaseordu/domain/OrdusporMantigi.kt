@@ -1,5 +1,6 @@
 package com.ocak.firebaseordu.domain
 
+import com.ocak.firebaseordu.domain.model.TahminKrali
 import com.ocak.firebaseordu.domain.model.Mac
 import com.ocak.firebaseordu.domain.model.SezonOzeti
 import com.ocak.firebaseordu.domain.model.Sonuc
@@ -86,5 +87,23 @@ object OrdusporMantigi {
             sonuc(t) == gercek -> 1
             else -> 0
         }
+    }
+
+    /**
+     * Oynanmis maclardaki tahminlerden "Tahmin Krali" siralamasi: tam skor 3, dogru sonuc 1 puan.
+     * [tahminler]: (macId, tahmin, tahmin edenin adi)
+     */
+    fun tahminKrallari(oynananMaclar: List<Mac>, tahminler: List<Triple<String, Tahmin, String>>, adet: Int = 5): List<TahminKrali> {
+        val maclar = oynananMaclar.associateBy { it.id }
+        val toplam = HashMap<String, TahminKrali>()
+        for ((macId, t, ad) in tahminler) {
+            val mac = maclar[macId] ?: continue
+            val puan = tahminPuani(t, mac)
+            val eski = toplam[t.uid] ?: TahminKrali(t.uid, ad.ifBlank { "Taraftar" }, 0, 0)
+            toplam[t.uid] = eski.copy(puan = eski.puan + puan, tamSkor = eski.tamSkor + if (puan == 3) 1 else 0)
+        }
+        return toplam.values.filter { it.puan > 0 }
+            .sortedWith(compareByDescending<TahminKrali> { it.puan }.thenByDescending { it.tamSkor }.thenBy { it.ad })
+            .take(adet)
     }
 }

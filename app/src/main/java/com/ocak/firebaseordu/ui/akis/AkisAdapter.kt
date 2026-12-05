@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.ui.akis
 
+import com.ocak.firebaseordu.ui.ortak.EtiketMetni
+
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.data.repository.SosyalDepo
 import com.ocak.firebaseordu.domain.Etiketler
@@ -62,7 +64,7 @@ class AkisAdapter(
 
             b.puan.isVisible = g.puan > 0
             b.puan.rating = g.puan
-            b.yorum.text = Etiketler.tiklanabilir(
+            b.yorum.text = EtiketMetni.tiklanabilir(
                 g.yorum, com.google.android.material.color.MaterialColors.getColor(b.yorum, androidx.appcompat.R.attr.colorPrimary)
             ) { Gezinme.etiketiAc(b.root.context, it) }
             b.yorum.movementMethod = android.text.method.LinkMovementMethod.getInstance()

@@ -1,99 +1,32 @@
 package com.ocak.firebaseordu.ui.katalog
 
-import com.ocak.firebaseordu.ui.ortak.gorselYukle
-
-import com.ocak.firebaseordu.ui.degerlendirme.YorumBolumuFragment
-import com.ocak.firebaseordu.ui.ortak.TemelActivity
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.widget.Toast
-import com.google.firebase.firestore.FirebaseFirestore
-import com.squareup.picasso.Picasso
+import androidx.core.view.isVisible
+import com.ocak.firebaseordu.domain.model.KatalogTuru
+import com.ocak.firebaseordu.ui.ortak.gorselYukle
+import dagger.hilt.android.AndroidEntryPoint
 import com.ocak.firebaseordu.databinding.ActivityYemekDetayiBinding
+import com.ocak.firebaseordu.domain.model.Yemek
 
+@AndroidEntryPoint
+class YemekDetayiActivity : KatalogDetayActivity<Yemek>(KatalogTuru.YEMEK) {
 
-class YemekDetayiActivity : TemelActivity() {
-
-    private lateinit var binding: ActivityYemekDetayiBinding
-
-    var secilenYemek = ""
-    var yemekId = ""
-
-    private lateinit var database: FirebaseFirestore
+    private lateinit var b: ActivityYemekDetayiBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityYemekDetayiBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+        b = ActivityYemekDetayiBinding.inflate(layoutInflater)
+        setContentView(b.root)
 
-        database = FirebaseFirestore.getInstance()
-
-        val intent = getIntent()
-        secilenYemek = intent.getStringExtra("ad").toString()
-        yemekId= intent.getStringExtra("id").toString()
-        YorumBolumuFragment.ekle(this, savedInstanceState, "Yemekler", "yemekadi", secilenYemek, yemekId.takeUnless { it.isBlank() || it == "null" })
-
-
-        verileriAl()
-
+        durumuBagla()
     }
 
-
-    fun verileriAl() {
-
-
-
-        database.collection("Yemekler").whereEqualTo("yemekadi",secilenYemek).addSnapshotListener { snapshot, exception ->
-
-            if (exception != null){
-
-                Toast.makeText(this,exception.localizedMessage, Toast.LENGTH_LONG).show()
-
-            }else{
-
-                if (snapshot != null){
-
-                    if(snapshot.isEmpty == false){
-
-
-                        val documents = snapshot.documents
-
-                        for( document in documents){
-
-                            val yemekAdi = document.getString("yemekadi").orEmpty()
-                            val yemekGorseli = document.getString("yemekgorseli").orEmpty()
-                            val yemekTuru = document.getString("yemekturu").orEmpty()
-                            val yemekTarifi = document.getString("yemektarifi").orEmpty()
-                            val yemekMalzemesi = document.getString("yemekmalzemesi").orEmpty()
-
-                            binding.yemekDetayiAd.text = yemekAdi
-                            binding.yemekDetayiTuru.text="Yemeğin çeşidi:"+" "+yemekTuru
-                            binding.yemekDetayiMalzeme.text = yemekMalzemesi
-                            binding.yemekDetayiTarif.text = yemekTarifi
-
-
-                            binding.yemekDetayiResim.gorselYukle(yemekGorseli)
-
-
-                        }
-
-
-                    }
-                }
-            }
-
-
-
-        }
-
-
-
+    override fun goster(icerik: Yemek) {
+        with(b) {
+        yemekDetayiAd.text = icerik.ad
+        yemekDetayiTuru.text = "Yemeğin çeşidi: ${icerik.cesit}"
+        yemekDetayiMalzeme.text = icerik.malzemeler
+        yemekDetayiTarif.text = icerik.tarif
+        yemekDetayiResim.gorselYukle(icerik.gorsel)
     }
-
-
-
-
-
-
-
 }

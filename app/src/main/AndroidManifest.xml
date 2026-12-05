@@ -13,6 +13,7 @@
     <uses-permission android:name="android.permission.CALL_PHONE" />
 
     <application
+        android:name=".OrduApp"
         android:allowBackup="true"
         android:icon="@mipmap/uygulama_resmi"
         android:label="@string/app_name"
@@ -53,14 +54,8 @@
             android:name=".ui.yarisma.NeKadarOrdulusunActivity"
             android:label="Ne Kadar Ordulusun?" />
         <activity
-            android:name=".ui.katalog.YetkiliListesiActivity"
-            android:label="Yetkililer" />
-        <activity
             android:name=".ui.katalog.YetkiliDetayiActivity"
             android:label="Yetkili" />
-        <activity
-            android:name=".ui.katalog.YemekListesiActivity"
-            android:label="Yöresel Lezzetler" />
         <activity
             android:name=".ui.katalog.YemekDetayiActivity"
             android:label="Yemek Tarifi" />
@@ -68,26 +63,14 @@
             android:name=".ui.ortak.WebActivity"
             android:label="Web Sitesi" />
         <activity
-            android:name=".ui.seyahat.IstasyonListesiActivity"
-            android:label="Ulaşım İstasyonları" />
-        <activity
             android:name=".ui.seyahat.UlasimActivity"
             android:label="Ulaşım" />
         <activity
             android:name=".ui.katalog.TarimUrunuDetayiActivity"
             android:label="Tarım Ürünü" />
         <activity
-            android:name=".ui.katalog.TarimUrunuListesiActivity"
-            android:label="Tarım Faaliyetleri" />
-        <activity
-            android:name=".ui.katalog.SporListesiActivity"
-            android:label="Sporcular ve Takımlar" />
-        <activity
             android:name=".ui.katalog.SporDetayiActivity"
             android:label="Spor" />
-        <activity
-            android:name=".ui.katalog.SanayiListesiActivity"
-            android:label="Sanayi Kuruluşları" />
         <activity
             android:name=".ui.katalog.SanayiDetayiActivity"
             android:label="Firma" />
@@ -95,26 +78,17 @@
             android:name=".ui.seyahat.RestorantYorumlariActivity"
             android:label="Restoran Yorumları" />
         <activity
-            android:name=".ui.seyahat.RestorantListesiActivity"
-            android:label="Restoranlar" />
-        <activity
             android:name=".ui.seyahat.RestorantDetayiActivity"
             android:label="Restoran" />
         <activity
             android:name=".ui.seyahat.OtelYorumlariActivity"
             android:label="Otel Yorumları" />
         <activity
-            android:name=".ui.seyahat.OtelListesiActivity"
-            android:label="Oteller" />
-        <activity
             android:name=".ui.seyahat.OtelDetayiActivity"
             android:label="Otel" />
         <activity
             android:name=".ui.katalog.OkulDetayiActivity"
             android:label="Okul" />
-        <activity
-            android:name=".ui.katalog.MuzikListesiActivity"
-            android:label="Türküler ve Müzikler" />
         <activity
             android:name=".ui.katalog.MuzikDetayiActivity"
             android:label="Müzik" />
@@ -124,9 +98,6 @@
         <activity
             android:name=".ui.seyahat.MekanDetayiActivity"
             android:label="Gezilecek Yer" />
-        <activity
-            android:name=".ui.katalog.MedyaListesiActivity"
-            android:label="Yerel Medya" />
         <activity
             android:name=".ui.katalog.MedyaDetayiActivity"
             android:label="Medya Kuruluşu" />
@@ -146,17 +117,11 @@
             android:name=".ui.seyahat.MapsActivity5"
             android:label="@string/title_activity_maps5" />
         <activity
-            android:name=".ui.katalog.EtkinlikListesiActivity"
-            android:label="Etkinlikler" />
-        <activity
             android:name=".ui.seyahat.IstasyonYorumlariActivity"
             android:label="İstasyon Yorumları" />
         <activity
             android:name=".ui.seyahat.IstasyonDetayActivity"
             android:label="İstasyon" />
-        <activity
-            android:name=".ui.katalog.HayvanIsiListesiActivity"
-            android:label="Hayvancılık" />
         <activity
             android:name=".ui.katalog.HayvanIsiDetayiActivity"
             android:label="Hayvancılık" />
@@ -166,9 +131,6 @@
         <activity
             android:name=".ui.katalog.EtkinlikDetayiActivity"
             android:label="Etkinlik" />
-        <activity
-            android:name=".ui.katalog.OkulListesiActivity"
-            android:label="Eğitim Kurumları" />
         <activity
             android:name=".ui.hesap.AcilisActivity"
             android:exported="true"
@@ -180,8 +142,8 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.deneyim.GeziKitabiActivity"
-            android:label="Gezi Kitabı" />
+            android:name=".ui.katalog.KatalogListesiActivity"
+            android:exported="false" />
         <activity
             android:name=".ui.katalog.OrduTanitimActivity"
             android:label="@string/menu_tanitim_baslik"
@@ -216,9 +178,6 @@
         <activity
             android:name=".ui.hesap.KullaniciKaydiActivity"
             android:theme="@style/Theme.FirebaseOrdu.Giris" />
-        <activity
-            android:name=".ui.deneyim.OrduDeneyimActivity"
-            android:label="Ordu Deneyimleri" />
         <activity
             android:name=".ui.hesap.UygulamaGirisActivity"
             android:screenOrientation="portrait"

@@ -2,7 +2,6 @@ package com.ocak.firebaseordu.domain
 
 import com.ocak.firebaseordu.domain.model.Mekan
 import com.ocak.firebaseordu.domain.model.MekanKategorisi
-import com.ocak.firebaseordu.ui.ortak.ListeAramasi
 enum class Siralama(val baslik: String) {
     EN_IYI("En Yüksek Puan"),
     EN_COK_YORUM("En Çok Yorumlanan"),
@@ -20,12 +19,12 @@ object KesfetMantigi {
         siralama: Siralama,
         konum: Pair<Double, Double>?,
     ): List<Mekan> {
-        val anahtar = ListeAramasi.normallestir(sorgu.trim())
+        val anahtar = MetinArama.normallestir(sorgu.trim())
         val filtreli = mekanlar.filter { m ->
             (kategori == null || m.kategori == kategori) &&
-                (anahtar.isEmpty() || ListeAramasi.normallestir(m.ad).contains(anahtar))
+                (anahtar.isEmpty() || MetinArama.normallestir(m.ad).contains(anahtar))
         }
-        val alfabe = compareBy<Mekan> { ListeAramasi.normallestir(it.ad) }
+        val alfabe = compareBy<Mekan> { MetinArama.normallestir(it.ad) }
         return when (siralama) {
             Siralama.EN_IYI -> filtreli.sortedWith(
                 compareByDescending<Mekan> { it.siralamaSkoru }.thenByDescending { it.yorumSayisi }.then(alfabe)

@@ -83,3 +83,21 @@ data class ProfilIstatistikleri(
 )
 
 data class Rozet(val baslik: String, val aciklama: String, val kazanildi: Boolean)
+
+/** Giris yapan kullanici. */
+data class Kullanici(
+    val uid: String,
+    val ad: String,
+    val resim: String,
+    val eposta: String,
+    val epostaDogrulandi: Boolean,
+)
+
+/** Kullanicilar/{uid}: herkese acik profil ve takip listeleri. */
+data class KullaniciProfili(
+    val uid: String,
+    val ad: String,
+    val resim: String,
+    val takipciler: List<String>,
+    val takipEdilenler: List<String>,
+)

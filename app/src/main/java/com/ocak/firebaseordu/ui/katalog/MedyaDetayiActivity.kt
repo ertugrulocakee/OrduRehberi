@@ -1,123 +1,34 @@
 package com.ocak.firebaseordu.ui.katalog
 
-import com.ocak.firebaseordu.ui.ortak.gorselYukle
-
-import com.ocak.firebaseordu.ui.degerlendirme.YorumBolumuFragment
-import com.ocak.firebaseordu.ui.ortak.TemelActivity
-import com.ocak.firebaseordu.ui.ortak.WebActivity
-import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.view.View
-import android.widget.Toast
-import com.google.firebase.firestore.FirebaseFirestore
-import com.squareup.picasso.Picasso
+import androidx.core.view.isVisible
+import com.ocak.firebaseordu.domain.model.KatalogTuru
+import com.ocak.firebaseordu.ui.ortak.gorselYukle
+import dagger.hilt.android.AndroidEntryPoint
 import com.ocak.firebaseordu.databinding.ActivityMedyaDetayiBinding
+import com.ocak.firebaseordu.domain.model.Medya
 
-class MedyaDetayiActivity : TemelActivity() {
+@AndroidEntryPoint
+class MedyaDetayiActivity : KatalogDetayActivity<Medya>(KatalogTuru.MEDYA) {
 
-    private lateinit var binding: ActivityMedyaDetayiBinding
-
-    var secilenMedya = ""
-    var medyaId = ""
-    var medyaWeb=""
-    var medyaTuru=""
-
-    private lateinit var database: FirebaseFirestore
-
-
+    private lateinit var b: ActivityMedyaDetayiBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityMedyaDetayiBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-
-        binding.medyaDetayiFrekans.visibility = View.GONE
-
-        database = FirebaseFirestore.getInstance()
-
-        val intent = getIntent()
-
-        secilenMedya = intent.getStringExtra("ad").toString()
-        medyaId= intent.getStringExtra("id").toString()
-        YorumBolumuFragment.ekle(this, savedInstanceState, "Medyalar", "medyaadi", secilenMedya, medyaId.takeUnless { it.isBlank() || it == "null" })
-
-
-        verileriAl()
-
-
-
-
+        b = ActivityMedyaDetayiBinding.inflate(layoutInflater)
+        setContentView(b.root)
+        b.medyaDetayiWeb.setOnClickListener { webiAc() }
+        durumuBagla()
     }
 
-    fun verileriAl() {
-
-
-
-        database.collection("Medyalar").whereEqualTo("medyaadi",secilenMedya).addSnapshotListener { snapshot, exception ->
-
-            if (exception != null){
-
-                Toast.makeText(this,exception.localizedMessage, Toast.LENGTH_LONG).show()
-
-            }else{
-
-                if (snapshot != null){
-
-                    if(snapshot.isEmpty == false){
-
-
-                        val documents = snapshot.documents
-
-                        for( document in documents){
-
-
-                            val medyaGorseli = document.getString("medyagorseli").orEmpty()
-                            medyaTuru = document.getString("medyaturu").orEmpty()
-                            val medyaAdi = document.getString("medyaadi").orEmpty()
-                            val medyaFrekans=  document.getString("medyafrekans").orEmpty()
-                            val medyaAciklama = document.getString("medyaaciklama").orEmpty()
-                            medyaWeb= document.getString("medyaweb").orEmpty()
-
-                            if (medyaTuru == "Televizyon" || medyaTuru == "Radyo")
-                            {
-                                binding.medyaDetayiFrekans.visibility = View.VISIBLE
-                            }
-
-
-                            binding.medyaDetayiTuru.text="Medyanın türü:"+" "+medyaTuru
-                            binding.medyaDetayiAd.text=medyaAdi
-                            binding.medyaDetayiFrekans.text="$medyaAdi"+" "+medyaFrekans
-                            binding.medyaDetayiAciklama.text=medyaAciklama
-
-                            binding.medyaDetayiResim.gorselYukle(medyaGorseli)
-
-
-                        }
-
-
-                    }
-                }
-            }
-
-
-
-        }
-
+    override fun goster(icerik: Medya) {
+        with(b) {
+        medyaDetayiAd.text = icerik.ad
+        medyaDetayiTuru.text = "Medyanın türü: ${icerik.medyaTuru}"
+        medyaDetayiFrekans.isVisible = icerik.medyaTuru == "Televizyon" || icerik.medyaTuru == "Radyo"
+        medyaDetayiFrekans.text = "${icerik.ad} ${icerik.frekans}"
+        medyaDetayiAciklama.text = icerik.aciklama
+        medyaDetayiWeb.isVisible = icerik.web.isNotBlank()
+        medyaDetayiResim.gorselYukle(icerik.gorsel)
     }
-
-
-    fun medyaWebeGit(view: View){
-
-        val intent = Intent(this,WebActivity::class.java)
-        intent.putExtra("web",medyaWeb)
-        startActivity(intent)
-
-
-    }
-
-
-
-
-
 }

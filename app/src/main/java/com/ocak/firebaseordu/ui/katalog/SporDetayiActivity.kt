@@ -1,100 +1,32 @@
 package com.ocak.firebaseordu.ui.katalog
 
-import com.ocak.firebaseordu.ui.ortak.gorselYukle
-
-import com.ocak.firebaseordu.ui.degerlendirme.YorumBolumuFragment
-import com.ocak.firebaseordu.ui.ortak.TemelActivity
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.widget.Toast
-import com.google.firebase.firestore.FirebaseFirestore
-import com.squareup.picasso.Picasso
+import androidx.core.view.isVisible
+import com.ocak.firebaseordu.domain.model.KatalogTuru
+import com.ocak.firebaseordu.ui.ortak.gorselYukle
+import dagger.hilt.android.AndroidEntryPoint
 import com.ocak.firebaseordu.databinding.ActivitySporDetayiBinding
+import com.ocak.firebaseordu.domain.model.Spor
 
-class SporDetayiActivity : TemelActivity() {
+@AndroidEntryPoint
+class SporDetayiActivity : KatalogDetayActivity<Spor>(KatalogTuru.SPOR) {
 
-    private lateinit var binding: ActivitySporDetayiBinding
-
-
-    var secilenSpor = ""
-    var sporId = ""
-
-    private lateinit var database: FirebaseFirestore
-
-
-
+    private lateinit var b: ActivitySporDetayiBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivitySporDetayiBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+        b = ActivitySporDetayiBinding.inflate(layoutInflater)
+        setContentView(b.root)
 
-        database = FirebaseFirestore.getInstance()
-
-        val intent = getIntent()
-        secilenSpor = intent.getStringExtra("ad").toString()
-        sporId= intent.getStringExtra("id").toString()
-        YorumBolumuFragment.ekle(this, savedInstanceState, "Spor", "sporadi", secilenSpor, sporId.takeUnless { it.isBlank() || it == "null" })
-
-
-        verileriAl()
-
-
+        durumuBagla()
     }
 
-    fun verileriAl() {
-
-
-
-        database.collection("Spor").whereEqualTo("sporadi",secilenSpor).addSnapshotListener { snapshot, exception ->
-
-            if (exception != null){
-
-                Toast.makeText(this,exception.localizedMessage, Toast.LENGTH_LONG).show()
-
-            }else{
-
-                if (snapshot != null){
-
-                    if(snapshot.isEmpty == false){
-
-
-                        val documents = snapshot.documents
-
-                        for( document in documents){
-
-                            val sporAdi = document.getString("sporadi").orEmpty()
-                            val sporGorseli = document.getString("sporgorseli").orEmpty()
-                            val sporTuru = document.getString("sporturu").orEmpty()
-                            val sporAlani = document.getString("sporAlani").orEmpty()
-                            val sporAciklama = document.getString("sporAciklama").orEmpty()
-
-                            binding.sporDetayiAd.text = sporAdi
-                            binding.sporDetayiTuru.text = sporTuru
-                            binding.sporDetayiAlan.text = "İlgilenilen spor dalı:"+" "+sporAlani
-                            binding.sporDetayiAciklama.text = sporAciklama
-
-
-                            binding.sporDetayiResim.gorselYukle(sporGorseli)
-
-
-                        }
-
-
-                    }
-                }
-            }
-
-
-
-        }
-
-
-
+    override fun goster(icerik: Spor) {
+        with(b) {
+        sporDetayiAd.text = icerik.ad
+        sporDetayiTuru.text = icerik.sporTuru
+        sporDetayiAlan.text = "İlgilenilen spor dalı: ${icerik.alan}"
+        sporDetayiAciklama.text = icerik.aciklama
+        sporDetayiResim.gorselYukle(icerik.gorsel)
     }
-
-
-
-
-
 }

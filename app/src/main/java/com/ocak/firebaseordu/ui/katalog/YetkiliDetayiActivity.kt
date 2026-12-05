@@ -1,102 +1,36 @@
 package com.ocak.firebaseordu.ui.katalog
 
-import com.ocak.firebaseordu.ui.ortak.gorselYukle
-
-import com.ocak.firebaseordu.ui.degerlendirme.YorumBolumuFragment
-import com.ocak.firebaseordu.ui.ortak.TemelActivity
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.widget.Toast
-import com.google.firebase.firestore.FirebaseFirestore
-import com.squareup.picasso.Picasso
+import androidx.core.view.isVisible
+import com.ocak.firebaseordu.domain.model.KatalogTuru
+import com.ocak.firebaseordu.ui.ortak.gorselYukle
+import dagger.hilt.android.AndroidEntryPoint
 import com.ocak.firebaseordu.databinding.ActivityYetkiliDetayiBinding
+import com.ocak.firebaseordu.domain.model.Yetkili
 
-class YetkiliDetayiActivity : TemelActivity() {
+@AndroidEntryPoint
+class YetkiliDetayiActivity : KatalogDetayActivity<Yetkili>(KatalogTuru.YETKILI) {
 
-    private lateinit var binding: ActivityYetkiliDetayiBinding
-
-    var secilenYetkili = ""
-    var yetkiliId = ""
-
-    private lateinit var database: FirebaseFirestore
-
+    private lateinit var b: ActivityYetkiliDetayiBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityYetkiliDetayiBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+        b = ActivityYetkiliDetayiBinding.inflate(layoutInflater)
+        setContentView(b.root)
 
-
-        database = FirebaseFirestore.getInstance()
-
-        val intent = getIntent()
-        secilenYetkili = intent.getStringExtra("ad").toString()
-        yetkiliId= intent.getStringExtra("id").toString()
-        YorumBolumuFragment.ekle(this, savedInstanceState, "Yetkililer", "yetkiliadi", secilenYetkili, yetkiliId.takeUnless { it.isBlank() || it == "null" })
-
-
-        verileriAl()
-
-
+        durumuBagla()
     }
 
-
-    fun verileriAl() {
-
-        database.collection("Yetkililer").whereEqualTo("yetkiliadi",secilenYetkili).addSnapshotListener { snapshot, exception ->
-
-            if (exception != null){
-
-                Toast.makeText(this,exception.localizedMessage, Toast.LENGTH_LONG).show()
-
-            }else{
-
-                if (snapshot != null){
-
-                    if(snapshot.isEmpty == false){
-
-
-                        val documents = snapshot.documents
-
-                        for( document in documents){
-
-                            val yetkiliAdi = document.getString("yetkiliadi").orEmpty()
-                            val yetkiliGorseli = document.getString("yetkiligorseli").orEmpty()
-                            val yetkiliUniversite = document.getString("yetkiliuniversite").orEmpty()
-                            val yetkiliBolum = document.getString("yetkilibolum").orEmpty()
-                            val yetkiliAciklama = document.getString("yetkiliaciklama").orEmpty()
-                            val yetkiliMakam = document.getString("yetkilimakam").orEmpty()
-                            val yetkiliMemleket = document.getString("yetkilimemleket").orEmpty()
-                            val yetkiliDogumTarihi = document.getString("yetkilidogumtarihi").orEmpty()
-                            val yetkiliGoreveBaslangic = document.getString("yetkiligorevbaslangic").orEmpty()
-
-                            binding.yetkiliDetayiAd.text = yetkiliAdi
-                            binding.yetkiliDetayiUniversite.text = yetkiliUniversite
-                            binding.yetkiliDetayiBolum.text=yetkiliBolum
-                            binding.yetkiliDetayiAciklama.text = yetkiliAciklama
-                            binding.yetkiliDetayiMakam.text=yetkiliMakam
-                            binding.yetkiliDetayiMemleket.text="Memleketi:"+" "+yetkiliMemleket
-                            binding.yetkiliDetayiDogumYili.text ="Doğum tarihi:"+" "+yetkiliDogumTarihi
-                            binding.yetkiliDetayiGorevBaslangic.text="Göreve başlangıç:"+" "+yetkiliGoreveBaslangic
-
-
-                            binding.yetkiliDetayiResim.gorselYukle(yetkiliGorseli)
-
-
-                        }
-
-
-                    }
-                }
-            }
-
-
-
-        }
-
-
-
+    override fun goster(icerik: Yetkili) {
+        with(b) {
+        yetkiliDetayiAd.text = icerik.ad
+        yetkiliDetayiUniversite.text = icerik.universite
+        yetkiliDetayiBolum.text = icerik.bolum
+        yetkiliDetayiAciklama.text = icerik.aciklama
+        yetkiliDetayiMakam.text = icerik.makam
+        yetkiliDetayiMemleket.text = "Memleketi: ${icerik.memleket}"
+        yetkiliDetayiDogumYili.text = "Doğum tarihi: ${icerik.dogumTarihi}"
+        yetkiliDetayiGorevBaslangic.text = "Göreve başlangıç: ${icerik.gorevBaslangici}"
+        yetkiliDetayiResim.gorselYukle(icerik.gorsel)
     }
-
-
 }

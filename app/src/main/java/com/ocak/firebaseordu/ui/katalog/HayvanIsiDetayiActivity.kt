@@ -1,95 +1,30 @@
 package com.ocak.firebaseordu.ui.katalog
 
-import com.ocak.firebaseordu.ui.ortak.gorselYukle
-
-import com.ocak.firebaseordu.ui.degerlendirme.YorumBolumuFragment
-import com.ocak.firebaseordu.ui.ortak.TemelActivity
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.widget.Toast
-import com.google.firebase.firestore.FirebaseFirestore
-import com.squareup.picasso.Picasso
+import androidx.core.view.isVisible
+import com.ocak.firebaseordu.domain.model.KatalogTuru
+import com.ocak.firebaseordu.ui.ortak.gorselYukle
+import dagger.hilt.android.AndroidEntryPoint
 import com.ocak.firebaseordu.databinding.ActivityHayvanDetayiBinding
+import com.ocak.firebaseordu.domain.model.Hayvan
 
-class HayvanIsiDetayiActivity : TemelActivity() {
+@AndroidEntryPoint
+class HayvanIsiDetayiActivity : KatalogDetayActivity<Hayvan>(KatalogTuru.HAYVAN) {
 
-    private lateinit var binding: ActivityHayvanDetayiBinding
-
-    var secilenHayvan = ""
-    var hayvanId = ""
-
-    private lateinit var database: FirebaseFirestore
-
+    private lateinit var b: ActivityHayvanDetayiBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityHayvanDetayiBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+        b = ActivityHayvanDetayiBinding.inflate(layoutInflater)
+        setContentView(b.root)
 
-        database = FirebaseFirestore.getInstance()
-
-        val intent = getIntent()
-        secilenHayvan = intent.getStringExtra("ad").toString()
-        hayvanId= intent.getStringExtra("id").toString()
-        YorumBolumuFragment.ekle(this, savedInstanceState, "Hayvanlar", "hayvanturu", secilenHayvan, hayvanId.takeUnless { it.isBlank() || it == "null" })
-
-
-        verileriAl()
-
-
+        durumuBagla()
     }
 
-    fun verileriAl() {
-
-
-
-        database.collection("Hayvanlar").whereEqualTo("hayvanturu",secilenHayvan).addSnapshotListener { snapshot, exception ->
-
-            if (exception != null){
-
-                Toast.makeText(this,exception.localizedMessage, Toast.LENGTH_LONG).show()
-
-            }else{
-
-                if (snapshot != null){
-
-                    if(snapshot.isEmpty == false){
-
-
-                        val documents = snapshot.documents
-
-                        for( document in documents){
-
-
-                            val hayvanGorseli = document.getString("hayvangorseli").orEmpty()
-                            val hayvanTuru = document.getString("hayvanturu").orEmpty()
-                            val hayvanBakimi = document.getString("hayvanbakimi").orEmpty()
-
-
-                            binding.hayvanDetayiTuru.text="Hayvanın türü:"+" "+hayvanTuru
-                            binding.hayvanDetayiBakim.text=hayvanBakimi
-                            binding.hayvanDetayiResim.gorselYukle(hayvanGorseli)
-
-
-                        }
-
-
-                    }
-                }
-            }
-
-
-
-        }
-
-
-
+    override fun goster(icerik: Hayvan) {
+        with(b) {
+        hayvanDetayiTuru.text = "Hayvanın türü: ${icerik.ad}"
+        hayvanDetayiBakim.text = icerik.bakim
+        hayvanDetayiResim.gorselYukle(icerik.gorsel)
     }
-
-
-
-
-
-
-
 }
