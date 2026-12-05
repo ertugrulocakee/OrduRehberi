@@ -1,9 +1,9 @@
 <resources>
-    <string name="app_name">OrduRehberi</string>
-    <string name="hotel">Otel</string>
-    <string name="restaurant">Restorant</string>
+    <string name="app_name">Ordu Rehberi</string>
+    <string name="hotel">Oteller</string>
+    <string name="restaurant">Restoranlar</string>
     <string name="travel_book">Gezi Kitabı</string>
-    <string name="bus">Ulaşım Listesi</string>
+    <string name="bus">Ulaşım</string>
     <string name="muzik">Müzikler</string>
     <string name="yemek">Yemekler</string>
     <string name="hayvan">Hayvancılık İşleri</string>
@@ -45,7 +45,7 @@
     <string name="unuttum">Şifreni mi unuttun?</string>
     <string name="paylas">Paylaş</string>
     <string name="bilgi">Bu uygulama Ertuğrul Ocak tarafından YTÜ FBE Bilgi Teknolojileri Tezsiz Yüksek Lisans programı dersi olan Dönem Projesi için hazırlanmıştır.</string>
-    <string name="silme">Hesabını silmek mi istiyorsun ? Emin misin?</string>
+    <string name="silme">Hesabını silmek istediğine emin misin?</string>
     <string name="adin">Kullanıcı adınız :</string>
     <string name="emailin">E-mail adresiniz :</string>
     <string name="deneyim">Hadi bizimle deneyimini paylaş!</string>

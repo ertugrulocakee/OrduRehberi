@@ -6,7 +6,11 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.content.res.ColorStateList
+import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
+import androidx.core.content.ContextCompat
+import androidx.core.graphics.ColorUtils
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -34,21 +38,21 @@ class KulturFragment : Fragment(), EnBasaKaydirilabilir {
     private val binding get() = _binding!!
     private var bilgiSirasi = -1
 
-    private data class Kart(val baslik: String, val aciklama: String, @DrawableRes val ikon: Int, val hedef: Class<out Activity>)
+    private data class Kart(val baslik: String, val aciklama: String, @DrawableRes val ikon: Int, @ColorRes val renk: Int, val hedef: Class<out Activity>)
 
     private val kartlar = listOf(
-        Kart("Yöresel Lezzetler", "Ordu mutfağı", R.drawable.icons8_meal_64, YemekListesiActivity::class.java),
-        Kart("Türküler", "Yöresel müzik", R.drawable.icons8_musical_notes_96, MuzikListesiActivity::class.java),
-        Kart("Kültür & Sanat", "Etkinlik takvimi", R.drawable.icons8_art_book_48, EtkinlikListesiActivity::class.java),
-        Kart("Fındık & Tarım", "Toprağın bereketi", R.drawable.icons8_hazelnut_30, TarimUrunuListesiActivity::class.java),
-        Kart("Hayvancılık", "Arıcılık ve dahası", R.drawable.icons8_bee_64, HayvanIsiListesiActivity::class.java),
-        Kart("Yerel Medya", "Gazete, radyo, TV", R.drawable.icons8_radio_64, MedyaListesiActivity::class.java),
-        Kart("Spor", "Ordu kulüpleri", R.drawable.icons8_football_ball_64, SporListesiActivity::class.java),
-        Kart("Eğitim", "Okullar", R.drawable.icons8_school_50, OkulListesiActivity::class.java),
-        Kart("Sanayi", "Üretim ve firmalar", R.drawable.icons8_factory_64, SanayiListesiActivity::class.java),
-        Kart("Yönetim", "Kamu yetkilileri", R.drawable.icons8_parliament_30, YetkiliListesiActivity::class.java),
-        Kart("Hava Durumu", "Anlık Ordu havası", R.drawable.icons8_climate_change_48, HavaActivity::class.java),
-        Kart("Ulaşım", "Şehir içi ulaşım", R.drawable.icons8_bus_64, UlasimActivity::class.java),
+        Kart("Yöresel Lezzetler", "Ordu mutfağı", R.drawable.ic_k_yemek, R.color.kategori_findik, YemekListesiActivity::class.java),
+        Kart("Türküler", "Yöresel müzik", R.drawable.ic_k_muzik, R.color.kategori_mor, MuzikListesiActivity::class.java),
+        Kart("Kültür & Sanat", "Etkinlik takvimi", R.drawable.ic_k_etkinlik, R.color.kategori_kirmizi, EtkinlikListesiActivity::class.java),
+        Kart("Fındık & Tarım", "Toprağın bereketi", R.drawable.ic_k_tarim, R.color.kategori_yesil, TarimUrunuListesiActivity::class.java),
+        Kart("Hayvancılık", "Arıcılık ve dahası", R.drawable.ic_k_hayvan, R.color.kategori_sari, HayvanIsiListesiActivity::class.java),
+        Kart("Yerel Medya", "Gazete, radyo, TV", R.drawable.ic_k_medya, R.color.kategori_kirmizi, MedyaListesiActivity::class.java),
+        Kart("Spor", "Ordu kulüpleri", R.drawable.ic_k_spor, R.color.kategori_deniz, SporListesiActivity::class.java),
+        Kart("Eğitim", "Okullar", R.drawable.ic_k_egitim, R.color.kategori_mavi, OkulListesiActivity::class.java),
+        Kart("Sanayi", "Üretim ve firmalar", R.drawable.ic_k_sanayi, R.color.kategori_findik, SanayiListesiActivity::class.java),
+        Kart("Yönetim", "Kamu yetkilileri", R.drawable.ic_k_yetkili, R.color.kategori_mor, YetkiliListesiActivity::class.java),
+        Kart("Hava Durumu", "Anlık Ordu havası", R.drawable.ic_k_hava, R.color.kategori_sari, HavaActivity::class.java),
+        Kart("Ulaşım", "Şehir içi ulaşım", R.drawable.ic_k_ulasim, R.color.kategori_mavi, UlasimActivity::class.java),
     )
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -79,6 +83,10 @@ class KulturFragment : Fragment(), EnBasaKaydirilabilir {
                 b.baslik.text = k.baslik
                 b.aciklama.text = k.aciklama
                 b.ikon.setImageResource(k.ikon)
+                val renk = ContextCompat.getColor(requireContext(), k.renk)
+                b.ikon.imageTintList = ColorStateList.valueOf(renk)
+                // Ikon kutusu: ayni rengin %14 opakligi
+                b.ikon.backgroundTintList = ColorStateList.valueOf(ColorUtils.setAlphaComponent(renk, 36))
                 b.root.setOnClickListener { startActivity(Intent(requireContext(), k.hedef)) }
             }
         }

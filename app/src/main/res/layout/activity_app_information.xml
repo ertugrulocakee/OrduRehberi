@@ -31,7 +31,7 @@
             android:text="@string/bilgi"
             android:textStyle="bold"
             android:layout_marginTop="20dp"
-            android:textColor="#660099"
+            android:textColor="?attr/colorPrimary"
             android:textAlignment="center"/>
 
 

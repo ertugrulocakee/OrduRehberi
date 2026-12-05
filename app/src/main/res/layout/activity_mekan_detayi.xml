@@ -5,124 +5,114 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="20dp"
     android:orientation="vertical"
-    tools:context=".view.MekanDetayiActivity">
+    tools:context=".view.MekanDetayiActivity"
+    android:background="?android:attr/colorBackground">
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
-
+        android:layout_height="match_parent"
+        android:clipToPadding="false">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="32dp">
 
-
-            <ImageView
+            <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/mekan_detayi_resim"
                 android:layout_width="match_parent"
-                android:layout_height="250dp"
-                app:srcCompat="@drawable/ic_launcher_background"></ImageView>
-
-
+                android:layout_height="240dp"
+                android:scaleType="centerCrop"
+                android:contentDescription="@null"
+                android:background="?attr/colorSurfaceContainerHigh"
+                app:shapeAppearanceOverlay="@style/Ordu.Sekil.Gorsel" />
 
             <TextView
                 android:id="@+id/mekan_detayi_ad"
                 android:layout_width="match_parent"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                android:textColor="#660099"
-                android:textAlignment="center"
-                android:layout_marginTop="20dp"
-                android:layout_height="wrap_content"></TextView>
+                android:layout_height="wrap_content"
+                style="@style/Ordu.Metin.Baslik" />
 
-
-            <TextView
-                android:id="@+id/mekan_detayi_tip"
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Ordu.Kart.Duz"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:drawableLeft="@drawable/icons8_museum_24"
-                android:textColor="#660099"
-                android:textSize="18sp"></TextView>
+                android:layout_marginTop="14dp">
 
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="14dp">
+
+                    <TextView
+                        android:id="@+id/mekan_detayi_tip"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:drawableLeft="@drawable/icons8_museum_24"
+                        style="@style/Ordu.Metin.Ozellik" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <TextView
                 android:id="@+id/mekan_detayi_aciklama"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:justificationMode="inter_word"
-                android:textSize="16sp"></TextView>
-
+                style="@style/Ordu.Metin.Govde" />
 
             <Button
                 android:id="@+id/mekanaRotaYap"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="Rota belirle"
-                app:icon="@drawable/icons8_track_order_48"></Button>
-
-
-            <EditText
-                android:id="@+id/mekanYorumYapText"
-                android:layout_marginTop="20dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="@string/mekanYorumYap"
-                android:maxLength="120"
-                ></EditText>
+                android:text="Yol tarifi al"
+                app:icon="@drawable/ic_k_rota"
+                style="@style/Ordu.Buton.Tonal"
+                android:layout_marginTop="24dp" />
 
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:hint="@string/mekanYorumYap"
+                app:counterEnabled="true"
+                app:counterMaxLength="120">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/mekanYorumYapText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:maxLength="120"
+                    android:inputType="textMultiLine|textCapSentences" />
+            </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
                 android:id="@+id/mekanPuanBilgilendirme"
-                android:layout_marginTop="10dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textStyle="bold"
-                android:textSize="18sp"
-                android:textColor="#660099"
-                android:textAlignment="center"
-                android:text="@string/mekanPuanBilgilendirme"></TextView>
+                android:text="@string/mekanPuanBilgilendirme"
+                style="@style/Ordu.Metin.Bolum" />
 
             <RatingBar
                 android:id="@+id/ratingBarMekan"
-                android:layout_marginTop="10dp"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
-
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_gravity="center_horizontal"
+                android:stepSize="0.5" />
 
             <Button
                 android:id="@+id/mekanaYorumYapButton"
-                android:layout_marginTop="20dp"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/yorumButonu"
                 android:onClick="mekanaYorumYap"
-                ></Button>
-
-
-
-
-
-
-
-
+                android:layout_marginTop="16dp" />
         </LinearLayout>
-
-
-
-
-
-
-
     </ScrollView>
-
-
-
-
 </LinearLayout>

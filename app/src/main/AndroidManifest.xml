@@ -79,7 +79,7 @@
         <activity
             android:name=".view.AcilisActivity"
             android:exported="true"
-            android:theme="@style/Theme.FirebaseOrdu.NoActionBar">
+            android:theme="@style/Theme.FirebaseOrdu.Acilis">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -89,9 +89,11 @@
         <activity android:name=".view.GeziKitabiActivity" />
         <activity
             android:name=".view.OrduTanitimActivity"
+            android:label="@string/menu_tanitim_baslik"
             android:screenOrientation="portrait" />
         <activity
             android:name=".view.OrduSeyahatActivity"
+            android:label="@string/menu_seyahat_baslik"
             android:screenOrientation="portrait" />
         <activity android:name=".view.UygulamaBilgileriActivity" />
         <activity android:name=".view.SifreDegistirmeActivity" />
@@ -104,11 +106,15 @@
             android:name=".view.UygulamaAyarlariActivity"
             android:screenOrientation="portrait" />
         <activity android:name=".view.OrduDeneyimPaylasActivity" />
-        <activity android:name=".view.KullaniciKaydiActivity" />
+        <activity
+            android:name=".view.KullaniciKaydiActivity"
+            android:theme="@style/Theme.FirebaseOrdu.Giris" />
         <activity android:name=".view.OrduDeneyimActivity" />
         <activity
             android:name=".view.UygulamaGirisActivity"
-            android:screenOrientation="portrait" />
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.FirebaseOrdu.Giris"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

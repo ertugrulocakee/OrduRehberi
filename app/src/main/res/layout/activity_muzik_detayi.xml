@@ -1,71 +1,80 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
-
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".view.MuzikDetayiActivity">
-
+    tools:context=".view.MuzikDetayiActivity"
+    android:background="?android:attr/colorBackground">
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
-
+        android:layout_height="match_parent"
+        android:clipToPadding="false">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_marginTop="20dp"
-            android:gravity="center"
-            android:orientation="vertical">
-
-
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="32dp">
 
             <TextView
                 android:id="@+id/muzikDetayiAd"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="ad"
-                android:textStyle="bold"
-                android:textSize="20sp"
-                android:textAlignment="center"
-                android:textColor="#660099"></TextView>
+                style="@style/Ordu.Metin.Baslik" />
 
-
-            <TextView
-                android:id="@+id/muzikDetayiTur"
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Ordu.Kart.Duz"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:drawableLeft="@drawable/icons8_jazz_30"
-                android:text="tur"
-                android:textColor="#660099"
-                android:textSize="18sp"></TextView>
+                android:layout_marginTop="14dp">
 
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="14dp">
 
-            <TextView
-                android:id="@+id/muzikDetayiSeslendiren"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:drawableLeft="@drawable/icons8_singing_30"
-                android:text="seslendiren"
-                android:textColor="#660099"
-                android:textSize="18sp"></TextView>
+                    <TextView
+                        android:id="@+id/muzikDetayiTur"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="tur"
+                        android:drawableLeft="@drawable/icons8_jazz_30"
+                        style="@style/Ordu.Metin.Ozellik" />
 
-            <ImageView
+                    <TextView
+                        android:id="@+id/muzikDetayiSeslendiren"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="seslendiren"
+                        android:drawableLeft="@drawable/icons8_singing_30"
+                        style="@style/Ordu.Metin.Ozellik" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/muzikResmi"
-                android:layout_width="300dp"
-                android:layout_height="250dp"
-                android:layout_marginTop="30dp"
-                app:srcCompat="@drawable/icons8_music_512"></ImageView>
+                android:layout_width="match_parent"
+                android:layout_height="240dp"
+                app:srcCompat="@drawable/icons8_music_512"
+                android:scaleType="centerCrop"
+                android:contentDescription="@null"
+                android:background="?attr/colorSurfaceContainerHigh"
+                app:shapeAppearanceOverlay="@style/Ordu.Sekil.Gorsel" />
 
             <SeekBar
                 android:id="@+id/muzikIlerleme"
                 android:layout_width="300dp"
-                android:layout_height="wrap_content"></SeekBar>
+                android:layout_height="wrap_content" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -73,7 +82,6 @@
                 android:layout_marginTop="100dp"
                 android:gravity="center"
                 android:orientation="horizontal">
-
 
                 <com.google.android.material.floatingactionbutton.FloatingActionButton
                     android:id="@+id/idBtnPlay"
@@ -83,7 +91,6 @@
                     android:clickable="true"
                     android:src="@drawable/ic__play" />
 
-                <!--Button for pausing the audio-->
                 <com.google.android.material.floatingactionbutton.FloatingActionButton
                     android:id="@+id/idBtnPause"
                     android:layout_width="wrap_content"
@@ -93,7 +100,6 @@
                     android:layout_marginRight="5dp"
                     android:src="@drawable/ic_pause" />
 
-                <!--Button for pausing the audio-->
                 <com.google.android.material.floatingactionbutton.FloatingActionButton
                     android:id="@+id/idBtnStop"
                     android:layout_width="wrap_content"
@@ -101,22 +107,7 @@
                     android:clickable="true"
                     android:layout_marginLeft="5dp"
                     android:src="@drawable/ic__stop" />
-
-
-
             </LinearLayout>
-
-
-
-
-
         </LinearLayout>
-
-
-
     </ScrollView>
-
-
-
-
 </LinearLayout>

@@ -1,46 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_margin="20dp"
+    android:background="?android:attr/colorBackground"
+    android:gravity="center_horizontal"
     android:orientation="vertical"
+    android:padding="24dp"
     tools:context=".view.HesapSilmeActivity">
 
-    <LinearLayout
+    <ImageView
+        android:layout_width="88dp"
+        android:layout_height="88dp"
+        android:layout_marginTop="48dp"
+        android:background="@drawable/arka_plan_rozet_daire"
+        android:backgroundTint="?attr/colorErrorContainer"
+        android:contentDescription="@null"
+        android:padding="22dp"
+        android:src="@drawable/ic_k_sil_kalici"
+        app:tint="?attr/colorError" />
+
+    <TextView
+        android:id="@+id/silmetext"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="100dp">
+        android:layout_marginTop="24dp"
+        android:text="@string/silme"
+        android:textAlignment="center"
+        android:textAppearance="@style/Ordu.Yazi.Baslik" />
 
-        <TextView
-            android:id="@+id/silmetext"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/silme"
-            android:textSize="20sp"
-            android:textAlignment="center"
-            android:textColor="#660099"
-            android:textStyle="bold"></TextView>
-    </LinearLayout>
-
-
-    <LinearLayout
+    <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="50dp">
+        android:layout_marginTop="8dp"
+        android:text="@string/silme_aciklama"
+        android:textAlignment="center"
+        android:textAppearance="@style/Ordu.Yazi.Govde" />
 
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
 
-    </LinearLayout>
-
-    <ImageButton
+    <Button
         android:id="@+id/imageButton18"
         android:layout_width="match_parent"
-        android:layout_height="90dp"
-        android:background="#F3E5F5"
+        android:layout_height="wrap_content"
+        android:backgroundTint="?attr/colorError"
         android:onClick="silHesabini"
-        app:srcCompat="@drawable/icons8_waste_64" />
-
+        android:text="@string/silme_buton"
+        android:textColor="?attr/colorOnError"
+        app:icon="@drawable/ic_k_sil_kalici"
+        app:iconGravity="textStart"
+        app:iconTint="?attr/colorOnError" />
 </LinearLayout>

@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/ordu_arka_plan"
+    android:background="?android:attr/colorBackground"
     android:orientation="vertical">
 
     <androidx.fragment.app.FragmentContainerView
@@ -16,7 +16,6 @@
         android:id="@+id/altMenu"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@android:color/white"
         app:itemIconTint="@color/alt_menu_renk"
         app:itemTextColor="@color/alt_menu_renk"
         app:labelVisibilityMode="labeled"

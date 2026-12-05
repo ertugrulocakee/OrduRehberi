@@ -5,74 +5,67 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="20dp"
     android:orientation="vertical"
-    tools:context=".view.TarimUrunuDetayiActivity">
+    tools:context=".view.TarimUrunuDetayiActivity"
+    android:background="?android:attr/colorBackground">
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
-
+        android:layout_height="match_parent"
+        android:clipToPadding="false">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="32dp">
 
-
-            <ImageView
+            <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/tarim_detayi_resim"
                 android:layout_width="match_parent"
-                android:layout_height="250dp"
-                app:srcCompat="@drawable/ic_launcher_background"></ImageView>
+                android:layout_height="240dp"
+                android:scaleType="centerCrop"
+                android:contentDescription="@null"
+                android:background="?attr/colorSurfaceContainerHigh"
+                app:shapeAppearanceOverlay="@style/Ordu.Sekil.Gorsel" />
 
-
-            <TextView
-                android:id="@+id/tarim_detayi_turu"
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Ordu.Kart.Duz"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:drawableLeft="@drawable/icons8_hazelnut_30"
-                android:textColor="#660099"
-                android:textSize="20sp"></TextView>
+                android:layout_marginTop="14dp">
 
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="14dp">
 
+                    <TextView
+                        android:id="@+id/tarim_detayi_turu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:drawableLeft="@drawable/icons8_hazelnut_30"
+                        style="@style/Ordu.Metin.Ozellik" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <TextView
                 android:id="@+id/tarim_detayi_bakim_bilgilendirme"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
                 android:text="@string/tarimurunubakimbilgilendirme"
-                android:textColor="#660099"
-                android:textAlignment="center"
-                android:textStyle="bold"
-                android:textSize="18sp"></TextView>
-
+                style="@style/Ordu.Metin.Bolum" />
 
             <TextView
                 android:id="@+id/tarim_detayi_bakim"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:justificationMode="inter_word"
-                android:textSize="16sp"></TextView>
-
-
-
-
+                style="@style/Ordu.Metin.Govde" />
         </LinearLayout>
-
-
-
-
-
-
-
     </ScrollView>
-
-
-
-
 </LinearLayout>

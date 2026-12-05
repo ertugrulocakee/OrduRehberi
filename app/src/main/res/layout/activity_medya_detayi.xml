@@ -5,90 +5,83 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="20dp"
     android:orientation="vertical"
-    tools:context=".view.MedyaDetayiActivity">
+    tools:context=".view.MedyaDetayiActivity"
+    android:background="?android:attr/colorBackground">
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
-
+        android:layout_height="match_parent"
+        android:clipToPadding="false">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="32dp">
 
-
-            <ImageView
+            <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/medya_detayi_resim"
                 android:layout_width="match_parent"
-                android:layout_height="250dp"
-                app:srcCompat="@drawable/ic_launcher_background"></ImageView>
-
+                android:layout_height="240dp"
+                android:scaleType="centerCrop"
+                android:contentDescription="@null"
+                android:background="?attr/colorSurfaceContainerHigh"
+                app:shapeAppearanceOverlay="@style/Ordu.Sekil.Gorsel" />
 
             <TextView
                 android:id="@+id/medya_detayi_ad"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:textAlignment="center"
-                android:textColor="#660099"
-                android:textStyle="bold"
-                android:textSize="20sp"></TextView>
+                style="@style/Ordu.Metin.Baslik" />
 
-
-            <TextView
-                android:id="@+id/medya_detayi_turu"
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Ordu.Kart.Duz"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:drawableLeft="@drawable/icons8_media_24"
-                android:textColor="#660099"
-                android:textSize="18sp"></TextView>
+                android:layout_marginTop="14dp">
 
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="14dp">
 
-            <TextView
-                android:id="@+id/medya_detayi_frekans"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:drawableLeft="@drawable/icons8_frequency_24"
-                android:textColor="#660099"
-                android:textSize="18sp"></TextView>
+                    <TextView
+                        android:id="@+id/medya_detayi_turu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:drawableLeft="@drawable/icons8_media_24"
+                        style="@style/Ordu.Metin.Ozellik" />
 
+                    <TextView
+                        android:id="@+id/medya_detayi_frekans"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:drawableLeft="@drawable/icons8_frequency_24"
+                        style="@style/Ordu.Metin.Ozellik" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <TextView
                 android:id="@+id/medya_detayi_aciklama"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:justificationMode="inter_word"
-                android:textSize="16sp"></TextView>
-
+                style="@style/Ordu.Metin.Govde" />
 
             <Button
                 android:id="@+id/medya_detayi_web"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
                 android:onClick="medyaWebeGit"
-                android:text="Web adresine git"
-                app:icon="@drawable/icons8_website_48"></Button>
-
-
+                android:text="Web sitesine git"
+                app:icon="@drawable/ic_k_web"
+                style="@style/Ordu.Buton.Tonal"
+                android:layout_marginTop="24dp" />
         </LinearLayout>
-
-
-
-
-
-
-
     </ScrollView>
-
-
-
-
 </LinearLayout>

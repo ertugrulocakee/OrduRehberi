@@ -116,6 +116,8 @@ class KullaniciKaydiActivity : AppCompatActivity() {
                         MediaStore.Images.Media.getBitmap(contentResolver, uri)
                     }
                 }.getOrNull()
+                binding.userimageView.setPadding(0, 0, 0, 0)
+                binding.userimageView.imageTintList = null
                 binding.userimageView.setImageURI(uri)
             }
         }
