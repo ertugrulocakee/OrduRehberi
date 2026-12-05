@@ -124,7 +124,8 @@ object DegerlendirmeDepo {
         return ref.downloadUrl.await().toString()
     }
 
-    private fun kucult(context: Context, uri: Uri): ByteArray {
+    /** Fotografi en uzun kenari 1280 px olacak sekilde kucultup JPEG (%80) baytlarina cevirir. */
+    fun kucult(context: Context, uri: Uri): ByteArray {
         val sinir = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, sinir) }
         var oran = 1

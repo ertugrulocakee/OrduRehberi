@@ -3,6 +3,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
+        android:id="@+id/kesfetIzgarasi"
+        android:icon="@drawable/ic_k_ara"
+        android:title="Keşfet"
+        app:showAsAction="always" />
+
+    <item
         android:id="@+id/bildirimler"
         android:icon="@drawable/ic_k_bildirim"
         android:title="Bildirimler"

@@ -126,4 +126,17 @@ for i, (tur, ad, metin, hedef) in enumerate([("begeni", "Ali", "", "p1"), ("yoru
                                               ("takip", "Zeynep", "", "u2"), ("faydali", "Mehmet", "Deneme", "Muzik/deneme")]):
     belge(f"Kullanicilar/{uid}/Bildirimler/n{i}", {"tur": tur, "kimden": "u1", "ad": ad, "resim": "", "metin": metin,
           "hedef": hedef, "okundu": i == 0, "tarih": simdi - i * gun})
+# Etiketli gonderiler (Kesfet izgarasi, gundem) ve hikayeler
+for i, (ad, metin) in enumerate([("Ayşe", "Hasat zamanı! #fındık #ordu"), ("Mehmet", "Yaylada sabah #yayla #ordu"),
+                                 ("Zeynep", "Pancar çorbası #lezzet #fındık")]):
+    belge(f"Post/e{i}", {"uid": f"u{i}", "kullaniciadi": ad, "kullaniciresmi": "", "gorselurl": G, "yorum": metin,
+          "puan": "5", "onaykutusu": "", "deneyimTuru": "Gezi Kitabı", "mekanAdi": "", "tarih": simdi - (i + 1) * gun,
+          "begenenler": ["u1"] * i, "yorumSayisi": 0})
+saat = datetime.timedelta(hours=1)
+for i, (sahip, ad, gorenler) in enumerate([("u1", "Ali", []), ("u1", "Ali", []), ("u2", "Zeynep", [uid]),
+                                           (uid, "Test Gezgin", ["u1"]), ("u3", "Can", [])]):
+    belge(f"Hikayeler/h{i}", {"uid": sahip, "ad": ad, "resim": "", "gorselUrl": G, "metin": "Boztepe'den selam" if i == 0 else "",
+          "gorenler": gorenler, "tarih": simdi - (5 - i) * saat})
+belge("Hikayeler/eski", {"uid": "u4", "ad": "Eski", "resim": "", "gorselUrl": G, "metin": "", "gorenler": [],
+      "tarih": simdi - 30 * saat})
 print("Emulator dolduruldu, test kullanicisi uid:", uid)

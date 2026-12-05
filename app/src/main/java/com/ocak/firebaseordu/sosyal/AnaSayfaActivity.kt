@@ -125,6 +125,7 @@ class AnaSayfaActivity : AppCompatActivity() {
             R.id.appOptions -> UygulamaBilgileriActivity::class.java
             R.id.sinav -> NeKadarOrdulusunActivity::class.java
             R.id.bildirimler -> BildirimlerActivity::class.java
+            R.id.kesfetIzgarasi -> KesfetIzgarasiActivity::class.java
             R.id.yorumlarim -> {
                 Gezinme.yorumlariniAc(this, SosyalDepo.aktifUid.orEmpty()); return true
             }

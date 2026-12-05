@@ -42,6 +42,13 @@ birleştirir. Giriş yaptıktan sonra alt menüde beş sekme bulunur:
 - Kültür sekmesinde **Topluluğun Favorileri** vitrini (Bayes ortalamasıyla)
 - Profilde **Değerlendirmeleri** ekranı ve yeni rozetler (Eleştirmen, Usta Eleştirmen, Faydalı Kalem)
 
+### Instagram tarzı: hikâyeler, Keşfet ve etiketler
+- Akışın üstünde **24 saatlik hikâyeler**: renkli halka izlenmemiş, gri halka izlenmiş; tam ekran izleyici
+  (dokun: ileri/geri, basılı tut: duraklat), kendi hikâyende görüntülenme sayısı ve silme
+- **#etiketler**: açıklamadaki etiketlere dokununca o etiketin gönderileri açılır
+- **Keşfet ızgarası** (üstteki 🔍): fotoğraflı deneyimler popülerliğe göre 3'lü ızgarada,
+  gündemdeki etiketler ve #etiket / mekan / kullanıcı araması; dokununca gönderi tam kartla açılır
+
 ### Bildirimler
 - Beğeni, yorum, takip ve "faydalı" oyları için uygulama içi bildirimler; ana sayfadaki zilde okunmamış sayısı
 

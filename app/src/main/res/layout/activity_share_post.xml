@@ -156,6 +156,18 @@
                 android:layout_marginTop="20dp"
                 />
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:drawableLeft="@drawable/ic_k_etiket"
+                android:drawablePadding="6dp"
+                android:drawableTint="?attr/colorPrimary"
+                android:gravity="center_vertical"
+                android:text="İpucu: #fındık #karadeniz gibi etiketler ekle, Keşfet'te bulunsun."
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="?attr/colorOnSurfaceVariant" />
+
 
             <com.google.android.material.checkbox.MaterialCheckBox
                 android:id="@+id/checkbox"

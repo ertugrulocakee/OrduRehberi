@@ -57,7 +57,10 @@ class AkisAdapter(
 
             b.puan.isVisible = g.puan > 0
             b.puan.rating = g.puan
-            b.yorum.text = g.yorum
+            b.yorum.text = Etiketler.tiklanabilir(
+                g.yorum, com.google.android.material.color.MaterialColors.getColor(b.yorum, androidx.appcompat.R.attr.colorPrimary)
+            ) { Gezinme.etiketiAc(b.root.context, it) }
+            b.yorum.movementMethod = android.text.method.LinkMovementMethod.getInstance()
             b.yorum.isVisible = g.yorum.isNotBlank()
             b.tekrarRozeti.isVisible = g.tekrarYasamakIster
 

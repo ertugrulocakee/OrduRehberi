@@ -92,4 +92,13 @@
     <style name="Theme.FirebaseOrdu.AppBarOverlay" parent="ThemeOverlay.Material3.Dark.ActionBar" />
     <style name="Theme.FirebaseOrdu.PopupOverlay" parent="ThemeOverlay.Material3.Light" />
 
+
+    <!-- Tam ekran hikaye izleyici: siyah, ust cubuksuz -->
+    <style name="Theme.FirebaseOrdu.Hikaye" parent="Theme.FirebaseOrdu.NoActionBar">
+        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
 </resources>

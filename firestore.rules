@@ -216,6 +216,26 @@ service cloud.firestore {
       allow read, delete: if yonetici();
     }
 
+    // ------------------------------------------------------------ hikayeler (24 saat)
+    // Herkes kendi adina paylasir; digerleri yalnizca kendini "gorenler" listesine ekler.
+    // Uygulama yalnizca son 24 saatin hikayelerini gosterir; sahibi ya da yonetici siler.
+    match /Hikayeler/{hikayeId} {
+      allow read: if girisYapti();
+      allow create: if girisYapti()
+        && request.resource.data.keys().hasOnly(['uid', 'ad', 'resim', 'gorselUrl', 'metin', 'gorenler', 'tarih'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.gorselUrl is string && request.resource.data.gorselUrl.size() > 0
+        && request.resource.data.gorselUrl.size() <= 1000
+        && request.resource.data.metin is string && request.resource.data.metin.size() <= 150
+        && request.resource.data.gorenler == []
+        && request.resource.data.tarih == request.time;
+      allow update: if girisYapti() && request.auth.uid != resource.data.uid
+        && sadeceSuAlanlar(['gorenler'])
+        && request.resource.data.gorenler.toSet().difference(resource.data.gorenler.toSet()).hasOnly([request.auth.uid])
+        && resource.data.gorenler.toSet().difference(request.resource.data.gorenler.toSet()).size() == 0;
+      allow delete: if yonetici() || (girisYapti() && resource.data.uid == request.auth.uid);
+    }
+
     match /OrdusporTribun/{mesajId} {
       allow read: if girisYapti();
       allow create: if girisYapti() && request.resource.data.uid == request.auth.uid;

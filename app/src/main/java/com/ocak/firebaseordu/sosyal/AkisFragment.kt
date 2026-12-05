@@ -36,7 +36,54 @@ class AkisFragment : Fragment(), AkisAdapter.Olaylar, EnBasaKaydirilabilir {
         return binding.root
     }
 
+    private var hikayeDinleyici: com.google.firebase.firestore.ListenerRegistration? = null
+    private val hikayeAdapter = HikayeSatiriAdapter(
+        izle = { grup -> startActivity(HikayeIzleyiciActivity.intent(requireContext(), grup.uid)) },
+        ekle = { hikayeEkle() },
+    )
+    private val hikayeGorseli = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()
+    ) { uri -> if (uri != null) hikayeAciklamasiSor(uri) }
+
+    private fun hikayeEkle() {
+        if (SosyalDepo.aktifUid == null) return uyar("Hikâye paylaşmak için giriş yapmalısınız")
+        hikayeGorseli.launch(
+            androidx.activity.result.PickVisualMediaRequest(
+                androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly
+            )
+        )
+    }
+
+    private fun hikayeAciklamasiSor(uri: android.net.Uri) {
+        val kutu = com.google.android.material.textfield.TextInputEditText(requireContext()).apply {
+            hint = "Kısa bir not (isteğe bağlı)"
+            filters = arrayOf(android.text.InputFilter.LengthFilter(150))
+        }
+        val kap = android.widget.FrameLayout(requireContext()).apply {
+            val p = (20 * resources.displayMetrics.density).toInt()
+            setPadding(p, p / 2, p, 0)
+            addView(kutu)
+        }
+        AlertDialog.Builder(requireContext())
+            .setTitle("Hikâyene ekle")
+            .setMessage("Fotoğrafın 24 saat boyunca akışın en üstünde görünecek.")
+            .setView(kap)
+            .setNegativeButton("Vazgeç", null)
+            .setPositiveButton("Paylaş") { _, _ ->
+                val uygulama = requireContext().applicationContext
+                uyar("Hikâyen yükleniyor…")
+                viewLifecycleOwner.lifecycleScope.launch {
+                    runCatching { HikayeDepo.ekle(uygulama, uri, kutu.text?.toString().orEmpty()) }
+                        .onSuccess { uyar("Hikâyen paylaşıldı!") }
+                        .onFailure { uyar("Hikâye yüklenemedi: ${it.localizedMessage}") }
+                }
+            }.show()
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        binding.hikayeler.layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+        binding.hikayeler.adapter = hikayeAdapter
+        binding.hikayeler.isVisible = SosyalDepo.aktifUid != null
         binding.liste.layoutManager = LinearLayoutManager(requireContext())
         binding.liste.adapter = adapter
 
@@ -70,6 +117,21 @@ class AkisFragment : Fragment(), AkisAdapter.Olaylar, EnBasaKaydirilabilir {
                 if (filtre == TAKIP) listeyiGoster()
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        hikayeDinleyici?.remove()
+        if (SosyalDepo.aktifUid != null) hikayeDinleyici = HikayeDepo.dinle { liste ->
+            val gruplar = HikayeMantigi.grupla(liste, SosyalDepo.aktifUid)
+            hikayeAdapter.guncelle(gruplar)
+        }
+    }
+
+    override fun onStop() {
+        hikayeDinleyici?.remove()
+        hikayeDinleyici = null
+        super.onStop()
     }
 
     private fun dinlemeyeBasla() {

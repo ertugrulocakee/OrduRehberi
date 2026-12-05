@@ -36,6 +36,17 @@
             android:name=".sosyal.KullaniciYorumlariActivity"
             android:label="Yorumlarım" />
         <activity
+            android:name=".sosyal.KesfetIzgarasiActivity"
+            android:label="Keşfet"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name=".sosyal.GonderiDetayActivity"
+            android:label="Deneyim" />
+        <activity
+            android:name=".sosyal.HikayeIzleyiciActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.FirebaseOrdu.Hikaye" />
+        <activity
             android:name=".sosyal.ProfilActivity"
             android:label="Gezgin Profili" />
         <activity

@@ -248,7 +248,7 @@ class ProfilFragment : Fragment(), EnBasaKaydirilabilir {
             val g = gonderiler[position]
             if (g.gorselUrl.isNotBlank()) Picasso.get().load(g.gorselUrl).fit().centerCrop().into(holder.b.gorsel)
             else holder.b.gorsel.setImageDrawable(null)
-            holder.b.gorsel.setOnClickListener { Gezinme.yorumlariAc(it.context, g.id) }
+            holder.b.gorsel.setOnClickListener { Gezinme.gonderiyiAc(it.context, g.id) }
         }
     }
 

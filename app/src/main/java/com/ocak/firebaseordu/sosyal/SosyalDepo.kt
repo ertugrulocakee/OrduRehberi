@@ -70,6 +70,17 @@ object SosyalDepo {
                 else dinleyici(snap?.documents.orEmpty().map(::gonderiyeDonustur))
             }
 
+    /** Kesfet izgarasi icin son gonderiler (tek seferlik okuma). */
+    suspend fun sonGonderiler(limit: Long = 300): List<AkisGonderisi> =
+        db.collection("Post").orderBy("tarih", Query.Direction.DESCENDING).limit(limit).get().await()
+            .documents.map(::gonderiyeDonustur)
+
+    /** Tek gonderiyi canli dinler; silinirse null gelir. */
+    fun gonderiyiDinle(id: String, dinleyici: (AkisGonderisi?) -> Unit): ListenerRegistration =
+        db.collection("Post").document(id).addSnapshotListener { snap, _ ->
+            dinleyici(snap?.takeIf { it.exists() }?.let(::gonderiyeDonustur))
+        }
+
     suspend fun kullaniciGonderileri(uid: String): List<AkisGonderisi> =
         db.collection("Post").whereEqualTo("uid", uid).get().await()
             .documents.map(::gonderiyeDonustur).sortedByDescending { it.tarihMs }

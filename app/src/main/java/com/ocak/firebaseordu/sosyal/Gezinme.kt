@@ -31,6 +31,20 @@ object Gezinme {
         context.startActivity(Intent(context, KullaniciYorumlariActivity::class.java).putExtra(KullaniciYorumlariActivity.UID, uid))
     }
 
+    /** Kesfet izgarasini bir etiketle acar ("#findik"). */
+    fun etiketiAc(context: Context, etiket: String) {
+        context.startActivity(Intent(context, KesfetIzgarasiActivity::class.java).putExtra(KesfetIzgarasiActivity.SORGU, "#$etiket"))
+    }
+
+    fun kesfetiAc(context: Context) {
+        context.startActivity(Intent(context, KesfetIzgarasiActivity::class.java))
+    }
+
+    /** Tek gonderiyi Instagram tarzi tam kartla acar. */
+    fun gonderiyiAc(context: Context, gonderiId: String) {
+        context.startActivity(Intent(context, GonderiDetayActivity::class.java).putExtra(GonderiDetayActivity.GONDERI_ID, gonderiId))
+    }
+
     fun yorumlariAc(context: Context, gonderiId: String) {
         context.startActivity(
             Intent(context, GonderiYorumlariActivity::class.java).putExtra(GonderiYorumlariActivity.GONDERI_ID, gonderiId)
