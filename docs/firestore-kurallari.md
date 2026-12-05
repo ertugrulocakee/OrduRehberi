@@ -8,6 +8,10 @@ Beğeni, yorum, takip ve favori özellikleri aşağıdaki verileri kullanır:
 | `Post/{postId}/Yorumlar/{yorumId}` | Paylaşıma yapılan yorumlar | Yorumun sahibi |
 | `Kullanicilar/{uid}` | `ad`, `resim`, `takipciler[]`, `takipEdilenler[]` | Profil sahibi; başkaları yalnızca `takipciler` alanını |
 | `Kullanicilar/{uid}/Favoriler/{id}` | Kaydedilen mekanlar | Yalnızca sahibi |
+| `OrdusporMaclari/{macId}` | Rakip, tarih, iç saha, lig, stat, skor | Yönetici uygulaması |
+| `OrdusporMaclari/{macId}/Tahminler/{uid}` | Taraftar skor tahmini | Tahmin sahibi, maç başlamadan |
+| `OrdusporTribun/{id}` | Taraftar Tribünü mesajları (+ `begenenler[]`) | Mesaj sahibi; herkes yalnızca `begenenler` |
+| `Orduspor/kulup` | Kulüp tarihçesi (`tarihce`) | Yönetici uygulaması |
 
 Firestore konsolundaki kurallarınız şu an bu yazmalara izin vermiyorsa beğeni ve yorum
 işlemleri "PERMISSION_DENIED" hatası verir. Aşağıdaki blokları **mevcut kurallarınızın
@@ -42,5 +46,37 @@ match /Kullanicilar/{uid} {
   match /Favoriler/{favoriId} {
     allow read, write: if request.auth != null && request.auth.uid == uid;
   }
+}
+
+// --- Orduspor ---
+// Mac ve kulup yazmalarini, yonetici hesaplarinizi tanimlayan mevcut kuralinizla sinirlayin
+// (asagida ornek olarak isAdmin() kullanildi; projenizdeki karsiligiyla degistirin).
+match /OrdusporMaclari/{macId} {
+  allow read: if request.auth != null;
+  allow write: if isAdmin();
+
+  match /Tahminler/{uid} {
+    allow read: if request.auth != null;
+    allow write: if request.auth != null && request.auth.uid == uid
+      && get(/databases/$(database)/documents/OrdusporMaclari/$(macId)).data.tarih > request.time;
+  }
+}
+
+// "Tahmin Kralları" listesi tum tahminleri collection group sorgusuyla okur.
+match /{yol=**}/Tahminler/{uid} {
+  allow read: if request.auth != null;
+}
+
+match /OrdusporTribun/{mesajId} {
+  allow read: if request.auth != null;
+  allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
+  allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+  allow update: if request.auth != null
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['begenenler']);
+}
+
+match /Orduspor/{belge} {
+  allow read: if request.auth != null;
+  allow write: if isAdmin();
 }
 ```

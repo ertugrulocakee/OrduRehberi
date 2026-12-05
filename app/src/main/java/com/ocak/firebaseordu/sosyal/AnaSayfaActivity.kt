@@ -64,6 +64,7 @@ class AnaSayfaActivity : AppCompatActivity() {
 
     private fun yeniSekme(id: Int): Fragment = when (id) {
         R.id.nav_kesfet -> KesfetFragment()
+        R.id.nav_orduspor -> com.ocak.firebaseordu.orduspor.OrdusporFragment()
         R.id.nav_kultur -> KulturFragment()
         R.id.nav_profil -> ProfilFragment.yeni(SosyalDepo.aktifUid.orEmpty())
         else -> AkisFragment()
@@ -72,6 +73,7 @@ class AnaSayfaActivity : AppCompatActivity() {
     private fun basligiGuncelle(id: Int) {
         supportActionBar?.title = when (id) {
             R.id.nav_kesfet -> "Ordu'yu Keşfet"
+            R.id.nav_orduspor -> "Orduspor"
             R.id.nav_kultur -> "Ordu Kültürü"
             R.id.nav_profil -> "Profilim"
             else -> "Ordu Deneyimleri"

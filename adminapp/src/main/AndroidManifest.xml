@@ -23,7 +23,8 @@
         android:roundIcon="@mipmap/uygulama_resmi_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.FirebaseOrdu">
-        <activity android:name=".view.TestOlusturActivity"></activity>
+        <activity android:name=".view.OrdusporYonetimiActivity" />
+        <activity android:name=".view.TestOlusturActivity" />
         <activity android:name=".view.NeKadarOrdulusunActivity" />
         <activity android:name=".view.OkulDetayiActivity" />
         <!--

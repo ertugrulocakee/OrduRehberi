@@ -14,7 +14,7 @@ Depoda iki uygulama bulunur:
 ## Özellikler
 
 Ordu Rehberi, Ordu için **kültürel bir sosyal ağ** ile **TripAdvisor tarzı bir gezi rehberini**
-birleştirir. Giriş yaptıktan sonra alt menüde dört sekme bulunur:
+birleştirir. Giriş yaptıktan sonra alt menüde beş sekme bulunur:
 
 ### Akış — Ordu deneyimleri
 - Gezginlerin fotoğraflı, puanlı deneyim paylaşımları (isteğe bağlı mekan adıyla)
@@ -30,6 +30,15 @@ birleştirir. Giriş yaptıktan sonra alt menüde dört sekme bulunur:
 - Sıralama: En yüksek puan · En çok yorumlanan · **Yakınımda** (konuma göre mesafe) · A–Z
 - Türkçe karakter duyarsız arama ve kategori filtreleri
 - Mekanları **favorilere** kaydetme
+
+### Orduspor — taraftar merkezi
+- **Sıradaki maç** ve canlı geri sayım
+- **Skor tahmini**: taraftarlar maç başlayana kadar tahmin yapar; topluluğun galibiyet /
+  beraberlik / mağlubiyet dağılımı ve en çok tahmin edilen skor gösterilir
+- **Tahmin Kralları**: tam skor 3, doğru sonuç 1 puan
+- Son 5 maç formu, sezon özeti (O-G-B-M, averaj, puan) ve son sonuçlar
+- Kulüp tarihçesi ve **Taraftar Tribünü** (mesaj + beğeni)
+- Maçlar, skorlar ve tarihçe **yönetici uygulamasındaki "Orduspor Yönetimi"** ekranından girilir
 
 ### Kültür — Ordu'yu tanı
 - Her gün değişen **"Günün Ordu Bilgisi"**

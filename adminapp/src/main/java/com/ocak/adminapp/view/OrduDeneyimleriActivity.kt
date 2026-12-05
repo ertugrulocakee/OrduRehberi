@@ -95,6 +95,9 @@ class OrduDeneyimleriActivity : AppCompatActivity() {
 
         }
 
+        if (item.itemId == R.id.ordusporYonetimi) {
+            startActivity(Intent(this, OrdusporYonetimiActivity::class.java))
+        }
         if(item.itemId == R.id.sinav){
 
             val intent = Intent(this, NeKadarOrdulusunActivity::class.java)

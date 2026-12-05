@@ -1,0 +1,445 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/kaydirma"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ordu_arka_plan">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="24dp">
+
+        <!-- Baslik -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/arka_plan_orduspor"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_nav_orduspor"
+                    app:tint="@android:color/white" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ORDUSPOR"
+                        android:textColor="@android:color/white"
+                        android:textSize="26sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="1967\'den beri Ordu\'nun takımı"
+                        android:textColor="#E1BEE7" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/formBasligi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="SON 5 MAÇ"
+                android:textColor="#E1BEE7"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/formSeridi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal" />
+        </LinearLayout>
+
+        <!-- Siradaki mac ve tahmin -->
+        <com.google.android.material.card.MaterialCardView style="@style/OrdusporKart">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView style="@style/OrdusporBaslik" android:text="Sıradaki Maç" />
+
+                <TextView
+                    android:id="@+id/macYok"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Yaklaşan maç bilgisi henüz eklenmedi."
+                    android:textColor="@color/ordu_gri" />
+
+                <LinearLayout
+                    android:id="@+id/macAlani"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/macBilgisi"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:gravity="center"
+                        android:textColor="@color/ordu_gri"
+                        android:textSize="13sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/evSahibi"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:textColor="#212121"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="vs"
+                            android:textColor="@color/ordu_gri"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            android:id="@+id/deplasman"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:textColor="#212121"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/geriSayim"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/arka_plan_yorum_kutusu"
+                        android:paddingHorizontal="14dp"
+                        android:paddingVertical="4dp"
+                        android:textColor="@color/ordu_mor"
+                        android:textStyle="bold" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginVertical="14dp"
+                        android:background="#1F000000" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Skor tahminin"
+                        android:textColor="#212121"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/tahminAlani"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <TextView android:id="@+id/evAzalt" style="@style/SayacButonu" android:text="−" />
+
+                        <TextView
+                            android:id="@+id/evGol"
+                            android:layout_width="44dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:text="0"
+                            android:textColor="#212121"
+                            android:textSize="28sp"
+                            android:textStyle="bold" />
+
+                        <TextView android:id="@+id/evArttir" style="@style/SayacButonu" android:text="+" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="14dp"
+                            android:text="–"
+                            android:textSize="24sp" />
+
+                        <TextView android:id="@+id/depAzalt" style="@style/SayacButonu" android:text="−" />
+
+                        <TextView
+                            android:id="@+id/depGol"
+                            android:layout_width="44dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:text="0"
+                            android:textColor="#212121"
+                            android:textSize="28sp"
+                            android:textStyle="bold" />
+
+                        <TextView android:id="@+id/depArttir" style="@style/SayacButonu" android:text="+" />
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/tahminKaydet"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:backgroundTint="@color/ordu_mor"
+                        android:text="Tahminimi Kaydet"
+                        android:textAllCaps="false"
+                        app:cornerRadius="22dp" />
+
+                    <TextView
+                        android:id="@+id/benimTahminim"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="4dp"
+                        android:textColor="@color/ordu_gri"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/dagilimBasligi"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:textColor="#212121"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/dagilimCubugu"
+                        android:layout_width="match_parent"
+                        android:layout_height="12dp"
+                        android:layout_marginTop="6dp"
+                        android:orientation="horizontal">
+
+                        <View android:id="@+id/cubukG" android:layout_width="0dp" android:layout_height="match_parent" android:background="@color/ordu_yesil" />
+                        <View android:id="@+id/cubukB" android:layout_width="0dp" android:layout_height="match_parent" android:background="@color/ordu_yildiz" />
+                        <View android:id="@+id/cubukM" android:layout_width="0dp" android:layout_height="match_parent" android:background="@color/ordu_kalp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/dagilimMetni"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textColor="@color/ordu_gri"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Sezon ozeti -->
+        <com.google.android.material.card.MaterialCardView style="@style/OrdusporKart">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView android:id="@+id/sezonBasligi" style="@style/OrdusporBaslik" android:text="Sezon Özeti" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <TextView android:id="@+id/sO" style="@style/SezonHucresi" />
+                    <TextView android:id="@+id/sG" style="@style/SezonHucresi" />
+                    <TextView android:id="@+id/sB" style="@style/SezonHucresi" />
+                    <TextView android:id="@+id/sM" style="@style/SezonHucresi" />
+                    <TextView android:id="@+id/sAv" style="@style/SezonHucresi" />
+                    <TextView android:id="@+id/sP" style="@style/SezonHucresi" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Son Sonuçlar"
+                    android:textColor="#212121"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/sonuclar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:id="@+id/sonucYok"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Henüz sonuçlanan maç yok."
+                    android:textColor="@color/ordu_gri" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Tahmin krallari -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/krallarKarti"
+            style="@style/OrdusporKart"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView style="@style/OrdusporBaslik" android:text="Tahmin Kralları" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tam skor 3 puan, doğru sonuç 1 puan"
+                    android:textColor="@color/ordu_gri"
+                    android:textSize="12sp" />
+
+                <LinearLayout
+                    android:id="@+id/krallar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Kulup -->
+        <com.google.android.material.card.MaterialCardView style="@style/OrdusporKart">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView style="@style/OrdusporBaslik" android:text="Kulüp Tarihçesi" />
+
+                <TextView
+                    android:id="@+id/tarihce"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:ellipsize="end"
+                    android:lineSpacingExtra="3dp"
+                    android:maxLines="4"
+                    android:textColor="#212121"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/tarihceDevam"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:padding="4dp"
+                    android:text="Devamını oku"
+                    android:textColor="@color/ordu_mor"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Taraftar tribunu -->
+        <TextView
+            style="@style/OrdusporBaslik"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="18dp"
+            android:text="Taraftar Tribünü" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:text="Maç yorumları, tezahüratlar, deplasman buluşmaları"
+            android:textColor="@color/ordu_gri"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/tribunKutusu"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/arka_plan_yorum_kutusu"
+                android:hint="Tribüne seslen…"
+                android:importantForAutofill="no"
+                android:inputType="textCapSentences|textMultiLine"
+                android:maxLength="280"
+                android:maxLines="4"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="10dp" />
+
+            <ImageButton
+                android:id="@+id/tribunGonder"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Gönder"
+                android:src="@drawable/ic_gonder"
+                app:tint="@color/ordu_mor" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tribunBos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="24dp"
+            android:text="Tribün henüz sessiz. İlk tezahüratı sen yap!"
+            android:textColor="@color/ordu_gri"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/tribun"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:nestedScrollingEnabled="false" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

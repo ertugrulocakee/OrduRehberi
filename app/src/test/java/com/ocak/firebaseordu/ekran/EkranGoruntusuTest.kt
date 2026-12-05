@@ -90,6 +90,46 @@ class EkranGoruntusuTest {
     }
 
     @Test
+    fun ordusporSekmesi() = etkinlikte { a ->
+        val b = com.ocak.firebaseordu.databinding.FragmentOrdusporBinding.inflate(a.layoutInflater)
+        fun rozet(harf: String, renk: String) = android.widget.TextView(a).apply {
+            val px = (30 * resources.displayMetrics.density).toInt()
+            layoutParams = LinearLayout.LayoutParams(px, px).apply { marginEnd = px / 5 }
+            text = harf; gravity = android.view.Gravity.CENTER; setTextColor(Color.WHITE)
+            setBackgroundResource(R.drawable.arka_plan_rozet_daire)
+            backgroundTintList = android.content.res.ColorStateList.valueOf(Color.parseColor(renk))
+        }
+        listOf("G" to "#2E7D32", "G" to "#2E7D32", "B" to "#F9A825", "M" to "#E53935", "G" to "#2E7D32")
+            .forEach { (h, r) -> b.formSeridi.addView(rozet(h, r)) }
+        b.macYok.visibility = View.GONE
+        b.macBilgisi.text = "TFF 3. Lig · 12 Aralık Cumartesi, 14:00 · Yeni Ordu Stadyumu"
+        b.evSahibi.text = "Orduspor"; b.deplasman.text = "Örnek Spor"
+        b.geriSayim.text = "⏱ 6 gün 22 saat kaldı"
+        b.evGol.text = "2"; b.depGol.text = "1"
+        b.benimTahminim.text = "Kayıtlı tahminin: Orduspor 2 - 1 Örnek Spor"
+        b.dagilimBasligi.text = "Taraftarlar ne diyor? (54 tahmin)"
+        fun agirlik(v: View, w: Float) { (v.layoutParams as LinearLayout.LayoutParams).weight = w }
+        agirlik(b.cubukG, 34f); agirlik(b.cubukB, 11f); agirlik(b.cubukM, 9f)
+        b.dagilimMetni.text = "Orduspor kazanır %63 · Berabere %20 · Rakip kazanır %17\nEn çok tahmin edilen skor (Orduspor–Rakip): 2-1"
+        b.sezonBasligi.text = "Sezon Özeti · TFF 3. Lig"
+        b.sO.text = "12\nMaç"; b.sG.text = "7\nG"; b.sB.text = "3\nB"; b.sM.text = "2\nM"; b.sAv.text = "+9\nAv (21:12)"; b.sP.text = "24\nPuan"
+        b.sonucYok.visibility = View.GONE
+        listOf(Triple("G", "#2E7D32", "Orduspor  3 - 1  Örnek Spor"), Triple("B", "#F9A825", "Deneme FK  1 - 1  Orduspor")).forEach { (h, r, skor) ->
+            val s = com.ocak.firebaseordu.databinding.ItemMacSonucuBinding.inflate(a.layoutInflater, b.sonuclar, false)
+            s.rozet.text = h; s.rozet.backgroundTintList = android.content.res.ColorStateList.valueOf(Color.parseColor(r))
+            s.skor.text = skor; s.detay.text = "28 Kas 2026 · TFF 3. Lig"
+            b.sonuclar.addView(s.root)
+        }
+        b.tarihce.text = com.ocak.firebaseordu.orduspor.OrdusporFragment.VARSAYILAN_TARIHCE
+        val t = com.ocak.firebaseordu.databinding.ItemTribunMesajiBinding.inflate(a.layoutInflater, b.root as ViewGroup, false)
+        t.baslik.text = "Mehmet K. · 2 sa önce"; t.metin.text = "Cumartesi herkes tribüne! Deplasman otobüsü 11:00'de Taşbaşı'ndan kalkıyor."
+        t.begeniSayisi.text = "12"
+        (b.tribun.parent as ViewGroup).addView(t.root)
+        b.tribunBos.visibility = View.GONE
+        kaydet(b.root.getChildAt(0), "orduspor_sekmesi")
+    }
+
+    @Test
     fun kulturSekmesi() {
         val a = etkinlik()
         val kap = FrameLayout(a).apply { id = View.generateViewId() }
