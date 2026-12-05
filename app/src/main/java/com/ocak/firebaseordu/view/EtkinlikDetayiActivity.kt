@@ -1,6 +1,7 @@
 package com.ocak.firebaseordu.view
 
 import android.Manifest
+import com.ocak.firebaseordu.util.gorselYukle
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.location.Address
@@ -227,7 +228,7 @@ class EtkinlikDetayiActivity : AppCompatActivity() {
                             binding.etkinlikdetayiBaslangic.text = "Etkinliğin başlangıç tarihi:"+" "+etkinlikBaslangic
                             binding.etkinlikdetayiBitis.text = "Etkinliğin bitiş tarihi:"+" "+etkinlikBitis
 
-                            Picasso.get().load(etkinlikGorseli).into(binding.etkinlikDetayiResim)
+                            binding.etkinlikDetayiResim.gorselYukle(etkinlikGorseli)
 
 
                         }

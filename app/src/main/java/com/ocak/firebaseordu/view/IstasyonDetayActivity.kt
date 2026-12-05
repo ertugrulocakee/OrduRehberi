@@ -1,6 +1,7 @@
 package com.ocak.firebaseordu.view
 
 import android.Manifest
+import com.ocak.firebaseordu.util.gorselYukle
 import android.app.AlertDialog
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -9,6 +10,7 @@ import android.location.Geocoder
 import android.net.Uri
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import com.ocak.firebaseordu.util.ZiyaretciYorumu
 import android.os.Looper
 import android.view.Menu
 import android.view.MenuItem
@@ -258,7 +260,7 @@ class IstasyonDetayActivity : AppCompatActivity(){
                             binding.istasyonTipi.text = "İstasyonun tipi:"+" "+istasyonTipi
 
 
-                            Picasso.get().load(istasyonResmi).into(binding.imageIstasyon)
+                            binding.imageIstasyon.gorselYukle(istasyonResmi)
 
 
                         }
@@ -277,43 +279,11 @@ class IstasyonDetayActivity : AppCompatActivity(){
     }
 
 
-    fun istasyonaYorumYap(view: View){
-
-        val istasyonYorumu = binding.istasyonYorumYapText.text.toString()
-        val istasyonPuani = binding.ratingBarIstasyon.rating.toString()
-        val kullaniciAdi = auth.currentUser!!.displayName
-        val kullaniciUid = auth.currentUser!!.uid
-        val istasyonYorumTarihi = Timestamp.now()
-
-        if (istasyonYorumu.isEmpty() == false && istasyonPuani.isEmpty() == false ){
-
-            val postHashMap = hashMapOf<String,Any>()
-
-            postHashMap.put("istasyonYorumu",istasyonYorumu)
-            postHashMap.put("yorumuYapanKullanici", kullaniciAdi ?: "Anonim")
-            postHashMap.put("tarih",istasyonYorumTarihi)
-            postHashMap.put("istasyonPuan",istasyonPuani)
-            postHashMap.put("kullaniciUid",kullaniciUid)
-
-            database.collection("Stations").document(istasyonId).collection("IstasyonYorumlari").add(postHashMap).addOnCompleteListener {
-
-                if (it.isSuccessful){
-
-                    Toast.makeText(this,"İstasyon hakkındaki yorumunuz başarıyla paylaşıldı.",Toast.LENGTH_SHORT).show()
-
-
-                }
-            }.addOnFailureListener {
-                Toast.makeText(this,it.localizedMessage,Toast.LENGTH_SHORT).show()
-            }
-
-
-        }else{
-            Toast.makeText(this,"Eksik işlem var!",Toast.LENGTH_LONG).show()
-        }
-
-
-
+    fun istasyonaYorumYap(view: View) {
+        ZiyaretciYorumu.gonder(
+            this, binding.istasyonYorumYapText, binding.ratingBarIstasyon, binding.istasyonaYorumYapButton,
+            "Stations", istasyonId, "IstasyonYorumlari", "istasyon", "İstasyon hakkındaki yorumunuz paylaşıldı. Teşekkürler!",
+        )
     }
 
 

@@ -1,6 +1,7 @@
 package com.ocak.firebaseordu.view
 
 import androidx.appcompat.app.AppCompatActivity
+import com.ocak.firebaseordu.util.gorselYukle
 import android.os.Bundle
 import android.widget.Toast
 import com.google.firebase.firestore.FirebaseFirestore
@@ -71,7 +72,7 @@ class SporDetayiActivity : AppCompatActivity() {
                             binding.sporDetayiAciklama.text = sporAciklama
 
 
-                            Picasso.get().load(sporGorseli).into(binding.sporDetayiResim)
+                            binding.sporDetayiResim.gorselYukle(sporGorseli)
 
 
                         }

@@ -1,6 +1,7 @@
 package com.ocak.firebaseordu.view
 
 import android.content.Intent
+import com.ocak.firebaseordu.util.gorselYukle
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.View
@@ -52,8 +53,10 @@ class UlasimActivity : AppCompatActivity() {
                     val nasilGidilirGorseli =snapshot.getString("ulasimgorseli")
 
 
-                    binding.orduNasilGidilirText.text = nasilGidilirYazisi
-                    Picasso.get().load(nasilGidilirGorseli).into(binding.orduNasilGidilirResim)
+                    binding.orduNasilGidilirText.text = nasilGidilirYazisi.orEmpty()
+                    if (!nasilGidilirGorseli.isNullOrBlank()) {
+                        binding.orduNasilGidilirResim.gorselYukle(nasilGidilirGorseli)
+                    }
 
 
                 }

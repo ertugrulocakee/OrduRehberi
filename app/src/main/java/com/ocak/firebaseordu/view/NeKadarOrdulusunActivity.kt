@@ -154,8 +154,15 @@ class NeKadarOrdulusunActivity : AppCompatActivity() {
 
             }
 
-            binding.sinavSonucBilgisi.text = puan.toString()+" "+"puan aldınız."
+            val unvan = when {
+                puan >= 90 -> "Sen tam bir Ordulusun! 🌰"
+                puan >= 70 -> "Ordu'yu çok iyi tanıyorsun"
+                puan >= 40 -> "Fena değil, biraz daha gezmelisin"
+                else -> "Ordu seni bekliyor, keşfe çık!"
+            }
+            binding.sinavSonucBilgisi.text = "$puan / 100\n$unvan"
             binding.sinavSonucBilgisi.visibility = View.VISIBLE
+            binding.root.post { (binding.root as? android.widget.ScrollView)?.smoothScrollTo(0, binding.sinavSonucBilgisi.top) }
 
 
 
@@ -182,68 +189,68 @@ class NeKadarOrdulusunActivity : AppCompatActivity() {
                 if (snapshot != null){
 
 
-                    testSoruBir = snapshot.getString("soruBir").toString()
-                    testSoruIki = snapshot.getString("soruIki").toString()
-                    testSoruUc = snapshot.getString("soruUc").toString()
-                    testSoruDort = snapshot.getString("soruDort").toString()
-                    testSoruBes = snapshot.getString("soruBes").toString()
-                    testSoruAlti = snapshot.getString("soruAlti").toString()
-                    testSoruYedi = snapshot.getString("soruYedi").toString()
-                    testSoruSekiz = snapshot.getString("soruSekiz").toString()
-                    testSoruDokuz = snapshot.getString("soruDokuz").toString()
-                    testSoruOn = snapshot.getString("soruOn").toString()
+                    testSoruBir = snapshot.getString("soruBir").orEmpty()
+                    testSoruIki = snapshot.getString("soruIki").orEmpty()
+                    testSoruUc = snapshot.getString("soruUc").orEmpty()
+                    testSoruDort = snapshot.getString("soruDort").orEmpty()
+                    testSoruBes = snapshot.getString("soruBes").orEmpty()
+                    testSoruAlti = snapshot.getString("soruAlti").orEmpty()
+                    testSoruYedi = snapshot.getString("soruYedi").orEmpty()
+                    testSoruSekiz = snapshot.getString("soruSekiz").orEmpty()
+                    testSoruDokuz = snapshot.getString("soruDokuz").orEmpty()
+                    testSoruOn = snapshot.getString("soruOn").orEmpty()
 
-                    testBirCevap = snapshot.getString("cevapBir").toString()
-                    testIkiCevap = snapshot.getString("cevapIki").toString()
-                    testUcCevap = snapshot.getString("cevapUc").toString()
-                    testDortCevap = snapshot.getString("cevapDort").toString()
-                    testBesCevap = snapshot.getString("cevapBes").toString()
-                    testAltiCevap = snapshot.getString("cevapAlti").toString()
-                    testYediCevap = snapshot.getString("cevapYedi").toString()
-                    testSekizCevap = snapshot.getString("cevapSekiz").toString()
-                    testDokuzCevap = snapshot.getString("cevapDokuz").toString()
-                    testOnCevap = snapshot.getString("cevapOn").toString()
+                    testBirCevap = snapshot.getString("cevapBir").orEmpty()
+                    testIkiCevap = snapshot.getString("cevapIki").orEmpty()
+                    testUcCevap = snapshot.getString("cevapUc").orEmpty()
+                    testDortCevap = snapshot.getString("cevapDort").orEmpty()
+                    testBesCevap = snapshot.getString("cevapBes").orEmpty()
+                    testAltiCevap = snapshot.getString("cevapAlti").orEmpty()
+                    testYediCevap = snapshot.getString("cevapYedi").orEmpty()
+                    testSekizCevap = snapshot.getString("cevapSekiz").orEmpty()
+                    testDokuzCevap = snapshot.getString("cevapDokuz").orEmpty()
+                    testOnCevap = snapshot.getString("cevapOn").orEmpty()
 
-                    soruTestBirA = snapshot.getString("soruBirA").toString()
-                    soruTestBirB = snapshot.getString("soruBirB").toString()
-                    soruTestBirC = snapshot.getString("soruBirC").toString()
-                    soruTestBirD = snapshot.getString("soruBirD").toString()
-                    soruTestIkiA = snapshot.getString("soruIkiA").toString()
-                    soruTestIkiB = snapshot.getString("soruIkiB").toString()
-                    soruTestIkiC = snapshot.getString("soruIkiC").toString()
-                    soruTestIkiD = snapshot.getString("soruIkiD").toString()
-                    soruTestUcA = snapshot.getString("soruUcA").toString()
-                    soruTestUcB = snapshot.getString("soruUcB").toString()
-                    soruTestUcC = snapshot.getString("soruUcC").toString()
-                    soruTestUcD = snapshot.getString("soruUcD").toString()
-                    soruTestDortA = snapshot.getString("soruDortA").toString()
-                    soruTestDortB = snapshot.getString("soruDortB").toString()
-                    soruTestDortC = snapshot.getString("soruDortC").toString()
-                    soruTestDortD = snapshot.getString("soruDortD").toString()
-                    soruTestBesA = snapshot.getString("soruBesA").toString()
-                    soruTestBesB = snapshot.getString("soruBesB").toString()
-                    soruTestBesC = snapshot.getString("soruBesC").toString()
-                    soruTestBesD = snapshot.getString("soruBesD").toString()
-                    soruTestAltiA = snapshot.getString("soruAltiA").toString()
-                    soruTestAltiB = snapshot.getString("soruAltiB").toString()
-                    soruTestAltiC = snapshot.getString("soruAltiC").toString()
-                    soruTestAltiD = snapshot.getString("soruAltiD").toString()
-                    soruTestYediA = snapshot.getString("soruYediA").toString()
-                    soruTestYediB = snapshot.getString("soruYediB").toString()
-                    soruTestYediC = snapshot.getString("soruYediC").toString()
-                    soruTestYediD = snapshot.getString("soruYediD").toString()
-                    soruTestSekizA = snapshot.getString("soruSekizA").toString()
-                    soruTestSekizB = snapshot.getString("soruSekizB").toString()
-                    soruTestSekizC = snapshot.getString("soruSekizC").toString()
-                    soruTestSekizD = snapshot.getString("soruSekizD").toString()
-                    soruTestDokuzA = snapshot.getString("soruDokuzA").toString()
-                    soruTestDokuzB = snapshot.getString("soruDokuzB").toString()
-                    soruTestDokuzC = snapshot.getString("soruDokuzC").toString()
-                    soruTestDokuzD = snapshot.getString("soruDokuzD").toString()
-                    soruTestOnA = snapshot.getString("soruOnA").toString()
-                    soruTestOnB = snapshot.getString("soruOnB").toString()
-                    soruTestOnC = snapshot.getString("soruOnC").toString()
-                    soruTestOnD = snapshot.getString("soruOnD").toString()
+                    soruTestBirA = snapshot.getString("soruBirA").orEmpty()
+                    soruTestBirB = snapshot.getString("soruBirB").orEmpty()
+                    soruTestBirC = snapshot.getString("soruBirC").orEmpty()
+                    soruTestBirD = snapshot.getString("soruBirD").orEmpty()
+                    soruTestIkiA = snapshot.getString("soruIkiA").orEmpty()
+                    soruTestIkiB = snapshot.getString("soruIkiB").orEmpty()
+                    soruTestIkiC = snapshot.getString("soruIkiC").orEmpty()
+                    soruTestIkiD = snapshot.getString("soruIkiD").orEmpty()
+                    soruTestUcA = snapshot.getString("soruUcA").orEmpty()
+                    soruTestUcB = snapshot.getString("soruUcB").orEmpty()
+                    soruTestUcC = snapshot.getString("soruUcC").orEmpty()
+                    soruTestUcD = snapshot.getString("soruUcD").orEmpty()
+                    soruTestDortA = snapshot.getString("soruDortA").orEmpty()
+                    soruTestDortB = snapshot.getString("soruDortB").orEmpty()
+                    soruTestDortC = snapshot.getString("soruDortC").orEmpty()
+                    soruTestDortD = snapshot.getString("soruDortD").orEmpty()
+                    soruTestBesA = snapshot.getString("soruBesA").orEmpty()
+                    soruTestBesB = snapshot.getString("soruBesB").orEmpty()
+                    soruTestBesC = snapshot.getString("soruBesC").orEmpty()
+                    soruTestBesD = snapshot.getString("soruBesD").orEmpty()
+                    soruTestAltiA = snapshot.getString("soruAltiA").orEmpty()
+                    soruTestAltiB = snapshot.getString("soruAltiB").orEmpty()
+                    soruTestAltiC = snapshot.getString("soruAltiC").orEmpty()
+                    soruTestAltiD = snapshot.getString("soruAltiD").orEmpty()
+                    soruTestYediA = snapshot.getString("soruYediA").orEmpty()
+                    soruTestYediB = snapshot.getString("soruYediB").orEmpty()
+                    soruTestYediC = snapshot.getString("soruYediC").orEmpty()
+                    soruTestYediD = snapshot.getString("soruYediD").orEmpty()
+                    soruTestSekizA = snapshot.getString("soruSekizA").orEmpty()
+                    soruTestSekizB = snapshot.getString("soruSekizB").orEmpty()
+                    soruTestSekizC = snapshot.getString("soruSekizC").orEmpty()
+                    soruTestSekizD = snapshot.getString("soruSekizD").orEmpty()
+                    soruTestDokuzA = snapshot.getString("soruDokuzA").orEmpty()
+                    soruTestDokuzB = snapshot.getString("soruDokuzB").orEmpty()
+                    soruTestDokuzC = snapshot.getString("soruDokuzC").orEmpty()
+                    soruTestDokuzD = snapshot.getString("soruDokuzD").orEmpty()
+                    soruTestOnA = snapshot.getString("soruOnA").orEmpty()
+                    soruTestOnB = snapshot.getString("soruOnB").orEmpty()
+                    soruTestOnC = snapshot.getString("soruOnC").orEmpty()
+                    soruTestOnD = snapshot.getString("soruOnD").orEmpty()
 
                     binding.testBir.text = "1) "+testSoruBir
                     binding.testIki.text ="2) "+testSoruIki
@@ -297,6 +304,7 @@ class NeKadarOrdulusunActivity : AppCompatActivity() {
                     binding.testOnBText.text="B) "+soruTestOnB
                     binding.testOnCText.text="C) "+soruTestOnC
                     binding.testOnDText.text="D) "+soruTestOnD
+                    siklariYaz()
 
 
                 }
@@ -549,4 +557,15 @@ class NeKadarOrdulusunActivity : AppCompatActivity() {
     }
 
 
+
+    /** Sik metinlerini secilebilir kartlara (RadioButton) tasir. */
+    private fun siklariYaz() {
+        for (soru in listOf("Bir", "Iki", "Uc", "Dort", "Bes", "Alti", "Yedi", "Sekiz", "Dokuz", "On")) {
+            for (harf in listOf("A", "B", "C", "D")) {
+                val metin = findViewById<android.widget.TextView>(resources.getIdentifier("test$soru${harf}Text", "id", packageName))
+                val sik = findViewById<android.widget.RadioButton>(resources.getIdentifier("test$soru$harf", "id", packageName))
+                if (metin != null && sik != null) sik.text = metin.text
+            }
+        }
+    }
 }

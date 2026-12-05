@@ -1,6 +1,7 @@
 package com.ocak.firebaseordu.adapter
 
 import android.content.Intent
+import com.ocak.firebaseordu.util.gorselYukle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -33,7 +34,7 @@ class HayvanListesiAdapter (var hayvanList : ArrayList<Hayvan>) : RecyclerView.A
     override fun onBindViewHolder(holder: HayvanListesiViewHolder, position: Int) {
 
         holder.itemView.findViewById<TextView>(R.id.recycler_row_hayvan_ad).text = hayvanList.get(position).hayvanTuru
-        Picasso.get().load(hayvanList.get(position).hayvanGorseli).into(holder.itemView.findViewById<AppCompatImageView>(R.id.recycler_row_hayvan_resim))
+        holder.itemView.findViewById<AppCompatImageView>(R.id.recycler_row_hayvan_resim).gorselYukle(hayvanList.get(position).hayvanGorseli)
 
         holder.itemView.setOnClickListener {
             val intent = Intent(holder.itemView.context, HayvanIsiDetayiActivity::class.java)

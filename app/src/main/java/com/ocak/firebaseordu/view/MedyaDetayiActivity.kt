@@ -1,6 +1,7 @@
 package com.ocak.firebaseordu.view
 
 import android.content.Intent
+import com.ocak.firebaseordu.util.gorselYukle
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.View
@@ -85,7 +86,7 @@ class MedyaDetayiActivity : AppCompatActivity() {
                             binding.medyaDetayiFrekans.text="$medyaAdi"+" "+medyaFrekans
                             binding.medyaDetayiAciklama.text=medyaAciklama
 
-                            Picasso.get().load(medyaGorseli).into(binding.medyaDetayiResim)
+                            binding.medyaDetayiResim.gorselYukle(medyaGorseli)
 
 
                         }

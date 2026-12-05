@@ -1,6 +1,7 @@
 package com.ocak.firebaseordu.view
 
 import androidx.appcompat.app.AppCompatActivity
+import com.ocak.firebaseordu.util.gorselYukle
 import android.os.Bundle
 import android.widget.Toast
 import com.google.firebase.firestore.FirebaseFirestore
@@ -76,7 +77,7 @@ class YetkiliDetayiActivity : AppCompatActivity() {
                             binding.yetkiliDetayiGorevBaslangic.text="Göreve başlangıç:"+" "+yetkiliGoreveBaslangic
 
 
-                            Picasso.get().load(yetkiliGorseli).into(binding.yetkiliDetayiResim)
+                            binding.yetkiliDetayiResim.gorselYukle(yetkiliGorseli)
 
 
                         }

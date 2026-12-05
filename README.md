@@ -98,3 +98,18 @@ Her push ve pull request'te GitHub Actions aynı adımları otomatik çalıştı
 - ViewBinding (kaldırılan `kotlin-android-extensions` yerine)
 - Coroutines + `lifecycleScope` (eskimiş `AsyncTask` yerine)
 - Firebase BoM 33, Material Components 1.12, Picasso, OkHttp 4
+
+## Ekran testleri
+
+- `./gradlew :app:testDebugUnitTest` tüm birim ve ekran testlerini çalıştırır.
+- `TumEkranlarTest`: manifest'teki her ekran oturum kapalıyken açılır, üzerindeki her butona basılır ve kapatılır (çökme testi).
+- `EmulatorluEkranlarTest`: aynı işlemi Firebase emülatöründeki örnek verilerle, giriş yapmış kullanıcıyla yapar; yorum formlarını doldurup gönderir.
+  Emülatör çalışmıyorsa atlanır. Çalıştırmak için:
+
+  ```
+  firebase emulators:start --only firestore,auth --project demo-ordu
+  python3 test-verisi/emulatoru_doldur.py
+  ./gradlew :app:testDebugUnitTest
+  ```
+
+  Ekran görüntüleri `app/build/ekranlar/` altına, ekranda çıkan uyarılar `app/build/ekranlar/emulator/uyarilar.txt` dosyasına yazılır.

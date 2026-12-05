@@ -1,6 +1,7 @@
 package com.ocak.firebaseordu.view
 
 import android.Manifest
+import com.ocak.firebaseordu.util.gorselYukle
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.location.Address
@@ -254,7 +255,7 @@ class SanayiDetayiActivity : AppCompatActivity() {
                             binding.sanayidetayiAlani.text = "Firmanın icraat alanı:"+" "+firmaAlani
                             binding.sanayidetayiAciklama.text=firmaAciklama
 
-                            Picasso.get().load(firmaGorseli).into(binding.sanayiDetayiResim)
+                            binding.sanayiDetayiResim.gorselYukle(firmaGorseli)
 
 
                         }

@@ -1,6 +1,7 @@
 package com.ocak.firebaseordu.adapter
 
 import android.content.Context
+import com.ocak.firebaseordu.util.gorselYukle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -55,8 +56,8 @@ class OrduDeneyimleriRecyclerAdapter : RecyclerView.Adapter<OrduDeneyimleriRecyc
         holder.itemView.findViewById<TextView>(R.id.kullaniciadirecycler).text=postList.get(position).kullaniciAdi
         holder.itemView.findViewById<TextView>(R.id.puanrecycler).text=postList.get(position).kullaniciPuan
         holder.itemView.findViewById<TextView>(R.id.yorumrecycler).text=postList.get(position).kullaniciYorum
-        Picasso.get().load(postList.get(position).gorselUrl).into(holder.itemView.findViewById<ImageView>(R.id.gorselrecycler))
-        Picasso.get().load(postList.get(position).kullaniciGorseli).into(holder.itemView.findViewById<CircleImageView>(R.id.userPicture))
+        holder.itemView.findViewById<ImageView>(R.id.gorselrecycler).gorselYukle(postList.get(position).gorselUrl)
+        holder.itemView.findViewById<CircleImageView>(R.id.userPicture).gorselYukle(postList.get(position).kullaniciGorseli)
 
 
 

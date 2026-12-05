@@ -41,7 +41,10 @@ class AnaSayfaActivity : AppCompatActivity() {
             (supportFragmentManager.findFragmentByTag(oge.itemId.toString()) as? EnBasaKaydirilabilir)?.enBasaKaydir()
         }
         if (savedInstanceState == null) {
+            // Akis zaten varsayilan secili oldugundan selectedItemId atamak "yeniden secildi"
+            // olayini tetikler ve sekme hic yuklenmez; ilk sekme dogrudan acilir.
             binding.altMenu.selectedItemId = R.id.nav_akis
+            if (supportFragmentManager.findFragmentByTag(R.id.nav_akis.toString()) == null) sekmeyiAc(R.id.nav_akis)
         } else {
             basligiGuncelle(binding.altMenu.selectedItemId)
         }

@@ -1,6 +1,7 @@
 package com.ocak.firebaseordu.adapter
 
 import android.content.Intent
+import com.ocak.firebaseordu.util.gorselYukle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -40,7 +41,7 @@ class IstasyonAdapter(var istasyonDizisi : ArrayList<IstasyonTanitim>) : Recycle
         database= FirebaseFirestore.getInstance()
 
         holder.itemView.findViewById<TextView>(R.id.recycler_istasyon_ad).text = istasyonDizisi.get(position).istasyonAdi
-        Picasso.get().load(istasyonDizisi.get(position).istasyonResmi).into(holder.itemView.findViewById<AppCompatImageView>(R.id.recycler_istasyon_resim))
+        holder.itemView.findViewById<AppCompatImageView>(R.id.recycler_istasyon_resim).gorselYukle(istasyonDizisi.get(position).istasyonResmi)
 
         holder.itemView.setOnClickListener {
             val intent = Intent(holder.itemView.context, IstasyonDetayActivity::class.java)

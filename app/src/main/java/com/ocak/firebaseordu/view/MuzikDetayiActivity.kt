@@ -137,7 +137,7 @@ class MuzikDetayiActivity : AppCompatActivity() {
             }
             yeni.prepareAsync()
         } catch (e: Exception) {
-            uyar("Parça çalınamadı: ${e.localizedMessage}")
+            uyar("Parça çalınamadı. İnternet bağlantınızı kontrol edin.")
             durdur()
         }
     }

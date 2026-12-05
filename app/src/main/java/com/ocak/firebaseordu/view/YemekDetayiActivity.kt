@@ -1,6 +1,7 @@
 package com.ocak.firebaseordu.view
 
 import androidx.appcompat.app.AppCompatActivity
+import com.ocak.firebaseordu.util.gorselYukle
 import android.os.Bundle
 import android.widget.Toast
 import com.google.firebase.firestore.FirebaseFirestore
@@ -68,7 +69,7 @@ class YemekDetayiActivity : AppCompatActivity() {
                             binding.yemekDetayiTarif.text = yemekTarifi
 
 
-                            Picasso.get().load(yemekGorseli).into(binding.yemekDetayiResim)
+                            binding.yemekDetayiResim.gorselYukle(yemekGorseli)
 
 
                         }

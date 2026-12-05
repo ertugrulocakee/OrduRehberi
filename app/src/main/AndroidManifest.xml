@@ -24,35 +24,92 @@
             android:label="Ordu Rehberi" />
         <activity
             android:name=".sosyal.GonderiYorumlariActivity"
+            android:label="Yorumlar"
             android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".sosyal.ProfilActivity" />
-        <activity android:name=".view.NeKadarOrdulusunActivity" />
-        <activity android:name=".view.YetkiliListesiActivity" />
-        <activity android:name=".view.YetkiliDetayiActivity" />
-        <activity android:name=".view.YemekListesiActivity" />
-        <activity android:name=".view.YemekDetayiActivity" />
-        <activity android:name=".view.WebActivity" />
-        <activity android:name=".view.IstasyonListesiActivity" />
-        <activity android:name=".view.UlasimActivity" />
-        <activity android:name=".view.TarimUrunuDetayiActivity" />
-        <activity android:name=".view.TarimUrunuListesiActivity" />
-        <activity android:name=".view.SporListesiActivity" />
-        <activity android:name=".view.SporDetayiActivity" />
-        <activity android:name=".view.SanayiListesiActivity" />
-        <activity android:name=".view.SanayiDetayiActivity" />
-        <activity android:name=".view.RestorantYorumlariActivity" />
-        <activity android:name=".view.RestorantListesiActivity" />
-        <activity android:name=".view.RestorantDetayiActivity" />
-        <activity android:name=".view.OtelYorumlariActivity" />
-        <activity android:name=".view.OtelListesiActivity" />
-        <activity android:name=".view.OtelDetayiActivity" />
-        <activity android:name=".view.OkulDetayiActivity" />
-        <activity android:name=".view.MuzikListesiActivity" />
-        <activity android:name=".view.MuzikDetayiActivity" />
-        <activity android:name=".view.MekanYorumlariActivity" />
-        <activity android:name=".view.MekanDetayiActivity" />
-        <activity android:name=".view.MedyaListesiActivity" />
-        <activity android:name=".view.MedyaDetayiActivity" />
+        <activity
+            android:name=".sosyal.ProfilActivity"
+            android:label="Gezgin Profili" />
+        <activity
+            android:name=".view.NeKadarOrdulusunActivity"
+            android:label="Ne Kadar Ordulusun?" />
+        <activity
+            android:name=".view.YetkiliListesiActivity"
+            android:label="Yetkililer" />
+        <activity
+            android:name=".view.YetkiliDetayiActivity"
+            android:label="Yetkili" />
+        <activity
+            android:name=".view.YemekListesiActivity"
+            android:label="Yöresel Lezzetler" />
+        <activity
+            android:name=".view.YemekDetayiActivity"
+            android:label="Yemek Tarifi" />
+        <activity
+            android:name=".view.WebActivity"
+            android:label="Web Sitesi" />
+        <activity
+            android:name=".view.IstasyonListesiActivity"
+            android:label="Ulaşım İstasyonları" />
+        <activity
+            android:name=".view.UlasimActivity"
+            android:label="Ulaşım" />
+        <activity
+            android:name=".view.TarimUrunuDetayiActivity"
+            android:label="Tarım Ürünü" />
+        <activity
+            android:name=".view.TarimUrunuListesiActivity"
+            android:label="Tarım Faaliyetleri" />
+        <activity
+            android:name=".view.SporListesiActivity"
+            android:label="Sporcular ve Takımlar" />
+        <activity
+            android:name=".view.SporDetayiActivity"
+            android:label="Spor" />
+        <activity
+            android:name=".view.SanayiListesiActivity"
+            android:label="Sanayi Kuruluşları" />
+        <activity
+            android:name=".view.SanayiDetayiActivity"
+            android:label="Firma" />
+        <activity
+            android:name=".view.RestorantYorumlariActivity"
+            android:label="Restoran Yorumları" />
+        <activity
+            android:name=".view.RestorantListesiActivity"
+            android:label="Restoranlar" />
+        <activity
+            android:name=".view.RestorantDetayiActivity"
+            android:label="Restoran" />
+        <activity
+            android:name=".view.OtelYorumlariActivity"
+            android:label="Otel Yorumları" />
+        <activity
+            android:name=".view.OtelListesiActivity"
+            android:label="Oteller" />
+        <activity
+            android:name=".view.OtelDetayiActivity"
+            android:label="Otel" />
+        <activity
+            android:name=".view.OkulDetayiActivity"
+            android:label="Okul" />
+        <activity
+            android:name=".view.MuzikListesiActivity"
+            android:label="Türküler ve Müzikler" />
+        <activity
+            android:name=".view.MuzikDetayiActivity"
+            android:label="Müzik" />
+        <activity
+            android:name=".view.MekanYorumlariActivity"
+            android:label="Mekan Yorumları" />
+        <activity
+            android:name=".view.MekanDetayiActivity"
+            android:label="Gezilecek Yer" />
+        <activity
+            android:name=".view.MedyaListesiActivity"
+            android:label="Yerel Medya" />
+        <activity
+            android:name=".view.MedyaDetayiActivity"
+            android:label="Medya Kuruluşu" />
         <!--
              The API key for Google Maps-based APIs is defined as a string resource.
              (See the file "res/values/google_maps_api.xml").
@@ -68,14 +125,30 @@
         <activity
             android:name=".view.MapsActivity5"
             android:label="@string/title_activity_maps5" />
-        <activity android:name=".view.EtkinlikListesiActivity" />
-        <activity android:name=".view.IstasyonYorumlariActivity" />
-        <activity android:name=".view.IstasyonDetayActivity" />
-        <activity android:name=".view.HayvanIsiListesiActivity" />
-        <activity android:name=".view.HayvanIsiDetayiActivity" />
-        <activity android:name=".view.HavaActivity" />
-        <activity android:name=".view.EtkinlikDetayiActivity" />
-        <activity android:name=".view.OkulListesiActivity" />
+        <activity
+            android:name=".view.EtkinlikListesiActivity"
+            android:label="Etkinlikler" />
+        <activity
+            android:name=".view.IstasyonYorumlariActivity"
+            android:label="İstasyon Yorumları" />
+        <activity
+            android:name=".view.IstasyonDetayActivity"
+            android:label="İstasyon" />
+        <activity
+            android:name=".view.HayvanIsiListesiActivity"
+            android:label="Hayvancılık" />
+        <activity
+            android:name=".view.HayvanIsiDetayiActivity"
+            android:label="Hayvancılık" />
+        <activity
+            android:name=".view.HavaActivity"
+            android:label="Ordu Hava Durumu" />
+        <activity
+            android:name=".view.EtkinlikDetayiActivity"
+            android:label="Etkinlik" />
+        <activity
+            android:name=".view.OkulListesiActivity"
+            android:label="Eğitim Kurumları" />
         <activity
             android:name=".view.AcilisActivity"
             android:exported="true"
@@ -86,7 +159,9 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".view.GeziKitabiActivity" />
+        <activity
+            android:name=".view.GeziKitabiActivity"
+            android:label="Gezi Kitabı" />
         <activity
             android:name=".view.OrduTanitimActivity"
             android:label="@string/menu_tanitim_baslik"
@@ -95,21 +170,35 @@
             android:name=".view.OrduSeyahatActivity"
             android:label="@string/menu_seyahat_baslik"
             android:screenOrientation="portrait" />
-        <activity android:name=".view.UygulamaBilgileriActivity" />
-        <activity android:name=".view.SifreDegistirmeActivity" />
+        <activity
+            android:name=".view.UygulamaBilgileriActivity"
+            android:label="Uygulama Hakkında" />
+        <activity
+            android:name=".view.SifreDegistirmeActivity"
+            android:label="Şifre Değiştir" />
         <activity
             android:name=".view.KullaniciBilgileriActivity"
+            android:label="Kullanıcı Bilgileri"
             android:screenOrientation="portrait" />
-        <activity android:name=".view.EmailDegisimiActivity" />
-        <activity android:name=".view.HesapSilmeActivity" />
+        <activity
+            android:name=".view.EmailDegisimiActivity"
+            android:label="E-posta Değiştir" />
+        <activity
+            android:name=".view.HesapSilmeActivity"
+            android:label="Hesabı Sil" />
         <activity
             android:name=".view.UygulamaAyarlariActivity"
+            android:label="Hesap Ayarları"
             android:screenOrientation="portrait" />
-        <activity android:name=".view.OrduDeneyimPaylasActivity" />
+        <activity
+            android:name=".view.OrduDeneyimPaylasActivity"
+            android:label="Deneyim Paylaş" />
         <activity
             android:name=".view.KullaniciKaydiActivity"
             android:theme="@style/Theme.FirebaseOrdu.Giris" />
-        <activity android:name=".view.OrduDeneyimActivity" />
+        <activity
+            android:name=".view.OrduDeneyimActivity"
+            android:label="Ordu Deneyimleri" />
         <activity
             android:name=".view.UygulamaGirisActivity"
             android:screenOrientation="portrait"

@@ -56,7 +56,15 @@ class ProfilFragment : Fragment(), EnBasaKaydirilabilir {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         if (uid.isBlank()) {
+            // Oturum yok: istatistik ve sekmeleri gizle, giris ekranina yonlendiren buton goster.
             binding.ad.text = "Giriş yapılmadı"
+            binding.unvan.text = "Profilini görmek için giriş yap"
+            listOf(binding.paylasimSayisi, binding.begeniSayisi, binding.takipciSayisi, binding.takipSayisi,
+                binding.rozetBasligi, binding.rozetler, binding.sekmeler).forEach { it.isVisible = false }
+            binding.anaButon.text = "Giriş yap"
+            binding.anaButon.setOnClickListener {
+                startActivity(Intent(requireContext(), com.ocak.firebaseordu.view.UygulamaGirisActivity::class.java))
+            }
             return
         }
         binding.izgara.layoutManager = GridLayoutManager(requireContext(), 3)

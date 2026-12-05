@@ -1,6 +1,7 @@
 package com.ocak.firebaseordu.adapter
 
 import android.content.Intent
+import com.ocak.firebaseordu.util.gorselYukle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -33,7 +34,7 @@ class TarimUrunuListesiAdapter (var tarimUrunuList : ArrayList<TarimUrunu>) : Re
     override fun onBindViewHolder(holder: TarimUrunuListesiViewHolder, position: Int) {
 
         holder.itemView.findViewById<TextView>(R.id.recycler_row_tarimurunu_ad).text = tarimUrunuList.get(position).tarimTuru
-        Picasso.get().load(tarimUrunuList.get(position).tarimUrunuGorseli).into(holder.itemView.findViewById<AppCompatImageView>(R.id.recycler_row_tarimurunu_resim))
+        holder.itemView.findViewById<AppCompatImageView>(R.id.recycler_row_tarimurunu_resim).gorselYukle(tarimUrunuList.get(position).tarimUrunuGorseli)
 
         holder.itemView.setOnClickListener {
             val intent = Intent(holder.itemView.context, TarimUrunuDetayiActivity::class.java)

@@ -16,7 +16,7 @@ class ProfilActivity : AppCompatActivity() {
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         if (savedInstanceState == null) {
             supportFragmentManager.beginTransaction()
-                .add(kap.id, ProfilFragment.yeni(intent.getStringExtra(UID).orEmpty()))
+                .add(kap.id, ProfilFragment.yeni(intent.getStringExtra(UID) ?: SosyalDepo.aktifUid.orEmpty()))
                 .commit()
         }
     }

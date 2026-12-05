@@ -1,48 +1,64 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:layout_margin="20dp"
+    android:background="?android:attr/colorBackground"
     tools:context=".view.EmailDegisimiActivity">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="150dp">
+        android:orientation="vertical"
+        android:padding="24dp">
 
-        <EditText
-            android:id="@+id/editNewEmailText"
+        <ImageView
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/arka_plan_ikon_kutusu"
+            android:contentDescription="@null"
+            android:padding="16dp"
+            android:src="@drawable/ic_k_eposta2"
+            app:tint="?attr/colorPrimary" />
+
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:ems="10"
-            android:hint="@string/newemail"
-            android:inputType="textPersonName"
-            android:maxLength="35"
+            android:layout_marginTop="20dp"
+            android:text="E-posta adresini değiştir"
+            android:textAppearance="@style/Ordu.Yazi.Baslik" />
 
-            />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="8dp"
+            android:text="Yeni adresine bir doğrulama e-postası gönderilecek. Bağlantıya tıklayınca değişiklik tamamlanır."
+            android:textAppearance="@style/Ordu.Yazi.Govde" />
 
-    </LinearLayout>
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:hint="Yeni e-posta"
+            app:startIconDrawable="@drawable/ic_eposta">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="40dp"
-        android:gravity="center">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editNewEmailText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textEmailAddress"
+                android:maxLength="35" />
+        </com.google.android.material.textfield.TextInputLayout>
 
         <Button
             android:id="@+id/button"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
             android:onClick="degistirEmailini"
-            android:text="@string/change"
-            />
-
+            android:text="E-postamı güncelle" />
     </LinearLayout>
-
-
-</LinearLayout>
+</ScrollView>

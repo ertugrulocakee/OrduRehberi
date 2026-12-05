@@ -1,6 +1,7 @@
 package com.ocak.firebaseordu.view
 
 import android.graphics.Bitmap
+import com.ocak.firebaseordu.util.gorselYukle
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import com.google.firebase.auth.FirebaseAuth
@@ -37,10 +38,14 @@ class KullaniciBilgileriActivity : AppCompatActivity() {
                 val photoUrl = profile.photoUrl
 
 
-                binding.kullaniciadigoster.text = name
-                binding.kullaniciemailgoster.text = "E-mail: ${email}"
+                if (!name.isNullOrBlank()) binding.kullaniciadigoster.text = name
+                if (!email.isNullOrBlank()) binding.kullaniciemailgoster.text = email
 
-                Picasso.get().load(photoUrl).into(binding.profilresmigoster)
+                if (photoUrl != null) {
+                    binding.profilresmigoster.setPadding(0, 0, 0, 0)
+                    binding.profilresmigoster.imageTintList = null
+                    binding.profilresmigoster.gorselYukle(photoUrl.toString())
+                }
 
 
 

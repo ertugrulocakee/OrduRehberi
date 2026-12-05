@@ -123,7 +123,10 @@
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
         <item name="iconGravity">textStart</item>
-        <item name="iconPadding">0dp</item>
+        <item name="iconPadding">6dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
         <item name="iconSize">24dp</item>
         <item name="iconTint">?attr/colorPrimary</item>
         <item name="shapeAppearance">@style/Ordu.Sekil.Orta</item>

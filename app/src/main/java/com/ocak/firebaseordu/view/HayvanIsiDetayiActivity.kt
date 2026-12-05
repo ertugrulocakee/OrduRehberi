@@ -1,6 +1,7 @@
 package com.ocak.firebaseordu.view
 
 import androidx.appcompat.app.AppCompatActivity
+import com.ocak.firebaseordu.util.gorselYukle
 import android.os.Bundle
 import android.widget.Toast
 import com.google.firebase.firestore.FirebaseFirestore
@@ -64,7 +65,7 @@ class HayvanIsiDetayiActivity : AppCompatActivity() {
 
                             binding.hayvanDetayiTuru.text="Hayvanın türü:"+" "+hayvanTuru
                             binding.hayvanDetayiBakim.text=hayvanBakimi
-                            Picasso.get().load(hayvanGorseli).into(binding.hayvanDetayiResim)
+                            binding.hayvanDetayiResim.gorselYukle(hayvanGorseli)
 
 
                         }

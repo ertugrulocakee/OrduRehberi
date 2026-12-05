@@ -1,6 +1,7 @@
 package com.ocak.firebaseordu.view
 
 import android.Manifest
+import com.ocak.firebaseordu.util.gorselYukle
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.location.Address
@@ -8,6 +9,7 @@ import android.location.Geocoder
 import android.net.Uri
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import com.ocak.firebaseordu.util.ZiyaretciYorumu
 import android.os.Looper
 import android.view.Menu
 import android.view.MenuItem
@@ -273,8 +275,8 @@ class RestorantDetayiActivity : AppCompatActivity(){
                             binding.restorantDetayiYerindeServis.text=yerindeServisBilgisi
 
 
-                            Picasso.get().load(restorantGorseli).into(binding.restorantDetayiResim)
-                            Picasso.get().load(menuGorseli).into(binding.restorantDetayiMenu)
+                            binding.restorantDetayiResim.gorselYukle(restorantGorseli)
+                            binding.restorantDetayiMenu.gorselYukle(menuGorseli)
 
                         }
 
@@ -290,43 +292,11 @@ class RestorantDetayiActivity : AppCompatActivity(){
     }
 
 
-    fun restorantaYorumYap(view: View){
-
-        val restorantYorumu = binding.restorantYorumYapText.text.toString()
-        val restorantPuani = binding.ratingBarRestorant.rating.toString()
-        val kullaniciAdi = auth.currentUser!!.displayName
-        val restorantYorumTarihi = Timestamp.now()
-        val kullaniciUid = auth.currentUser!!.uid
-
-        if (restorantYorumu.isEmpty() == false && restorantPuani.isEmpty() == false ){
-
-            val postHashMap = hashMapOf<String,Any>()
-
-            postHashMap.put("restorantYorumu",restorantYorumu)
-            postHashMap.put("yorumuYapanKullanici", kullaniciAdi ?: "Anonim")
-            postHashMap.put("tarih",restorantYorumTarihi)
-            postHashMap.put("restorantPuan",restorantPuani)
-            postHashMap.put("kullaniciUid",kullaniciUid)
-
-            database.collection("Restorantlar").document(restorantId).collection("RestorantYorumlari").add(postHashMap).addOnCompleteListener {
-
-                if (it.isSuccessful){
-
-                    Toast.makeText(this,"Restorant hakkındaki yorumunuz başarıyla paylaşıldı.",
-                        Toast.LENGTH_SHORT).show()
-
-
-                }
-            }.addOnFailureListener {
-                Toast.makeText(this,it.localizedMessage, Toast.LENGTH_SHORT).show()
-            }
-
-
-        }else{
-            Toast.makeText(this,"Eksik işlem var!", Toast.LENGTH_LONG).show()
-        }
-
-
+    fun restorantaYorumYap(view: View) {
+        ZiyaretciYorumu.gonder(
+            this, binding.restorantYorumYapText, binding.ratingBarRestorant, binding.restorantaYorumYapButton,
+            "Restorantlar", restorantId, "RestorantYorumlari", "restorant", "Restoran hakkındaki yorumunuz paylaşıldı. Teşekkürler!",
+        )
     }
 
 

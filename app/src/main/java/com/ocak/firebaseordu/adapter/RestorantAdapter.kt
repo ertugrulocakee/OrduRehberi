@@ -1,6 +1,7 @@
 package com.ocak.firebaseordu.adapter
 
 import android.content.Intent
+import com.ocak.firebaseordu.util.gorselYukle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -32,7 +33,7 @@ class RestorantAdapter(var restorantListesi:ArrayList<Restorant>): RecyclerView.
 
 
         holder.itemView.findViewById<TextView>(R.id.recycler_row_restorantad).text = restorantListesi.get(position).restorantAdi
-        Picasso.get().load(restorantListesi.get(position).restorantGorseli).into(holder.itemView.findViewById<AppCompatImageView>(R.id.recycler_row_restorantresim))
+        holder.itemView.findViewById<AppCompatImageView>(R.id.recycler_row_restorantresim).gorselYukle(restorantListesi.get(position).restorantGorseli)
 
         holder.itemView.setOnClickListener {
             val intent = Intent(holder.itemView.context, RestorantDetayiActivity::class.java)

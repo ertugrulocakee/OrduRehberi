@@ -1,6 +1,7 @@
 package com.ocak.firebaseordu.view
 
 import android.Manifest
+import com.ocak.firebaseordu.util.gorselYukle
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.location.Address
@@ -248,7 +249,7 @@ class OkulDetayiActivity : AppCompatActivity() {
                             binding.okuldetayiTur.text ="Okulun tipi:"+" "+okulTuru
                             binding.okuldetayiAciklama.text=okulAciklama
 
-                            Picasso.get().load(okulGorseli).into(binding.okulDetayiResim)
+                            binding.okulDetayiResim.gorselYukle(okulGorseli)
 
 
                         }

@@ -1,12 +1,14 @@
 package com.ocak.firebaseordu.view
 
 import android.Manifest
+import com.ocak.firebaseordu.util.gorselYukle
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.location.Address
 import android.location.Geocoder
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import com.ocak.firebaseordu.util.ZiyaretciYorumu
 import android.os.Looper
 import android.view.Menu
 import android.view.MenuItem
@@ -221,7 +223,7 @@ class MekanDetayiActivity : AppCompatActivity()  {
                             binding.mekanDetayiAciklama.text = mekanAciklama
 
 
-                            Picasso.get().load(mekanGorseli).into(binding.mekanDetayiResim)
+                            binding.mekanDetayiResim.gorselYukle(mekanGorseli)
 
 
                         }
@@ -240,43 +242,11 @@ class MekanDetayiActivity : AppCompatActivity()  {
     }
 
 
-    fun mekanaYorumYap(view: View){
-
-        val mekanYorumu = binding.mekanYorumYapText.text.toString()
-        val mekanPuani = binding.ratingBarMekan.rating.toString()
-        val kullaniciAdi = auth.currentUser!!.displayName
-        val kullaniciUid = auth.currentUser!!.uid
-        val mekanYorumTarihi = Timestamp.now()
-
-        if (mekanYorumu.isEmpty() == false && mekanPuani.isEmpty() == false ){
-
-            val postHashMap = hashMapOf<String,Any>()
-
-            postHashMap.put("mekanYorumu",mekanYorumu)
-            postHashMap.put("yorumuYapanKullanici", kullaniciAdi ?: "Anonim")
-            postHashMap.put("tarih",mekanYorumTarihi)
-            postHashMap.put("mekanPuan",mekanPuani)
-            postHashMap.put("kullaniciUid",kullaniciUid)
-
-            database.collection("GeziMekanlari").document(mekanId).collection("MekanYorumlari").add(postHashMap).addOnCompleteListener {
-
-                if (it.isSuccessful){
-
-                    Toast.makeText(this,"Mekan hakkındaki yorumunuz başarıyla paylaşıldı.", Toast.LENGTH_SHORT).show()
-
-
-                }
-            }.addOnFailureListener {
-                Toast.makeText(this,it.localizedMessage, Toast.LENGTH_SHORT).show()
-            }
-
-
-        }else{
-            Toast.makeText(this,"Eksik işlem var!", Toast.LENGTH_LONG).show()
-        }
-
-
-
+    fun mekanaYorumYap(view: View) {
+        ZiyaretciYorumu.gonder(
+            this, binding.mekanYorumYapText, binding.ratingBarMekan, binding.mekanaYorumYapButton,
+            "GeziMekanlari", mekanId, "MekanYorumlari", "mekan", "Mekan hakkındaki yorumunuz paylaşıldı. Teşekkürler!",
+        )
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {

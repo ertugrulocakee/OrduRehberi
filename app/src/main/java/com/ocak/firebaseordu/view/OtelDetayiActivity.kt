@@ -1,6 +1,7 @@
 package com.ocak.firebaseordu.view
 
 import android.Manifest
+import com.ocak.firebaseordu.util.gorselYukle
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.location.Address
@@ -8,6 +9,7 @@ import android.location.Geocoder
 import android.net.Uri
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import com.ocak.firebaseordu.util.ZiyaretciYorumu
 import android.os.Looper
 import android.view.Menu
 import android.view.MenuItem
@@ -279,7 +281,7 @@ class OtelDetayiActivity : AppCompatActivity()  {
                             binding.otelDetayiToplantiOdasi.text=otelToplantiOdasiBilgisi
                             binding.otelDetayiWifi.text=otelWifiBilgisi
 
-                            Picasso.get().load(otelGorseli).into(binding.otelDetayiGorseli)
+                            binding.otelDetayiGorseli.gorselYukle(otelGorseli)
 
                         }
 
@@ -295,43 +297,11 @@ class OtelDetayiActivity : AppCompatActivity()  {
     }
 
 
-    fun oteleYorumYap(view: View){
-
-        val otelYorumu = binding.oteleYorumYapText.text.toString()
-        val otelPuani = binding.ratingBarOtel.rating.toString()
-        val kullaniciAdi = auth.currentUser!!.displayName
-        val otelYorumTarihi = Timestamp.now()
-        val kullaniciUid = auth.currentUser!!.uid
-
-        if (otelYorumu.isEmpty() == false && otelPuani.isEmpty() == false ){
-
-            val postHashMap = hashMapOf<String,Any>()
-
-            postHashMap.put("otelYorumu",otelYorumu)
-            postHashMap.put("yorumuYapanKullanici", kullaniciAdi ?: "Anonim")
-            postHashMap.put("tarih",otelYorumTarihi)
-            postHashMap.put("otelPuan",otelPuani)
-            postHashMap.put("kullaniciUid",kullaniciUid)
-
-            database.collection("Oteller").document(otelId).collection("OtelYorumlari").add(postHashMap).addOnCompleteListener {
-
-                if (it.isSuccessful){
-
-                    Toast.makeText(this,"Otel hakkındaki yorumunuz başarıyla paylaşıldı.", Toast.LENGTH_SHORT).show()
-
-
-                }
-            }.addOnFailureListener {
-                Toast.makeText(this,it.localizedMessage, Toast.LENGTH_SHORT).show()
-            }
-
-
-        }else{
-            Toast.makeText(this,"Eksik işlem var!", Toast.LENGTH_LONG).show()
-        }
-
-
-
+    fun oteleYorumYap(view: View) {
+        ZiyaretciYorumu.gonder(
+            this, binding.oteleYorumYapText, binding.ratingBarOtel, binding.oteleYorumYapButton,
+            "Oteller", otelId, "OtelYorumlari", "otel", "Otel hakkındaki yorumunuz paylaşıldı. Teşekkürler!",
+        )
     }
 
 
