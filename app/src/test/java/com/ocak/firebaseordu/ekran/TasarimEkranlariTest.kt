@@ -1,5 +1,6 @@
 package com.ocak.firebaseordu.ekran
 
+import com.ocak.firebaseordu.R
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -9,7 +10,6 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import com.ocak.firebaseordu.R
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -126,8 +126,8 @@ class TasarimEkranlariTest {
         val kap = LinearLayout(a).apply { orientation = LinearLayout.VERTICAL; setPadding(60, 0, 60, 60) }
         a.setContentView(kap)
         val b = com.ocak.firebaseordu.databinding.FragmentYorumBolumuBinding.inflate(a.layoutInflater, kap, true)
-        val o = com.ocak.firebaseordu.sosyal.Degerlendirmeler.ozetle(listOf(5, 5, 5, 4, 4, 3, 1).mapIndexed { i, p ->
-            com.ocak.firebaseordu.sosyal.Degerlendirme("u$i", "", "", "x", p, 0) })
+        val o = com.ocak.firebaseordu.domain.Degerlendirmeler.ozetle(listOf(5, 5, 5, 4, 4, 3, 1).mapIndexed { i, p ->
+            com.ocak.firebaseordu.domain.Degerlendirme("u$i", "", "", "x", p, 0) })
         b.ortalama.text = "4,1"; b.ortalamaYildiz.rating = o.ortalama; b.adet.text = "${o.adet} değerlendirme"
         listOf(b.cubuk1, b.cubuk2, b.cubuk3, b.cubuk4, b.cubuk5).forEachIndexed { i, c -> c.progress = o.yuzde(i + 1) }
         b.benimPuanim.rating = 4f; b.puanEtiketi.text = "Çok iyi"; b.formBasligi.text = "Değerlendirmen"
@@ -140,7 +140,7 @@ class TasarimEkranlariTest {
                Triple("Zeynep", 3, "Fena değil, biraz tuzluydu.")).forEach { (ad, p, m) ->
             val r = com.ocak.firebaseordu.databinding.ItemDegerlendirmeBinding.inflate(a.layoutInflater, b.root as LinearLayout, false)
             r.ad.text = ad; r.puan.rating = p.toFloat(); r.metin.text = m
-            r.zaman.text = "${com.ocak.firebaseordu.sosyal.Degerlendirmeler.puanEtiketi(p)} · 2 gün önce"
+            r.zaman.text = "${com.ocak.firebaseordu.domain.Degerlendirmeler.puanEtiketi(p)} · 2 gün önce"
             (b.root as LinearLayout).addView(r.root, (b.root as LinearLayout).indexOfChild(b.tumunuGor))
         }
         kaydet(kap, "t_yorum_bolumu", tamEkran = false)

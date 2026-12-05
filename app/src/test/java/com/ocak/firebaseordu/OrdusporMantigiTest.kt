@@ -1,9 +1,9 @@
 package com.ocak.firebaseordu
 
-import com.ocak.firebaseordu.orduspor.Mac
-import com.ocak.firebaseordu.orduspor.OrdusporMantigi
-import com.ocak.firebaseordu.orduspor.Sonuc
-import com.ocak.firebaseordu.orduspor.Tahmin
+import com.ocak.firebaseordu.domain.OrdusporMantigi
+import com.ocak.firebaseordu.domain.model.Mac
+import com.ocak.firebaseordu.domain.model.Sonuc
+import com.ocak.firebaseordu.domain.model.Tahmin
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

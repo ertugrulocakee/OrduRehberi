@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.ekran
 
+import com.ocak.firebaseordu.R
+import com.ocak.firebaseordu.ui.kultur.KulturFragment
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -9,11 +11,9 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
 import org.robolectric.Robolectric
-import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.databinding.ItemAkisGonderiBinding
 import com.ocak.firebaseordu.databinding.ItemMekanBinding
 import com.ocak.firebaseordu.databinding.ItemMekanVitrinBinding
-import com.ocak.firebaseordu.sosyal.KulturFragment
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -120,7 +120,7 @@ class EkranGoruntusuTest {
             s.skor.text = skor; s.detay.text = "28 Kas 2026 · TFF 3. Lig"
             b.sonuclar.addView(s.root)
         }
-        b.tarihce.text = com.ocak.firebaseordu.orduspor.OrdusporFragment.VARSAYILAN_TARIHCE
+        b.tarihce.text = com.ocak.firebaseordu.ui.orduspor.OrdusporFragment.VARSAYILAN_TARIHCE
         val t = com.ocak.firebaseordu.databinding.ItemTribunMesajiBinding.inflate(a.layoutInflater, b.root as ViewGroup, false)
         t.baslik.text = "Mehmet K. · 2 sa önce"; t.metin.text = "Cumartesi herkes tribüne! Deplasman otobüsü 11:00'de Taşbaşı'ndan kalkıyor."
         t.begeniSayisi.text = "12"

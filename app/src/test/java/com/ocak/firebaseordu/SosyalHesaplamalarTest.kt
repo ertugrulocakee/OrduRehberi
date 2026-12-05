@@ -1,13 +1,13 @@
 package com.ocak.firebaseordu
 
-import com.ocak.firebaseordu.sosyal.AkisGonderisi
-import com.ocak.firebaseordu.sosyal.Hesaplamalar
-import com.ocak.firebaseordu.sosyal.KesfetMantigi
-import com.ocak.firebaseordu.sosyal.KulturIcerigi
-import com.ocak.firebaseordu.sosyal.Mekan
-import com.ocak.firebaseordu.sosyal.MekanKategorisi
-import com.ocak.firebaseordu.sosyal.ProfilIstatistikleri
-import com.ocak.firebaseordu.sosyal.Siralama
+import com.ocak.firebaseordu.domain.Hesaplamalar
+import com.ocak.firebaseordu.domain.KesfetMantigi
+import com.ocak.firebaseordu.domain.KulturIcerigi
+import com.ocak.firebaseordu.domain.Siralama
+import com.ocak.firebaseordu.domain.model.AkisGonderisi
+import com.ocak.firebaseordu.domain.model.Mekan
+import com.ocak.firebaseordu.domain.model.MekanKategorisi
+import com.ocak.firebaseordu.domain.model.ProfilIstatistikleri
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -144,7 +144,7 @@ class SosyalHesaplamalarTest {
     }
 
     @Test fun degerlendirmeRozetleri() {
-        val bos = com.ocak.firebaseordu.sosyal.ProfilIstatistikleri(0, 0, 0, 0, 0, 0f)
+        val bos = com.ocak.firebaseordu.domain.model.ProfilIstatistikleri(0, 0, 0, 0, 0, 0f)
         val r = Hesaplamalar.rozetler(bos.copy(degerlendirmeSayisi = 10, alinanFaydali = 9)).associate { it.baslik to it.kazanildi }
         assertEquals(true, r["Eleştirmen"])
         assertEquals(true, r["Usta Eleştirmen"])
@@ -152,11 +152,11 @@ class SosyalHesaplamalarTest {
     }
 
     @Test fun bildirimCumleleri() {
-        fun b(tur: com.ocak.firebaseordu.sosyal.BildirimTuru, metin: String = "") =
-            com.ocak.firebaseordu.sosyal.Bildirim("1", tur, "u", "Ali", "", metin, "h", 0, false).cumle
-        assertEquals("Ali paylaşımını beğendi", b(com.ocak.firebaseordu.sosyal.BildirimTuru.BEGENI))
-        assertEquals("Ali paylaşımına yorum yaptı: \"Harika\"", b(com.ocak.firebaseordu.sosyal.BildirimTuru.YORUM, "Harika"))
-        assertEquals("Ali seni takip etmeye başladı", b(com.ocak.firebaseordu.sosyal.BildirimTuru.TAKIP))
-        assertEquals("Ali yorumunu faydalı buldu (Pancar)", b(com.ocak.firebaseordu.sosyal.BildirimTuru.FAYDALI, "Pancar"))
+        fun b(tur: com.ocak.firebaseordu.domain.model.BildirimTuru, metin: String = "") =
+            com.ocak.firebaseordu.domain.model.Bildirim("1", tur, "u", "Ali", "", metin, "h", 0, false).cumle
+        assertEquals("Ali paylaşımını beğendi", b(com.ocak.firebaseordu.domain.model.BildirimTuru.BEGENI))
+        assertEquals("Ali paylaşımına yorum yaptı: \"Harika\"", b(com.ocak.firebaseordu.domain.model.BildirimTuru.YORUM, "Harika"))
+        assertEquals("Ali seni takip etmeye başladı", b(com.ocak.firebaseordu.domain.model.BildirimTuru.TAKIP))
+        assertEquals("Ali yorumunu faydalı buldu (Pancar)", b(com.ocak.firebaseordu.domain.model.BildirimTuru.FAYDALI, "Pancar"))
     }
 }

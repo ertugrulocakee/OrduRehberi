@@ -1,6 +1,6 @@
 package com.ocak.firebaseordu
 
-import com.ocak.firebaseordu.util.ListeAramasi
+import com.ocak.firebaseordu.ui.ortak.ListeAramasi
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

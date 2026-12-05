@@ -1,8 +1,8 @@
 package com.ocak.firebaseordu
 
-import com.ocak.firebaseordu.sosyal.Degerlendirme
-import com.ocak.firebaseordu.sosyal.DegerlendirmeOzeti
-import com.ocak.firebaseordu.sosyal.Degerlendirmeler
+import com.ocak.firebaseordu.domain.Degerlendirme
+import com.ocak.firebaseordu.domain.DegerlendirmeOzeti
+import com.ocak.firebaseordu.domain.Degerlendirmeler
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull

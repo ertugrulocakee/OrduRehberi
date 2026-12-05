@@ -1,12 +1,13 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.R
+import com.ocak.firebaseordu.ui.katalog.MuzikDetayiActivity
 import android.content.Context
 import android.content.Intent
 import android.view.View
 import androidx.test.core.app.ApplicationProvider
 import com.google.firebase.FirebaseApp
 import com.google.firebase.FirebaseOptions
-import com.ocak.firebaseordu.R
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith

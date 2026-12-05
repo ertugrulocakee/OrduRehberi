@@ -35,7 +35,7 @@ object EkranDumanTesti {
     }
 
     fun ekranlar(): List<Array<Any>> =
-        Regex("""android:name="\.((?:view|sosyal)\.\w+Activity)"""")
+        Regex("""android:name="\.(ui\.\w+\.\w+Activity)"""")
             .findAll(File("src/main/AndroidManifest.xml").readText())
             .map { arrayOf<Any>(it.groupValues[1]) }.toList()
 
