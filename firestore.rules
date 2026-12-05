@@ -106,6 +106,7 @@ service cloud.firestore {
         request.auth.uid == uid ||
         sadeceSuAlanlar(['takipciler'])
       );
+      allow delete: if yonetici() || (girisYapti() && request.auth.uid == uid);
 
       match /Favoriler/{favoriId} {
         allow read, write: if girisYapti() && request.auth.uid == uid;
@@ -142,6 +143,7 @@ service cloud.firestore {
         allow read: if girisYapti();
         allow write: if girisYapti() && request.auth.uid == uid
           && get(/databases/$(database)/documents/OrdusporMaclari/$(macId)).data.tarih > request.time;
+        allow delete: if yonetici();
       }
     }
 

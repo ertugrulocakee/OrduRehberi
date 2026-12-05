@@ -8,6 +8,8 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import android.widget.Toast
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import com.google.firebase.auth.FirebaseAuth
 import com.ocak.adminapp.R
 import com.ocak.adminapp.adapter.ViewPagerAdapter
@@ -95,6 +97,8 @@ class OrduDeneyimleriActivity : AppCompatActivity() {
 
         }
 
+        if (item.itemId == R.id.ornekYukle) ornekVeriSor(yukle = true)
+        if (item.itemId == R.id.ornekKaldir) ornekVeriSor(yukle = false)
         if (item.itemId == R.id.yorumDenetimi) {
             startActivity(Intent(this, YorumDenetimiActivity::class.java))
         }
@@ -113,5 +117,55 @@ class OrduDeneyimleriActivity : AppCompatActivity() {
 
 
 
-}
 
+    /** Onay alir, ilerleme penceresi acar ve ornek verileri yukler ya da kaldirir. */
+    private fun ornekVeriSor(yukle: Boolean) {
+        val mesaj = if (yukle)
+            "Uygulamanın her bölümü örnek içerikle doldurulacak:\n\n" +
+                "• Yöresel yemekler, türküler, gezi yerleri, oteller, restoranlar, okullar, etkinlikler…\n" +
+                "• 6 örnek gezgin hesabı (…ornek@example.com): gönderiler, #etiketler, hikâyeler, yorumlar, puanlar, beğeniler ve takipler\n" +
+                "• Orduspor maçları, skor tahminleri ve tribün mesajları\n\n" +
+                "Görseller uygulamanın ürettiği tanıtım görselleridir; işletme, medya ve yetkili kayıtları \"(örnek)\" etiketli kurgusal kayıtlardır. " +
+                "İstediğiniz zaman menüden \"Örnek verileri kaldır\" ile hepsini silebilirsiniz."
+        else
+            "Örnek içeriklerin tamamı, örnek gezgin hesapları ve yüklenen görseller silinecek. " +
+                "Gerçek kullanıcıların örnek içeriklere yaptığı yorumlar da onlarla birlikte silinir."
+        AlertDialog.Builder(this)
+            .setTitle(if (yukle) "Örnek veriler yüklensin mi?" else "Örnek veriler kaldırılsın mı?")
+            .setMessage(mesaj)
+            .setNegativeButton("Vazgeç", null)
+            .setPositiveButton(if (yukle) "Yükle" else "Kaldır") { _, _ -> ornekVeriCalistir(yukle) }
+            .show()
+    }
+
+    private fun ornekVeriCalistir(yukle: Boolean) {
+        val yazi = android.widget.TextView(this).apply { setPadding(0, 0, 0, 0); textSize = 15f }
+        val kap = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.HORIZONTAL
+            gravity = android.view.Gravity.CENTER_VERTICAL
+            val p = (24 * resources.displayMetrics.density).toInt()
+            setPadding(p, p, p, p)
+            addView(android.widget.ProgressBar(this@OrduDeneyimleriActivity))
+            addView(yazi, android.widget.LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = p / 2 })
+        }
+        yazi.text = "Hazırlanıyor…"
+        val pencere = AlertDialog.Builder(this)
+            .setTitle(if (yukle) "Örnek veriler yükleniyor" else "Örnek veriler kaldırılıyor")
+            .setView(kap).setCancelable(false).show()
+        window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        lifecycleScope.launch {
+            val sonuc = runCatching {
+                val is_ = com.ocak.adminapp.ornek.OrnekVeri(applicationContext) { m -> runOnUiThread { yazi.text = m } }
+                if (yukle) is_.yukle() else is_.kaldir()
+            }
+            window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            pencere.dismiss()
+            if (isFinishing) return@launch
+            AlertDialog.Builder(this@OrduDeneyimleriActivity)
+                .setTitle(if (sonuc.isSuccess) "Tamamlandı" else "Olmadı")
+                .setMessage(sonuc.getOrElse { it.localizedMessage ?: it.toString() } +
+                    if (sonuc.isSuccess && yukle) "\n\nŞimdi ziyaretçi uygulamasını açıp Akış, Keşfet, Kültür ve Orduspor bölümlerine göz atın." else "")
+                .setPositiveButton("Tamam", null).show()
+        }
+    }
+}

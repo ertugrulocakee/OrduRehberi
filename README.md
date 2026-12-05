@@ -134,3 +134,14 @@ Her push ve pull request'te GitHub Actions aynı adımları otomatik çalıştı
   ```
 
   Ekran görüntüleri `app/build/ekranlar/` altına, ekranda çıkan uyarılar `app/build/ekranlar/emulator/uyarilar.txt` dosyasına yazılır.
+
+## Örnek veriler
+
+Uygulamayı tanımak için yönetici uygulamasında **⋮ → Örnek Verileri Yükle**'ye dokunun. Bu işlem:
+
+- yemek, türkü, gezi yeri, otel, restoran, okul, etkinlik gibi bölümlere `ornek_` kimlikli kayıtlar ekler,
+- 6 örnek gezgin hesabı (`…ornek@example.com`) açar. Bu hesaplar gönderi, #etiket, hikâye, puan, yorum, beğeni ve takip ekler. Hepsi yöneticiyi de takip eder.
+- Orduspor bölümüne bir oynanmış ve bir gelecek maç, skor tahminleri ve tribün mesajları ekler.
+
+Görseller `test-verisi/ornek_veri_uret.py` ile üretilen tanıtım görselleridir. Türkü kayıtlarında kısa bir sentez ezgi çalar. İşletme, medya ve yetkili kayıtları kurgusaldır ve "(örnek)" diye etiketlidir. **⋮ → Örnek verileri kaldır** hepsini siler: örnek hesapları, görselleri ve örnek içeriklere yazılmış yorumları.
+Hikâyeler ve puanlı yorumlar sunucu saatiyle yazıldığı için "az önce" görünür; hikâyeler 24 saat sonra kaybolur.
