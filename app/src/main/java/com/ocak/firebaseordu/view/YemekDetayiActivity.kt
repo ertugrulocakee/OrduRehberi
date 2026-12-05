@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.sosyal.YorumBolumuFragment
+
 import androidx.appcompat.app.AppCompatActivity
 import com.ocak.firebaseordu.util.gorselYukle
 import android.os.Bundle
@@ -29,6 +31,7 @@ class YemekDetayiActivity : AppCompatActivity() {
         val intent = getIntent()
         secilenYemek = intent.getStringExtra("ad").toString()
         yemekId= intent.getStringExtra("id").toString()
+        YorumBolumuFragment.ekle(this, savedInstanceState, "Yemekler", "yemekadi", secilenYemek, yemekId.takeUnless { it.isBlank() || it == "null" })
 
 
         verileriAl()

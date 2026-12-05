@@ -135,6 +135,35 @@ service cloud.firestore {
       allow read: if girisYapti();
     }
 
+    // ------------------------------------------------------------ yorum ve puanlar (her icerik turu)
+    // {Koleksiyon}/{belge}/Degerlendirmeler/{uid}: herkesin bir icerige tek degerlendirmesi olur,
+    // belge kimligi kendi uid'sidir. Yalnizca sahibi yazar; sahibi ya da yonetici siler.
+    function gecerliDegerlendirme(uid) {
+      let d = request.resource.data;
+      return girisYapti() && request.auth.uid == uid
+        && d.keys().hasOnly(['uid', 'ad', 'resim', 'metin', 'puan', 'tarih'])
+        && d.keys().hasAll(['uid', 'metin', 'puan', 'tarih'])
+        && d.uid == request.auth.uid
+        && d.puan is int && d.puan >= 1 && d.puan <= 5
+        && d.metin is string && d.metin.size() > 0 && d.metin.size() <= 500
+        && (!('ad' in d) || (d.ad is string && d.ad.size() <= 100))
+        && (!('resim' in d) || (d.resim is string && d.resim.size() <= 1000))
+        && d.tarih == request.time;
+    }
+
+    match /{koleksiyon}/{belge}/Degerlendirmeler/{uid} {
+      allow read: if girisYapti() && koleksiyon in [
+        'Yemekler', 'Muzik', 'Hayvanlar', 'TarimUrunleri', 'Medyalar', 'Spor', 'Yetkililer',
+        'SanayiFirmalari', 'Okullar', 'KulturSanatEtkinlikleri'
+      ];
+      allow create, update: if koleksiyon in [
+        'Yemekler', 'Muzik', 'Hayvanlar', 'TarimUrunleri', 'Medyalar', 'Spor', 'Yetkililer',
+        'SanayiFirmalari', 'Okullar', 'KulturSanatEtkinlikleri'
+      ] && exists(/databases/$(database)/documents/$(koleksiyon)/$(belge))
+        && gecerliDegerlendirme(uid);
+      allow delete: if yonetici() || (girisYapti() && request.auth.uid == uid);
+    }
+
     match /OrdusporTribun/{mesajId} {
       allow read: if girisYapti();
       allow create: if girisYapti() && request.resource.data.uid == request.auth.uid;

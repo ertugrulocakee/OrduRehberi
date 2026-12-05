@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.sosyal.YorumBolumuFragment
+
 import androidx.appcompat.app.AppCompatActivity
 import com.ocak.firebaseordu.util.gorselYukle
 import android.os.Bundle
@@ -32,6 +34,7 @@ class SporDetayiActivity : AppCompatActivity() {
         val intent = getIntent()
         secilenSpor = intent.getStringExtra("ad").toString()
         sporId= intent.getStringExtra("id").toString()
+        YorumBolumuFragment.ekle(this, savedInstanceState, "Spor", "sporadi", secilenSpor, sporId.takeUnless { it.isBlank() || it == "null" })
 
 
         verileriAl()

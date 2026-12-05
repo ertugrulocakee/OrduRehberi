@@ -82,6 +82,11 @@
                 app:icon="@drawable/ic_k_web"
                 style="@style/Ordu.Buton.Tonal"
                 android:layout_marginTop="24dp" />
+
+            <androidx.fragment.app.FragmentContainerView
+                android:id="@+id/yorumBolumu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

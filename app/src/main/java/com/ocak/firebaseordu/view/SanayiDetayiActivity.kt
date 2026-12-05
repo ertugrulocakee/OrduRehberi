@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.sosyal.YorumBolumuFragment
+
 import android.Manifest
 import com.ocak.firebaseordu.util.gorselYukle
 import android.content.Intent
@@ -65,6 +67,7 @@ class SanayiDetayiActivity : AppCompatActivity() {
         val intent = getIntent()
         secilenFirma = intent.getStringExtra("ad").toString()
         firmaId = intent.getStringExtra("id").toString()
+        YorumBolumuFragment.ekle(this, savedInstanceState, "SanayiFirmalari", "sanayiad", secilenFirma, firmaId.takeUnless { it.isBlank() || it == "null" })
 
         verileriAl()
 

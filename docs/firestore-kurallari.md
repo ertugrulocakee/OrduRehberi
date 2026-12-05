@@ -11,10 +11,11 @@ Beğeni, yorum, takip ve favori özellikleri aşağıdaki verileri kullanır:
 | `OrdusporMaclari/{macId}` | Rakip, tarih, iç saha, lig, stat, skor | Yönetici uygulaması |
 | `OrdusporMaclari/{macId}/Tahminler/{uid}` | Taraftar skor tahmini | Tahmin sahibi, maç başlamadan |
 | `OrdusporTribun/{id}` | Taraftar Tribünü mesajları (+ `begenenler[]`) | Mesaj sahibi; herkes yalnızca `begenenler` |
+| `{Koleksiyon}/{belge}/Degerlendirmeler/{uid}` | Yemek, türkü, hayvancılık, tarım, medya, spor, yetkili, sanayi, okul ve etkinlik içeriklerine 1–5 yıldız puan + yorum (`uid`, `ad`, `resim`, `metin` ≤ 500, `puan`, `tarih`) | Yalnızca sahibi, içerik başına bir tane; sahibi ya da yönetici siler |
 | `Orduspor/kulup` | Kulüp tarihçesi (`tarihce`) | Yönetici uygulaması |
 
 > **Hazır dosya:** Projenin kökündeki [`firestore.rules`](../firestore.rules) iki uygulamanın kullandığı
-> tüm koleksiyonları kapsar ve Firestore emülatöründe 33 senaryoyla test edilmiştir. Konsola bu dosyanın
+> tüm koleksiyonları kapsar ve Firestore emülatöründe 33 + 21 (değerlendirmeler) senaryoyla test edilmiştir. Konsola bu dosyanın
 > tamamını yapıştırıp yalnızca yönetici e-postasını değiştirmeniz yeterlidir. Aşağıdaki parçalı anlatım
 > yalnızca bilgi içindir.
 

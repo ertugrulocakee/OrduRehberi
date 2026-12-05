@@ -43,6 +43,8 @@ android {
     }
     testOptions {
         unitTests.includeAndroidResources = true
+        // Robolectric ekran testleri (100+ etkinlik) varsayilan 512 MB ile yetmiyor
+        unitTests.all { maxHeapSize = "2g" }
     }
     buildFeatures {
         viewBinding true

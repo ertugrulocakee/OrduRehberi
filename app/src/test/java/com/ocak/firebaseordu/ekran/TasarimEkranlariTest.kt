@@ -120,4 +120,29 @@ class TasarimEkranlariTest {
         v.findViewById<android.widget.SeekBar>(R.id.muzikIlerleme).apply { max = 225; progress = 72 }
         kaydet(v, "t_muzik_calar")
     }
+    @Test
+    fun yorumBolumu() {
+        val a = etkinlik()
+        val kap = LinearLayout(a).apply { orientation = LinearLayout.VERTICAL; setPadding(60, 0, 60, 60) }
+        a.setContentView(kap)
+        val b = com.ocak.firebaseordu.databinding.FragmentYorumBolumuBinding.inflate(a.layoutInflater, kap, true)
+        val o = com.ocak.firebaseordu.sosyal.Degerlendirmeler.ozetle(listOf(5, 5, 5, 4, 4, 3, 1).mapIndexed { i, p ->
+            com.ocak.firebaseordu.sosyal.Degerlendirme("u$i", "", "", "x", p, 0) })
+        b.ortalama.text = "4,1"; b.ortalamaYildiz.rating = o.ortalama; b.adet.text = "${o.adet} değerlendirme"
+        listOf(b.cubuk1, b.cubuk2, b.cubuk3, b.cubuk4, b.cubuk5).forEachIndexed { i, c -> c.progress = o.yuzde(i + 1) }
+        b.benimPuanim.rating = 4f; b.puanEtiketi.text = "Çok iyi"; b.formBasligi.text = "Değerlendirmen"
+        b.metin.setText("Annemin yaptığı gibi, mutlaka mısır ekmeğiyle deneyin.")
+        b.silButonu.visibility = View.VISIBLE; b.gonderButonu.text = "Güncelle"
+        b.tumunuGor.visibility = View.VISIBLE; b.tumunuGor.text = "Tüm yorumları gör (7)"
+        val i = kap.indexOfChild(b.root)
+        listOf(Triple("Ayşe Y. (sen)", 4, "Annemin yaptığı gibi, mutlaka mısır ekmeğiyle deneyin."),
+               Triple("Mehmet K.", 5, "Ordu'ya gelen herkes denemeli. Boztepe'deki lokantada yedik."),
+               Triple("Zeynep", 3, "Fena değil, biraz tuzluydu.")).forEach { (ad, p, m) ->
+            val r = com.ocak.firebaseordu.databinding.ItemDegerlendirmeBinding.inflate(a.layoutInflater, b.root as LinearLayout, false)
+            r.ad.text = ad; r.puan.rating = p.toFloat(); r.metin.text = m
+            r.zaman.text = "${com.ocak.firebaseordu.sosyal.Degerlendirmeler.puanEtiketi(p)} · 2 gün önce"
+            (b.root as LinearLayout).addView(r.root, (b.root as LinearLayout).indexOfChild(b.tumunuGor))
+        }
+        kaydet(kap, "t_yorum_bolumu", tamEkran = false)
+    }
 }

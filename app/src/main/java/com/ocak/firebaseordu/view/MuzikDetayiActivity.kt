@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.sosyal.YorumBolumuFragment
+
 import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.os.Bundle
@@ -46,6 +48,7 @@ class MuzikDetayiActivity : AppCompatActivity() {
 
         val ad = intent.getStringExtra("ad").orEmpty()
         val id = intent.getStringExtra("id").orEmpty()
+        YorumBolumuFragment.ekle(this, savedInstanceState, "Muzik", "muzikadi", ad, id.takeUnless { it.isBlank() || it == "null" })
         title = ad.ifBlank { "Müzik" }
         binding.muzikDetayiAd.text = ad
 

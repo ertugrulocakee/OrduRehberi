@@ -107,4 +107,13 @@ belge("OrdusporMaclari/m0", {"rakip": "Deneme FK", "tarih": simdi - 4 * gun, "ic
 belge("OrdusporMaclari/m0/Tahminler/" + uid, {"uid": uid, "ad": "Test Gezgin", "ordusporGol": 2, "rakipGol": 1, "tarih": simdi - 5 * gun})
 belge("OrdusporTribun/t1", {"uid": "baska", "ad": "Ali", "resim": "", "metin": "Haydi Orduspor!", "tarih": simdi, "begenenler": []})
 belge("Orduspor/kulup", {"tarihce": "Test tarihçesi."})
+# Yorum ve puanlar: Yemekler/deneme'de "Tum yorumlari gor" gorunsun diye 4 yorum
+for i, (ad, puan, metin) in enumerate([("Ayşe", 5, "Annemin yaptığı gibi, mısır ekmeğiyle harika."),
+                                       ("Mehmet", 4, "Lezzetli ama biraz tuzluydu."),
+                                       ("Zeynep", 5, "Ordu'ya gelen mutlaka denemeli!"),
+                                       ("Can", 3, "Fena değil.")]):
+    belge(f"Yemekler/deneme/Degerlendirmeler/u{i}", {"uid": f"u{i}", "ad": ad, "resim": "", "metin": metin,
+          "puan": puan, "tarih": simdi - (i + 1) * gun})
+belge("Okullar/deneme/Degerlendirmeler/u9", {"uid": "u9", "ad": "Veli", "resim": "", "metin": "Öğretmenler ilgili.",
+      "puan": 4, "tarih": simdi - gun})
 print("Emulator dolduruldu, test kullanicisi uid:", uid)

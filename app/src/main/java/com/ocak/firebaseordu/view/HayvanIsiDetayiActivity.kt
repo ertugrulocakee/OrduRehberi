@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.sosyal.YorumBolumuFragment
+
 import androidx.appcompat.app.AppCompatActivity
 import com.ocak.firebaseordu.util.gorselYukle
 import android.os.Bundle
@@ -29,6 +31,7 @@ class HayvanIsiDetayiActivity : AppCompatActivity() {
         val intent = getIntent()
         secilenHayvan = intent.getStringExtra("ad").toString()
         hayvanId= intent.getStringExtra("id").toString()
+        YorumBolumuFragment.ekle(this, savedInstanceState, "Hayvanlar", "hayvanturu", secilenHayvan, hayvanId.takeUnless { it.isBlank() || it == "null" })
 
 
         verileriAl()

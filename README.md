@@ -31,6 +31,12 @@ birleştirir. Giriş yaptıktan sonra alt menüde beş sekme bulunur:
 - Türkçe karakter duyarsız arama ve kategori filtreleri
 - Mekanları **favorilere** kaydetme
 
+### Her içeriğe yorum ve puan
+- Yemek tarifleri, türküler, hayvancılık, tarım ürünleri, medya, spor, yetkililer, sanayi
+  firmaları, okullar ve kültür-sanat etkinliklerinin detay ekranlarında **Yorumlar ve Puanlar** bölümü
+- Ortalama puan, 5'ten 1 yıldıza **puan dağılımı**, son yorumlar ve **Tüm yorumlar** ekranı
+- Herkesin bir içeriğe tek değerlendirmesi olur; yeniden yazınca güncellenir, istenirse silinir
+
 ### Orduspor — taraftar merkezi
 - **Sıradaki maç** ve canlı geri sayım
 - **Skor tahmini**: taraftarlar maç başlayana kadar tahmin yapar; topluluğun galibiyet /

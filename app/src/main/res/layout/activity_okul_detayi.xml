@@ -110,6 +110,11 @@
                     style="@style/Ordu.Buton.Eylem"
                     android:text="Yol tarifi" />
             </LinearLayout>
+
+            <androidx.fragment.app.FragmentContainerView
+                android:id="@+id/yorumBolumu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

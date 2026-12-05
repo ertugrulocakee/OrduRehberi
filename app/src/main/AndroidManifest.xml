@@ -27,6 +27,9 @@
             android:label="Yorumlar"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".sosyal.TumDegerlendirmelerActivity"
+            android:label="Tüm Yorumlar" />
+        <activity
             android:name=".sosyal.ProfilActivity"
             android:label="Gezgin Profili" />
         <activity

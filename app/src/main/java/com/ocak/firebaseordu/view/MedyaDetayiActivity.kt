@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.view
 
+import com.ocak.firebaseordu.sosyal.YorumBolumuFragment
+
 import android.content.Intent
 import com.ocak.firebaseordu.util.gorselYukle
 import androidx.appcompat.app.AppCompatActivity
@@ -37,6 +39,7 @@ class MedyaDetayiActivity : AppCompatActivity() {
 
         secilenMedya = intent.getStringExtra("ad").toString()
         medyaId= intent.getStringExtra("id").toString()
+        YorumBolumuFragment.ekle(this, savedInstanceState, "Medyalar", "medyaadi", secilenMedya, medyaId.takeUnless { it.isBlank() || it == "null" })
 
 
         verileriAl()
