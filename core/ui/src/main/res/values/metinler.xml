@@ -60,7 +60,7 @@
     <string name="deneyimi_sil">Deneyimi sil</string>
     <string name="deneyimini_paylas">Deneyimini paylaş</string>
     <string name="deneyiminizi_birkac_cumleyle_anlatin">Deneyiminizi birkaç cümleyle anlatın</string>
-    <string name="destegiyle_yeniden_yukselme">desteğiyle yeniden yükselme mücadelesi veriyor. Takım uzun yıllar 19 Eylül Stadyumu\'nda oynadı; </string>
+    <string name="destegiyle_yeniden_yukselme">"desteğiyle yeniden yükselme mücadelesi veriyor. Takım uzun yıllar 19 Eylül Stadyumu\'nda oynadı; "</string>
     <string name="devamini_oku">Devamını oku</string>
     <string name="diger_secenekler">Diğer seçenekler</string>
     <string name="dk">%1$s dk</string>
@@ -77,7 +77,7 @@
     <string name="egitim_kurumlari">Eğitim Kurumları</string>
     <string name="egitim_kurumu_ekle">Eğitim kurumu ekle</string>
     <string name="eklenen_fotograf">Eklenen fotoğraf</string>
-    <string name="ekonomik_zorluklarla_gecen_yillarin">Ekonomik zorluklarla geçen yılların ardından alt liglere düşen Orduspor, bugün taraftarının </string>
+    <string name="ekonomik_zorluklarla_gecen_yillarin">"Ekonomik zorluklarla geçen yılların ardından alt liglere düşen Orduspor, bugün taraftarının "</string>
     <string name="elestirmen">Eleştirmen</string>
     <string name="en_cok_yorumlanan">En çok yorumlanan</string>
     <string name="en_cok_yorumlanan_2">En Çok Yorumlanan</string>
@@ -212,7 +212,7 @@
     <string name="karadeniz_sofrasi">Karadeniz sofrası</string>
     <string name="kasif">Kâşif</string>
     <string name="kayitli_tahminin">Kayıtlı tahminin: %1$s %2$s - %3$s %4$s</string>
-    <string name="kazanildi">Kazanıldı: </string>
+    <string name="kazanildi">"Kazanıldı: "</string>
     <string name="kemence_ezgileri_esliginde_oynanan">Kemençe ezgileri eşliğinde oynanan horon, düğünlerden yayla şenliklerine kadar Ordu\'nun neşesidir.</string>
     <string name="kemence_ve_horon">Kemençe ve horon</string>
     <string name="kesfet">Keşfet</string>
@@ -238,7 +238,7 @@
     <string name="m_10_soru_her_dogru_cevap_10_puan">10 soru · her doğru cevap 10 puan</string>
     <string name="m_10_takipciye_ulas">10 takipçiye ulaş</string>
     <string name="m_1967_den_beri_ordu_nun_takimi">1967\'den beri Ordu\'nun takımı</string>
-    <string name="m_1970_ler_ve_1980_lerde_turkiye_nin">1970\'ler ve 1980\'lerde Türkiye\'nin en üst liginde mücadele ederek altın yıllarını yaşayan kulüp, </string>
+    <string name="m_1970_ler_ve_1980_lerde_turkiye_nin">"1970\'ler ve 1980\'lerde Türkiye\'nin en üst liginde mücadele ederek altın yıllarını yaşayan kulüp, "</string>
     <string name="m_20112013_yillari_arasinda_yeniden">2011–2013 yılları arasında yeniden Süper Lig\'de boy gösterdi.\n\n</string>
     <string name="m_2021_de_acilan_yeni_ordu_stadyumu">2021\'de açılan Yeni Ordu Stadyumu artık Ordu futbolunun yeni evi.</string>
     <string name="m_20_deneyim_paylas">20 deneyim paylaş</string>
@@ -258,7 +258,7 @@
     <string name="mukemmel">Mükemmel</string>
     <string name="mutfak_turu">Mutfak türü: %1$s</string>
     <string name="nasil_gidilir">Nasıl gidilir?</string>
-    <string name="nasil_kazanilir">Nasıl kazanılır: </string>
+    <string name="nasil_kazanilir">"Nasıl kazanılır: "</string>
     <string name="nav">%1$s%2$s\nAv (%3$s:%4$s)</string>
     <string name="ne_kadar_ordulusun">Ne Kadar Ordulusun?</string>
     <string name="neler_begendin_neler">Neler beğendin, neler geliştirilebilir?</string>
@@ -291,9 +291,9 @@
     <string name="ordu_yu_tani">Ordu\'yu Tanı</string>
     <string name="ordulu_taraftar">Ordulu Taraftar</string>
     <string name="orduspor">ORDUSPOR</string>
-    <string name="orduspor_1967_yilinda_kuruldu_ve">Orduspor 1967 yılında kuruldu ve kısa sürede Ordu\'nun en büyük tutkularından biri oldu. </string>
+    <string name="orduspor_1967_yilinda_kuruldu_ve">"Orduspor 1967 yılında kuruldu ve kısa sürede Ordu\'nun en büyük tutkularından biri oldu. "</string>
     <string name="orduspor_2">Orduspor</string>
-    <string name="orduspor_kazanir_berabere">Orduspor kazanır %%%1$s · Berabere %%%2$s · </string>
+    <string name="orduspor_kazanir_berabere">"Orduspor kazanır %%%1$s · Berabere %%%2$s · "</string>
     <string name="ortalama">Ortalama</string>
     <string name="otel_2">Otel</string>
     <string name="otel_ara">Otel ara…</string>
@@ -373,7 +373,7 @@
     <string name="sil_2">Sil</string>
     <string name="silinemedi">Silinemedi: %1$s</string>
     <string name="silinemedi_2">Silinemedi</string>
-    <string name="silmek_icin_basili_tut"> · silmek için basılı tut</string>
+    <string name="silmek_icin_basili_tut">" · silmek için basılı tut"</string>
     <string name="siradaki_mac">Sıradaki Maç</string>
     <string name="sirala">Sırala</string>
     <string name="skor_tahminin">Skor tahminin</string>
@@ -401,7 +401,7 @@
     <string name="takip_etmek_icin_giris_yapmalisiniz">Takip etmek için giriş yapmalısınız</string>
     <string name="takip_ettiklerim">Takip Ettiklerim</string>
     <string name="takipci">Takipçi</string>
-    <string name="tam_skor"> (%1$s tam skor)</string>
+    <string name="tam_skor">" (%1$s tam skor)"</string>
     <string name="tam_skor_3_puan_dogru_sonuc_1_puan">Tam skor 3 puan, doğru sonuç 1 puan</string>
     <string name="taraftar">Taraftar</string>
     <string name="taraftar_tribunu">Taraftar Tribünü</string>

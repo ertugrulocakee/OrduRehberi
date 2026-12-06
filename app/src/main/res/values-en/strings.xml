@@ -2,7 +2,7 @@
 <!-- Ziyaretci uygulamasinda kullanilan strings.xml / strings_tasarim.xml metinlerinin Ingilizcesi.
      Uygulama adi (Ordu Rehberi) marka oldugu icin cevrilmez. -->
 <resources>
-    <string name="yorum">Please describe your experience: </string>
+    <string name="yorum">Please describe your experience:</string>
     <string name="tanitim">Discover Guide</string>
     <string name="lokasyo">Travel Guide</string>
     <string name="usettings">App Settings</string>

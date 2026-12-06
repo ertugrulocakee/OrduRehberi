@@ -60,7 +60,7 @@
     <string name="deneyimi_sil">Delete experience</string>
     <string name="deneyimini_paylas">Share your experience</string>
     <string name="deneyiminizi_birkac_cumleyle_anlatin">Describe your experience in a few sentences</string>
-    <string name="destegiyle_yeniden_yukselme">is now fighting to climb back up with the support of its fans. For many years the team played at the 19 Eylül Stadium; </string>
+    <string name="destegiyle_yeniden_yukselme">"is now fighting to climb back up with the support of its fans. For many years the team played at the 19 Eylül Stadium; "</string>
     <string name="devamini_oku">Read more</string>
     <string name="diger_secenekler">More options</string>
     <string name="dk">%1$s min</string>
@@ -77,7 +77,7 @@
     <string name="egitim_kurumlari">Schools</string>
     <string name="egitim_kurumu_ekle">Add school</string>
     <string name="eklenen_fotograf">Attached photo</string>
-    <string name="ekonomik_zorluklarla_gecen_yillarin">After years of financial trouble Orduspor dropped to the lower leagues, and today the club </string>
+    <string name="ekonomik_zorluklarla_gecen_yillarin">"After years of financial trouble Orduspor dropped to the lower leagues, and today the club "</string>
     <string name="elestirmen">Critic</string>
     <string name="en_cok_yorumlanan">Most reviewed</string>
     <string name="en_cok_yorumlanan_2">Most Reviewed</string>
@@ -212,7 +212,7 @@
     <string name="karadeniz_sofrasi">Black Sea table</string>
     <string name="kasif">Explorer</string>
     <string name="kayitli_tahminin">Your saved prediction: %1$s %2$s - %3$s %4$s</string>
-    <string name="kazanildi">Earned: </string>
+    <string name="kazanildi">"Earned: "</string>
     <string name="kemence_ezgileri_esliginde_oynanan">Danced to the tunes of the kemençe, the horon is Ordu\'s joy, from weddings to plateau festivals.</string>
     <string name="kemence_ve_horon">Kemençe and horon</string>
     <string name="kesfet">Explore</string>
@@ -238,7 +238,7 @@
     <string name="m_10_soru_her_dogru_cevap_10_puan">10 questions · 10 points per correct answer</string>
     <string name="m_10_takipciye_ulas">Reach 10 followers</string>
     <string name="m_1967_den_beri_ordu_nun_takimi">Ordu\'s team since 1967</string>
-    <string name="m_1970_ler_ve_1980_lerde_turkiye_nin">Having lived its golden years in Turkey\'s top division in the 1970s and 1980s, the club </string>
+    <string name="m_1970_ler_ve_1980_lerde_turkiye_nin">"Having lived its golden years in Turkey\'s top division in the 1970s and 1980s, the club "</string>
     <string name="m_20112013_yillari_arasinda_yeniden">returned to the Süper Lig between 2011 and 2013.\n\n</string>
     <string name="m_2021_de_acilan_yeni_ordu_stadyumu">The New Ordu Stadium, opened in 2021, is now the new home of football in Ordu.</string>
     <string name="m_20_deneyim_paylas">Share 20 experiences</string>
@@ -258,7 +258,7 @@
     <string name="mukemmel">Excellent</string>
     <string name="mutfak_turu">Cuisine: %1$s</string>
     <string name="nasil_gidilir">How to get there?</string>
-    <string name="nasil_kazanilir">How to earn: </string>
+    <string name="nasil_kazanilir">"How to earn: "</string>
     <string name="nav">%1$s%2$s\nGD (%3$s:%4$s)</string>
     <string name="ne_kadar_ordulusun">How Ordu Are You?</string>
     <string name="neler_begendin_neler">What did you like, and what could be better?</string>
@@ -291,9 +291,9 @@
     <string name="ordu_yu_tani">Get to Know Ordu</string>
     <string name="ordulu_taraftar">Ordu Fan</string>
     <string name="orduspor">ORDUSPOR</string>
-    <string name="orduspor_1967_yilinda_kuruldu_ve">Orduspor was founded in 1967 and quickly became one of Ordu\'s greatest passions. </string>
+    <string name="orduspor_1967_yilinda_kuruldu_ve">"Orduspor was founded in 1967 and quickly became one of Ordu\'s greatest passions. "</string>
     <string name="orduspor_2">Orduspor</string>
-    <string name="orduspor_kazanir_berabere">Orduspor wins %1$s%% · Draw %2$s%% · </string>
+    <string name="orduspor_kazanir_berabere">"Orduspor wins %1$s%% · Draw %2$s%% · "</string>
     <string name="ortalama">Average</string>
     <string name="otel_2">Hotel</string>
     <string name="otel_ara">Search hotels…</string>
@@ -373,7 +373,7 @@
     <string name="sil_2">Delete</string>
     <string name="silinemedi">Could not delete: %1$s</string>
     <string name="silinemedi_2">Could not delete</string>
-    <string name="silmek_icin_basili_tut"> · press and hold to delete</string>
+    <string name="silmek_icin_basili_tut">" · press and hold to delete"</string>
     <string name="siradaki_mac">Next Match</string>
     <string name="sirala">Sort</string>
     <string name="skor_tahminin">Your score prediction</string>
@@ -401,7 +401,7 @@
     <string name="takip_etmek_icin_giris_yapmalisiniz">You need to sign in to follow</string>
     <string name="takip_ettiklerim">Following</string>
     <string name="takipci">Followers</string>
-    <string name="tam_skor"> (%1$s exact scores)</string>
+    <string name="tam_skor">" (%1$s exact scores)"</string>
     <string name="tam_skor_3_puan_dogru_sonuc_1_puan">Exact score 3 points, correct result 1 point</string>
     <string name="taraftar">Fan</string>
     <string name="taraftar_tribunu">Fan Stand</string>
