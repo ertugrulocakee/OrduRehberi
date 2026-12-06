@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Test olusturma ekraninda bir soru: metin, dort sik ve dogru cevap. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/numara"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="?attr/textAppearanceLabelMedium"
+            android:textColor="?attr/colorPrimary"
+            tools:text="SORU 1 / 10" />
+
+        <EditText
+            android:id="@+id/metin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Soruyu yazınız"
+            android:inputType="textMultiLine|textCapSentences"
+            android:maxLength="120" />
+
+        <EditText
+            android:id="@+id/sikAMetni"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="A şıkkı"
+            android:inputType="text"
+            android:maxLength="30" />
+
+        <EditText
+            android:id="@+id/sikBMetni"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="B şıkkı"
+            android:inputType="text"
+            android:maxLength="30" />
+
+        <EditText
+            android:id="@+id/sikCMetni"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="C şıkkı"
+            android:inputType="text"
+            android:maxLength="30" />
+
+        <EditText
+            android:id="@+id/sikDMetni"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="D şıkkı"
+            android:inputType="text"
+            android:maxLength="30" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Doğru cevap"
+            android:textAppearance="?attr/textAppearanceLabelLarge" />
+
+        <RadioGroup
+            android:id="@+id/dogruCevap"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton android:id="@+id/cevapA" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="A" />
+            <RadioButton android:id="@+id/cevapB" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="B" />
+            <RadioButton android:id="@+id/cevapC" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="C" />
+            <RadioButton android:id="@+id/cevapD" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="D" />
+        </RadioGroup>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ordu Rehberi tasarim sistemi: sekiller, yazi olcegi ve bilesen stilleri. -->
+<resources>
+
+    <!-- ============================================================ sekiller -->
+    <style name="Ordu.Sekil.Kucuk" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+    <style name="Ordu.Sekil.KucukGorsel" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">14dp</item>
+    </style>
+
+    <!-- ============================================================ yazi olcegi -->
+
+    <!-- Metin gorunum stilleri (layout'larda style= ile kullanilir) -->
+    <!-- Ikonlu bilgi satiri (tur, adres, yildiz, olanaklar...) -->
+
+    <!-- ============================================================ bilesenler -->
+    <style name="Ordu.UstCubuk" parent="Widget.Material3.ActionBar.Solid">
+        <item name="background">?attr/colorSurface</item>
+        <item name="elevation">0dp</item>
+        <item name="titleTextStyle">@style/Ordu.UstCubuk.Baslik</item>
+    </style>
+    <style name="Ordu.UstCubuk.Baslik" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Ordu.Buton" parent="Widget.Material3.Button">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:insetTop">2dp</item>
+        <item name="android:insetBottom">2dp</item>
+        <item name="android:textAppearance">@style/Ordu.Yazi.Buton</item>
+    </style>
+    <!-- Detay ekranlarindaki "ara / web / rota" ikon butonlari -->
+
+    <style name="Ordu.Girdi" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="boxStrokeColor">?attr/colorPrimary</item>
+        <item name="startIconTint">?attr/colorOnSurfaceVariant</item>
+    </style>
+    <!-- TextInputLayout disinda kalan duz EditText'ler de yuvarlak kutu gorunur -->
+    <style name="Ordu.EditText" parent="Widget.AppCompat.EditText">
+        <item name="android:background">@drawable/arka_plan_girdi</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.Material3.BodyLarge</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Ordu.Kart" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">?attr/colorSurface</item>
+        <item name="cardElevation">1dp</item>
+        <item name="shapeAppearance">@style/Ordu.Sekil.Orta</item>
+    </style>
+    <!-- Kategori menulerindeki kare kartlar -->
+
+    <style name="Ordu.Cip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipCornerRadius">20dp</item>
+    </style>
+
+    <style name="Ordu.AltMenu" parent="Widget.Material3.BottomNavigationView">
+        <item name="backgroundTint">?attr/colorSurface</item>
+        <item name="itemActiveIndicatorStyle">@style/Ordu.AltMenu.Gosterge</item>
+    </style>
+    <style name="Ordu.AltMenu.Gosterge" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">?attr/colorPrimaryContainer</item>
+    </style>
+
+    <style name="Ordu.Fab" parent="Widget.Material3.FloatingActionButton.Primary">
+        <item name="backgroundTint">?attr/colorPrimary</item>
+        <item name="tint">?attr/colorOnPrimary</item>
+    </style>
+
+    <style name="Ordu.Puan" parent="Widget.AppCompat.RatingBar">
+        <item name="android:progressTint">@color/ordu_yildiz</item>
+        <item name="android:secondaryProgressTint">@color/ordu_yildiz</item>
+        <item name="android:progressBackgroundTint">@color/tema_cizgi_acik</item>
+    </style>
+
+    <style name="Ordu.Diyalog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="buttonBarPositiveButtonStyle">@style/Ordu.Buton.Metin</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Ordu.Buton.Metin</item>
+    </style>
+</resources>

@@ -37,7 +37,6 @@
             android:layout_width="300dp"
             android:layout_height="250dp"
             android:layout_marginTop="10dp"
-            android:onClick="gezi_mekani_resim_sec"
             app:srcCompat="@drawable/eklegorsel">
 
         </ImageView>
@@ -88,7 +87,6 @@
             android:id="@+id/gezi_Mekani_Ekle_Butonu"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:onClick="geziMekaniOlustur"
             android:layout_marginTop="20dp"
             android:text="@string/gezimekaniEkleButonu"></Button>
 

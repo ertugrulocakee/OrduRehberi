@@ -28,7 +28,7 @@
                 android:layout_width="300dp"
                 android:layout_height="250dp"
                 app:srcCompat="@drawable/eklegorsel"
-                android:onClick="medyaResmiSec"></ImageView>
+></ImageView>
 
 
 
@@ -66,7 +66,6 @@
                     android:id="@+id/televizyonButonu"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:onClick="medyaTuruSec"
                     android:text="@string/tv"></RadioButton>
 
                 <RadioButton
@@ -74,7 +73,6 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/radyo"
-                    android:onClick="medyaTuruSec"
                     ></RadioButton>
 
                 <RadioButton
@@ -82,7 +80,6 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/gazete"
-                    android:onClick="medyaTuruSec"
                     ></RadioButton>
 
                 <RadioButton
@@ -90,7 +87,6 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/internet"
-                    android:onClick="medyaTuruSec"
                     ></RadioButton>
 
             </RadioGroup>
@@ -136,7 +132,6 @@
                         android:id="@+id/fec1"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:onClick="fecSec"
                         android:text="@string/_2_3"></RadioButton>
 
 
@@ -144,7 +139,6 @@
                         android:id="@+id/fec2"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:onClick="fecSec"
                         android:text="@string/_3_4"></RadioButton>
 
 
@@ -152,7 +146,6 @@
                         android:id="@+id/fec3"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:onClick="fecSec"
                         android:text="@string/_5_6"></RadioButton>
 
                 </RadioGroup>
@@ -171,7 +164,6 @@
                         android:id="@+id/vh1"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:onClick="vhSec"
                         android:text="@string/v"></RadioButton>
 
 
@@ -179,7 +171,6 @@
                         android:id="@+id/vh2"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:onClick="vhSec"
                         android:text="@string/h"></RadioButton>
 
 
@@ -227,7 +218,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Medya kuruluşu Oluştur"
-                android:onClick="medyaOlustur"></Button>
+></Button>
 
 
 

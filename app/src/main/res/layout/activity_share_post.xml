@@ -29,7 +29,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/deneyim"
                 android:textSize="14sp"
-                android:textColor="#660099"
+                android:textColor="?attr/colorPrimary"
                 android:textAlignment="center"
                 android:textStyle="bold"
                 ></TextView>
@@ -45,7 +45,7 @@
                 android:text="@string/deneyimTuruBilgilendirme"
                 android:textStyle="bold"
                 android:textAlignment="center"
-                android:textColor="#660099"></TextView>
+                android:textColor="?attr/colorPrimary"></TextView>
 
             <RadioGroup
                 android:id="@+id/deneyimAlani"
@@ -58,7 +58,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/geziKitabi"
-                    android:onClick="sec"
+
                     ></RadioButton>
 
                 <RadioButton
@@ -66,7 +66,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/restorant"
-                    android:onClick="sec"
+
                     ></RadioButton>
 
                 <RadioButton
@@ -74,7 +74,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/otel"
-                    android:onClick="sec"
+
                     ></RadioButton>
 
                 <RadioButton
@@ -82,7 +82,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/istasyon"
-                    android:onClick="sec"
+
                     ></RadioButton>
 
             </RadioGroup>
@@ -95,7 +95,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/deneyimGorseli"
                 android:textSize="14sp"
-                android:textColor="#660099"
+                android:textColor="?attr/colorPrimary"
                 android:textAlignment="center"
                 android:textStyle="bold"
                 android:layout_marginTop="10dp"
@@ -106,7 +106,7 @@
                 android:id="@+id/imageViewLokasyon"
                 android:layout_width="250dp"
                 android:layout_height="150dp"
-                android:onClick="resimSec"
+
                 android:layout_marginTop="10dp"
                 app:srcCompat="@drawable/eklegorsel" />
 
@@ -118,7 +118,7 @@
                 android:text="@string/deneyimpuan"
                 android:textStyle="bold"
                 android:textSize="14sp"
-                android:textColor="#660099"
+                android:textColor="?attr/colorPrimary"
                 android:textAlignment="center"
                 android:layout_marginTop="10dp"
                 ></TextView>
@@ -134,16 +134,39 @@
 
 
             <EditText
+                android:id="@+id/mekanAdiText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:hint="Neredeydin? (ör. Boztepe, Yason Burnu) — isteğe bağlı"
+                android:importantForAutofill="no"
+                android:inputType="textCapWords"
+                android:maxLength="60"
+                android:textSize="14sp" />
+
+            <EditText
                 android:id="@+id/yorumText"
                 android:layout_width="match_parent"
                 android:layout_height="100dp"
                 android:ems="10"
                 android:hint="@string/yorum"
                 android:inputType="textMultiLine"
-                android:maxLength="120"
+                android:maxLength="500"
                 android:textSize="14sp"
                 android:layout_marginTop="20dp"
                 />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:drawableLeft="@drawable/ic_k_etiket"
+                android:drawablePadding="6dp"
+                android:drawableTint="?attr/colorPrimary"
+                android:gravity="center_vertical"
+                android:text="İpucu: #fındık #karadeniz gibi etiketler ekle, Keşfet'te bulunsun."
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="?attr/colorOnSurfaceVariant" />
 
 
             <com.google.android.material.checkbox.MaterialCheckBox
@@ -152,14 +175,14 @@
                 android:layout_height="wrap_content"
                 android:text="@string/checkbox"
                 android:layout_marginTop="20dp"
-                android:textColor="#660099"
+                android:textColor="?attr/colorPrimary"
                 ></com.google.android.material.checkbox.MaterialCheckBox>
 
             <Button
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:id="@+id/buttonPaylas"
-                android:onClick="paylas"
+
                 android:text="@string/paylas"
                 android:layout_marginTop="20dp"
                 ></Button>

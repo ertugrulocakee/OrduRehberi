@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="acilis_alt_yazi">Kültür · Gezi · Topluluk</string>
+    <string name="menu_tanitim_baslik">Ordu\'yu Tanı</string>
+    <string name="menu_seyahat_baslik">Ordu\'da Seyahat</string>
+    <string name="ayarlar_hesap">Hesap</string>
+    <string name="ayarlar_tehlikeli">Tehlikeli bölge</string>
+</resources>

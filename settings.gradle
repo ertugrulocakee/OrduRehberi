@@ -1,3 +1,29 @@
-include ':adminapp'
-include ':app'
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
 rootProject.name = "FirebaseOrdu"
+include ':app'
+include ':adminapp'
+
+// Iki uygulamanin ortak kodu
+include ':core:domain'   // saf Kotlin: modeller ve kurallar
+include ':core:data'     // Firebase repository'leri, konum, Hilt modulleri
+include ':core:ui'       // taban siniflar, ortak tasarim kaynaklari, yonlendirme
+include ':core:testing'    // testler icin sahte repository'ler ve kurallar
+include ':feature:hesap'
+include ':feature:hava'
+include ':feature:rehber'
+include ':feature:yarisma'

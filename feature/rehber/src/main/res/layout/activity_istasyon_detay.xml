@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".view.IstasyonDetayActivity"
+    android:background="?android:attr/colorBackground">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="32dp">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/image_istasyon"
+                android:layout_width="match_parent"
+                android:layout_height="240dp"
+                android:scaleType="centerCrop"
+                android:contentDescription="@null"
+                android:background="?attr/colorSurfaceContainerHigh"
+                app:shapeAppearanceOverlay="@style/Ordu.Sekil.Gorsel" />
+
+            <TextView
+                android:id="@+id/istasyon_ad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ad"
+                style="@style/Ordu.Metin.Baslik" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Ordu.Kart.Duz"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="14dp">
+
+                    <TextView
+                        android:id="@+id/istasyon_tipi"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="tip"
+                        android:drawableLeft="@drawable/icons8_steering_wheel_24"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/istasyon_kapasite"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="kapasite"
+                        android:drawableLeft="@drawable/icons8_counter_24"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/istasyon_faaliyet"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="tarih"
+                        android:drawableLeft="@drawable/icons8_calendar_24"
+                        style="@style/Ordu.Metin.Ozellik" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginHorizontal="-4dp"
+                android:baselineAligned="false"
+                android:layout_marginTop="24dp">
+
+                <Button
+                    android:id="@+id/button_istasyonArama"
+                    app:icon="@drawable/ic_k_telefon"
+                    style="@style/Ordu.Buton.Eylem"
+                    android:text="Ara" />
+
+                <Button
+                    android:id="@+id/istasyonDetayiWebButonu"
+                    app:icon="@drawable/ic_k_web"
+                    style="@style/Ordu.Buton.Eylem"
+                    android:text="Web" />
+
+                <Button
+                    android:id="@+id/istasyonaRotaYap"
+                    app:icon="@drawable/ic_k_rota"
+                    style="@style/Ordu.Buton.Eylem"
+                    android:text="Yol tarifi" />
+            </LinearLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:hint="@string/istasyonYorumYap"
+                app:counterEnabled="true"
+                app:counterMaxLength="120">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/istasyonYorumYapText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:maxLength="120"
+                    android:inputType="textMultiLine|textCapSentences" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:id="@+id/istasyonPuanBilgilendirme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/istasyonPuanBilgilendirme"
+                style="@style/Ordu.Metin.Bolum" />
+
+            <RatingBar
+                android:id="@+id/ratingBarIstasyon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_gravity="center_horizontal"
+                android:stepSize="0.5" />
+
+            <Button
+                android:id="@+id/istasyonaYorumYapButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/yorumButonu"
+
+                android:layout_marginTop="16dp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

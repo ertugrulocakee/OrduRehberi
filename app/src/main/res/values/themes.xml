@@ -1,18 +1,72 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <!-- Base application theme. -->
-    <style name="Theme.FirebaseOrdu" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
-        <!-- Primary brand color. -->
-        <item name="colorPrimary">#660099</item>
-        <item name="colorPrimaryVariant">#660099</item>
-        <item name="colorOnPrimary">@color/white</item>
-        <!-- Secondary brand color. -->
-        <item name="colorSecondary">@color/purple_200</item>
-        <item name="colorSecondaryVariant">@color/purple_200</item>
-        <item name="colorOnSecondary">@color/black</item>
-        <!-- Status bar color. -->
-        <item name="android:statusBarColor" tools:targetApi="l">?attr/colorPrimaryVariant</item>
-        <!-- Customize your theme here. -->
+
+    <!-- Ordu Rehberi ana temasi (Material 3, acik). Tum ekranlar renk, sekil ve
+         yazi stillerini buradan alir; layout dosyalarinda sabit renk kullanilmaz. -->
+    <style name="Theme.FirebaseOrdu" parent="Theme.Material3.Light">
+        <item name="colorPrimary">@color/tema_birincil</item>
+        <item name="colorOnPrimary">@color/tema_birincil_ustu</item>
+        <item name="colorPrimaryContainer">@color/tema_birincil_kap</item>
+        <item name="colorOnPrimaryContainer">@color/tema_birincil_kap_ustu</item>
+        <item name="colorPrimaryVariant">@color/tema_birincil_koyu</item>
+        <item name="colorPrimaryDark">@color/tema_birincil_koyu</item>
+        <item name="colorAccent">@color/tema_birincil</item>
+
+        <item name="colorSecondary">@color/tema_ikincil</item>
+        <item name="colorOnSecondary">@color/tema_ikincil_ustu</item>
+        <item name="colorSecondaryContainer">@color/tema_birincil_kap</item>
+        <item name="colorOnSecondaryContainer">@color/tema_birincil_kap_ustu</item>
+        <item name="colorSecondaryVariant">@color/tema_ikincil</item>
+
+        <item name="colorTertiary">@color/tema_ucuncul</item>
+        <item name="colorOnTertiary">@color/tema_ucuncul_ustu</item>
+        <item name="colorTertiaryContainer">@color/tema_ucuncul_kap</item>
+        <item name="colorOnTertiaryContainer">@color/tema_ucuncul_kap_ustu</item>
+
+        <item name="colorError">@color/tema_hata</item>
+        <item name="colorErrorContainer">@color/tema_hata_kap</item>
+
+        <item name="android:colorBackground">@color/tema_zemin</item>
+        <item name="colorSurface">@color/tema_yuzey</item>
+        <item name="colorOnSurface">@color/tema_yuzey_ustu</item>
+        <item name="colorOnBackground">@color/tema_yuzey_ustu</item>
+        <item name="colorSurfaceVariant">@color/tema_yuzey_varyant</item>
+        <item name="colorOnSurfaceVariant">@color/tema_yuzey_varyant_ustu</item>
+        <item name="colorSurfaceContainerLowest">@color/tema_yuzey</item>
+        <item name="colorSurfaceContainerLow">@color/tema_yuzey_kap_dusuk</item>
+        <item name="colorSurfaceContainer">@color/tema_yuzey_kap</item>
+        <item name="colorSurfaceContainerHigh">@color/tema_yuzey_kap_yuksek</item>
+        <item name="colorOutline">@color/tema_cizgi</item>
+        <item name="colorOutlineVariant">@color/tema_cizgi_acik</item>
+
+        <!-- Sistem cubuklari: acik zemin, koyu ikonlar -->
+        <item name="android:statusBarColor">@color/tema_yuzey</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/tema_yuzey</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+
+        <!-- Sekiller -->
+        <item name="shapeAppearanceSmallComponent">@style/Ordu.Sekil.Kucuk</item>
+        <item name="shapeAppearanceMediumComponent">@style/Ordu.Sekil.Orta</item>
+        <item name="shapeAppearanceLargeComponent">@style/Ordu.Sekil.Buyuk</item>
+        <item name="shapeAppearanceCornerSmall">@style/Ordu.Sekil.Kucuk</item>
+        <item name="shapeAppearanceCornerMedium">@style/Ordu.Sekil.Orta</item>
+        <item name="shapeAppearanceCornerLarge">@style/Ordu.Sekil.Buyuk</item>
+
+        <!-- Bilesen varsayilanlari -->
+        <item name="actionBarStyle">@style/Ordu.UstCubuk</item>
+        <item name="actionBarTheme">@style/ThemeOverlay.Material3.ActionBar</item>
+        <item name="materialButtonStyle">@style/Ordu.Buton</item>
+        <item name="borderlessButtonStyle">@style/Widget.Material3.Button.TextButton</item>
+        <item name="textInputStyle">@style/Ordu.Girdi</item>
+        <item name="editTextStyle">@style/Ordu.EditText</item>
+        <item name="materialCardViewStyle">@style/Ordu.Kart</item>
+        <item name="chipStyle">@style/Ordu.Cip</item>
+        <item name="bottomNavigationStyle">@style/Ordu.AltMenu</item>
+        <item name="floatingActionButtonStyle">@style/Ordu.Fab</item>
+        <item name="ratingBarStyle">@style/Ordu.Puan</item>
+        <item name="android:ratingBarStyle">@style/Ordu.Puan</item>
+        <item name="materialAlertDialogTheme">@style/Ordu.Diyalog</item>
+        <item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
     </style>
 
     <style name="Theme.FirebaseOrdu.NoActionBar">
@@ -20,9 +74,31 @@
         <item name="windowNoTitle">true</item>
     </style>
 
-    <style name="Theme.FirebaseOrdu.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+    <!-- Acilis ekrani: tam ekran mor marka zemini -->
+    <style name="Theme.FirebaseOrdu.Acilis" parent="Theme.FirebaseOrdu.NoActionBar">
+        <item name="android:windowBackground">@color/tema_birincil</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/tema_birincil</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>
+    </style>
 
-    <style name="Theme.FirebaseOrdu.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
+    <!-- Giris / kayit: mor ust bant ile birlesen durum cubugu -->
+    <style name="Theme.FirebaseOrdu.Giris" parent="Theme.FirebaseOrdu.NoActionBar">
+        <item name="android:statusBarColor">@color/tema_birincil</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.FirebaseOrdu.AppBarOverlay" parent="ThemeOverlay.Material3.Dark.ActionBar" />
+    <style name="Theme.FirebaseOrdu.PopupOverlay" parent="ThemeOverlay.Material3.Light" />
 
 
+    <!-- Tam ekran hikaye izleyici: siyah, ust cubuksuz -->
+    <style name="Theme.FirebaseOrdu.Hikaye" parent="Theme.FirebaseOrdu.NoActionBar">
+        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
 </resources>

@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".view.OtelDetayiActivity"
+    android:background="?android:attr/colorBackground">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="32dp">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/otelDetayiGorseli"
+                android:layout_width="match_parent"
+                android:layout_height="240dp"
+                android:scaleType="centerCrop"
+                android:contentDescription="@null"
+                android:background="?attr/colorSurfaceContainerHigh"
+                app:shapeAppearanceOverlay="@style/Ordu.Sekil.Gorsel" />
+
+            <TextView
+                android:id="@+id/otelDetayiAd"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="otelad"
+                style="@style/Ordu.Metin.Baslik" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Ordu.Kart.Duz"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="14dp">
+
+                    <TextView
+                        android:id="@+id/otelDetayiYildiz"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="otelyildiz"
+                        android:drawableLeft="@android:drawable/btn_star_big_on"
+                        style="@style/Ordu.Metin.Ozellik" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/otelAciklamaBilgilendirme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/otelAciklama"
+                style="@style/Ordu.Metin.Bolum" />
+
+            <TextView
+                android:id="@+id/otelDetayiAciklama"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="otelaciklama"
+                style="@style/Ordu.Metin.Govde" />
+
+            <TextView
+                android:id="@+id/otelOlanaklariBilgilendirme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/otelOlanaklariBilgilendirme"
+                style="@style/Ordu.Metin.Bolum" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Ordu.Kart.Duz"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="14dp">
+
+                    <TextView
+                        android:id="@+id/otelDetayiHavuz"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="otelHavuzBilgisi"
+                        android:drawableLeft="@drawable/icons8_outdoor_swimming_pool_30"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/otelDetayiSpaMasaj"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="otelSpaMasajBilgisi"
+                        android:drawableLeft="@drawable/icons8_massage_30"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/otelDetayiSporSalonu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="otelSporSalonuBilgisi"
+                        android:drawableLeft="@drawable/icons8_treadmill_30"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/otelDetayiSauna"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="otelSaunaBilgisi"
+                        android:drawableLeft="@drawable/icons8_bathhouse_32"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/otelDetayiWifi"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="otelWifiBilgisi"
+                        android:drawableLeft="@drawable/icons8_wi_fi_30"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/otelDetayiCamasirhane"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="otelCamasirhaneBilgisi"
+                        android:drawableLeft="@drawable/icons8_washing_machine_30"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/otelDetayiRestorant"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="otelRestorantBilgisi"
+                        android:drawableLeft="@drawable/icons8_restaurant_30"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/otelDetayiBar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="otelBarBilgisi"
+                        android:drawableLeft="@drawable/icons8_mini_bar_30"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/otelDetayiAcikBufeKahvalti"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="otelAcikBufeKahvaltiBilgisi"
+                        android:drawableLeft="@drawable/icons8_breakfast_30"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/otelDetayiParkAlani"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="otelParkAlaniBilgisi"
+                        android:drawableLeft="@drawable/icons8_parking_30"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/otelDetayiToplantiOdasi"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="otelToplantiOdasiBilgisi"
+                        android:drawableLeft="@drawable/icons8_meeting_room_30"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/otelDetayiEngelliUygunluk"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="otelEngelliUygunlukBilgisi"
+                        android:drawableLeft="@drawable/icons8_handicapped_30"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/otelDetayiCocukBilgisi"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="otelCocukBilgisi"
+                        android:drawableLeft="@drawable/icons8_children_30"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/otelDetayiEvcilHayvanUygunluk"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="otelEvcilHayvanBilgisi"
+                        android:drawableLeft="@drawable/icons8_pet_commands_follow_30"
+                        style="@style/Ordu.Metin.Ozellik" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginHorizontal="-4dp"
+                android:baselineAligned="false"
+                android:layout_marginTop="24dp">
+
+                <Button
+                    android:id="@+id/otelDetayiTelefonButonu"
+                    app:icon="@drawable/ic_k_telefon"
+                    style="@style/Ordu.Buton.Eylem"
+                    android:text="Ara" />
+
+                <Button
+                    android:id="@+id/otelDetayiWebButonu"
+                    app:icon="@drawable/ic_k_web"
+                    style="@style/Ordu.Buton.Eylem"
+                    android:text="Web" />
+
+                <Button
+                    android:id="@+id/oteleRotaYap"
+                    app:icon="@drawable/ic_k_rota"
+                    style="@style/Ordu.Buton.Eylem"
+                    android:text="Yol tarifi" />
+            </LinearLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:hint="@string/oteleYorumYap"
+                app:counterEnabled="true"
+                app:counterMaxLength="120">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/oteleYorumYapText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:maxLength="120"
+                    android:inputType="textMultiLine|textCapSentences" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:id="@+id/otelPuanBilgilendirme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/otelPuanBilgilendirme"
+                style="@style/Ordu.Metin.Bolum" />
+
+            <RatingBar
+                android:id="@+id/ratingBarOtel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_gravity="center_horizontal"
+                android:stepSize="0.5" />
+
+            <Button
+                android:id="@+id/oteleYorumYapButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/yorumButonu"
+
+                android:layout_marginTop="16dp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

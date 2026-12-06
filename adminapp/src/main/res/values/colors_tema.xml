@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ordu Rehberi tasarim sistemi: Material 3 renk rolleri.
+     Ana renk Ordu moru, ikincil renk findik kahvesi, ucuncul renk Karadeniz mavisi. -->
+<resources>
+    <color name="tema_birincil_ustu">#FFFFFF</color>
+    <color name="tema_birincil_kap_ustu">#2D0045</color>
+    <color name="tema_birincil_koyu">#4A0070</color>
+
+    <color name="tema_ikincil">#8D5B2E</color>
+    <color name="tema_ikincil_ustu">#FFFFFF</color>
+    <color name="tema_ikincil_kap">#FFDCC2</color>
+    <color name="tema_ikincil_kap_ustu">#301400</color>
+
+    <color name="tema_ucuncul">#00838F</color>
+    <color name="tema_ucuncul_ustu">#FFFFFF</color>
+    <color name="tema_ucuncul_kap">#C5F3F7</color>
+    <color name="tema_ucuncul_kap_ustu">#002023</color>
+
+    <color name="tema_hata">#BA1A1A</color>
+    <color name="tema_hata_kap">#FFDAD6</color>
+
+    <color name="tema_zemin">#FBF8FD</color>
+    <color name="tema_yuzey_ustu">#1D1A22</color>
+    <color name="tema_yuzey_varyant">#EEE7F2</color>
+    <color name="tema_yuzey_varyant_ustu">#4C4453</color>
+    <color name="tema_yuzey_kap_dusuk">#F7F2FA</color>
+    <color name="tema_yuzey_kap">#F3EDF7</color>
+    <color name="tema_cizgi">#7D7484</color>
+
+
+    <!-- Kategori kutucuklari: (zemin, ikon) ciftleri -->
+</resources>

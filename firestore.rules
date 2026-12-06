@@ -1,0 +1,248 @@
+rules_version = '2';
+
+// Ordu Rehberi + Yonetici uygulamasi icin Firestore kurallari.
+// Firebase konsolu > Firestore Database > Kurallar sekmesine bu dosyanin TAMAMI yapistirilir.
+// Yapistirmadan once asagidaki YONETICI_EPOSTASI@gmail.com yerine yonetici hesabinin e-postasini yazin.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ------------------------------------------------------------ yardimcilar
+    function girisYapti() {
+      return request.auth != null;
+    }
+
+    function yonetici() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          'YONETICI_EPOSTASI@gmail.com'
+        ];
+    }
+
+    function sadeceSuAlanlar(alanlar) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(alanlar);
+    }
+
+    // ------------------------------------------------------------ katalog (yalnizca yonetici yazar)
+    match /Yemekler/{id}               { allow read: if girisYapti(); allow write: if yonetici(); }
+    match /Muzik/{id}                  { allow read: if girisYapti(); allow write: if yonetici(); }
+    match /Hayvanlar/{id}              { allow read: if girisYapti(); allow write: if yonetici(); }
+    match /TarimUrunleri/{id}          { allow read: if girisYapti(); allow write: if yonetici(); }
+    match /Medyalar/{id}               { allow read: if girisYapti(); allow write: if yonetici(); }
+    match /Spor/{id}                   { allow read: if girisYapti(); allow write: if yonetici(); }
+    match /Yetkililer/{id}             { allow read: if girisYapti(); allow write: if yonetici(); }
+    match /SanayiFirmalari/{id}        { allow read: if girisYapti(); allow write: if yonetici(); }
+    match /Okullar/{id}                { allow read: if girisYapti(); allow write: if yonetici(); }
+    match /KulturSanatEtkinlikleri/{id}{ allow read: if girisYapti(); allow write: if yonetici(); }
+    match /Ulasim/{id}                 { allow read: if girisYapti(); allow write: if yonetici(); }
+    match /Test/{id}                   { allow read: if girisYapti(); allow write: if yonetici(); }
+
+    // ------------------------------------------------------------ mekanlar + ziyaretci yorumlari
+    // Yorumu herkes kendi adina yazar; sahibi ya da yonetici siler.
+    match /Oteller/{id} {
+      allow read: if girisYapti();
+      allow write: if yonetici();
+      match /OtelYorumlari/{yorumId} {
+        allow read: if girisYapti();
+        allow create: if girisYapti() && request.resource.data.kullaniciUid == request.auth.uid;
+        allow delete: if yonetici() || (girisYapti() && resource.data.kullaniciUid == request.auth.uid);
+      }
+    }
+    match /Restorantlar/{id} {
+      allow read: if girisYapti();
+      allow write: if yonetici();
+      match /RestorantYorumlari/{yorumId} {
+        allow read: if girisYapti();
+        allow create: if girisYapti() && request.resource.data.kullaniciUid == request.auth.uid;
+        allow delete: if yonetici() || (girisYapti() && resource.data.kullaniciUid == request.auth.uid);
+      }
+    }
+    match /GeziMekanlari/{id} {
+      allow read: if girisYapti();
+      allow write: if yonetici();
+      match /MekanYorumlari/{yorumId} {
+        allow read: if girisYapti();
+        allow create: if girisYapti() && request.resource.data.kullaniciUid == request.auth.uid;
+        allow delete: if yonetici() || (girisYapti() && resource.data.kullaniciUid == request.auth.uid);
+      }
+    }
+    match /Stations/{id} {
+      allow read: if girisYapti();
+      allow write: if yonetici();
+      match /IstasyonYorumlari/{yorumId} {
+        allow read: if girisYapti();
+        allow create: if girisYapti() && request.resource.data.kullaniciUid == request.auth.uid;
+        allow delete: if yonetici() || (girisYapti() && resource.data.kullaniciUid == request.auth.uid);
+      }
+    }
+
+    // ------------------------------------------------------------ sosyal akis
+    match /Post/{postId} {
+      allow read: if girisYapti();
+      allow create: if girisYapti() && request.resource.data.uid == request.auth.uid;
+      allow delete: if yonetici() || (girisYapti() && resource.data.uid == request.auth.uid);
+      // Sahibi her seyi; digerleri yalnizca begeni listesini ve yorum sayacini degistirir.
+      allow update: if yonetici() || (girisYapti() && (
+        resource.data.uid == request.auth.uid ||
+        sadeceSuAlanlar(['begenenler', 'yorumSayisi'])
+      ));
+
+      match /Yorumlar/{yorumId} {
+        allow read: if girisYapti();
+        allow create: if girisYapti() && request.resource.data.uid == request.auth.uid;
+        allow delete: if yonetici() || (girisYapti() && resource.data.uid == request.auth.uid);
+      }
+    }
+
+    // ------------------------------------------------------------ kullanicilar, takip, favoriler
+    match /Kullanicilar/{uid} {
+      allow read: if girisYapti();
+      allow create: if girisYapti() && (
+        request.auth.uid == uid ||
+        request.resource.data.keys().hasOnly(['takipciler'])
+      );
+      allow update: if girisYapti() && (
+        request.auth.uid == uid ||
+        sadeceSuAlanlar(['takipciler'])
+      );
+      allow delete: if yonetici() || (girisYapti() && request.auth.uid == uid);
+
+      match /Favoriler/{favoriId} {
+        allow read, write: if girisYapti() && request.auth.uid == uid;
+      }
+
+      // Uygulama ici bildirimler: islemi yapan alicinin kutusuna kendi adina yazar;
+      // alici okur, "okundu" isaretler ve siler.
+      match /Bildirimler/{bildirimId} {
+        allow read, delete: if girisYapti() && request.auth.uid == uid;
+        allow update: if girisYapti() && request.auth.uid == uid && sadeceSuAlanlar(['okundu']);
+        allow create: if girisYapti() && request.auth.uid != uid
+          && request.resource.data.keys().hasOnly(['tur', 'kimden', 'ad', 'resim', 'metin', 'hedef', 'okundu', 'tarih'])
+          && request.resource.data.kimden == request.auth.uid
+          && request.resource.data.tur in ['begeni', 'yorum', 'takip', 'faydali']
+          && request.resource.data.okundu == false
+          && request.resource.data.metin is string && request.resource.data.metin.size() <= 120
+          && request.resource.data.hedef is string && request.resource.data.hedef.size() <= 300
+          && request.resource.data.tarih == request.time;
+      }
+    }
+
+    // ------------------------------------------------------------ Orduspor
+    match /Orduspor/{belge} {
+      allow read: if girisYapti();
+      allow write: if yonetici();
+    }
+
+    match /OrdusporMaclari/{macId} {
+      allow read: if girisYapti();
+      allow write: if yonetici();
+
+      // Tahmin yalnizca kendi adina ve mac baslamadan yapilir.
+      match /Tahminler/{uid} {
+        allow read: if girisYapti();
+        allow write: if girisYapti() && request.auth.uid == uid
+          && get(/databases/$(database)/documents/OrdusporMaclari/$(macId)).data.tarih > request.time;
+        allow delete: if yonetici();
+      }
+    }
+
+    // "Tahmin Krallari" listesi tum tahminleri birlikte okur.
+    match /{yol=**}/Tahminler/{uid} {
+      allow read: if girisYapti();
+    }
+
+    // ------------------------------------------------------------ yorum ve puanlar (her icerik turu)
+    // {Koleksiyon}/{belge}/Degerlendirmeler/{uid}: herkesin bir icerige tek degerlendirmesi olur,
+    // belge kimligi kendi uid'sidir. Yorumu yalnizca sahibi yazar; digerleri yalnizca kendi
+    // "faydali" oyunu ekleyip cikarabilir. Sahibi ya da yonetici siler.
+    function degerlendirmeKatalogu() {
+      return ['Yemekler', 'Muzik', 'Hayvanlar', 'TarimUrunleri', 'Medyalar', 'Spor', 'Yetkililer',
+              'SanayiFirmalari', 'Okullar', 'KulturSanatEtkinlikleri'];
+    }
+
+    function gecerliDegerlendirme(uid) {
+      let d = request.resource.data;
+      return girisYapti() && request.auth.uid == uid
+        && d.keys().hasOnly(['uid', 'ad', 'resim', 'metin', 'puan', 'tarih', 'icerikAdi', 'foto', 'faydali'])
+        && d.keys().hasAll(['uid', 'metin', 'puan', 'tarih'])
+        && d.uid == request.auth.uid
+        && d.puan is int && d.puan >= 1 && d.puan <= 5
+        && d.metin is string && d.metin.size() > 0 && d.metin.size() <= 500
+        && (!('ad' in d) || (d.ad is string && d.ad.size() <= 100))
+        && (!('resim' in d) || (d.resim is string && d.resim.size() <= 1000))
+        && (!('icerikAdi' in d) || (d.icerikAdi is string && d.icerikAdi.size() <= 200))
+        && (!('foto' in d) || (d.foto is string && d.foto.size() <= 1000))
+        && d.tarih == request.time;
+    }
+
+    // Baskasinin yorumunda yalnizca kendi uid'sini "faydali" listesine ekler ya da cikarir.
+    function sadeceKendiFaydaliOyu(uid) {
+      let once = resource.data.get('faydali', []).toSet();
+      let sonra = request.resource.data.get('faydali', []).toSet();
+      return girisYapti() && request.auth.uid != uid
+        && sadeceSuAlanlar(['faydali'])
+        && request.resource.data.faydali is list
+        && sonra.difference(once).hasOnly([request.auth.uid])
+        && once.difference(sonra).hasOnly([request.auth.uid]);
+    }
+
+    match /{koleksiyon}/{belge}/Degerlendirmeler/{uid} {
+      allow read: if girisYapti() && koleksiyon in degerlendirmeKatalogu();
+      allow create: if koleksiyon in degerlendirmeKatalogu()
+        && exists(/databases/$(database)/documents/$(koleksiyon)/$(belge))
+        && gecerliDegerlendirme(uid)
+        && !('faydali' in request.resource.data);
+      allow update: if koleksiyon in degerlendirmeKatalogu() && (
+        (gecerliDegerlendirme(uid)
+          && request.resource.data.get('faydali', []) == resource.data.get('faydali', []))
+        || sadeceKendiFaydaliOyu(uid)
+      );
+      allow delete: if yonetici() || (girisYapti() && request.auth.uid == uid);
+    }
+
+    // Listelerdeki puan rozetleri, "En sevilenler" ve profildeki "Yorumlari" tum yorumlari birlikte okur.
+    match /{yol=**}/Degerlendirmeler/{uid} {
+      allow read: if girisYapti();
+    }
+
+    // Uygunsuz yorum sikayetleri: herkes kendi adina bildirir, yalnizca yonetici okur ve kapatir.
+    match /Sikayetler/{id} {
+      allow create: if girisYapti()
+        && request.resource.data.keys().hasOnly(['koleksiyon', 'belgeId', 'yorumUid', 'yorumAd', 'yorumMetni',
+                                                 'icerikAdi', 'sebep', 'sikayetEden', 'tarih'])
+        && request.resource.data.sikayetEden == request.auth.uid
+        && request.resource.data.sebep is string && request.resource.data.sebep.size() <= 300
+        && request.resource.data.yorumMetni is string && request.resource.data.yorumMetni.size() <= 500
+        && request.resource.data.tarih == request.time;
+      allow read, delete: if yonetici();
+    }
+
+    // ------------------------------------------------------------ hikayeler (24 saat)
+    // Herkes kendi adina paylasir; digerleri yalnizca kendini "gorenler" listesine ekler.
+    // Uygulama yalnizca son 24 saatin hikayelerini gosterir; sahibi ya da yonetici siler.
+    match /Hikayeler/{hikayeId} {
+      allow read: if girisYapti();
+      allow create: if girisYapti()
+        && request.resource.data.keys().hasOnly(['uid', 'ad', 'resim', 'gorselUrl', 'metin', 'gorenler', 'tarih'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.gorselUrl is string && request.resource.data.gorselUrl.size() > 0
+        && request.resource.data.gorselUrl.size() <= 1000
+        && request.resource.data.metin is string && request.resource.data.metin.size() <= 150
+        && request.resource.data.gorenler == []
+        && request.resource.data.tarih == request.time;
+      allow update: if girisYapti() && request.auth.uid != resource.data.uid
+        && sadeceSuAlanlar(['gorenler'])
+        && request.resource.data.gorenler.toSet().difference(resource.data.gorenler.toSet()).hasOnly([request.auth.uid])
+        && resource.data.gorenler.toSet().difference(request.resource.data.gorenler.toSet()).size() == 0;
+      allow delete: if yonetici() || (girisYapti() && resource.data.uid == request.auth.uid);
+    }
+
+    match /OrdusporTribun/{mesajId} {
+      allow read: if girisYapti();
+      allow create: if girisYapti() && request.resource.data.uid == request.auth.uid;
+      allow delete: if yonetici() || (girisYapti() && resource.data.uid == request.auth.uid);
+      allow update: if girisYapti() && sadeceSuAlanlar(['begenenler']);
+    }
+  }
+}

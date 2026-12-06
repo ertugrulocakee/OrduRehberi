@@ -28,7 +28,7 @@
                 android:layout_width="300dp"
                 android:layout_height="250dp"
                 app:srcCompat="@drawable/eklegorsel"
-                android:onClick="sporResmiSec"></ImageView>
+></ImageView>
 
 
             <TextView
@@ -53,7 +53,6 @@
                     android:id="@+id/bireyselButonu"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:onClick="bireyselTakimSec"
                     android:text="@string/bireysel"></RadioButton>
 
                 <RadioButton
@@ -61,7 +60,6 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/takim"
-                    android:onClick="bireyselTakimSec"
                     ></RadioButton>
 
 
@@ -106,7 +104,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Sporcu/Takım Olustur"
-                android:onClick="sporOlustur"></Button>
+></Button>
 
 
 

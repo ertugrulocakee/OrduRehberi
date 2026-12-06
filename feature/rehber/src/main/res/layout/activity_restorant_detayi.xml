@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".view.RestorantDetayiActivity"
+    android:background="?android:attr/colorBackground">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="32dp">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/restorantDetayiResim"
+                android:layout_width="match_parent"
+                android:layout_height="240dp"
+                android:scaleType="centerCrop"
+                android:contentDescription="@null"
+                android:background="?attr/colorSurfaceContainerHigh"
+                app:shapeAppearanceOverlay="@style/Ordu.Sekil.Gorsel" />
+
+            <TextView
+                android:id="@+id/restorantDetayiAd"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="restorantadi"
+                style="@style/Ordu.Metin.Baslik" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Ordu.Kart.Duz"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="14dp">
+
+                    <TextView
+                        android:id="@+id/restorantDetayiTipi"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="restoranttipi"
+                        android:drawableLeft="@drawable/icons8_restaurant_30"
+                        style="@style/Ordu.Metin.Ozellik" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/restorantDetayiMenuBilgilendirme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/menuBilgilendirme"
+                style="@style/Ordu.Metin.Bolum" />
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/restorantDetayiMenu"
+                android:layout_marginTop="10dp"
+                android:layout_width="match_parent"
+                android:layout_height="250dp"
+                android:scaleType="centerCrop"
+                android:contentDescription="@null"
+                android:background="?attr/colorSurfaceContainerHigh"
+                app:shapeAppearanceOverlay="@style/Ordu.Sekil.Gorsel" />
+
+            <TextView
+                android:id="@+id/restorantDetayiBilgilendirme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/restorantDetayiOlanaklarBilgilendirme"
+                style="@style/Ordu.Metin.Bolum" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Ordu.Kart.Duz"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="14dp">
+
+                    <TextView
+                        android:id="@+id/restorantDetayiIcMekan"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="IcMekan"
+                        android:drawableLeft="@drawable/icons8_restaurant_building_30"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/restorantDetayiDisMekan"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="DisMekan"
+                        android:drawableLeft="@drawable/icons8_compost_heap_30"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/restorantDetayiYerindeServis"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="YerindeServis"
+                        android:drawableLeft="@drawable/icons8_food_service_30"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/restorantDetayiPaketServis"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="PaketServis"
+                        android:drawableLeft="@drawable/icons8_motorcycle_30"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/restorantDetayiGelAl"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="GelAl"
+                        android:drawableLeft="@drawable/icons8_walking_30"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/restorantDetayiSigaraAlani"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="SigaraAlani"
+                        android:drawableLeft="@drawable/icons8_smoking_30"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/restorantDetayiCocukAlani"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="CocukAlani"
+                        android:drawableLeft="@drawable/icons8_children_30"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/restorantDetayiWifi"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Wifi"
+                        android:drawableLeft="@drawable/icons8_wi_fi_30"
+                        style="@style/Ordu.Metin.Ozellik" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/restorantDetayiCalismaSaatleriBilgilendirme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/restorantDetayiSaatBilgilendirme"
+                style="@style/Ordu.Metin.Bolum" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Ordu.Kart.Duz"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="14dp">
+
+                    <TextView
+                        android:id="@+id/restorantDetayiPazartesi"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="pazartesi"
+                        android:drawableLeft="@drawable/icons8_monday_26"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/restorantDetayiSali"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="sali"
+                        android:drawableLeft="@drawable/icons8_tuesday_26"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/restorantDetayiCarsamba"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="carsamba"
+                        android:drawableLeft="@drawable/icons8_wednesday_26"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/restorantDetayiPersembe"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="persembe"
+                        android:drawableLeft="@drawable/icons8_thursday_26"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/restorantDetayiCuma"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="cuma"
+                        android:drawableLeft="@drawable/icons8_friday_26"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/restorantDetayiCumartesi"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="cumartesi"
+                        android:drawableLeft="@drawable/icons8_saturday_26"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/restorantDetayiPazar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="pazar"
+                        android:drawableLeft="@drawable/icons8_sunday_26"
+                        style="@style/Ordu.Metin.Ozellik" />
+
+                    <TextView
+                        android:id="@+id/restorantDetayiOrtalamaTutar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="ortalamatutar"
+                        android:drawableLeft="@drawable/icons8_money_24"
+                        style="@style/Ordu.Metin.Ozellik" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginHorizontal="-4dp"
+                android:baselineAligned="false"
+                android:layout_marginTop="24dp">
+
+                <Button
+                    android:id="@+id/restorantDetayiTelefonButonu"
+                    app:icon="@drawable/ic_k_telefon"
+                    style="@style/Ordu.Buton.Eylem"
+                    android:text="Ara" />
+
+                <Button
+                    android:id="@+id/restorantaRotaYap"
+                    app:icon="@drawable/ic_k_rota"
+                    style="@style/Ordu.Buton.Eylem"
+                    android:text="Yol tarifi" />
+            </LinearLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:hint="@string/restorantYorumYap"
+                app:counterEnabled="true"
+                app:counterMaxLength="120">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/restorantYorumYapText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:maxLength="120"
+                    android:inputType="textMultiLine|textCapSentences" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:id="@+id/restorantPuanBilgilendirme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/restorantPuanBilgilendirme"
+                style="@style/Ordu.Metin.Bolum" />
+
+            <RatingBar
+                android:id="@+id/ratingBarRestorant"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_gravity="center_horizontal"
+                android:stepSize="0.5" />
+
+            <Button
+                android:id="@+id/restorantaYorumYapButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/yorumButonu"
+
+                android:layout_marginTop="16dp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

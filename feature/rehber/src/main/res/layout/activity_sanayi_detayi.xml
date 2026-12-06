@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".view.SanayiDetayiActivity"
+    android:background="?android:attr/colorBackground">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="32dp">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/sanayi_detayi_resim"
+                android:layout_width="match_parent"
+                android:layout_height="240dp"
+                android:scaleType="centerCrop"
+                android:contentDescription="@null"
+                android:background="?attr/colorSurfaceContainerHigh"
+                app:shapeAppearanceOverlay="@style/Ordu.Sekil.Gorsel" />
+
+            <TextView
+                android:id="@+id/sanayidetayi_ad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ad"
+                style="@style/Ordu.Metin.Baslik" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Ordu.Kart.Duz"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="14dp">
+
+                    <TextView
+                        android:id="@+id/sanayidetayi_alani"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="alan"
+                        android:drawableLeft="@drawable/icons8_factory_breakdown_30"
+                        style="@style/Ordu.Metin.Ozellik" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/sanayidetayi_bilgilendirme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/firmahakkinda"
+                style="@style/Ordu.Metin.Bolum" />
+
+            <TextView
+                android:id="@+id/sanayidetayi_aciklama"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="aciklama"
+                style="@style/Ordu.Metin.Govde" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginHorizontal="-4dp"
+                android:baselineAligned="false"
+                android:layout_marginTop="24dp">
+
+                <Button
+                    android:id="@+id/sanayidetayi_Telefon"
+                    app:icon="@drawable/ic_k_telefon"
+                    style="@style/Ordu.Buton.Eylem"
+                    android:text="Ara" />
+
+                <Button
+                    android:id="@+id/sanayidetayi_Web"
+                    app:icon="@drawable/ic_k_web"
+                    style="@style/Ordu.Buton.Eylem"
+                    android:text="Web" />
+
+                <Button
+                    android:id="@+id/sanayiyeRotaYap"
+                    app:icon="@drawable/ic_k_rota"
+                    style="@style/Ordu.Buton.Eylem"
+                    android:text="Yol tarifi" />
+            </LinearLayout>
+
+            <androidx.fragment.app.FragmentContainerView
+                android:id="@+id/yorumBolumu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

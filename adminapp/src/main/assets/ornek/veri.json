@@ -1,0 +1,1584 @@
+{
+ "surum": 1,
+ "sifre": "OrnekGezgin.2026",
+ "ses": "ezgi.wav",
+ "katalog": [
+  {
+   "koleksiyon": "Yemekler",
+   "id": "ornek_pancar",
+   "adAlani": "yemekadi",
+   "alanlar": {
+    "yemekadi": "Karalahana (Pancar) Çorbası",
+    "yemekturu": "Çorba",
+    "yemekmalzemesi": "Karalahana, kuru fasulye, mısır unu, soğan, tereyağı, tuz, pul biber",
+    "yemektarifi": "Fasulyeler bir gece önceden ıslatılıp haşlanır. İnce kıyılan karalahana soğanla kavrulur ve fasulyeyle birleştirilir. Mısır unu azar azar eklenerek kıvam verilir; tereyağlı pul biberle servis edilir."
+   },
+   "gorseller": {
+    "yemekgorseli": "ornek_pancar.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Yemekler",
+   "id": "ornek_misir_ekmegi",
+   "adAlani": "yemekadi",
+   "alanlar": {
+    "yemekadi": "Mısır Ekmeği",
+    "yemekturu": "Ekmek",
+    "yemekmalzemesi": "Mısır unu, ılık su, tuz, tereyağı",
+    "yemektarifi": "Mısır unu tuz ve ılık suyla yoğrulur, yağlanmış tepsiye yayılır. Önceden ısıtılmış fırında üzeri kızarana dek pişirilir; çorbaların vazgeçilmez eşlikçisidir."
+   },
+   "gorseller": {
+    "yemekgorseli": "ornek_misir_ekmegi.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Yemekler",
+   "id": "ornek_kuymak",
+   "adAlani": "yemekadi",
+   "alanlar": {
+    "yemekadi": "Kuymak",
+    "yemekturu": "Kahvaltılık",
+    "yemekmalzemesi": "Mısır unu, tereyağı, taze peynir, su, tuz",
+    "yemektarifi": "Tereyağı tavada eritilir, mısır unu kokusu çıkana kadar kavrulur. Su eklenip karıştırılır, peynir ilave edilir ve peynir uzayıp yağı üste çıkana kadar pişirilir."
+   },
+   "gorseller": {
+    "yemekgorseli": "ornek_kuymak.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Yemekler",
+   "id": "ornek_hamsili_pilav",
+   "adAlani": "yemekadi",
+   "alanlar": {
+    "yemekadi": "Hamsili Pilav",
+    "yemekturu": "Ana yemek",
+    "yemekmalzemesi": "Hamsi, pirinç, soğan, kuş üzümü, dolmalık fıstık, karabiber, tereyağı",
+    "yemektarifi": "Pirinç iç pilav gibi hazırlanır. Ayıklanan hamsiler tepsiye dizilir, pilav üzerine yayılır ve yine hamsiyle kapatılır. Fırında hamsiler kızarana kadar pişirilir."
+   },
+   "gorseller": {
+    "yemekgorseli": "ornek_hamsili_pilav.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Yemekler",
+   "id": "ornek_findikli_kurabiye",
+   "adAlani": "yemekadi",
+   "alanlar": {
+    "yemekadi": "Fındıklı Kurabiye",
+    "yemekturu": "Tatlı",
+    "yemekmalzemesi": "Kavrulmuş Ordu fındığı, un, tereyağı, toz şeker, yumurta, kabartma tozu",
+    "yemektarifi": "Tereyağı ve şeker çırpılır, yumurta eklenir. Un, kabartma tozu ve iri çekilmiş fındık katılarak yoğrulur. Ceviz büyüklüğünde şekil verilip 170 °C fırında 15 dakika pişirilir."
+   },
+   "gorseller": {
+    "yemekgorseli": "ornek_findikli_kurabiye.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Yemekler",
+   "id": "ornek_pepecura",
+   "adAlani": "yemekadi",
+   "alanlar": {
+    "yemekadi": "Pepeçura",
+    "yemekturu": "Tatlı",
+    "yemekmalzemesi": "Üzüm suyu veya pekmez, mısır unu (ya da un), şeker, ceviz",
+    "yemektarifi": "Üzüm suyu kaynatılır, suyla açılan unla koyulaşana kadar karıştırılarak pişirilir. Kaselere paylaştırılıp soğutulur ve üzerine ceviz serpilir."
+   },
+   "gorseller": {
+    "yemekgorseli": "ornek_pepecura.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Yemekler",
+   "id": "ornek_tursu_kavurmasi",
+   "adAlani": "yemekadi",
+   "alanlar": {
+    "yemekadi": "Fasulye Turşusu Kavurması",
+    "yemekturu": "Ana yemek",
+    "yemekmalzemesi": "Fasulye turşusu, soğan, tereyağı, kırmızı biber",
+    "yemektarifi": "Turşu süzülür, tuzu fazlaysa yıkanır. Tereyağında soğanla birlikte suyunu çekene kadar kavrulur; mısır ekmeğiyle sıcak servis edilir."
+   },
+   "gorseller": {
+    "yemekgorseli": "ornek_tursu_kavurmasi.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Muzik",
+   "id": "ornek_findik_havasi",
+   "adAlani": "muzikadi",
+   "alanlar": {
+    "muzikadi": "Fındık Toplama Havası (örnek)",
+    "muzikturu": "Horon havası",
+    "muzikseslendiren": "Örnek kayıt — sentez ezgi"
+   },
+   "gorseller": {},
+   "ses": {
+    "muzikdosyasi": "ezgi.wav"
+   }
+  },
+  {
+   "koleksiyon": "Muzik",
+   "id": "ornek_yayla_yollari",
+   "adAlani": "muzikadi",
+   "alanlar": {
+    "muzikadi": "Yayla Yolları (örnek)",
+    "muzikturu": "Türkü",
+    "muzikseslendiren": "Örnek kayıt — sentez ezgi"
+   },
+   "gorseller": {},
+   "ses": {
+    "muzikdosyasi": "ezgi.wav"
+   }
+  },
+  {
+   "koleksiyon": "Muzik",
+   "id": "ornek_boztepe_turkusu",
+   "adAlani": "muzikadi",
+   "alanlar": {
+    "muzikadi": "Boztepe'den Bakınca (örnek)",
+    "muzikturu": "Türkü",
+    "muzikseslendiren": "Örnek kayıt — sentez ezgi"
+   },
+   "gorseller": {},
+   "ses": {
+    "muzikdosyasi": "ezgi.wav"
+   }
+  },
+  {
+   "koleksiyon": "Hayvanlar",
+   "id": "ornek_aricilik",
+   "adAlani": "hayvanturu",
+   "alanlar": {
+    "hayvanturu": "Arıcılık",
+    "hayvanbakimi": "Yayla çiçeklerinden üretilen bal yörenin önemli ürünlerindendir. Kovanlar yazın yüksek yaylalara taşınır; kışın ise daha ılık alçak kesimlerde korunur."
+   },
+   "gorseller": {
+    "hayvangorseli": "ornek_aricilik.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Hayvanlar",
+   "id": "ornek_buyukbas",
+   "adAlani": "hayvanturu",
+   "alanlar": {
+    "hayvanturu": "Büyükbaş Hayvancılık",
+    "hayvanbakimi": "Yaz aylarında yaylalara çıkan sürüler, otlakların zengin bitki örtüsünden yararlanır. Süt ve süt ürünleri, özellikle tereyağı ve peynir, yöre mutfağının temelidir."
+   },
+   "gorseller": {
+    "hayvangorseli": "ornek_buyukbas.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Hayvanlar",
+   "id": "ornek_alabalik",
+   "adAlani": "hayvanturu",
+   "alanlar": {
+    "hayvanturu": "Alabalık Yetiştiriciliği",
+    "hayvanbakimi": "Soğuk ve temiz akarsular alabalık yetiştiriciliğine uygundur. Havuzlarda büyütülen balıklar yerel restoranlarda taze olarak sunulur."
+   },
+   "gorseller": {
+    "hayvangorseli": "ornek_alabalik.jpg"
+   }
+  },
+  {
+   "koleksiyon": "TarimUrunleri",
+   "id": "ornek_findik",
+   "adAlani": "tarimurunuturu",
+   "alanlar": {
+    "tarimurunuturu": "Fındık",
+    "tarimurunubakimi": "Ordu, Türkiye'nin en çok fındık üreten illerinden biridir. Hasat genellikle ağustos ayında yapılır; toplanan fındıklar harmanda güneşte kurutulduktan sonra patozdan geçirilir."
+   },
+   "gorseller": {
+    "tarimurunugorseli": "ornek_findik.jpg"
+   }
+  },
+  {
+   "koleksiyon": "TarimUrunleri",
+   "id": "ornek_kivi",
+   "adAlani": "tarimurunuturu",
+   "alanlar": {
+    "tarimurunuturu": "Kivi",
+    "tarimurunubakimi": "Ilıman ve nemli iklim kivi yetiştiriciliğine elverişlidir. Asma gibi telle desteklenen bitkilerden hasat sonbaharın sonunda yapılır."
+   },
+   "gorseller": {
+    "tarimurunugorseli": "ornek_kivi.jpg"
+   }
+  },
+  {
+   "koleksiyon": "TarimUrunleri",
+   "id": "ornek_misir",
+   "adAlani": "tarimurunuturu",
+   "alanlar": {
+    "tarimurunuturu": "Mısır",
+    "tarimurunubakimi": "Yöresel mutfağın vazgeçilmezi mısır unu, bahçelerde yetiştirilen mısırdan elde edilir. Koçanlar kurutulup taş değirmenlerde öğütülür."
+   },
+   "gorseller": {
+    "tarimurunugorseli": "ornek_misir.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Medyalar",
+   "id": "ornek_findik_fm",
+   "adAlani": "medyaadi",
+   "alanlar": {
+    "medyaadi": "Fındık FM (örnek)",
+    "medyaturu": "Radyo",
+    "medyafrekans": "98.0",
+    "medyaaciklama": "Türkü ve yerel haber yayını yapan örnek bir radyo kanalı.",
+    "medyaweb": ""
+   },
+   "gorseller": {
+    "medyagorseli": "ornek_findik_fm.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Medyalar",
+   "id": "ornek_ordu_haber",
+   "adAlani": "medyaadi",
+   "alanlar": {
+    "medyaadi": "Ordu Haber Gazetesi (örnek)",
+    "medyaturu": "Gazete",
+    "medyafrekans": "-",
+    "medyaaciklama": "Şehir gündemini takip eden örnek bir yerel gazete.",
+    "medyaweb": ""
+   },
+   "gorseller": {
+    "medyagorseli": "ornek_ordu_haber.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Medyalar",
+   "id": "ornek_karadeniz_tv",
+   "adAlani": "medyaadi",
+   "alanlar": {
+    "medyaadi": "Karadeniz TV (örnek)",
+    "medyaturu": "Televizyon",
+    "medyafrekans": "-",
+    "medyaaciklama": "Yöresel programlar yayınlayan örnek bir televizyon kanalı.",
+    "medyaweb": ""
+   },
+   "gorseller": {
+    "medyagorseli": "ornek_karadeniz_tv.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Spor",
+   "id": "ornek_orduspor",
+   "adAlani": "sporadi",
+   "alanlar": {
+    "sporadi": "Orduspor",
+    "sporturu": "Futbol",
+    "sporAlani": "Ordu merkez",
+    "sporAciklama": "Ordu'nun köklü futbol kulübü; mor-beyaz renkleriyle bilinir."
+   },
+   "gorseller": {
+    "sporgorseli": "ornek_orduspor.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Spor",
+   "id": "ornek_yelken",
+   "adAlani": "sporadi",
+   "alanlar": {
+    "sporadi": "Ordu Yelken Kulübü (örnek)",
+    "sporturu": "Yelken",
+    "sporAlani": "Ordu sahili",
+    "sporAciklama": "Yaz aylarında gençlere yelken eğitimi veren örnek bir kulüp."
+   },
+   "gorseller": {
+    "sporgorseli": "ornek_yelken.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Spor",
+   "id": "ornek_yamac_parasutu",
+   "adAlani": "sporadi",
+   "alanlar": {
+    "sporadi": "Boztepe Yamaç Paraşütü (örnek)",
+    "sporturu": "Yamaç paraşütü",
+    "sporAlani": "Boztepe",
+    "sporAciklama": "Boztepe'den şehir ve deniz manzarasıyla tandem uçuşlar yapan örnek bir kulüp."
+   },
+   "gorseller": {
+    "sporgorseli": "ornek_yamac_parasutu.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Yetkililer",
+   "id": "ornek_vali",
+   "adAlani": "yetkiliadi",
+   "alanlar": {
+    "yetkiliadi": "Örnek Vali (temsilî)",
+    "yetkiliuniversite": "Örnek Üniversite",
+    "yetkilibolum": "Kamu Yönetimi",
+    "yetkilimemleket": "Ordu",
+    "yetkilimakam": "Vali",
+    "yetkilidogumtarihi": "—",
+    "yetkiligorevbaslangic": "—",
+    "yetkiliaciklama": "Bu kayıt uygulamayı tanıtmak için eklenmiş temsilî bir örnektir; gerçek bir kişiyi göstermez."
+   },
+   "gorseller": {
+    "yetkiligorseli": "ornek_vali.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Yetkililer",
+   "id": "ornek_baskan",
+   "adAlani": "yetkiliadi",
+   "alanlar": {
+    "yetkiliadi": "Örnek Belediye Başkanı (temsilî)",
+    "yetkiliuniversite": "Örnek Üniversite",
+    "yetkilibolum": "Kamu Yönetimi",
+    "yetkilimemleket": "Ordu",
+    "yetkilimakam": "Büyükşehir Belediye Başkanı",
+    "yetkilidogumtarihi": "—",
+    "yetkiligorevbaslangic": "—",
+    "yetkiliaciklama": "Bu kayıt uygulamayı tanıtmak için eklenmiş temsilî bir örnektir; gerçek bir kişiyi göstermez."
+   },
+   "gorseller": {
+    "yetkiligorseli": "ornek_baskan.jpg"
+   }
+  },
+  {
+   "koleksiyon": "SanayiFirmalari",
+   "id": "ornek_findik_tesisi",
+   "adAlani": "sanayiad",
+   "alanlar": {
+    "sanayiad": "Örnek Fındık İşleme Tesisi",
+    "sanayialani": "Fındık kırma ve kavurma",
+    "sanayiaciklama": "Fındığı kırıp kavuran, ezme ve un olarak paketleyen örnek bir tesis.",
+    "sanayitelefon": "",
+    "sanayiWeb": "",
+    "latitude": "40.9950",
+    "longitude": "37.8400"
+   },
+   "gorseller": {
+    "sanayigorsel": "ornek_findik_tesisi.jpg"
+   }
+  },
+  {
+   "koleksiyon": "SanayiFirmalari",
+   "id": "ornek_kivi_paket",
+   "adAlani": "sanayiad",
+   "alanlar": {
+    "sanayiad": "Örnek Kivi Paketleme",
+    "sanayialani": "Meyve paketleme",
+    "sanayiaciklama": "Yöre üreticisinden aldığı kiviyi soğuk hava deposunda saklayıp paketleyen örnek bir firma.",
+    "sanayitelefon": "",
+    "sanayiWeb": "",
+    "latitude": "41.0010",
+    "longitude": "37.7900"
+   },
+   "gorseller": {
+    "sanayigorsel": "ornek_kivi_paket.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Okullar",
+   "id": "ornek_ordu_uni",
+   "adAlani": "okulad",
+   "alanlar": {
+    "okulad": "Ordu Üniversitesi",
+    "okulseviyesi": "Üniversite",
+    "okulturu": "Devlet",
+    "okulaciklama": "2006 yılında kurulan, şehrin devlet üniversitesi.",
+    "okultelefon": "",
+    "okulweb": "",
+    "latitude": "40.9990",
+    "longitude": "37.8670"
+   },
+   "gorseller": {
+    "okulgorsel": "ornek_ordu_uni.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Okullar",
+   "id": "ornek_anadolu_lisesi",
+   "adAlani": "okulad",
+   "alanlar": {
+    "okulad": "Örnek Anadolu Lisesi",
+    "okulseviyesi": "Lise",
+    "okulturu": "Devlet",
+    "okulaciklama": "Uygulamayı tanıtmak için eklenmiş örnek bir okul kaydı.",
+    "okultelefon": "",
+    "okulweb": "",
+    "latitude": "40.9840",
+    "longitude": "37.8820"
+   },
+   "gorseller": {
+    "okulgorsel": "ornek_anadolu_lisesi.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Okullar",
+   "id": "ornek_ilkokul",
+   "adAlani": "okulad",
+   "alanlar": {
+    "okulad": "Örnek Fındıklı İlkokulu",
+    "okulseviyesi": "İlkokul",
+    "okulturu": "Devlet",
+    "okulaciklama": "Uygulamayı tanıtmak için eklenmiş örnek bir okul kaydı.",
+    "okultelefon": "",
+    "okulweb": "",
+    "latitude": "40.9810",
+    "longitude": "37.8900"
+   },
+   "gorseller": {
+    "okulgorsel": "ornek_ilkokul.jpg"
+   }
+  },
+  {
+   "koleksiyon": "KulturSanatEtkinlikleri",
+   "id": "ornek_findik_festivali",
+   "adAlani": "etkinlikad",
+   "alanlar": {
+    "etkinlikad": "Fındık Festivali (örnek)",
+    "etkinlikalani": "Şehir merkezi",
+    "etkinlikbaslangic": "20.08.2027",
+    "etkinlikbitis": "23.08.2027",
+    "etkinlikaciklama": "Hasat sonrası konserler, horon gösterileri ve fındık ürünleri pazarıyla örnek bir festival.",
+    "latitude": "40.9862",
+    "longitude": "37.8797"
+   },
+   "gorseller": {
+    "etkinlikgorsel": "ornek_findik_festivali.jpg"
+   }
+  },
+  {
+   "koleksiyon": "KulturSanatEtkinlikleri",
+   "id": "ornek_yayla_senligi",
+   "adAlani": "etkinlikad",
+   "alanlar": {
+    "etkinlikad": "Yayla Şenliği (örnek)",
+    "etkinlikalani": "Çambaşı Yaylası",
+    "etkinlikbaslangic": "10.07.2027",
+    "etkinlikbitis": "11.07.2027",
+    "etkinlikaciklama": "Kemençe, horon ve yöresel yemeklerle yayla buluşması (örnek tarih).",
+    "latitude": "40.9862",
+    "longitude": "37.8797"
+   },
+   "gorseller": {
+    "etkinlikgorsel": "ornek_yayla_senligi.jpg"
+   }
+  },
+  {
+   "koleksiyon": "KulturSanatEtkinlikleri",
+   "id": "ornek_kemence_gecesi",
+   "adAlani": "etkinlikad",
+   "alanlar": {
+    "etkinlikad": "Kemençe ve Horon Gecesi (örnek)",
+    "etkinlikalani": "Taşbaşı Kültür Merkezi",
+    "etkinlikbaslangic": "15.01.2027",
+    "etkinlikbitis": "15.01.2027",
+    "etkinlikaciklama": "Yöre müzisyenleriyle kemençe dinletisi ve horon gösterisi (örnek tarih).",
+    "latitude": "40.9862",
+    "longitude": "37.8797"
+   },
+   "gorseller": {
+    "etkinlikgorsel": "ornek_kemence_gecesi.jpg"
+   }
+  },
+  {
+   "koleksiyon": "GeziMekanlari",
+   "id": "ornek_boztepe",
+   "adAlani": "mekanAd",
+   "alanlar": {
+    "mekanAd": "Boztepe",
+    "mekanTipi": "Seyir tepesi",
+    "mekanAciklama": "Şehir merkezinden teleferikle çıkılan, Ordu ve Karadeniz manzarasıyla ünlü seyir tepesi. Gün batımında ayrı güzeldir.",
+    "latitude": "40.9785",
+    "longitude": "37.8690"
+   },
+   "gorseller": {
+    "mekanGorseli": "ornek_boztepe.jpg"
+   }
+  },
+  {
+   "koleksiyon": "GeziMekanlari",
+   "id": "ornek_yason",
+   "adAlani": "mekanAd",
+   "alanlar": {
+    "mekanAd": "Yason Burnu",
+    "mekanTipi": "Burun / tarihi yer",
+    "mekanAciklama": "Perşembe ilçesinde, deniz feneri ve küçük tarihi kilisesiyle bilinen burun.",
+    "latitude": "41.1080",
+    "longitude": "37.6930"
+   },
+   "gorseller": {
+    "mekanGorseli": "ornek_yason.jpg"
+   }
+  },
+  {
+   "koleksiyon": "GeziMekanlari",
+   "id": "ornek_cambasi",
+   "adAlani": "mekanAd",
+   "alanlar": {
+    "mekanAd": "Çambaşı Yaylası",
+    "mekanTipi": "Yayla",
+    "mekanAciklama": "Kabadüz ilçesinde, kayak merkezi ve yayla göletiyle bilinen yüksek yayla.",
+    "latitude": "40.7950",
+    "longitude": "37.9300"
+   },
+   "gorseller": {
+    "mekanGorseli": "ornek_cambasi.jpg"
+   }
+  },
+  {
+   "koleksiyon": "GeziMekanlari",
+   "id": "ornek_ulugol",
+   "adAlani": "mekanAd",
+   "alanlar": {
+    "mekanAd": "Ulugöl",
+    "mekanTipi": "Göl",
+    "mekanAciklama": "Gölköy ilçesinde, ormanlarla çevrili sakin bir krater gölü.",
+    "latitude": "40.6600",
+    "longitude": "37.6200"
+   },
+   "gorseller": {
+    "mekanGorseli": "ornek_ulugol.jpg"
+   }
+  },
+  {
+   "koleksiyon": "GeziMekanlari",
+   "id": "ornek_tasbasi",
+   "adAlani": "mekanAd",
+   "alanlar": {
+    "mekanAd": "Taşbaşı Kültür Merkezi",
+    "mekanTipi": "Tarihi yapı",
+    "mekanAciklama": "Şehir merkezinde, 19. yüzyıldan kalma kilise binası; bugün kültür merkezi olarak kullanılıyor.",
+    "latitude": "40.9853",
+    "longitude": "37.8752"
+   },
+   "gorseller": {
+    "mekanGorseli": "ornek_tasbasi.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Oteller",
+   "id": "ornek_otel_manzara",
+   "adAlani": "otelAdi",
+   "alanlar": {
+    "otelAdi": "Boztepe Manzara Otel (örnek)",
+    "otelYildizSayisi": "4",
+    "otelAciklama": "Deniz ve şehir manzaralı odalarıyla örnek bir otel.",
+    "otelTelefon": "",
+    "otelWeb": "",
+    "latitude": "40.9862",
+    "longitude": "37.8797",
+    "otelhavuz": "Var",
+    "otelspamasaj": "Var",
+    "otelsporsalonu": "Var",
+    "otelsauna": "Yok",
+    "otelwifi": "Var",
+    "otelcamasirhane": "Yok",
+    "otelrestorant": "Var",
+    "otelbar": "Yok",
+    "otelacikbufekahvalti": "Var",
+    "otelpark": "Var",
+    "oteltoplantiodasi": "Var",
+    "otelcocuk": "Uygun",
+    "otelevcilhayvan": "Uygun değil"
+   },
+   "gorseller": {
+    "otelGorseli": "ornek_otel_manzara.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Oteller",
+   "id": "ornek_otel_sahil",
+   "adAlani": "otelAdi",
+   "alanlar": {
+    "otelAdi": "Sahil Butik Otel (örnek)",
+    "otelYildizSayisi": "3",
+    "otelAciklama": "Sahil yolunda, yürüyüş parkurlarına yakın örnek bir butik otel.",
+    "otelTelefon": "",
+    "otelWeb": "",
+    "latitude": "40.9862",
+    "longitude": "37.8797",
+    "otelhavuz": "Yok",
+    "otelspamasaj": "Yok",
+    "otelsporsalonu": "Yok",
+    "otelsauna": "Yok",
+    "otelwifi": "Var",
+    "otelcamasirhane": "Yok",
+    "otelrestorant": "Var",
+    "otelbar": "Yok",
+    "otelacikbufekahvalti": "Var",
+    "otelpark": "Var",
+    "oteltoplantiodasi": "Yok",
+    "otelcocuk": "Uygun",
+    "otelevcilhayvan": "Uygun değil"
+   },
+   "gorseller": {
+    "otelGorseli": "ornek_otel_sahil.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Oteller",
+   "id": "ornek_yayla_evi",
+   "adAlani": "otelAdi",
+   "alanlar": {
+    "otelAdi": "Yayla Evi Pansiyon (örnek)",
+    "otelYildizSayisi": "2",
+    "otelAciklama": "Ahşap yayla evinde, köy kahvaltısı sunan örnek bir pansiyon.",
+    "otelTelefon": "",
+    "otelWeb": "",
+    "latitude": "40.9862",
+    "longitude": "37.8797",
+    "otelhavuz": "Yok",
+    "otelspamasaj": "Yok",
+    "otelsporsalonu": "Yok",
+    "otelsauna": "Yok",
+    "otelwifi": "Var",
+    "otelcamasirhane": "Yok",
+    "otelrestorant": "Yok",
+    "otelbar": "Yok",
+    "otelacikbufekahvalti": "Var",
+    "otelpark": "Yok",
+    "oteltoplantiodasi": "Yok",
+    "otelcocuk": "Uygun",
+    "otelevcilhayvan": "Uygun değil"
+   },
+   "gorseller": {
+    "otelGorseli": "ornek_yayla_evi.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Restorantlar",
+   "id": "ornek_balik_evi",
+   "adAlani": "restorantAdi",
+   "alanlar": {
+    "restorantAdi": "Hamsi Kokusu Balık Evi (örnek)",
+    "restorantTipi": "Balık",
+    "restorantTelefonu": "",
+    "ortalamaTutar": "450 TL",
+    "latitude": "40.9862",
+    "longitude": "37.8797",
+    "icmekan": "Var",
+    "dismekan": "Var",
+    "yerindeservis": "Var",
+    "paketservis": "Yok",
+    "gelal": "Yok",
+    "sigaraalani": "Yok",
+    "cocukalani": "Var",
+    "wifi": "Var",
+    "pazartesi": "10:00-22:00",
+    "sali": "10:00-22:00",
+    "carsamba": "10:00-22:00",
+    "persembe": "10:00-22:00",
+    "cuma": "10:00-23:00",
+    "cumartesi": "10:00-23:00",
+    "pazar": "10:00-22:00"
+   },
+   "gorseller": {
+    "restorantGorseli": "ornek_balik_evi.jpg",
+    "menuGorseli": "ornek_balik_evi_menuGorseli.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Restorantlar",
+   "id": "ornek_findik_kafe",
+   "adAlani": "restorantAdi",
+   "alanlar": {
+    "restorantAdi": "Fındık Bahçesi Kafe (örnek)",
+    "restorantTipi": "Kafe",
+    "restorantTelefonu": "",
+    "ortalamaTutar": "200 TL",
+    "latitude": "40.9862",
+    "longitude": "37.8797",
+    "icmekan": "Var",
+    "dismekan": "Var",
+    "yerindeservis": "Yok",
+    "paketservis": "Var",
+    "gelal": "Var",
+    "sigaraalani": "Yok",
+    "cocukalani": "Yok",
+    "wifi": "Var",
+    "pazartesi": "10:00-22:00",
+    "sali": "10:00-22:00",
+    "carsamba": "10:00-22:00",
+    "persembe": "10:00-22:00",
+    "cuma": "10:00-23:00",
+    "cumartesi": "10:00-23:00",
+    "pazar": "10:00-22:00"
+   },
+   "gorseller": {
+    "restorantGorseli": "ornek_findik_kafe.jpg",
+    "menuGorseli": "ornek_findik_kafe_menuGorseli.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Restorantlar",
+   "id": "ornek_karadeniz_sofrasi",
+   "adAlani": "restorantAdi",
+   "alanlar": {
+    "restorantAdi": "Karadeniz Sofrası (örnek)",
+    "restorantTipi": "Yöresel",
+    "restorantTelefonu": "",
+    "ortalamaTutar": "350 TL",
+    "latitude": "40.9862",
+    "longitude": "37.8797",
+    "icmekan": "Var",
+    "dismekan": "Yok",
+    "yerindeservis": "Var",
+    "paketservis": "Var",
+    "gelal": "Yok",
+    "sigaraalani": "Yok",
+    "cocukalani": "Var",
+    "wifi": "Yok",
+    "pazartesi": "10:00-22:00",
+    "sali": "10:00-22:00",
+    "carsamba": "10:00-22:00",
+    "persembe": "10:00-22:00",
+    "cuma": "10:00-23:00",
+    "cumartesi": "10:00-23:00",
+    "pazar": "10:00-22:00"
+   },
+   "gorseller": {
+    "restorantGorseli": "ornek_karadeniz_sofrasi.jpg",
+    "menuGorseli": "ornek_karadeniz_sofrasi_menuGorseli.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Stations",
+   "id": "ornek_havalimani",
+   "adAlani": "stationad",
+   "alanlar": {
+    "stationad": "Ordu-Giresun Havalimanı",
+    "istasyonTipi": "Havalimanı",
+    "stationkapasite": "—",
+    "faaliyettarihi": "2015",
+    "istasyonTelefonu": "",
+    "istasyonWeb": "",
+    "latitude": "40.9660",
+    "longitude": "38.0800"
+   },
+   "gorseller": {
+    "gorselstation": "ornek_havalimani.jpg"
+   }
+  },
+  {
+   "koleksiyon": "Stations",
+   "id": "ornek_otogar",
+   "adAlani": "stationad",
+   "alanlar": {
+    "stationad": "Ordu Şehirlerarası Otobüs Terminali (örnek bilgiler)",
+    "istasyonTipi": "Otogar",
+    "stationkapasite": "—",
+    "faaliyettarihi": "—",
+    "istasyonTelefonu": "",
+    "istasyonWeb": "",
+    "latitude": "40.9900",
+    "longitude": "37.8600"
+   },
+   "gorseller": {
+    "gorselstation": "ornek_otogar.jpg"
+   }
+  }
+ ],
+ "kullanicilar": [
+  {
+   "anahtar": "ayse",
+   "ad": "Ayşe Karadeniz",
+   "eposta": "ayse.ornek@example.com",
+   "avatar": "avatar_ayse.jpg"
+  },
+  {
+   "anahtar": "mehmet",
+   "ad": "Mehmet Fındıkçı",
+   "eposta": "mehmet.ornek@example.com",
+   "avatar": "avatar_mehmet.jpg"
+  },
+  {
+   "anahtar": "zeynep",
+   "ad": "Zeynep Yaylacı",
+   "eposta": "zeynep.ornek@example.com",
+   "avatar": "avatar_zeynep.jpg"
+  },
+  {
+   "anahtar": "emre",
+   "ad": "Emre Horoncu",
+   "eposta": "emre.ornek@example.com",
+   "avatar": "avatar_emre.jpg"
+  },
+  {
+   "anahtar": "elif",
+   "ad": "Elif Deniz",
+   "eposta": "elif.ornek@example.com",
+   "avatar": "avatar_elif.jpg"
+  },
+  {
+   "anahtar": "can",
+   "ad": "Can Boztepeli",
+   "eposta": "can.ornek@example.com",
+   "avatar": "avatar_can.jpg"
+  }
+ ],
+ "gonderiler": [
+  {
+   "id": "ornek_p1",
+   "yazar": "ayse",
+   "gorsel": "ornek_boztepe.jpg",
+   "yorum": "Teleferikle Boztepe'ye çıktık, gün batımı inanılmazdı 🌅 #boztepe #ordu #günbatımı",
+   "puan": "5.0",
+   "tekrar": true,
+   "tur": "Gezi Kitabı",
+   "mekan": "Boztepe",
+   "gun": 0.2,
+   "begenenler": [
+    "mehmet",
+    "zeynep",
+    "emre",
+    "elif",
+    "can"
+   ],
+   "yorumlar": [
+    {
+     "yazar": "zeynep",
+     "metin": "Bu manzara için Ordu'ya gelinir!"
+    },
+    {
+     "yazar": "can",
+     "metin": "Teleferik sırası uzun muydu?"
+    },
+    {
+     "yazar": "ayse",
+     "metin": "Hafta içi gidersen hiç beklemiyorsun 😊"
+    }
+   ]
+  },
+  {
+   "id": "ornek_p2",
+   "yazar": "mehmet",
+   "gorsel": "ornek_findik.jpg",
+   "yorum": "Hasat zamanı geldi! Harman yerinde fındık kurutuyoruz #fındık #hasat #ordu",
+   "puan": "4.5",
+   "tekrar": true,
+   "tur": "Gezi Kitabı",
+   "mekan": "Fındık bahçesi",
+   "gun": 0.8,
+   "begenenler": [
+    "ayse",
+    "zeynep",
+    "can"
+   ],
+   "yorumlar": [
+    {
+     "yazar": "emre",
+     "metin": "Kolay gelsin! Bu yıl rekolte nasıl?"
+    }
+   ]
+  },
+  {
+   "id": "ornek_p3",
+   "yazar": "zeynep",
+   "gorsel": "ornek_cambasi.jpg",
+   "yorum": "Çambaşı'nda sisin içinde yürüyüş… Yaylanın havası bambaşka #yayla #çambaşı #doğa",
+   "puan": "5.0",
+   "tekrar": true,
+   "tur": "Gezi Kitabı",
+   "mekan": "Çambaşı Yaylası",
+   "gun": 1.5,
+   "begenenler": [
+    "ayse",
+    "mehmet",
+    "elif",
+    "emre"
+   ],
+   "yorumlar": [
+    {
+     "yazar": "elif",
+     "metin": "Hangi parkur bu? Ben de gitmek istiyorum"
+    }
+   ]
+  },
+  {
+   "id": "ornek_p4",
+   "yazar": "emre",
+   "gorsel": "ornek_balik_evi.jpg",
+   "yorum": "Hamsi tava ve mısır ekmeği, klasik ama hep güzel 🐟 #hamsi #lezzet",
+   "puan": "4.5",
+   "tekrar": true,
+   "tur": "Restorant",
+   "mekan": "Hamsi Kokusu Balık Evi (örnek)",
+   "gun": 2.1,
+   "begenenler": [
+    "ayse",
+    "can"
+   ],
+   "yorumlar": []
+  },
+  {
+   "id": "ornek_p5",
+   "yazar": "elif",
+   "gorsel": "ornek_yason.jpg",
+   "yorum": "Yason Burnu'ndaki fener ve deniz… Fotoğraf için en güzel saat sabah erken #yason #deniz #ordu",
+   "puan": "4.5",
+   "tekrar": true,
+   "tur": "Gezi Kitabı",
+   "mekan": "Yason Burnu",
+   "gun": 3.0,
+   "begenenler": [
+    "zeynep",
+    "mehmet",
+    "ayse"
+   ],
+   "yorumlar": []
+  },
+  {
+   "id": "ornek_p6",
+   "yazar": "can",
+   "gorsel": "ornek_otel_manzara.jpg",
+   "yorum": "Odadan deniz manzarası, kahvaltı çok zengindi #otel #ordu",
+   "puan": "4.0",
+   "tekrar": false,
+   "tur": "Otel",
+   "mekan": "Boztepe Manzara Otel (örnek)",
+   "gun": 3.6,
+   "begenenler": [
+    "elif"
+   ],
+   "yorumlar": []
+  },
+  {
+   "id": "ornek_p7",
+   "yazar": "ayse",
+   "gorsel": "ornek_pancar.jpg",
+   "yorum": "Annemin pancar çorbası tarifini uygulamaya da ekledim, mutlaka deneyin! #lezzet #pancarçorbası",
+   "puan": "5.0",
+   "tekrar": true,
+   "tur": "Gezi Kitabı",
+   "mekan": "",
+   "gun": 4.5,
+   "begenenler": [
+    "mehmet",
+    "zeynep",
+    "emre",
+    "elif"
+   ],
+   "yorumlar": [
+    {
+     "yazar": "mehmet",
+     "metin": "Tarifi denedim, harika oldu 👏"
+    },
+    {
+     "yazar": "elif",
+     "metin": "Mısır ekmeğiyle mükemmel"
+    }
+   ]
+  },
+  {
+   "id": "ornek_p8",
+   "yazar": "zeynep",
+   "gorsel": "ornek_ulugol.jpg",
+   "yorum": "Ulugöl'de piknik, sonbahar renkleri harika #doğa #göl #ordu",
+   "puan": "4.5",
+   "tekrar": true,
+   "tur": "Gezi Kitabı",
+   "mekan": "Ulugöl",
+   "gun": 5.2,
+   "begenenler": [
+    "ayse",
+    "can",
+    "emre"
+   ],
+   "yorumlar": []
+  },
+  {
+   "id": "ornek_p9",
+   "yazar": "mehmet",
+   "gorsel": "ornek_havalimani.jpg",
+   "yorum": "Denizin üstündeki havalimanına iniş her seferinde heyecanlı ✈️ #ulaşım #ordu",
+   "puan": "4.0",
+   "tekrar": false,
+   "tur": "İstasyon",
+   "mekan": "Ordu-Giresun Havalimanı",
+   "gun": 6.0,
+   "begenenler": [
+    "can"
+   ],
+   "yorumlar": []
+  },
+  {
+   "id": "ornek_p10",
+   "yazar": "emre",
+   "gorsel": "ornek_tasbasi.jpg",
+   "yorum": "Taşbaşı'nda kemençe dinletisi vardı, salon doluydu 🎻 #kemençe #horon #kültür",
+   "puan": "5.0",
+   "tekrar": true,
+   "tur": "Gezi Kitabı",
+   "mekan": "Taşbaşı Kültür Merkezi",
+   "gun": 7.0,
+   "begenenler": [
+    "ayse",
+    "zeynep",
+    "elif",
+    "mehmet",
+    "can"
+   ],
+   "yorumlar": [
+    {
+     "yazar": "ayse",
+     "metin": "Bir sonrakine ben de geleceğim!"
+    }
+   ]
+  }
+ ],
+ "degerlendirmeler": [
+  {
+   "yazar": "ayse",
+   "koleksiyon": "Yemekler",
+   "id": "ornek_pancar",
+   "puan": 5,
+   "metin": "Kışın içi ısıtan en güzel çorba. Tereyağlı pul biberi sakın atlamayın!",
+   "faydali": [
+    "mehmet",
+    "zeynep",
+    "elif"
+   ]
+  },
+  {
+   "yazar": "mehmet",
+   "koleksiyon": "Yemekler",
+   "id": "ornek_pancar",
+   "puan": 4,
+   "metin": "Fasulyeyi bir gece önce ıslatmak şart, yoksa çok uzun sürüyor.",
+   "faydali": [
+    "ayse"
+   ]
+  },
+  {
+   "yazar": "elif",
+   "koleksiyon": "Yemekler",
+   "id": "ornek_pancar",
+   "puan": 5,
+   "metin": "Tarifteki ölçülerle yaptım, tam kıvamında oldu.",
+   "faydali": []
+  },
+  {
+   "yazar": "zeynep",
+   "koleksiyon": "Yemekler",
+   "id": "ornek_kuymak",
+   "puan": 5,
+   "metin": "Yaylada sabah kahvaltısında kuymak bir başka oluyor.",
+   "faydali": [
+    "can"
+   ]
+  },
+  {
+   "yazar": "can",
+   "koleksiyon": "Yemekler",
+   "id": "ornek_kuymak",
+   "puan": 4,
+   "metin": "Peynir uzasın diye taze peynir kullanın.",
+   "faydali": []
+  },
+  {
+   "yazar": "emre",
+   "koleksiyon": "Yemekler",
+   "id": "ornek_hamsili_pilav",
+   "puan": 5,
+   "metin": "Misafirlerime yaptım, tepsi bitti 😄",
+   "faydali": [
+    "ayse",
+    "elif"
+   ]
+  },
+  {
+   "yazar": "ayse",
+   "koleksiyon": "Yemekler",
+   "id": "ornek_findikli_kurabiye",
+   "puan": 5,
+   "metin": "Fındığı kavurup iri çekince çok daha lezzetli.",
+   "faydali": [
+    "zeynep"
+   ]
+  },
+  {
+   "yazar": "mehmet",
+   "koleksiyon": "Yemekler",
+   "id": "ornek_findikli_kurabiye",
+   "puan": 4,
+   "metin": "Biraz daha az şekerle de çok güzel oluyor.",
+   "faydali": []
+  },
+  {
+   "yazar": "elif",
+   "koleksiyon": "Yemekler",
+   "id": "ornek_pepecura",
+   "puan": 4,
+   "metin": "Babaannemin tatlısı, çok hafif.",
+   "faydali": []
+  },
+  {
+   "yazar": "zeynep",
+   "koleksiyon": "Yemekler",
+   "id": "ornek_misir_ekmegi",
+   "puan": 5,
+   "metin": "Pancar çorbasının yanına olmazsa olmaz.",
+   "faydali": []
+  },
+  {
+   "yazar": "emre",
+   "koleksiyon": "Muzik",
+   "id": "ornek_findik_havasi",
+   "puan": 5,
+   "metin": "Duyar duymaz horona kalkasım geliyor!",
+   "faydali": [
+    "can",
+    "ayse"
+   ]
+  },
+  {
+   "yazar": "can",
+   "koleksiyon": "Muzik",
+   "id": "ornek_yayla_yollari",
+   "puan": 4,
+   "metin": "Yolculukta dinlemelik.",
+   "faydali": []
+  },
+  {
+   "yazar": "mehmet",
+   "koleksiyon": "TarimUrunleri",
+   "id": "ornek_findik",
+   "puan": 5,
+   "metin": "Ordu fındığının tadı başka. Hasat bilgileri de çok doğru.",
+   "faydali": [
+    "ayse",
+    "emre"
+   ]
+  },
+  {
+   "yazar": "ayse",
+   "koleksiyon": "TarimUrunleri",
+   "id": "ornek_kivi",
+   "puan": 4,
+   "metin": "Kivinin de bu kadar yetiştiğini bilmiyordum.",
+   "faydali": []
+  },
+  {
+   "yazar": "zeynep",
+   "koleksiyon": "Hayvanlar",
+   "id": "ornek_aricilik",
+   "puan": 5,
+   "metin": "Yayla balı gerçekten bambaşka.",
+   "faydali": [
+    "elif"
+   ]
+  },
+  {
+   "yazar": "can",
+   "koleksiyon": "Spor",
+   "id": "ornek_orduspor",
+   "puan": 5,
+   "metin": "Mor-beyaz sevdası bitmez! 💜🤍",
+   "faydali": [
+    "emre",
+    "mehmet",
+    "ayse"
+   ]
+  },
+  {
+   "yazar": "emre",
+   "koleksiyon": "Spor",
+   "id": "ornek_orduspor",
+   "puan": 4,
+   "metin": "Tribün atmosferi harika.",
+   "faydali": []
+  },
+  {
+   "yazar": "elif",
+   "koleksiyon": "Spor",
+   "id": "ornek_yamac_parasutu",
+   "puan": 5,
+   "metin": "Boztepe'den uçuş hayatımın deneyimiydi.",
+   "faydali": [
+    "zeynep"
+   ]
+  },
+  {
+   "yazar": "zeynep",
+   "koleksiyon": "KulturSanatEtkinlikleri",
+   "id": "ornek_findik_festivali",
+   "puan": 5,
+   "metin": "Her yıl ailecek gidiyoruz.",
+   "faydali": []
+  },
+  {
+   "yazar": "emre",
+   "koleksiyon": "KulturSanatEtkinlikleri",
+   "id": "ornek_kemence_gecesi",
+   "puan": 5,
+   "metin": "Kemençe sesi hâlâ kulağımda.",
+   "faydali": [
+    "ayse"
+   ]
+  },
+  {
+   "yazar": "ayse",
+   "koleksiyon": "Okullar",
+   "id": "ornek_ordu_uni",
+   "puan": 4,
+   "metin": "Kampüsü yeşil ve ferah.",
+   "faydali": []
+  },
+  {
+   "yazar": "can",
+   "koleksiyon": "Okullar",
+   "id": "ornek_anadolu_lisesi",
+   "puan": 4,
+   "metin": "Öğretmenler çok ilgili (örnek yorum).",
+   "faydali": []
+  },
+  {
+   "yazar": "mehmet",
+   "koleksiyon": "SanayiFirmalari",
+   "id": "ornek_findik_tesisi",
+   "puan": 4,
+   "metin": "Fındık ezmesi ürünlerini çok beğendim (örnek yorum).",
+   "faydali": []
+  },
+  {
+   "yazar": "elif",
+   "koleksiyon": "Medyalar",
+   "id": "ornek_findik_fm",
+   "puan": 4,
+   "metin": "Sabah programında türküler güzel (örnek yorum).",
+   "faydali": []
+  }
+ ],
+ "mekanYorumlari": [
+  {
+   "yazar": "ayse",
+   "koleksiyon": "GeziMekanlari",
+   "id": "ornek_boztepe",
+   "alt": "MekanYorumlari",
+   "onek": "mekan",
+   "puan": 5.0,
+   "metin": "Gün batımında mutlaka çıkın."
+  },
+  {
+   "yazar": "mehmet",
+   "koleksiyon": "GeziMekanlari",
+   "id": "ornek_boztepe",
+   "alt": "MekanYorumlari",
+   "onek": "mekan",
+   "puan": 4.5,
+   "metin": "Teleferik manzarası çok güzel."
+  },
+  {
+   "yazar": "elif",
+   "koleksiyon": "GeziMekanlari",
+   "id": "ornek_boztepe",
+   "alt": "MekanYorumlari",
+   "onek": "mekan",
+   "puan": 5.0,
+   "metin": "Ordu'nun simgesi!"
+  },
+  {
+   "yazar": "can",
+   "koleksiyon": "GeziMekanlari",
+   "id": "ornek_boztepe",
+   "alt": "MekanYorumlari",
+   "onek": "mekan",
+   "puan": 4.5,
+   "metin": "Hafta sonu kalabalık olabiliyor."
+  },
+  {
+   "yazar": "elif",
+   "koleksiyon": "GeziMekanlari",
+   "id": "ornek_yason",
+   "alt": "MekanYorumlari",
+   "onek": "mekan",
+   "puan": 5.0,
+   "metin": "Fener ve kilise çok etkileyici."
+  },
+  {
+   "yazar": "zeynep",
+   "koleksiyon": "GeziMekanlari",
+   "id": "ornek_yason",
+   "alt": "MekanYorumlari",
+   "onek": "mekan",
+   "puan": 4.5,
+   "metin": "Deniz kenarında yürüyüş harika."
+  },
+  {
+   "yazar": "zeynep",
+   "koleksiyon": "GeziMekanlari",
+   "id": "ornek_cambasi",
+   "alt": "MekanYorumlari",
+   "onek": "mekan",
+   "puan": 5.0,
+   "metin": "Yayla evleri ve göl muhteşem."
+  },
+  {
+   "yazar": "emre",
+   "koleksiyon": "GeziMekanlari",
+   "id": "ornek_cambasi",
+   "alt": "MekanYorumlari",
+   "onek": "mekan",
+   "puan": 4.0,
+   "metin": "Yol biraz uzun ama değer."
+  },
+  {
+   "yazar": "zeynep",
+   "koleksiyon": "GeziMekanlari",
+   "id": "ornek_ulugol",
+   "alt": "MekanYorumlari",
+   "onek": "mekan",
+   "puan": 4.5,
+   "metin": "Piknik için ideal."
+  },
+  {
+   "yazar": "emre",
+   "koleksiyon": "GeziMekanlari",
+   "id": "ornek_tasbasi",
+   "alt": "MekanYorumlari",
+   "onek": "mekan",
+   "puan": 4.5,
+   "metin": "Konser salonu çok güzel."
+  },
+  {
+   "yazar": "can",
+   "koleksiyon": "Oteller",
+   "id": "ornek_otel_manzara",
+   "alt": "OtelYorumlari",
+   "onek": "otel",
+   "puan": 4.0,
+   "metin": "Kahvaltı zengin, oda temiz."
+  },
+  {
+   "yazar": "ayse",
+   "koleksiyon": "Oteller",
+   "id": "ornek_otel_manzara",
+   "alt": "OtelYorumlari",
+   "onek": "otel",
+   "puan": 4.5,
+   "metin": "Manzara harika."
+  },
+  {
+   "yazar": "elif",
+   "koleksiyon": "Oteller",
+   "id": "ornek_otel_sahil",
+   "alt": "OtelYorumlari",
+   "onek": "otel",
+   "puan": 4.0,
+   "metin": "Sahile yürüme mesafesinde."
+  },
+  {
+   "yazar": "zeynep",
+   "koleksiyon": "Oteller",
+   "id": "ornek_yayla_evi",
+   "alt": "OtelYorumlari",
+   "onek": "otel",
+   "puan": 5.0,
+   "metin": "Köy kahvaltısı efsane."
+  },
+  {
+   "yazar": "emre",
+   "koleksiyon": "Restorantlar",
+   "id": "ornek_balik_evi",
+   "alt": "RestorantYorumlari",
+   "onek": "restorant",
+   "puan": 4.5,
+   "metin": "Hamsi taze ve çıtır."
+  },
+  {
+   "yazar": "ayse",
+   "koleksiyon": "Restorantlar",
+   "id": "ornek_balik_evi",
+   "alt": "RestorantYorumlari",
+   "onek": "restorant",
+   "puan": 4.0,
+   "metin": "Biraz kalabalık ama lezzetli."
+  },
+  {
+   "yazar": "mehmet",
+   "koleksiyon": "Restorantlar",
+   "id": "ornek_balik_evi",
+   "alt": "RestorantYorumlari",
+   "onek": "restorant",
+   "puan": 5.0,
+   "metin": "Balık çorbası harika."
+  },
+  {
+   "yazar": "elif",
+   "koleksiyon": "Restorantlar",
+   "id": "ornek_findik_kafe",
+   "alt": "RestorantYorumlari",
+   "onek": "restorant",
+   "puan": 4.5,
+   "metin": "Fındıklı pasta denenmeli."
+  },
+  {
+   "yazar": "can",
+   "koleksiyon": "Restorantlar",
+   "id": "ornek_karadeniz_sofrasi",
+   "alt": "RestorantYorumlari",
+   "onek": "restorant",
+   "puan": 4.5,
+   "metin": "Kuymak ve pancar çorbası çok iyi."
+  },
+  {
+   "yazar": "mehmet",
+   "koleksiyon": "Stations",
+   "id": "ornek_havalimani",
+   "alt": "IstasyonYorumlari",
+   "onek": "istasyon",
+   "puan": 4.5,
+   "metin": "Denize iniş manzarası harika."
+  },
+  {
+   "yazar": "can",
+   "koleksiyon": "Stations",
+   "id": "ornek_havalimani",
+   "alt": "IstasyonYorumlari",
+   "onek": "istasyon",
+   "puan": 4.0,
+   "metin": "Şehre ulaşım kolay."
+  }
+ ],
+ "takipler": [
+  [
+   "ayse",
+   "mehmet"
+  ],
+  [
+   "ayse",
+   "zeynep"
+  ],
+  [
+   "ayse",
+   "elif"
+  ],
+  [
+   "mehmet",
+   "ayse"
+  ],
+  [
+   "mehmet",
+   "can"
+  ],
+  [
+   "zeynep",
+   "ayse"
+  ],
+  [
+   "zeynep",
+   "elif"
+  ],
+  [
+   "emre",
+   "ayse"
+  ],
+  [
+   "emre",
+   "can"
+  ],
+  [
+   "elif",
+   "zeynep"
+  ],
+  [
+   "elif",
+   "ayse"
+  ],
+  [
+   "can",
+   "emre"
+  ],
+  [
+   "can",
+   "mehmet"
+  ]
+ ],
+ "hikayeler": [
+  {
+   "yazar": "ayse",
+   "gorsel": "hikaye_ayse.jpg",
+   "metin": "Boztepe'den günaydın ☀️"
+  },
+  {
+   "yazar": "zeynep",
+   "gorsel": "hikaye_zeynep1.jpg",
+   "metin": "Çambaşı'na doğru 🚙"
+  },
+  {
+   "yazar": "zeynep",
+   "gorsel": "hikaye_zeynep2.jpg",
+   "metin": ""
+  },
+  {
+   "yazar": "emre",
+   "gorsel": "hikaye_emre.jpg",
+   "metin": "Taşbaşı'nda buluşalım 🎻"
+  },
+  {
+   "yazar": "mehmet",
+   "gorsel": "hikaye_mehmet.jpg",
+   "metin": "Kuruma devam 🌰"
+  }
+ ],
+ "maclar": [
+  {
+   "id": "ornek_mac_gecmis",
+   "rakip": "Karadeniz Gençlik SK (örnek)",
+   "gun": -6,
+   "icSaha": true,
+   "lig": "Örnek Lig",
+   "stat": "Ordu (örnek)",
+   "ordusporGol": 2,
+   "rakipGol": 1
+  },
+  {
+   "id": "ornek_mac_gelecek",
+   "rakip": "Yeşilırmak Spor (örnek)",
+   "gun": 5,
+   "icSaha": false,
+   "lig": "Örnek Lig",
+   "stat": "Deplasman (örnek)"
+  }
+ ],
+ "tahminler": [
+  {
+   "yazar": "can",
+   "mac": "ornek_mac_gelecek",
+   "o": 2,
+   "r": 0
+  },
+  {
+   "yazar": "emre",
+   "mac": "ornek_mac_gelecek",
+   "o": 1,
+   "r": 1
+  },
+  {
+   "yazar": "ayse",
+   "mac": "ornek_mac_gelecek",
+   "o": 3,
+   "r": 1
+  },
+  {
+   "yazar": "mehmet",
+   "mac": "ornek_mac_gelecek",
+   "o": 2,
+   "r": 1
+  }
+ ],
+ "tribun": [
+  {
+   "yazar": "can",
+   "metin": "Haftaya deplasmanda da yanınızdayız! 💜🤍",
+   "begenenler": [
+    "emre",
+    "ayse"
+   ]
+  },
+  {
+   "yazar": "emre",
+   "metin": "Geçen haftaki galibiyet moral oldu, böyle devam!",
+   "begenenler": [
+    "can"
+   ]
+  }
+ ]
+}

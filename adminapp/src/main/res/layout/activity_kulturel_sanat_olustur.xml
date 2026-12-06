@@ -28,7 +28,7 @@
                 android:layout_width="300dp"
                 android:layout_height="250dp"
                 app:srcCompat="@drawable/eklegorsel"
-                android:onClick="kulturelSanatResmiSec"></ImageView>
+></ImageView>
 
 
 
@@ -98,7 +98,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Etkinlik Oluştur"
-                android:onClick="etkinlikOlustur"></Button>
+></Button>
 
 
 
