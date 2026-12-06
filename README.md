@@ -108,6 +108,7 @@ birleştirir. Giriş yaptıktan sonra alt menüde beş sekme bulunur:
 ./gradlew :app:assembleDebug          # ziyaretçi uygulaması
 ./gradlew :adminapp:assembleDebug     # yönetici uygulaması
 ./gradlew :app:testDebugUnitTest      # birim testleri
+./gradlew :adminapp:testDebugUnitTest # yönetici testleri
 ```
 
 Her push ve pull request'te GitHub Actions aynı adımları otomatik çalıştırır.
@@ -116,8 +117,11 @@ Her push ve pull request'te GitHub Actions aynı adımları otomatik çalıştı
 
 - Kotlin 2.0, Android Gradle Plugin 8.7, Gradle 8.11
 - `compileSdk` / `targetSdk` 34, `minSdk` 23
-- ViewBinding (kaldırılan `kotlin-android-extensions` yerine)
-- Coroutines + `lifecycleScope` (eskimiş `AsyncTask` yerine)
+- **MVVM**: Hilt (KSP) + `@HiltViewModel` + `StateFlow` durum + tek seferlik olay kanalı,
+  `repeatOnLifecycle` ile toplama, repository arayüzleri + Firebase uygulamaları,
+  özellik başına paketler (`data/`, `domain/`, `ui/<özellik>/`, `di/`). Ayrıntılar: [docs/mimari.md](docs/mimari.md)
+- ViewBinding, `ListAdapter` + `DiffUtil`
+- Coroutines + Flow (eskimiş `AsyncTask` yerine)
 - Firebase BoM 33, Material Components 1.12, Picasso, OkHttp 4
 
 ## Ekran testleri
