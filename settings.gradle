@@ -22,6 +22,7 @@ include ':adminapp'
 include ':core:domain'   // saf Kotlin: modeller ve kurallar
 include ':core:data'     // Firebase repository'leri, konum, Hilt modulleri
 include ':core:ui'       // taban siniflar, ortak tasarim kaynaklari, yonlendirme
+include ':core:testing'    // testler icin sahte repository'ler ve kurallar
 include ':feature:hesap'
 include ':feature:hava'
 include ':feature:rehber'

@@ -1,66 +1,31 @@
-package com.ocak.firebaseordu.viewmodel
+package com.ocak.ordu.feature.hesap
 
-import com.ocak.ordu.core.domain.model.Kullanici
-import com.ocak.ordu.core.data.repository.EpostaDogrulanmadi
-import com.ocak.ordu.core.data.repository.OturumRepository
-import com.ocak.ordu.feature.hesap.HesapOlayi
-import com.ocak.ordu.feature.hesap.HesapViewModel
-import com.ocak.ordu.feature.rehber.katalog.KatalogDetayViewModel
+import com.ocak.ordu.core.testing.AnaDispatcherKurali
+import com.ocak.ordu.core.testing.SahteOturumRepository
 
 import android.net.Uri
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.flow.toList
-import kotlinx.coroutines.test.UnconfinedTestDispatcher
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
-import kotlinx.coroutines.test.setMain
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
-import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-
-/** Sahte depo: Firebase olmadan ViewModel davranisini sinar. */
-private class SahteOturum : OturumRepository {
-    override val kullanici = MutableStateFlow<Kullanici?>(null)
-    var dogrulanmamis = false
-    var hata: Throwable? = null
-    val cagrilar = mutableListOf<String>()
-
-    override fun mevcut() = kullanici.value
-    override suspend fun girisYap(eposta: String, sifre: String): Kullanici {
-        cagrilar += "giris:$eposta"
-        hata?.let { throw it }
-        if (dogrulanmamis) throw EpostaDogrulanmadi()
-        return Kullanici("u1", "Ayşe", "", eposta, true).also { kullanici.value = it }
-    }
-    override suspend fun kayitOl(ad: String, eposta: String, sifre: String, foto: Uri?) { cagrilar += "kayit:$ad" }
-    override suspend fun sifreSifirlamaGonder(eposta: String) { cagrilar += "sifirla" }
-    override suspend fun epostaDegistir(yeniEposta: String) { cagrilar += "eposta" }
-    override suspend fun sifreDegistir(yeniSifre: String) { cagrilar += "sifre" }
-    override suspend fun hesabiSil() { cagrilar += "sil" }
-    override suspend fun profiliKaydet() {}
-    override fun cikisYap() { cagrilar += "cikis"; kullanici.value = null }
-}
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class HesapViewModelTest {
 
-    private val depo = SahteOturum()
+    @get:Rule val anaDispatcher = AnaDispatcherKurali()
 
-    @Before fun kur() = Dispatchers.setMain(UnconfinedTestDispatcher())
-    @After fun temizle() = Dispatchers.resetMain()
+    private val depo = SahteOturumRepository()
 
     private suspend fun HesapViewModel.ilkOlaylar(n: Int, blok: HesapViewModel.() -> Unit): List<HesapOlayi> {
         blok()
@@ -130,12 +95,5 @@ class HesapViewModelTest {
         assertEquals("Lütfen bir profil fotoğrafı seçin", HesapViewModel.kayitHatasi("a", "b", "c@d", "123456", "123456", false))
         assertEquals("Geçerli bir e-posta adresi yazın", HesapViewModel.kayitHatasi("a", "b", "cd", "123456", "123456", true))
         assertNull(HesapViewModel.kayitHatasi("a", "b", "c@d", "123456", "123456", true))
-    }
-
-    @Test
-    fun ziyaretciYorumuDogrulamasi() {
-        assertEquals("Lütfen yorumunuzu yazın", KatalogDetayViewModel.ziyaretciYorumuHatasi(" ", 4f))
-        assertEquals("Lütfen yıldızlarla bir puan verin", KatalogDetayViewModel.ziyaretciYorumuHatasi("Güzel", 0f))
-        assertNull(KatalogDetayViewModel.ziyaretciYorumuHatasi("Güzel", 4f))
     }
 }

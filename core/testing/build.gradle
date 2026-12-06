@@ -1,0 +1,19 @@
+// Testlerde kullanilan sahte repository'ler ve JUnit kurallari. Yalnizca testImplementation ile eklenir.
+plugins {
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.android)
+}
+apply from: rootProject.file('gradle/android-kutuphane.gradle')
+
+android {
+    namespace 'com.ocak.ordu.core.testing'
+}
+
+dependencies {
+    api project(':core:data')
+    api project(':core:domain')
+    api libs.junit
+    api libs.coroutines.test
+    api libs.robolectric
+    api libs.androidx.test.core
+}

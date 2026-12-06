@@ -1,6 +1,5 @@
-package com.ocak.firebaseordu
+package com.ocak.ordu.core.domain
 
-import com.ocak.ordu.core.domain.MetinArama
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
