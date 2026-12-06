@@ -106,6 +106,18 @@ class OrnekActivity : TemelActivity() {
 - Listeler her yerde `ListAdapter` + `DiffUtil` kullanır.
 - Görseller `ImageView.gorselYukle(url)` ile yüklenir.
 
+### Compose ekranları
+
+Ekranlar parça parça Jetpack Compose'a taşınıyor. İlk taşınan `feature:hava` (`HavaEkrani.kt`).
+
+- Compose kullanan modül `alias(libs.plugins.kotlin.compose)` eklentisini ve `buildFeatures { compose true }` ayarını açar.
+  Compose kütüphaneleri `core:ui` üzerinden (`libs.bundles.compose`) gelir.
+- Ortak tema `core:ui`'deki `OrduTema`. Renkleri View ekranlarıyla aynı `colors_tema.xml` kaynaklarından alır.
+- Ekran iki parçadır. Biri ViewModel'i alıp durumu `collectAsStateWithLifecycle` ile toplar.
+  Öteki yalnızca durumu ve olay lambdalarını alır; önizleme ve testler bunu kullanır.
+- Activity `setContent { OrduTema { ... } }` ile ekranı kurar. ViewModel ve testleri değişmez.
+- UI testleri Robolectric ile çalışır (`createComposeRule`, bkz. `HavaEkraniTest`).
+
 ### Repository
 
 Her repository bir arayüzdür. Firebase uygulaması `RepositoryModule` içinde bağlanır.

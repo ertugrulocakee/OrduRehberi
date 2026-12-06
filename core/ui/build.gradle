@@ -1,12 +1,14 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
 }
 apply from: rootProject.file('gradle/android-kutuphane.gradle')
 
 android {
+    buildFeatures { compose true }
     namespace 'com.ocak.ordu.core.ui'
 }
 
@@ -19,4 +21,7 @@ dependencies {
     api libs.picasso
     api libs.circleimageview
     testImplementation libs.junit
+    api platform(libs.compose.bom)
+    api libs.bundles.compose
+    debugApi libs.compose.ui.tooling
 }

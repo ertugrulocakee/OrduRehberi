@@ -66,7 +66,6 @@ class TasarimEkranlariTest {
     @Test fun seyahatMenusu() = etkinlik().let { kaydet(sisir(it, R.layout.activity_lokasyonlar), "t_seyahat_menusu") }
     @Test fun ayarlar() = etkinlik().let { kaydet(sisir(it, R.layout.activity_user_settings), "t_ayarlar") }
     @Test fun hesapSilme() = etkinlik().let { kaydet(sisir(it, R.layout.activity_change_name_delete_account), "t_hesap_silme") }
-    @Test fun hava() = etkinlik().let { kaydet(sisir(it, R.layout.activity_hava), "t_hava") }
 
     @Test
     fun liste() {
