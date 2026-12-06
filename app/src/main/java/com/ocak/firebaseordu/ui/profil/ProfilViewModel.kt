@@ -57,7 +57,8 @@ class ProfilViewModel @Inject constructor(
     private val oturum: OturumRepository,
 ) : TemelViewModel<EkranOlayi>() {
 
-    private val uid: String = kayitli.get<String>(ProfilFragment.UID).orEmpty()
+    /** Profil sahibi; verilmezse oturumdaki kullanici. */
+    private val uid: String = kayitli.get<String>(ProfilFragment.UID)?.takeIf { it.isNotBlank() } ?: oturum.aktifUid.orEmpty()
     private val yuklenen = MutableStateFlow(ProfilDurumu(uid = uid))
     private val favoriSekmesi = kayitli.getStateFlow(FAVORI, false)
     private val profil = if (uid.isBlank()) emptyFlow() else sosyal.profil(uid).catch { emit(null) }

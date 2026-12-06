@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.ui.seyahat
 
+import com.ocak.ordu.core.ui.gorselYukle
+
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.databinding.ItemMekanBinding
 import com.ocak.firebaseordu.databinding.ItemMekanVitrinBinding
@@ -13,7 +15,6 @@ import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.squareup.picasso.Picasso
 
 private object MekanFarki : DiffUtil.ItemCallback<Mekan>() {
     override fun areItemsTheSame(a: Mekan, b: Mekan) = a.anahtar == b.anahtar
@@ -53,8 +54,7 @@ class MekanAdapter(
             m.kategori.baslik.takeUnless { siraGoster && m.yorumSayisi > 0 },
             mesafe?.let { "${Hesaplamalar.mesafeMetni(it)} uzakta" },
         ).joinToString(" · ")
-        if (m.gorsel.isNotBlank()) Picasso.get().load(m.gorsel).fit().centerCrop().into(b.gorsel)
-        else b.gorsel.setImageDrawable(null)
+        b.gorsel.gorselYukle(m.gorsel, kirp = true)
 
         val favori = m.anahtar in favoriler
         b.favori.isVisible = favoriDegisti != null
@@ -77,8 +77,7 @@ class VitrinAdapter(private val tiklandi: (Mekan) -> Unit) : ListAdapter<Mekan, 
         holder.b.sira.text = "#${position + 1}"
         holder.b.ad.text = m.ad
         holder.b.puanMetni.text = "★ ${Hesaplamalar.puanMetni(m.ortalamaPuan)}  ${yorumMetni(m)}"
-        if (m.gorsel.isNotBlank()) Picasso.get().load(m.gorsel).fit().centerCrop().into(holder.b.gorsel)
-        else holder.b.gorsel.setImageDrawable(null)
+        holder.b.gorsel.gorselYukle(m.gorsel, kirp = true)
         holder.b.root.setOnClickListener { tiklandi(m) }
     }
 }

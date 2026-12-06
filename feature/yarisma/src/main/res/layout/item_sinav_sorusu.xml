@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sinavdaki bir soru: NeKadarOrdulusunActivity her soru icin bir tane sisirir. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/numara"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="SORU 1 / 10"
+            android:textAppearance="?attr/textAppearanceLabelMedium"
+            android:textColor="?attr/colorPrimary" />
+
+        <TextView
+            android:id="@+id/metin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="6dp"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textColor="?attr/colorOnSurface" />
+
+        <RadioGroup
+            android:id="@+id/cevaplar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/sikA"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/arka_plan_sik"
+                android:button="@null"
+                android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
+                android:minHeight="52dp"
+                android:paddingHorizontal="16dp"
+                android:text="A"
+                android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+            <RadioButton
+                android:id="@+id/sikB"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/arka_plan_sik"
+                android:button="@null"
+                android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
+                android:minHeight="52dp"
+                android:paddingHorizontal="16dp"
+                android:text="B"
+                android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+            <RadioButton
+                android:id="@+id/sikC"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/arka_plan_sik"
+                android:button="@null"
+                android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
+                android:minHeight="52dp"
+                android:paddingHorizontal="16dp"
+                android:text="C"
+                android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+            <RadioButton
+                android:id="@+id/sikD"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/arka_plan_sik"
+                android:button="@null"
+                android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
+                android:minHeight="52dp"
+                android:paddingHorizontal="16dp"
+                android:text="D"
+                android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+        </RadioGroup>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

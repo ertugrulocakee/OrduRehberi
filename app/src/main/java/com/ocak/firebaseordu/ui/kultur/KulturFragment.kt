@@ -2,9 +2,7 @@ package com.ocak.firebaseordu.ui.kultur
 
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.databinding.FragmentKulturBinding
-import com.ocak.firebaseordu.databinding.ItemFavoriIcerikBinding
 import com.ocak.firebaseordu.databinding.ItemKulturKartiBinding
-import com.ocak.firebaseordu.domain.Degerlendirmeler
 import com.ocak.firebaseordu.domain.KulturIcerigi
 import com.ocak.firebaseordu.ui.anasayfa.EnBasaKaydirilabilir
 import com.ocak.firebaseordu.ui.ortak.KatalogGezinme
@@ -34,6 +32,8 @@ import androidx.fragment.app.Fragment
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 
 /** Ordu'nun kulturel icerikleri icin tek giris noktasi. */
@@ -79,26 +79,32 @@ class KulturFragment : Fragment(), EnBasaKaydirilabilir {
         }
         favorileriBagla()
         binding.kartlar.layoutManager = GridLayoutManager(requireContext(), 2)
-        binding.kartlar.adapter = object : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
-            override fun getItemCount() = kartlar.size
-            override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
-                val b = ItemKulturKartiBinding.inflate(LayoutInflater.from(parent.context), parent, false)
-                return object : RecyclerView.ViewHolder(b.root) {}.also { it.itemView.tag = b }
-            }
-            override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-                val b = holder.itemView.tag as ItemKulturKartiBinding
-                val k = kartlar[position]
-                b.baslik.text = k.baslik
-                b.aciklama.text = k.aciklama
-                b.ikon.setImageResource(k.ikon)
-                val renk = ContextCompat.getColor(requireContext(), k.renk)
-                b.ikon.imageTintList = ColorStateList.valueOf(renk)
-                // Ikon kutusu: ayni rengin %14 opakligi
-                b.ikon.backgroundTintList = ColorStateList.valueOf(ColorUtils.setAlphaComponent(renk, 36))
-                b.root.setOnClickListener {
-                    k.tur?.let { KatalogGezinme.listeyiAc(requireContext(), it) }
-                        ?: k.hedef?.let { startActivity(Intent(requireContext(), it)) }
-                }
+        binding.kartlar.adapter = KartAdapter().also { it.submitList(kartlar) }
+    }
+
+    /** Kultur sekmesinin sabit kartlari: kategori listesine ya da ilgili ekrana gider. */
+    private inner class KartAdapter : ListAdapter<Kart, KartAdapter.Tutucu>(object : DiffUtil.ItemCallback<Kart>() {
+        override fun areItemsTheSame(a: Kart, b: Kart) = a.baslik == b.baslik
+        override fun areContentsTheSame(a: Kart, b: Kart) = a == b
+    }) {
+        inner class Tutucu(val b: ItemKulturKartiBinding) : RecyclerView.ViewHolder(b.root)
+
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
+            Tutucu(ItemKulturKartiBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+
+        override fun onBindViewHolder(holder: Tutucu, position: Int) {
+            val b = holder.b
+            val k = getItem(position)
+            b.baslik.text = k.baslik
+            b.aciklama.text = k.aciklama
+            b.ikon.setImageResource(k.ikon)
+            val renk = ContextCompat.getColor(requireContext(), k.renk)
+            b.ikon.imageTintList = ColorStateList.valueOf(renk)
+            // Ikon kutusu: ayni rengin %14 opakligi
+            b.ikon.backgroundTintList = ColorStateList.valueOf(ColorUtils.setAlphaComponent(renk, 36))
+            b.root.setOnClickListener {
+                k.tur?.let { KatalogGezinme.listeyiAc(requireContext(), it) }
+                    ?: k.hedef?.let { startActivity(Intent(requireContext(), it)) }
             }
         }
     }
@@ -112,30 +118,13 @@ class KulturFragment : Fragment(), EnBasaKaydirilabilir {
     private fun favorileriBagla() = toplaGorunum(vm.favoriler) { liste ->
             val b = _binding ?: return@toplaGorunum
             b.favorilerBolumu.isVisible = liste.isNotEmpty()
-            if (b.favoriler.layoutManager == null)
+            if (b.favoriler.adapter == null) {
                 b.favoriler.layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
-            b.favoriler.adapter = object : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
-                override fun getItemCount() = liste.size
-                override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
-                    val k = ItemFavoriIcerikBinding.inflate(LayoutInflater.from(parent.context), parent, false)
-                    return object : RecyclerView.ViewHolder(k.root) {}.also { it.itemView.tag = k }
-                }
-                override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-                    val k = holder.itemView.tag as ItemFavoriIcerikBinding
-                    val s = liste[position]
-                    val tur = KatalogTuru.koleksiyondan(s.koleksiyon)
-                    k.sira.text = "#${position + 1}"
-                    k.ad.text = s.ad
-                    k.tur.text = tur?.etiket.orEmpty()
-                    k.puan.text = Degerlendirmeler.rozetMetni(s.ozet)
-                    if (tur != null) {
-                        val renk = ContextCompat.getColor(holder.itemView.context, tur.renk)
-                        k.ikon.setImageResource(tur.ikon)
-                        k.ikon.imageTintList = ColorStateList.valueOf(renk)
-                        k.ikon.backgroundTintList = ColorStateList.valueOf(ColorUtils.setAlphaComponent(renk, 36))
-                    }
-                    k.root.setOnClickListener { tur?.let { t -> KatalogGezinme.detayiAc(it.context, t, s.belgeId, s.ad) } }
-                }
+                b.favoriler.adapter = FavoriAdapter()
+            }
+            // Sira numaralari konuma bagli: liste degisince hepsi yeniden cizilir.
+            (b.favoriler.adapter as FavoriAdapter).submitList(liste) {
+                b.favoriler.adapter?.notifyItemRangeChanged(0, liste.size)
             }
     }
 

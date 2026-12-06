@@ -22,6 +22,9 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import javax.inject.Inject
 
+/** Liste satiri; [siliniyor] ise soluk gosterilir ve tekrar silinemez. */
+data class KatalogSatiri(val oge: KatalogOgesi, val siliniyor: Boolean)
+
 data class KatalogListesiDurumu(
     val tur: KatalogTuru,
     val yukleniyor: Boolean = true,
@@ -31,6 +34,9 @@ data class KatalogListesiDurumu(
     val siliniyor: Set<String> = emptySet(),
     val hata: String? = null,
 ) {
+    /** Ekrandaki satirlar: silinmekte olanlar isaretli. */
+    val satirlar: List<KatalogSatiri> get() = ogeler.map { KatalogSatiri(it, it.id in siliniyor) }
+
     val bosMesaji: String? get() = when {
         yukleniyor || hata != null || ogeler.isNotEmpty() -> null
         sorgu.isNotBlank() -> "\"$sorgu\" için sonuç bulunamadı"

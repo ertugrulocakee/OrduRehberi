@@ -1,7 +1,7 @@
 package com.ocak.adminapp.ui.yarisma
 
 import com.ocak.adminapp.databinding.ActivitySinavOlusturBinding
-import com.ocak.ordu.core.data.repository.FirebaseYarismaRepository
+import com.ocak.adminapp.databinding.ItemSoruOlusturBinding
 import com.ocak.ordu.core.data.repository.YarismaRepository
 import com.ocak.ordu.core.domain.model.Sinav
 import com.ocak.ordu.core.domain.model.Soru
@@ -13,8 +13,6 @@ import com.ocak.ordu.core.ui.ortakOlay
 import com.ocak.ordu.core.ui.topla
 
 import android.os.Bundle
-import android.widget.EditText
-import android.widget.RadioGroup
 import androidx.activity.viewModels
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.AndroidEntryPoint
@@ -32,6 +30,9 @@ data class TestDuzenleDurumu(val mevcut: Sinav? = null, val kaydediliyor: Boolea
 /** Sinavi duzenler: mevcut sorulari forma doldurur, eksiksizse kaydeder. */
 @HiltViewModel
 class TestOlusturViewModel @Inject constructor(private val repo: YarismaRepository) : TemelViewModel<EkranOlayi>() {
+
+    /** Ekranda yazilmis ama henuz kaydedilmemis sinav; ekran donerken korunur. */
+    var taslak: Sinav? = null
 
     private val _durum = MutableStateFlow(TestDuzenleDurumu())
     val durum: StateFlow<TestDuzenleDurumu> = _durum.asStateFlow()
@@ -77,45 +78,54 @@ class TestOlusturViewModel @Inject constructor(private val repo: YarismaReposito
 class TestOlusturActivity : TemelActivity() {
 
     private lateinit var b: ActivitySinavOlusturBinding
+    private lateinit var sorular: List<ItemSoruOlusturBinding>
     private val vm: TestOlusturViewModel by viewModels()
-
-    private inline fun <reified T> bul(ad: String): T =
-        b.root.findViewById<android.view.View>(resources.getIdentifier(ad, "id", packageName)) as T
-
-    private fun soruMetni(n: String) = bul<EditText>("soru${n}Olustur")
-    private fun sik(n: String, s: String) = bul<EditText>("soru$n${s}Olustur")
-    private fun cevapAlani(n: String) = bul<RadioGroup>("soru${n}Alani")
-    private fun cevapDugmesi(n: String, s: String) = resources.getIdentifier("soru$n$s", "id", packageName)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         b = ActivitySinavOlusturBinding.inflate(layoutInflater)
         setContentView(b.root)
+        // Ayni yerlesim 10 kez sisirildigi icin gorunum durumu kaydedilmez (kimlikler cakisir);
+        // ekran donerken yazilanlar ViewModel'deki taslakta tutulur.
+        b.sorular.isSaveFromParentEnabled = false
+        sorular = List(SORU_SAYISI) { i ->
+            ItemSoruOlusturBinding.inflate(layoutInflater, b.sorular, true).apply {
+                numara.text = "SORU ${i + 1} / $SORU_SAYISI"
+            }
+        }
         b.sinavOlusturGuncelleButonu.setOnClickListener { vm.kaydet(formdanSinav()) }
-        var dolduruldu = savedInstanceState != null
+        vm.taslak?.let { doldur(it) }
         topla(vm.durum) { d ->
-            if (!dolduruldu && d.mevcut != null) { doldur(d.mevcut); dolduruldu = true }
+            if (vm.taslak == null && d.mevcut != null) { doldur(d.mevcut); vm.taslak = d.mevcut }
             b.sinavOlusturGuncelleButonu.isEnabled = !d.kaydediliyor
         }
         topla(vm.olaylar) { ortakOlay(it) }
     }
 
-    private fun formdanSinav() = Sinav(SIRA.map { n ->
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        vm.taslak = formdanSinav()
+    }
+
+    private val ItemSoruOlusturBinding.sikMetinleri get() = listOf(sikAMetni, sikBMetni, sikCMetni, sikDMetni)
+    private val ItemSoruOlusturBinding.cevapDugmeleri get() = listOf(cevapA, cevapB, cevapC, cevapD)
+
+    private fun formdanSinav() = Sinav(sorular.map { g ->
         Soru(
-            metin = soruMetni(n).text.toString().trim(),
-            siklar = SIKLAR.map { sik(n, it).text.toString().trim() },
-            dogruCevap = SIKLAR.firstOrNull { cevapAlani(n).checkedRadioButtonId == cevapDugmesi(n, it) }.orEmpty(),
+            metin = g.metin.text.toString().trim(),
+            siklar = g.sikMetinleri.map { it.text.toString().trim() },
+            dogruCevap = SIKLAR.getOrNull(g.cevapDugmeleri.indexOfFirst { it.isChecked }).orEmpty(),
         )
     })
 
-    private fun doldur(s: Sinav) = s.sorular.zip(SIRA).forEach { (soru, n) ->
-        soruMetni(n).setText(soru.metin)
-        SIKLAR.zip(soru.siklar).forEach { (h, metin) -> sik(n, h).setText(metin) }
-        if (soru.dogruCevap in SIKLAR) cevapAlani(n).check(cevapDugmesi(n, soru.dogruCevap))
+    private fun doldur(s: Sinav) = s.sorular.zip(sorular).forEach { (soru, g) ->
+        g.metin.setText(soru.metin)
+        g.sikMetinleri.zip(soru.siklar).forEach { (alan, metin) -> alan.setText(metin) }
+        g.cevapDugmeleri.getOrNull(SIKLAR.indexOf(soru.dogruCevap))?.isChecked = true
     }
 
     private companion object {
-        val SIRA = FirebaseYarismaRepository.SIRA
+        const val SORU_SAYISI = 10
         val SIKLAR = listOf("A", "B", "C", "D")
     }
 }

@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.ui.profil
 
+import com.ocak.ordu.core.ui.profilResmiYukle
+
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.databinding.FragmentProfilBinding
 import com.ocak.firebaseordu.databinding.ItemRozetBinding
@@ -34,7 +36,8 @@ import dagger.hilt.android.AndroidEntryPoint
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.squareup.picasso.Picasso
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
 
 /** Bir gezginin profili: istatistikler, rozetler, takip, paylasimlar ve favori mekanlar. */
 @AndroidEntryPoint
@@ -104,9 +107,7 @@ class ProfilFragment : Fragment(), EnBasaKaydirilabilir {
 
         b.ad.text = d.ad
         b.unvan.text = Hesaplamalar.gezginUnvani(ist.paylasimSayisi)
-        if (d.resim.startsWith("http")) {
-            Picasso.get().load(d.resim).placeholder(R.drawable.ic_nav_profil).into(b.avatar)
-        }
+        b.avatar.profilResmiYukle(d.resim)
         b.paylasimSayisi.text = istatistik(ist.paylasimSayisi, "Paylaşım")
         b.begeniSayisi.text = istatistik(ist.alinanBegeni, "Beğeni")
         b.takipciSayisi.text = istatistik(ist.takipciSayisi, "Takipçi")
@@ -127,7 +128,7 @@ class ProfilFragment : Fragment(), EnBasaKaydirilabilir {
 
         val rozetler = d.rozetler
         b.rozetBasligi.text = "Rozetler · ${rozetler.count { it.kazanildi }}/${rozetler.size}"
-        b.rozetler.adapter = RozetAdapter(rozetler)
+        (b.rozetler.adapter as? RozetAdapter ?: RozetAdapter().also { b.rozetler.adapter = it }).submitList(rozetler)
 
         izgaraAdapter.submitList(d.gonderiler)
         b.izgara.isVisible = !d.favoriSekmesi
@@ -158,15 +159,17 @@ class ProfilFragment : Fragment(), EnBasaKaydirilabilir {
         _binding = null
     }
 
-    private class RozetAdapter(private val rozetler: List<Rozet>) : RecyclerView.Adapter<RozetAdapter.T>() {
+    private class RozetAdapter : ListAdapter<Rozet, RozetAdapter.T>(object : DiffUtil.ItemCallback<Rozet>() {
+        override fun areItemsTheSame(a: Rozet, b: Rozet) = a.baslik == b.baslik
+        override fun areContentsTheSame(a: Rozet, b: Rozet) = a == b
+    }) {
         class T(val b: ItemRozetBinding) : RecyclerView.ViewHolder(b.root)
 
-        override fun getItemCount() = rozetler.size
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
             T(ItemRozetBinding.inflate(LayoutInflater.from(parent.context), parent, false))
 
         override fun onBindViewHolder(holder: T, position: Int) {
-            val r = rozetler[position]
+            val r = getItem(position)
             val ctx = holder.b.root.context
             holder.b.baslik.text = r.baslik
             holder.b.ikon.imageTintList = ColorStateList.valueOf(

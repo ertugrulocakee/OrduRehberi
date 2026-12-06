@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.ui.gonderi
 
+import com.ocak.ordu.core.ui.profilResmiYukle
+
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.databinding.ActivityGonderiYorumlariBinding
 import com.ocak.firebaseordu.databinding.ItemGonderiYorumuBinding
@@ -22,7 +24,6 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.squareup.picasso.Picasso
 
 /** Bir deneyim paylasimina yazilan yorumlar; anlik guncellenir. */
 @AndroidEntryPoint
@@ -92,9 +93,7 @@ class GonderiYorumlariActivity : TemelActivity() {
             holder.b.metin.text = y.metin
             holder.b.zaman.text = Hesaplamalar.zamanOnce(System.currentTimeMillis(), y.tarihMs) +
                     if (y.uid == benimUid()) " · silmek için basılı tut" else ""
-            if (y.kullaniciResmi.startsWith("http")) {
-                Picasso.get().load(y.kullaniciResmi).placeholder(R.drawable.ic_nav_profil).into(holder.b.avatar)
-            } else holder.b.avatar.setImageResource(R.drawable.ic_nav_profil)
+            holder.b.avatar.profilResmiYukle(y.kullaniciResmi)
             holder.b.avatar.setOnClickListener { Gezinme.profiliAc(it.context, y.uid) }
             holder.b.root.setOnLongClickListener { uzunBasma(y); true }
         }

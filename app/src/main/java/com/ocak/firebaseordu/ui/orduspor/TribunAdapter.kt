@@ -1,5 +1,7 @@
 package com.ocak.firebaseordu.ui.orduspor
 
+import com.ocak.ordu.core.ui.profilResmiYukle
+
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.databinding.ItemTribunMesajiBinding
 import com.ocak.firebaseordu.domain.Hesaplamalar
@@ -12,7 +14,6 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.squareup.picasso.Picasso
 
 class TribunAdapter(
     private val benimUid: () -> String?,
@@ -35,8 +36,7 @@ class TribunAdapter(
         val begendi = benim != null && benim in m.begenenler
         b.baslik.text = "${m.ad} · ${Hesaplamalar.zamanOnce(System.currentTimeMillis(), m.tarihMs)}"
         b.metin.text = m.metin
-        if (m.resim.startsWith("http")) Picasso.get().load(m.resim).placeholder(R.drawable.ic_nav_profil).into(b.avatar)
-        else b.avatar.setImageResource(R.drawable.ic_nav_profil)
+        b.avatar.profilResmiYukle(m.resim)
         b.begen.setImageResource(if (begendi) R.drawable.ic_begen_dolu else R.drawable.ic_begen)
         b.begen.imageTintList = ColorStateList.valueOf(
             ContextCompat.getColor(b.root.context, if (begendi) R.color.ordu_kalp else R.color.ordu_gri)

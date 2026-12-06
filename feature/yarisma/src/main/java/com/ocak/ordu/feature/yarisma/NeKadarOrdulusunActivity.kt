@@ -6,11 +6,11 @@ import com.ocak.ordu.core.ui.menuyeGecisEkle
 import com.ocak.ordu.core.ui.topla
 import com.ocak.ordu.core.ui.yonlendirici
 import com.ocak.ordu.feature.yarisma.databinding.ActivitySinavGirisBinding
+import com.ocak.ordu.feature.yarisma.databinding.ItemSinavSorusuBinding
 
 import android.os.Bundle
+import android.view.View
 import android.view.Menu
-import android.widget.RadioGroup
-import android.widget.TextView
 import androidx.activity.viewModels
 import androidx.core.view.isVisible
 import dagger.hilt.android.AndroidEntryPoint
@@ -21,27 +21,23 @@ class NeKadarOrdulusunActivity : TemelActivity() {
 
     private val vm: YarismaViewModel by viewModels()
 
-    /** Bir sorunun gorunumleri: soru metni, sik metinleri, sik radyo dugmeleri ve grup. */
-    private class SoruGorunumu(val metin: TextView?, val sikMetinleri: List<TextView?>, val grup: RadioGroup?, val siklar: List<Int>)
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val b = ActivitySinavGirisBinding.inflate(layoutInflater)
         setContentView(b.root)
 
-        fun bul(ad: String) = resources.getIdentifier(ad, "id", packageName)
-        val sorular = SIRA.map { n ->
-            SoruGorunumu(
-                metin = findViewById(bul("test$n")),
-                sikMetinleri = HARFLER.map { findViewById<TextView>(bul("test$n${it}Text")) },
-                grup = findViewById(bul("test${n}CevapAlani")),
-                siklar = HARFLER.map { bul("test$n$it") },
-            )
-        }
-        sorular.forEachIndexed { i, g ->
-            g.grup?.setOnCheckedChangeListener { _, secili ->
-                val harf = HARFLER.getOrNull(g.siklar.indexOf(secili)) ?: return@setOnCheckedChangeListener
-                vm.cevapla(i, harf)
+        // Her soru icin bir kart; secilen sikkin harfi ViewModel'e gider. Ayni yerlesim 10 kez
+        // sisirildigi icin kimlikler tekillestirilir; secimler ekran donunce ViewModel'den gelir.
+        val sorular = List(SORU_SAYISI) { i ->
+            ItemSinavSorusuBinding.inflate(layoutInflater, b.sorular, true).apply {
+                numara.text = "SORU ${i + 1} / $SORU_SAYISI"
+                val siklar = listOf(sikA, sikB, sikC, sikD)
+                (siklar + cevaplar).forEach { it.id = View.generateViewId() }
+                vm.secimler[i]?.let { harf -> siklar.getOrNull(HARFLER.indexOf(harf))?.isChecked = true }
+                cevaplar.setOnCheckedChangeListener { _, secili ->
+                    val j = siklar.indexOfFirst { it.id == secili }
+                    if (j >= 0) vm.cevapla(i, HARFLER[j])
+                }
             }
         }
         b.sinavSonucButonu.setOnClickListener { vm.bitir() }
@@ -49,11 +45,8 @@ class NeKadarOrdulusunActivity : TemelActivity() {
         topla(vm.sinav) { s ->
             s ?: return@topla
             s.sorular.zip(sorular).forEach { (soru, g) ->
-                g.metin?.text = soru.metin
-                soru.siklar.forEachIndexed { j, sik ->
-                    g.sikMetinleri.getOrNull(j)?.text = sik
-                    g.siklar.getOrNull(j)?.let { findViewById<TextView>(it)?.text = sik }
-                }
+                g.metin.text = soru.metin
+                listOf(g.sikA, g.sikB, g.sikC, g.sikD).zip(soru.siklar).forEach { (dugme, sik) -> dugme.text = sik }
             }
         }
         topla(vm.sonuc) { metin ->
@@ -65,7 +58,7 @@ class NeKadarOrdulusunActivity : TemelActivity() {
     }
 
     private companion object {
-        val SIRA = listOf("Bir", "Iki", "Uc", "Dort", "Bes", "Alti", "Yedi", "Sekiz", "Dokuz", "On")
+        const val SORU_SAYISI = 10
         val HARFLER = listOf("A", "B", "C", "D")
     }
 

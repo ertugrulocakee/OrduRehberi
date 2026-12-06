@@ -9,7 +9,6 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.squareup.picasso.Picasso
 
 /** Instagram tarzi 3'lu fotograf izgarasi (Kesfet, profil). Dokununca gonderi detayi acilir. */
 class GonderiIzgaraAdapter : ListAdapter<AkisGonderisi, GonderiIzgaraAdapter.Kare>(FARK) {
@@ -21,8 +20,7 @@ class GonderiIzgaraAdapter : ListAdapter<AkisGonderisi, GonderiIzgaraAdapter.Kar
 
     override fun onBindViewHolder(h: Kare, position: Int) {
         val g = getItem(position)
-        if (g.gorselUrl.isNotBlank()) Picasso.get().load(g.gorselUrl).fit().centerCrop().into(h.b.gorsel)
-        else h.b.gorsel.gorselYukle(null)
+        h.b.gorsel.gorselYukle(g.gorselUrl, kirp = true)
         h.b.gorsel.contentDescription = g.yorum.ifBlank { g.mekanAdi }
         h.b.gorsel.setOnClickListener { Gezinme.gonderiyiAc(it.context, g.id) }
     }

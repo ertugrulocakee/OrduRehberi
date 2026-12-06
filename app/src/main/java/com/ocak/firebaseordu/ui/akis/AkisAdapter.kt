@@ -1,5 +1,9 @@
 package com.ocak.firebaseordu.ui.akis
 
+import com.ocak.ordu.core.ui.gorselYukle
+
+import com.ocak.ordu.core.ui.profilResmiYukle
+
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.databinding.ItemAkisGonderiBinding
 import com.ocak.firebaseordu.domain.Hesaplamalar
@@ -16,7 +20,6 @@ import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.squareup.picasso.Picasso
 
 /** Akis kartlari: begeni (cift dokunma dahil), yorum, paylasim ve sahibine ozel silme. */
 class AkisAdapter(
@@ -50,16 +53,12 @@ class AkisAdapter(
                 g.tarihMs.takeIf { it > 0 }?.let { Hesaplamalar.zamanOnce(System.currentTimeMillis(), it) },
                 g.deneyimTuru.ifBlank { null },
             ).joinToString(" · ")
-            if (g.kullaniciResmi.startsWith("http")) {
-                Picasso.get().load(g.kullaniciResmi).placeholder(R.drawable.ic_nav_profil).into(b.avatar)
-            } else {
-                b.avatar.setImageResource(R.drawable.ic_nav_profil)
-            }
+            b.avatar.profilResmiYukle(g.kullaniciResmi)
             b.mekanAdi.isVisible = g.mekanAdi.isNotBlank()
             b.mekanAdi.text = g.mekanAdi
 
             b.gorsel.isVisible = g.gorselUrl.isNotBlank()
-            if (g.gorselUrl.isNotBlank()) Picasso.get().load(g.gorselUrl).fit().centerCrop().into(b.gorsel)
+            if (g.gorselUrl.isNotBlank()) b.gorsel.gorselYukle(g.gorselUrl, kirp = true)
 
             b.puan.isVisible = g.puan > 0
             b.puan.rating = g.puan

@@ -47,6 +47,6 @@ class FirebaseYarismaRepository @Inject constructor(private val db: FirebaseFire
 
     companion object {
         private const val BELGE = "QnMBGnHiEiRpmFErYsho"
-        val SIRA = listOf("Bir", "Iki", "Uc", "Dort", "Bes", "Alti", "Yedi", "Sekiz", "Dokuz", "On")
+        private val SIRA = listOf("Bir", "Iki", "Uc", "Dort", "Bes", "Alti", "Yedi", "Sekiz", "Dokuz", "On")
     }
 }

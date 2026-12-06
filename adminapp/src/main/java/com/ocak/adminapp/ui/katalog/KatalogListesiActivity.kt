@@ -47,8 +47,7 @@ class KatalogListesiActivity : TemelActivity() {
 
         topla(vm.durum) { d ->
             b.yenile.isRefreshing = d.yukleniyor
-            adapter.siliniyor = d.siliniyor
-            adapter.submitList(d.ogeler)
+            adapter.submitList(d.satirlar)
             b.bosMesaj.isVisible = d.bosMesaji != null
             b.bosMesaj.text = d.bosMesaji
             if (d.hata != null && d.hata != sonHata) kisaMesaj(d.hata)

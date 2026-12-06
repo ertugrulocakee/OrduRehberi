@@ -32,6 +32,9 @@ class YarismaViewModel @Inject constructor(
     private val cevaplar: HashMap<Int, String>
         get() = kayitli.get<HashMap<Int, String>>(CEVAPLAR) ?: hashMapOf()
 
+    /** Soru sirasi -> secilen sik harfi; ekran yeniden kurulunca secimleri geri yukler. */
+    val secimler: Map<Int, String> get() = cevaplar
+
     fun cevapla(soru: Int, sik: String) {
         kayitli[CEVAPLAR] = HashMap(cevaplar).apply { put(soru, sik) }
     }
