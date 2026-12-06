@@ -16,17 +16,51 @@ Repository arayüzü (data/repository)  ──►  Firebase uygulaması (Firebas
 domain (saf Kotlin modelleri ve kurallar – Android/Firebase yok)
 ```
 
-## Paketler
+## Modüller
 
-| Paket | İçerik |
+İki uygulamanın ortak kodu Gradle modüllerindedir; uygulamalar yalnızca kendilerine özgü ekranları taşır.
+
+```
+app (ziyaretçi)          adminapp (yönetici)
+   │                         │
+   ├── feature:hesap    giriş, kayıt, hesap ayarları
+   ├── feature:rehber   katalog detayları, oteller/restoranlar/gezi yerleri, ulaşım, harita
+   ├── feature:hava     hava durumu
+   ├── feature:yarisma  "Ne Kadar Ordulusun?" sınavı
+   │        │
+   ├── core:ui          taban sınıflar, Yonlendirici, ortak tasarım kaynakları (renk, stil, görsel)
+   ├── core:data        Firebase repository'leri, KonumSaglayici, Hilt modülleri
+   └── core:domain      saf Kotlin modeller ve kurallar (Android yok, JVM modülü)
+
+core:testing             testler için sahte repository'ler ve AnaDispatcherKurali
+```
+
+| Modül | İçerik |
 |---|---|
-| `domain/` | Saf Kotlin: modeller (`domain/model`), hesaplamalar, arama, doğrulama kuralları (`IcerikSablonlari`, `Hesaplamalar`, `Etiketler`…). Android ve Firebase import edilmez; JVM'de hızlıca test edilir. |
-| `data/repository/` | `XRepository` arayüzü + `FirebaseXRepository` uygulaması aynı dosyada. |
-| `data/firebase/` | Firestore anlık dinlemelerini `Flow`'a çeviren yardımcılar (`FirestoreAkislari`). |
-| `data/medya/` | Storage'a görsel/dosya yükleme (`GorselDeposu`). |
-| `di/` | Hilt modülleri: `FirebaseModule` (Auth, Firestore, Storage tekilleri), `RepositoryModule` (`@Binds` ile arayüz → uygulama). |
-| `ui/<özellik>/` | Özellik başına paket: ekran, ViewModel'i ve adapter'ı yan yana (`ui/akis`, `ui/katalog`, `ui/hesap`…). |
-| `ui/ortak/` | Ortak taban sınıflar ve uzantılar (aşağıda). |
+| `core:domain` | `Katalog`, `Sinav`, `HavaDurumu`, `Kullanici` modelleri, `MetinArama`. Kotlin/JVM modülüdür; Android'e bağımlılık derleme düzeyinde engellenir. |
+| `core:data` | Ortak repository arayüzleri + Firebase uygulamaları (`KatalogRepository`, `OturumRepository`, `ZiyaretciYorumRepository`, `YarismaRepository`, `HavaRepository`), `KonumSaglayici`, `FirebaseModule`, `CekirdekVeriModulu`. |
+| `core:ui` | `TemelActivity`, `TemelViewModel`, `topla`/`toplaGorunum`, `gorselYukle`/`profilResmiYukle`, `WebActivity`, `Yonlendirici`. |
+| `feature:*` | İki uygulamada da bulunan ekranlar, ViewModel'leri ve yerleşimleri. |
+| `app`, `adminapp` | Uygulamaya özel ekranlar (`ui/<özellik>/`), uygulamaya özel repository'ler (`data/repository`), `RepositoryModule` ve `Yonlendirici` uygulaması (`di/`). |
+
+Uygulama içindeki paketler de aynı ayrımı izler: `domain/` (saf Kotlin), `data/repository/`
+(arayüz + `FirebaseXRepository` aynı dosyada), `di/` (Hilt), `ui/<özellik>/` (ekran, ViewModel,
+adapter yan yana), `ui/ortak/`.
+
+### Yonlendirici
+
+Ortak ekranlar uygulamaya göre farklı yerlere gider (girişten sonra ziyaretçide ana sayfa,
+yöneticide deneyim listesi; yöneticide ulaşım/test için "Güncelle" menüsü; ziyaretçide
+detay sayfasının altında puanlı yorum bölümü). Ortak modüller bu ekranları bilmez;
+`core:ui` içindeki `Yonlendirici` arayüzünü kullanır, her uygulama kendi uygulamasını
+Hilt ile bağlar (`UygulamaYonlendirici`, `YoneticiYonlendirici`). Enjeksiyon olmayan
+yerlerden `context.yonlendirici` ile erişilir.
+
+### Konum
+
+Cihaz konumu ve adres bulma `core:data` içindeki `KonumSaglayici`'dadır. Ekran yalnızca
+izni ister; konumu ViewModel alır (`KesfetViewModel.konumuAl`, `KatalogDetayViewModel.rotaHazirla`).
+Testlerde `SahteKonumSaglayici` verilir.
 
 ## Desenler
 
@@ -89,22 +123,27 @@ Testlerde arayüzün sahte (in-memory) bir sürümü verilir; ViewModel'ler Fire
 
 ## Yeni bir ekran eklemek
 
-1. Gerekirse `domain/model`'e modeli, `data/repository`'ye arayüz + Firebase uygulamasını ekleyin
-   ve `RepositoryModule`'da `@Binds` ile bağlayın.
+1. Ekran iki uygulamada da olacaksa ilgili `feature:*` modülüne, tek uygulamadaysa o uygulamanın
+   `ui/<özellik>/` paketine koyun. Ortak model `core:domain`'e, ortak repository `core:data`'ya
+   (bağlama: `CekirdekVeriModulu`), uygulamaya özel olanlar uygulamanın `RepositoryModule`'una gider.
 2. `ui/<özellik>/` altında `@HiltViewModel` yazın: durum için `StateFlow`, tek seferlik işler için `olay()`.
 3. Activity/Fragment'ı `@AndroidEntryPoint` yapın, ViewBinding ile şişirin, `topla` ile durumu ve olayları bağlayın.
 4. Manifest'e ekleyin. Duman testleri (`TumEkranlarTest`, `YoneticiEkranDumanTesti`) yeni ekranı otomatik açar.
-5. ViewModel için sahte repository ile bir birim testi yazın (`HesapViewModelTest`, `YoneticiViewModelTest` örnektir).
+5. ViewModel için `core:testing`'deki sahte repository'lerle, ViewModel'in bulunduğu modülde bir
+   birim testi yazın (`RehberViewModelTest`, `SosyalViewModelTest`, `YoneticiViewModelTest` örnektir).
 
 ## Testler
 
 ```bash
-./gradlew :app:testDebugUnitTest :adminapp:testDebugUnitTest
+./gradlew testDebugUnitTest :core:domain:test
 ```
 
-- `domain` testleri: saf JVM.
-- ViewModel testleri: Robolectric + sahte repository.
-- Ekran duman testleri: manifest'teki her ekran açılır, butonlara basılır, kapatılır.
+- `core:domain`: saf JVM testleri (Android'siz, çok hızlı).
+- ViewModel testleri: her modül kendi ViewModel'lerini test eder (`feature:*`, `app`, `adminapp`);
+  `core:testing`'deki `SahteOturumRepository`, `SahteKatalogRepository`, `SahteKonumSaglayici`…
+  ve `AnaDispatcherKurali` kullanılır.
+- Ekran duman testleri: iki uygulamanın manifest'indeki her ekran (ortak modüllerden gelenler dahil)
+  açılır, butonlara basılır, kapatılır.
 - Emülatörlü testler: Firebase emülatörü çalışmıyorsa atlanır (bkz. README).
 
 ## Neden Firebase (Spring Boot değil)?

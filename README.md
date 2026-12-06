@@ -107,8 +107,7 @@ birleştirir. Giriş yaptıktan sonra alt menüde beş sekme bulunur:
 ```bash
 ./gradlew :app:assembleDebug          # ziyaretçi uygulaması
 ./gradlew :adminapp:assembleDebug     # yönetici uygulaması
-./gradlew :app:testDebugUnitTest      # birim testleri
-./gradlew :adminapp:testDebugUnitTest # yönetici testleri
+./gradlew testDebugUnitTest :core:domain:test   # tüm modüllerin testleri
 ```
 
 Her push ve pull request'te GitHub Actions aynı adımları otomatik çalıştırır.
@@ -119,14 +118,16 @@ Her push ve pull request'te GitHub Actions aynı adımları otomatik çalıştı
 - `compileSdk` / `targetSdk` 34, `minSdk` 23
 - **MVVM**: Hilt (KSP) + `@HiltViewModel` + `StateFlow` durum + tek seferlik olay kanalı,
   `repeatOnLifecycle` ile toplama, repository arayüzleri + Firebase uygulamaları,
-  özellik başına paketler (`data/`, `domain/`, `ui/<özellik>/`, `di/`). Ayrıntılar: [docs/mimari.md](docs/mimari.md)
+  çok modüllü yapı: `core:domain` (saf Kotlin), `core:data`, `core:ui`, `core:testing` ve iki uygulamanın
+  ortak ekranları için `feature:hesap`, `feature:rehber`, `feature:hava`, `feature:yarisma`.
+  Ayrıntılar: [docs/mimari.md](docs/mimari.md)
 - ViewBinding, `ListAdapter` + `DiffUtil`
 - Coroutines + Flow (eskimiş `AsyncTask` yerine)
 - Firebase BoM 33, Material Components 1.12, Picasso, OkHttp 4
 
 ## Ekran testleri
 
-- `./gradlew :app:testDebugUnitTest` tüm birim ve ekran testlerini çalıştırır.
+- `./gradlew testDebugUnitTest` tüm modüllerin birim ve ekran testlerini çalıştırır.
 - `TumEkranlarTest`: manifest'teki her ekran oturum kapalıyken açılır, üzerindeki her butona basılır ve kapatılır (çökme testi).
 - `EmulatorluEkranlarTest`: aynı işlemi Firebase emülatöründeki örnek verilerle, giriş yapmış kullanıcıyla yapar; yorum formlarını doldurup gönderir.
   Emülatör çalışmıyorsa atlanır. Çalıştırmak için:
