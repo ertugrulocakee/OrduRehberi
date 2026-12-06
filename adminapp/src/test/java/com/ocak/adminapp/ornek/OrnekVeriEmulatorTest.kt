@@ -69,9 +69,14 @@ class OrnekVeriEmulatorTest {
     fun yukleDogrulaKaldir() {
         assumeTrue("Firebase emulatoru calismiyor", acikMi(8085) && acikMi(9099) && acikMi(9199))
         val c = ApplicationProvider.getApplicationContext<Context>()
-        val app = FirebaseApp.getApps(c).firstOrNull() ?: FirebaseApp.initializeApp(c,
-            FirebaseOptions.Builder().setApplicationId("1:1:android:1").setApiKey("test").setProjectId("demo-ordu")
-                .setStorageBucket("demo-ordu.appspot.com").build())!!
+        // Varsayilan uygulama gercek proje kimligiyle kurulur; kurallar ve veriler demo-ordu'da oldugu icin yeniden kur.
+        val mevcut = FirebaseApp.getApps(c).firstOrNull { it.name == FirebaseApp.DEFAULT_APP_NAME }
+        val app = if (mevcut?.options?.projectId == "demo-ordu") mevcut else {
+            mevcut?.delete()
+            FirebaseApp.initializeApp(c,
+                FirebaseOptions.Builder().setApplicationId("1:1:android:1").setApiKey("test").setProjectId("demo-ordu")
+                    .setStorageBucket("demo-ordu.appspot.com").build())
+        }
         emulatore(app)
         OrnekVeri.yeniUygulama = ::emulatore
         OrnekVeri.dosyaDeposu = EmulatorDeposu

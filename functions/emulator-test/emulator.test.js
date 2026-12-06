@@ -10,7 +10,7 @@ const path = require("node:path");
 const {
   initializeTestEnvironment, assertFails, assertSucceeds,
 } = require("@firebase/rules-unit-testing");
-const { doc, setDoc, getDoc, addDoc, collection, updateDoc, deleteDoc } = require("firebase/firestore");
+const { doc, setDoc, getDoc, addDoc, collection, updateDoc, deleteDoc, serverTimestamp } = require("firebase/firestore");
 const { ref, uploadBytes } = require("firebase/storage");
 
 const PROJE = "demo-ordu";
@@ -50,6 +50,14 @@ test("ziyaretci mekanin puan ozetini degistiremez ama yorum yazabilir", async ()
   await assertFails(updateDoc(doc(db, "Oteller/o1"), { puanSayisi: 100, puanToplami: 500 }));
   await assertSucceeds(addDoc(collection(db, "Oteller/o1/OtelYorumlari"), { kullaniciUid: "ayse", otelPuan: "5" }));
   await assertFails(addDoc(collection(db, "Oteller/o1/OtelYorumlari"), { kullaniciUid: "baskasi", otelPuan: "1" }));
+});
+
+test("uygulamanin yazdigi degerlendirme kabul edilir", async () => {
+  await ortam.withSecurityRulesDisabled(async (c) => setDoc(doc(c.firestore(), "Yemekler/pancar"), { yemekadi: "Pancar" }));
+  const db = ziyaretci().firestore();
+  const yorum = { uid: "ayse", ad: "Ayşe", resim: "", metin: "Çok güzel", puan: 5, icerikAdi: "Pancar", tarih: serverTimestamp() };
+  await assertSucceeds(setDoc(doc(db, "Yemekler/pancar/Degerlendirmeler/ayse"), yorum, { merge: true }));
+  await assertSucceeds(setDoc(doc(db, "Yemekler/pancar/Degerlendirmeler/ayse"), { ...yorum, metin: "Değişti" }, { merge: true }));
 });
 
 // ------------------------------------------------------------------ Storage kurallari

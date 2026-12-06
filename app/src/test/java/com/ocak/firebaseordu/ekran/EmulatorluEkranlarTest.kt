@@ -41,9 +41,15 @@ class EmulatorluEkranlarTest(private val sinifAdi: String) {
     fun baglan() {
         assumeTrue("Firebase emulatoru calismiyor", acikMi(8085) && acikMi(9099))
         val c = ApplicationProvider.getApplicationContext<Context>()
-        val app = FirebaseApp.getApps(c).firstOrNull() ?: FirebaseApp.initializeApp(
-            c, FirebaseOptions.Builder().setApplicationId("1:1:android:1").setApiKey("test").setProjectId("demo-ordu").build()
-        )!!
+        // Uygulamanin varsayilan FirebaseApp'i google-services.json'daki gercek proje kimligiyle kurulur;
+        // emulatordeki ornek veriler ve kurallar ise demo-ordu projesindedir. Varsayilani demo-ordu ile yeniden kur.
+        val mevcut = FirebaseApp.getApps(c).firstOrNull { it.name == FirebaseApp.DEFAULT_APP_NAME }
+        val app = if (mevcut?.options?.projectId == "demo-ordu") mevcut else {
+            mevcut?.delete()
+            FirebaseApp.initializeApp(
+                c, FirebaseOptions.Builder().setApplicationId("1:1:android:1").setApiKey("test").setProjectId("demo-ordu").build()
+            )
+        }
         runCatching { FirebaseFirestore.getInstance(app).useEmulator("127.0.0.1", 8085) }
         runCatching { FirebaseAuth.getInstance(app).useEmulator("127.0.0.1", 9099) }
         val auth = FirebaseAuth.getInstance(app)
