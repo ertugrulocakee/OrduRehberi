@@ -124,7 +124,7 @@ class FirebaseSosyalRepository @Inject constructor(
 
     override suspend fun paylas(yeni: YeniGonderi) {
         val k = oturum.mevcut() ?: throw OturumGerekli("Paylaşmak için giriş yapmalısınız")
-        val adres = gorseller.yukle(yeni.gorsel, "images/${UUID.randomUUID()}.jpg")
+        val adres = gorseller.yukle(yeni.gorsel, GorselDeposu.kullaniciYolu(k.uid, "${UUID.randomUUID()}.jpg"))
         gonderiler.add(hashMapOf<String, Any>(
             "gorselurl" to adres,
             "tarih" to Timestamp.now(),
@@ -204,15 +204,26 @@ class FirebaseSosyalRepository @Inject constructor(
         MekanKategorisi.entries.map { async { kategoriYukle(it) } }.awaitAll().flatten()
     }
 
+    /**
+     * Mekanlar puan ozetiyle birlikte okunur: sunucu (functions/index.js) her yorumda mekan belgesindeki
+     * puanSayisi + puanToplami alanlarini gunceller. Ozeti henuz olmayan (sunucu kurulmadan once eklenmis)
+     * mekanlarin yorumlari eskisi gibi tek tek okunur.
+     */
     private suspend fun kategoriYukle(kategori: MekanKategorisi): List<Mekan> = coroutineScope {
         val belgeler = runCatching { db.collection(kategori.koleksiyon).get().await().documents }.getOrDefault(emptyList())
         belgeler.map { d ->
             async {
-                val puanlar = runCatching {
-                    d.reference.collection(kategori.yorumKoleksiyonu).get().await().documents
-                        .mapNotNull { Hesaplamalar.puaniCoz(it.getString(kategori.puanAlani)) }
-                        .filter { it > 0f }
-                }.getOrDefault(emptyList())
+                val sayi = d.getLong("puanSayisi")
+                val (yorumSayisi, toplam) = if (sayi != null) {
+                    sayi.toInt() to (d.getDouble("puanToplami") ?: 0.0).toFloat()
+                } else {
+                    val puanlar = runCatching {
+                        d.reference.collection(kategori.yorumKoleksiyonu).get().await().documents
+                            .mapNotNull { Hesaplamalar.puaniCoz(it.getString(kategori.puanAlani)) }
+                            .filter { it > 0f }
+                    }.getOrDefault(emptyList())
+                    puanlar.size to puanlar.sum()
+                }
                 Mekan(
                     id = d.id,
                     ad = d.getString(kategori.adAlani).orEmpty(),
@@ -220,7 +231,8 @@ class FirebaseSosyalRepository @Inject constructor(
                     kategori = kategori,
                     enlem = d.getString("latitude")?.toDoubleOrNull(),
                     boylam = d.getString("longitude")?.toDoubleOrNull(),
-                    puanlar = puanlar,
+                    yorumSayisi = yorumSayisi,
+                    puanToplami = toplam,
                 )
             }
         }.awaitAll().filter { it.ad.isNotBlank() }
@@ -238,7 +250,7 @@ class FirebaseSosyalRepository @Inject constructor(
             val kategori = runCatching { MekanKategorisi.valueOf(d.getString("kategori").orEmpty()) }.getOrNull()
                 ?: return@mapNotNull null
             Mekan(d.getString("mekanId").orEmpty(), d.getString("ad").orEmpty(), d.getString("gorsel").orEmpty(),
-                kategori, null, null, emptyList())
+                kategori, null, null, 0, 0f)
         }
 
     override suspend fun favoriDegistir(mekan: Mekan, ekle: Boolean) {

@@ -62,6 +62,12 @@ class OrduDeneyimleriActivity : AppCompatActivity() {
                     .setMessage(o.mesaj + if (o.basarili && o.yuklendi)
                         "\n\nŞimdi ziyaretçi uygulamasını açıp Akış, Keşfet, Kültür ve Orduspor bölümlerine göz atın." else "")
                     .setPositiveButton("Tamam", null).show()
+                is AnaSayfaOlayi.Mesaj -> kisaMesaj(o.metin)
+                AnaSayfaOlayi.YetkiYok -> AlertDialog.Builder(this)
+                    .setTitle("Yönetici yetkisi yok")
+                    .setMessage("Bu hesap yönetici listesinde değil ya da e-postası doğrulanmamış. " +
+                        "İçerik ekleme ve silme işlemleri reddedilecek.")
+                    .setPositiveButton("Tamam", null).show()
             }
         }
     }
@@ -92,6 +98,7 @@ class OrduDeneyimleriActivity : AppCompatActivity() {
                 .show()
             item.itemId == R.id.ornekYukle -> ornekVeriSor(yukle = true)
             item.itemId == R.id.ornekKaldir -> ornekVeriSor(yukle = false)
+            item.itemId == R.id.puanOzetleri -> vm.puanOzetleriniYenile()
             else -> return super.onOptionsItemSelected(item)
         }
         return true

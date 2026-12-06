@@ -62,11 +62,12 @@ data class Mekan(
     val kategori: MekanKategorisi,
     val enlem: Double?,
     val boylam: Double?,
-    val puanlar: List<Float>,
+    /** Gecerli puanli yorum sayisi ve puanlarin toplami (sunucu mekan belgesinde tutar). */
+    val yorumSayisi: Int,
+    val puanToplami: Float,
 ) {
-    val yorumSayisi get() = puanlar.size
-    val ortalamaPuan get() = Hesaplamalar.ortalama(puanlar)
-    val siralamaSkoru get() = Hesaplamalar.siralamaSkoru(puanlar)
+    val ortalamaPuan get() = Hesaplamalar.ortalama(puanToplami, yorumSayisi)
+    val siralamaSkoru get() = Hesaplamalar.siralamaSkoru(puanToplami, yorumSayisi)
     val anahtar get() = "${kategori.name}_$id"
 }
 

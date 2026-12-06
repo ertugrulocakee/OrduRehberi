@@ -31,7 +31,7 @@ class HavaViewModelTest {
     @Test
     fun anahtarYoksaAciklayiciHata() {
         val vm = HavaViewModel(SahteHavaRepository(Result.failure(HavaServisiYapilandirilmadi())))
-        assertTrue((vm.durum.value as HavaDurumuEkrani.Hata).mesaj.contains("OPENWEATHER_API_KEY"))
+        assertTrue((vm.durum.value as HavaDurumuEkrani.Hata).mesaj.contains("kurulmamış"))
     }
 
     @Test

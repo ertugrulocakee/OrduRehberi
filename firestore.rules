@@ -1,8 +1,9 @@
 rules_version = '2';
 
 // Ordu Rehberi + Yonetici uygulamasi icin Firestore kurallari.
-// Firebase konsolu > Firestore Database > Kurallar sekmesine bu dosyanin TAMAMI yapistirilir.
-// Yapistirmadan once asagidaki YONETICI_EPOSTASI@gmail.com yerine yonetici hesabinin e-postasini yazin.
+// Yayinlama: `firebase deploy --only firestore:rules` (ya da konsolda Kurallar sekmesine tamamini yapistirin).
+// Yonetici, token'inda "yonetici: true" ozelligi olan hesaptir. Bu ozelligi Cloud Functions'taki
+// yoneticiOl fonksiyonu YONETICI_EPOSTALARI listesine gore verir (bkz. docs/sunucu.md).
 
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -13,11 +14,7 @@ service cloud.firestore {
     }
 
     function yonetici() {
-      return request.auth != null
-        && request.auth.token.email_verified == true
-        && request.auth.token.email in [
-          'YONETICI_EPOSTASI@gmail.com'
-        ];
+      return request.auth != null && request.auth.token.get('yonetici', false) == true;
     }
 
     function sadeceSuAlanlar(alanlar) {

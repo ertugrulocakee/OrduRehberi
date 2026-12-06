@@ -39,6 +39,9 @@ class GorselDeposu @Inject constructor(
     }
 
     companion object {
+        /** Kullanicinin yukledigi gorsellerin klasoru; storage.rules yalnizca sahibine yazma izni verir. */
+        fun kullaniciYolu(uid: String, dosya: String) = "images/kullanicilar/$uid/$dosya"
+
         fun kucult(context: Context, uri: Uri, enFazla: Int = 1280): ByteArray {
             val sinir = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, sinir) }

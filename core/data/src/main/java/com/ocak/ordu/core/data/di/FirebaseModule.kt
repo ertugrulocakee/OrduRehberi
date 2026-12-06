@@ -2,6 +2,7 @@ package com.ocak.ordu.core.data.di
 
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.functions.FirebaseFunctions
 import com.google.firebase.storage.FirebaseStorage
 import dagger.Module
 import dagger.Provides
@@ -20,8 +21,6 @@ import javax.inject.Singleton
 /** Disk / ag / gorsel isleme gibi engelleyici isler icin. */
 @Qualifier @Retention(AnnotationRetention.BINARY) annotation class IoDispatcher
 
-/** Google Haritalar API anahtari; her uygulama kendi kaynagindan (google_maps_key) verir. */
-@Qualifier @Retention(AnnotationRetention.BINARY) annotation class HaritaAnahtari
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -29,6 +28,8 @@ object FirebaseModule {
     @Provides @Singleton fun auth(): FirebaseAuth = FirebaseAuth.getInstance()
     @Provides @Singleton fun firestore(): FirebaseFirestore = FirebaseFirestore.getInstance()
     @Provides @Singleton fun storage(): FirebaseStorage = FirebaseStorage.getInstance()
+    /** Cloud Functions functions/index.js'te europe-west1 bolgesinde calisir. */
+    @Provides @Singleton fun functions(): FirebaseFunctions = FirebaseFunctions.getInstance("europe-west1")
 
     @Provides @IoDispatcher fun io(): CoroutineDispatcher = Dispatchers.IO
 

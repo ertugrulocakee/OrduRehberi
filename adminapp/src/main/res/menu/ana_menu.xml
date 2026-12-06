@@ -5,6 +5,7 @@
     <item android:id="@+id/ornekYukle" android:title="Örnek Verileri Yükle" />
     <item android:id="@+id/ornekKaldir" android:title="Örnek verileri kaldır" />
     <item android:id="@+id/yorumDenetimi" android:title="Yorum Denetimi" />
+    <item android:id="@+id/puanOzetleri" android:title="Mekan puanlarını yeniden hesapla" />
     <item android:id="@+id/ordusporYonetimi" android:title="Orduspor Yönetimi" />
     <item android:id="@+id/sinav" android:title="@string/ordusinav"></item>
 

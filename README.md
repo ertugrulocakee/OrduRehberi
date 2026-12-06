@@ -89,15 +89,10 @@ birleştirir. Giriş yaptıktan sonra alt menüde beş sekme bulunur:
 ## Kurulum
 
 1. Depoyu klonlayın ve Android Studio ile açın.
-2. Proje kökündeki `local.properties` dosyasına (repoya eklenmez) hava durumu
-   anahtarını ekleyin:
-
-   ```properties
-   OPENWEATHER_API_KEY=openweathermap_api_anahtariniz
-   ```
-
-   Anahtar tanımlı değilse uygulama çalışır, yalnızca hava durumu ekranı bunu bildirir.
-   Ücretsiz anahtar: <https://openweathermap.org/api>
+2. Hava durumu ve yol tarifi anahtarları uygulamada değil, Cloud Functions'ta (Secret Manager) durur.
+   Sunucu tarafının kurulumu (anahtarlar, deploy, yönetici yetkisi, App Check, Crashlytics):
+   [docs/sunucu.md](docs/sunucu.md). Sunucu kurulmadan da uygulama çalışır; yalnızca hava ve rota
+   ekranları "servis henüz kurulmamış" der.
 3. Google Maps anahtarı `app/src/debug/res/values/google_maps_api.xml` ve
    `app/src/release/res/values/google_maps_api.xml` dosyalarındadır. Anahtarı Google
    Cloud Console'da paket adı + SHA-1 ile kısıtlamanız önerilir.
@@ -108,6 +103,8 @@ birleştirir. Giriş yaptıktan sonra alt menüde beş sekme bulunur:
 ./gradlew :app:assembleDebug          # ziyaretçi uygulaması
 ./gradlew :adminapp:assembleDebug     # yönetici uygulaması
 ./gradlew testDebugUnitTest :core:domain:test   # tüm modüllerin testleri
+./gradlew :app:assembleRelease        # R8 ile küçültülmüş yayın derlemesi
+(cd functions && npm test && npm run test:emulator)   # sunucu fonksiyonları ve güvenlik kuralları
 ```
 
 Her push ve pull request'te GitHub Actions aynı adımları otomatik çalıştırır.
@@ -123,7 +120,9 @@ Her push ve pull request'te GitHub Actions aynı adımları otomatik çalıştı
   Ayrıntılar: [docs/mimari.md](docs/mimari.md)
 - ViewBinding, `ListAdapter` + `DiffUtil`
 - Coroutines + Flow (eskimiş `AsyncTask` yerine)
-- Firebase BoM 33, Material Components 1.12, Picasso, OkHttp 4
+- Firebase BoM 33 (Auth, Firestore, Storage, Functions, App Check, Crashlytics), Material Components 1.12, Picasso
+- Jetpack Compose (Material 3) ile yazılan ekranlar: hava durumu
+- Cloud Functions (Node 22): `functions/`
 
 ## Ekran testleri
 
@@ -133,7 +132,7 @@ Her push ve pull request'te GitHub Actions aynı adımları otomatik çalıştı
   Emülatör çalışmıyorsa atlanır. Çalıştırmak için:
 
   ```
-  firebase emulators:start --only firestore,auth --project demo-ordu
+  firebase emulators:start --only firestore,auth,storage,functions --project demo-ordu
   python3 test-verisi/emulatoru_doldur.py
   ./gradlew :app:testDebugUnitTest
   ```

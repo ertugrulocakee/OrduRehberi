@@ -19,8 +19,10 @@ Beğeni, yorum, takip ve favori özellikleri aşağıdaki verileri kullanır:
 
 > **Hazır dosya:** Projenin kökündeki [`firestore.rules`](../firestore.rules) iki uygulamanın kullandığı
 > tüm koleksiyonları kapsar ve Firestore emülatöründe 33 + 21 + 32 + 15 (değerlendirme, şikâyet, bildirim, hikâye) senaryoyla test edilmiştir. Konsola bu dosyanın
-> tamamını yapıştırıp yalnızca yönetici e-postasını değiştirmeniz yeterlidir. Aşağıdaki parçalı anlatım
-> yalnızca bilgi içindir.
+> `firebase deploy --only firestore` ile yayınlanır. Yönetici artık e-postayla değil, token'daki
+> `yonetici` özelliğiyle tanınır (bkz. [sunucu.md](sunucu.md)). Mekan belgelerindeki `puanSayisi` ve
+> `puanToplami` alanlarını yalnızca sunucu yazar. Kurallar `functions/emulator-test` testleriyle de sınanır.
+> Aşağıdaki parçalı anlatım yalnızca bilgi içindir.
 
 Firestore konsolundaki kurallarınız şu an bu yazmalara izin vermiyorsa beğeni ve yorum
 işlemleri "PERMISSION_DENIED" hatası verir. Aşağıdaki blokları **mevcut kurallarınızın

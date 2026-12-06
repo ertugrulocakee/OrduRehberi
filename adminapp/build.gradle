@@ -4,13 +4,7 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
     alias(libs.plugins.google.services)
-}
-
-// Gizli anahtarlar repoya girmez: local.properties icinden okunur.
-def localProps = new Properties()
-def localPropsFile = rootProject.file('local.properties')
-if (localPropsFile.exists()) {
-    localPropsFile.withInputStream { localProps.load(it) }
+    alias(libs.plugins.firebase.crashlytics)
 }
 
 android {
@@ -26,13 +20,13 @@ android {
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
-
-        buildConfigField "String", "OPENWEATHER_API_KEY", "\"${localProps.getProperty('OPENWEATHER_API_KEY', '')}\""
     }
 
     buildTypes {
         release {
-            minifyEnabled false
+            // R8: kullanilmayan kod/kaynaklar atilir, kod karistirilir. Kurallar proguard-rules.pro'da.
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
@@ -73,6 +67,8 @@ dependencies {
 
     implementation platform(libs.firebase.bom)
     implementation libs.bundles.firebase
+    // Cokme raporlari yalnizca yayin surumunden gelir; gelistirme cokmeleri raporu kirletmez.
+    releaseImplementation libs.firebase.crashlytics
 
     implementation libs.picasso
     implementation libs.circleimageview

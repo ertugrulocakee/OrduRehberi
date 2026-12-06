@@ -110,10 +110,17 @@ class FirebaseDegerlendirmeRepository @Inject constructor(
 
     override suspend fun fotoYukle(uri: Uri): String {
         val uid = oturum.aktifUid ?: throw OturumGerekli("Giriş yapmalısınız")
-        return gorseller.yukle(uri, "images/yorum_${uid}_${System.currentTimeMillis()}.jpg")
+        return gorseller.yukle(uri, GorselDeposu.kullaniciYolu(uid, "yorum_${System.currentTimeMillis()}.jpg"))
     }
 
     @Volatile private var onbellek: Pair<Long, List<Degerlendirme>>? = null
+
+    /** Yalnizca bu kullanicinin yorumlari okunur (firestore.indexes.json'daki koleksiyon grubu indeksi). */
+    override suspend fun kullanicininkiler(uid: String): List<Degerlendirme> {
+        val katalog = KatalogTuru.entries.filter { it.yeniYorumlar }.map { it.koleksiyon }.toSet()
+        return db.collectionGroup(ALT_KOLEKSIYON).whereEqualTo("uid", uid).get().await().documents
+            .mapNotNull(::donustur).filter { it.koleksiyon in katalog }.sortedByDescending { it.tarihMs }
+    }
 
     override suspend fun tumu(zorla: Boolean): List<Degerlendirme> {
         val o = onbellek

@@ -6,17 +6,8 @@ plugins {
 }
 apply from: rootProject.file('gradle/android-kutuphane.gradle')
 
-// Gizli anahtarlar repoya girmez: local.properties icinden okunur.
-def localProps = new Properties()
-def localPropsFile = rootProject.file('local.properties')
-if (localPropsFile.exists()) localPropsFile.withInputStream { localProps.load(it) }
-
 android {
     namespace 'com.ocak.ordu.core.data'
-    defaultConfig {
-        buildConfigField "String", "OPENWEATHER_API_KEY", "\"${localProps.getProperty('OPENWEATHER_API_KEY', '')}\""
-    }
-    buildFeatures { buildConfig true }
 }
 
 dependencies {
@@ -28,5 +19,9 @@ dependencies {
     implementation libs.play.services.location
     implementation platform(libs.firebase.bom)
     implementation libs.bundles.firebase
+    implementation libs.firebase.appcheck.playintegrity
+    debugImplementation libs.firebase.appcheck.debug
     testImplementation libs.junit
+    testImplementation libs.robolectric
+    testImplementation libs.coroutines.test
 }

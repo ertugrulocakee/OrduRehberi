@@ -94,9 +94,9 @@ class SosyalViewModelTest {
 
     // --- Kesfet ---
 
-    private val yakin = Mekan("m1", "Yakın Otel", "", MekanKategorisi.OTEL, 40.99, 37.88, listOf(3f))
-    private val uzak = Mekan("m2", "Uzak Otel", "", MekanKategorisi.OTEL, 41.20, 38.50, listOf(5f, 5f))
-    private val istasyon = Mekan("m3", "Otogar", "", MekanKategorisi.ISTASYON, 40.98, 37.87, listOf(4f))
+    private val yakin = Mekan("m1", "Yakın Otel", "", MekanKategorisi.OTEL, 40.99, 37.88, 1, 3f)
+    private val uzak = Mekan("m2", "Uzak Otel", "", MekanKategorisi.OTEL, 41.20, 38.50, 2, 10f)
+    private val istasyon = Mekan("m3", "Otogar", "", MekanKategorisi.ISTASYON, 40.98, 37.87, 1, 4f)
 
     @Test
     fun kesfetKategoriVeAramayaGoreSuzer() = runTest {

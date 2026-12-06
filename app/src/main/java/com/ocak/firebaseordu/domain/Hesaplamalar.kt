@@ -18,16 +18,19 @@ object Hesaplamalar {
     private const val ON_KABUL_ORTALAMA = 3.5f
     private const val ON_KABUL_AGIRLIK = 3
 
-    fun ortalama(puanlar: List<Float>): Float =
-        if (puanlar.isEmpty()) 0f else puanlar.sum() / puanlar.size
+    fun ortalama(puanlar: List<Float>): Float = ortalama(puanlar.sum(), puanlar.size)
+
+    fun ortalama(toplam: Float, sayi: Int): Float = if (sayi <= 0) 0f else toplam / sayi
 
     /**
      * Bayes ortalamasi: 1 yorumla 5 yildiz alan bir mekan, 40 yorumla 4,8 alan mekani gecemez.
      * Hic yorumu olmayan mekanlar en sona duser.
      */
-    fun siralamaSkoru(puanlar: List<Float>): Float {
-        if (puanlar.isEmpty()) return 0f
-        return (ON_KABUL_ORTALAMA * ON_KABUL_AGIRLIK + puanlar.sum()) / (ON_KABUL_AGIRLIK + puanlar.size)
+    fun siralamaSkoru(puanlar: List<Float>): Float = siralamaSkoru(puanlar.sum(), puanlar.size)
+
+    fun siralamaSkoru(toplam: Float, sayi: Int): Float {
+        if (sayi <= 0) return 0f
+        return (ON_KABUL_ORTALAMA * ON_KABUL_AGIRLIK + toplam) / (ON_KABUL_AGIRLIK + sayi)
     }
 
     /** "4.5", "4,5", "Deneyim puanım: 4.0" gibi metinlerden 0–5 arasi puan cikarir. */

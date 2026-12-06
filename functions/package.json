@@ -1,0 +1,21 @@
+{
+  "name": "ordu-rehberi-functions",
+  "private": true,
+  "description": "Ordu Rehberi icin sunucu tarafi: gizli API anahtarlarini saklayan istekler, puan ozetleri, yonetici yetkisi.",
+  "main": "index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:emulator": "firebase emulators:exec --only auth,firestore,storage,functions --project demo-ordu 'node --test --test-concurrency=1 emulator-test/*.test.js'"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.7.0",
+    "firebase-functions": "^6.1.1"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^3.0.4",
+    "firebase": "^10.14.1"
+  }
+}

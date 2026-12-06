@@ -1,0 +1,40 @@
+rules_version = '2';
+
+// Ordu Rehberi Storage kurallari. Yayinlama: `firebase deploy --only storage`.
+// Uygulamadaki gorseller indirme adresiyle (token'li URL) gosterildigi icin okuma kurali
+// yalnizca SDK ile dogrudan erisimi etkiler.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function girisYapti() {
+      return request.auth != null;
+    }
+
+    function yonetici() {
+      return request.auth != null && request.auth.token.get('yonetici', false) == true;
+    }
+
+    function gorsel(enFazlaMb) {
+      return request.resource.size < enFazlaMb * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    // Varsayilan: herkes okur, yalnizca yonetici yazar (katalog gorselleri, sesler, ornek veriler).
+    match /{yol=**} {
+      allow read: if girisYapti();
+      allow write: if yonetici();
+    }
+
+    // Profil fotografi: yalnizca sahibi, en fazla 5 MB gorsel.
+    match /Userimages/{uid}/{dosya} {
+      allow write: if girisYapti() && request.auth.uid == uid && gorsel(5);
+      allow delete: if girisYapti() && request.auth.uid == uid;
+    }
+
+    // Kullanicinin paylasimlari, hikayeleri ve yorum fotograflari: kendi klasorune, en fazla 10 MB gorsel.
+    match /images/kullanicilar/{uid}/{dosya} {
+      allow create, update: if girisYapti() && request.auth.uid == uid && gorsel(10);
+      allow delete: if girisYapti() && request.auth.uid == uid;
+    }
+  }
+}

@@ -51,13 +51,14 @@ class OrnekVeriEmulatorTest {
     private fun <T> Task<T>.sonuc(): T = bekle { this.await() }
 
     private fun yoneticiyiDogrula(eposta: String) {
-        // Emulator REST: e-postayi dogrulanmis isaretle
+        // Emulator REST: e-postayi dogrulanmis isaretle ve kurallarin bekledigi "yonetici" token ozelligini ver
+        // (gercek projede bunu functions/index.js'teki yoneticiOl yapar).
         val bul = URL("http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/projects/demo-ordu/accounts:lookup")
         val uid = FirebaseAuth.getInstance().currentUser!!.uid
         val c = (URL("http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/projects/demo-ordu/accounts:update").openConnection() as HttpURLConnection)
         c.requestMethod = "POST"; c.doOutput = true
         c.setRequestProperty("Authorization", "Bearer owner"); c.setRequestProperty("Content-Type", "application/json")
-        c.outputStream.use { it.write("""{"localId":"$uid","emailVerified":true}""".toByteArray()) }
+        c.outputStream.use { it.write("""{"localId":"$uid","emailVerified":true,"customAttributes":"{\"yonetici\":true}"}""".toByteArray()) }
         assertEquals(200, c.responseCode); bul.toString(); eposta.length
     }
 

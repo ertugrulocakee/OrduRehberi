@@ -1,14 +1,10 @@
 package com.ocak.ordu.core.data.repository
 
-import com.ocak.ordu.core.data.di.HaritaAnahtari
-import com.ocak.ordu.core.data.di.IoDispatcher
+import com.ocak.ordu.core.data.sunucu.Sunucu
+import com.ocak.ordu.core.data.sunucu.SunucuHatasi
 import com.ocak.ordu.core.domain.Polyline
 import com.ocak.ordu.core.domain.model.Konum
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.withContext
 import org.json.JSONObject
-import java.net.HttpURLConnection
-import java.net.URL
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -20,30 +16,22 @@ interface RotaRepository {
     suspend fun rota(baslangic: Konum, varis: Konum): List<Konum>
 }
 
-/** Google Directions API; anahtar uygulamanin google_maps_key kaynagindan gelir. */
+/** Google Directions verisi sunucudaki `rota` fonksiyonundan gelir; API anahtari uygulamada bulunmaz. */
 @Singleton
-class GoogleRotaRepository @Inject constructor(
-    @HaritaAnahtari private val anahtar: String,
-    @IoDispatcher private val io: CoroutineDispatcher,
-) : RotaRepository {
+class GoogleRotaRepository @Inject constructor(private val sunucu: Sunucu) : RotaRepository {
 
     override suspend fun rota(baslangic: Konum, varis: Konum): List<Konum> {
-        if (anahtar.isBlank() || anahtar == "YOUR_KEY_HERE") throw RotaBulunamadi("Harita servisi yapılandırılmamış")
-        val json = withContext(io) {
-            val adres = "https://maps.googleapis.com/maps/api/directions/json" +
-                "?origin=${baslangic.enlem},${baslangic.boylam}&destination=${varis.enlem},${varis.boylam}" +
-                "&mode=driving&key=$anahtar"
-            val baglanti = URL(adres).openConnection() as HttpURLConnection
-            try {
-                baglanti.connectTimeout = 10_000
-                baglanti.readTimeout = 10_000
-                check(baglanti.responseCode == HttpURLConnection.HTTP_OK) { "HTTP ${baglanti.responseCode}" }
-                baglanti.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
-            } finally {
-                baglanti.disconnect()
-            }
+        val json = try {
+            sunucu.cagir("rota", mapOf(
+                "baslangic" to mapOf("enlem" to baslangic.enlem, "boylam" to baslangic.boylam),
+                "varis" to mapOf("enlem" to varis.enlem, "boylam" to varis.boylam),
+            ))
+        } catch (e: SunucuHatasi) {
+            throw RotaBulunamadi(
+                if (e.kod == "NOT_FOUND" || e.kod == "FAILED_PRECONDITION") "Harita servisi henüz kurulmamış" else "Rota alınamadı"
+            )
         }
-        return coz(JSONObject(json))
+        return coz(json)
     }
 
     companion object {

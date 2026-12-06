@@ -66,7 +66,7 @@ class FirebaseHikayeRepository @Inject constructor(
 
     override suspend fun ekle(gorsel: Uri, metin: String) {
         val k = oturum.mevcut() ?: throw OturumGerekli("Hikâye paylaşmak için giriş yapmalısınız")
-        val adres = gorseller.yukle(gorsel, "images/hikaye_${k.uid}_${System.currentTimeMillis()}.jpg")
+        val adres = gorseller.yukle(gorsel, GorselDeposu.kullaniciYolu(k.uid, "hikaye_${System.currentTimeMillis()}.jpg"))
         koleksiyon.add(hashMapOf(
             "uid" to k.uid,
             "ad" to k.ad,

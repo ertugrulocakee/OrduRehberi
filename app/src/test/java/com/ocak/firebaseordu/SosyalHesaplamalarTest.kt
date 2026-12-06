@@ -20,7 +20,7 @@ class SosyalHesaplamalarTest {
 
     private fun mekan(ad: String, vararg puan: Float, k: MekanKategorisi = MekanKategorisi.GEZI,
                       enlem: Double? = null, boylam: Double? = null) =
-        Mekan(ad, ad, "", k, enlem, boylam, puan.toList())
+        Mekan(ad, ad, "", k, enlem, boylam, puan.size, puan.sum())
 
     private fun gonderi(tur: String, begeni: Int, puan: Float = 4f) = AkisGonderisi(
         "id", "u", "Ad", "", "", "", puan, false, tur, "", 0L, List(begeni) { "b$it" }, 0,

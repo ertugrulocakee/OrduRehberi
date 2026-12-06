@@ -18,3 +18,12 @@ hs_err_pid*.log
 
 # Tum modullerin derleme ciktilari
 build/
+
+# Cloud Functions
+functions/node_modules/
+functions/.secret.local
+functions/.env.*
+!functions/.env.demo-ordu
+firebase-debug.log
+firestore-debug.log
+ui-debug.log

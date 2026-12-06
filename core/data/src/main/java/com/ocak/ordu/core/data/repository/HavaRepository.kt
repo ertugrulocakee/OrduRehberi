@@ -1,47 +1,33 @@
 package com.ocak.ordu.core.data.repository
 
-import com.ocak.ordu.core.data.di.IoDispatcher
-import com.ocak.ordu.core.data.BuildConfig
+import com.ocak.ordu.core.data.sunucu.Sunucu
+import com.ocak.ordu.core.data.sunucu.SunucuHatasi
 import com.ocak.ordu.core.domain.model.HavaDurumu
 
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.withContext
 import org.json.JSONObject
-import java.net.HttpURLConnection
-import java.net.URL
 import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.math.roundToInt
 
-class HavaServisiYapilandirilmadi : IllegalStateException("Hava durumu servisi yapılandırılmamış.\n(OPENWEATHER_API_KEY eksik)")
+class HavaServisiYapilandirilmadi : IllegalStateException("Hava durumu servisi henüz kurulmamış.")
 
 interface HavaRepository {
     suspend fun orduHavasi(): HavaDurumu
 }
 
-/** OpenWeather anahtari local.properties dosyasindaki OPENWEATHER_API_KEY ile BuildConfig'e gelir. */
+/**
+ * OpenWeather verisi sunucudaki `havaDurumu` fonksiyonundan gelir; API anahtari uygulamada bulunmaz.
+ * Fonksiyon OpenWeather'in yanitini oldugu gibi dondurur, burada [coz] ile cozulur.
+ */
 @Singleton
-class OpenWeatherHavaRepository @Inject constructor(
-    @IoDispatcher private val io: CoroutineDispatcher,
-) : HavaRepository {
+class OpenWeatherHavaRepository @Inject constructor(private val sunucu: Sunucu) : HavaRepository {
 
-    override suspend fun orduHavasi(): HavaDurumu {
-        val anahtar = BuildConfig.OPENWEATHER_API_KEY
-        if (anahtar.isBlank()) throw HavaServisiYapilandirilmadi()
-        val json = withContext(io) {
-            val baglanti = URL("https://api.openweathermap.org/data/2.5/weather?q=Ordu,TR&units=metric&lang=tr&appid=$anahtar")
-                .openConnection() as HttpURLConnection
-            try {
-                baglanti.connectTimeout = 10_000
-                baglanti.readTimeout = 10_000
-                check(baglanti.responseCode == HttpURLConnection.HTTP_OK) { "HTTP ${baglanti.responseCode}" }
-                baglanti.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
-            } finally {
-                baglanti.disconnect()
-            }
-        }
-        return coz(JSONObject(json))
+    override suspend fun orduHavasi(): HavaDurumu = try {
+        coz(sunucu.cagir("havaDurumu"))
+    } catch (e: SunucuHatasi) {
+        // NOT_FOUND: fonksiyon deploy edilmemis; FAILED_PRECONDITION: anahtar tanimlanmamis.
+        if (e.kod == "NOT_FOUND" || e.kod == "FAILED_PRECONDITION") throw HavaServisiYapilandirilmadi() else throw e
     }
 
     companion object {

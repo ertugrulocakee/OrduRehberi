@@ -5,6 +5,7 @@ kotlin = "2.0.21"
 ksp = "2.0.21-1.0.28"
 hilt = "2.52"
 googleServices = "4.4.2"
+crashlytics = "3.0.2"
 coreKtx = "1.13.1"
 appcompat = "1.7.0"
 activity = "1.9.3"
@@ -54,6 +55,10 @@ firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
 firebase-auth = { module = "com.google.firebase:firebase-auth" }
 firebase-firestore = { module = "com.google.firebase:firebase-firestore" }
 firebase-storage = { module = "com.google.firebase:firebase-storage" }
+firebase-functions = { module = "com.google.firebase:firebase-functions" }
+firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
+firebase-appcheck-playintegrity = { module = "com.google.firebase:firebase-appcheck-playintegrity" }
+firebase-appcheck-debug = { module = "com.google.firebase:firebase-appcheck-debug" }
 picasso = { module = "com.squareup.picasso:picasso", version.ref = "picasso" }
 circleimageview = { module = "de.hdodenhof:circleimageview", version.ref = "circleimageview" }
 junit = { module = "junit:junit", version.ref = "junit" }
@@ -76,7 +81,7 @@ androidx-lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-
 androidx-ui = ["androidx-core-ktx", "androidx-appcompat", "androidx-activity-ktx", "androidx-fragment-ktx",
   "androidx-lifecycle-runtime-ktx", "androidx-lifecycle-viewmodel-ktx", "androidx-lifecycle-viewmodel-savedstate",
   "material", "androidx-constraintlayout", "androidx-recyclerview", "androidx-swiperefreshlayout", "androidx-legacy-support"]
-firebase = ["firebase-analytics", "firebase-auth", "firebase-firestore", "firebase-storage"]
+firebase = ["firebase-analytics", "firebase-auth", "firebase-firestore", "firebase-storage", "firebase-functions"]
 coroutines = ["coroutines-android", "coroutines-play-services"]
 compose = ["compose-ui", "compose-ui-tooling-preview", "compose-material3", "androidx-activity-compose",
   "androidx-lifecycle-runtime-compose", "androidx-lifecycle-viewmodel-compose"]
@@ -90,3 +95,4 @@ kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "ko
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
+firebase-crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "crashlytics" }

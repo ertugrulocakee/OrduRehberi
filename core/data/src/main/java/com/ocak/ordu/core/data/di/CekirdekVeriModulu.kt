@@ -30,4 +30,5 @@ abstract class CekirdekVeriModulu {
     @Binds abstract fun yarisma(r: FirebaseYarismaRepository): YarismaRepository
     @Binds abstract fun konum(r: FusedKonumSaglayici): KonumSaglayici
     @Binds abstract fun rota(r: GoogleRotaRepository): RotaRepository
+    @Binds abstract fun sunucu(s: com.ocak.ordu.core.data.sunucu.FirebaseSunucu): com.ocak.ordu.core.data.sunucu.Sunucu
 }
