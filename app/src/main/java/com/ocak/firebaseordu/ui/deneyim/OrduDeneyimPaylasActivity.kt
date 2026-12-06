@@ -1,14 +1,15 @@
 package com.ocak.firebaseordu.ui.deneyim
 
+import com.ocak.firebaseordu.databinding.ActivitySharePostBinding
+import com.ocak.firebaseordu.R
+import com.ocak.ordu.core.ui.TemelActivity
+import com.ocak.ordu.core.ui.ortakOlay
+import com.ocak.ordu.core.ui.topla
+
 import android.os.Bundle
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
-import com.ocak.firebaseordu.R
-import com.ocak.firebaseordu.databinding.ActivitySharePostBinding
-import com.ocak.firebaseordu.ui.ortak.TemelActivity
-import com.ocak.firebaseordu.ui.ortak.ortakOlay
-import com.ocak.firebaseordu.ui.ortak.topla
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint

@@ -1,11 +1,14 @@
 package com.ocak.firebaseordu.ui.hikaye
 
-import com.ocak.firebaseordu.ui.ortak.gorselYukle
-
 import com.ocak.firebaseordu.R
+import com.ocak.firebaseordu.databinding.ActivityHikayeIzleyiciBinding
 import com.ocak.firebaseordu.domain.Hesaplamalar
 import com.ocak.firebaseordu.domain.HikayeGrubu
 import com.ocak.firebaseordu.ui.ortak.Gezinme
+import com.ocak.ordu.core.ui.gorselYukle
+import com.ocak.ordu.core.ui.ortakOlay
+import com.ocak.ordu.core.ui.topla
+
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.Context
@@ -20,11 +23,8 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import androidx.activity.viewModels
-import com.ocak.firebaseordu.ui.ortak.ortakOlay
-import com.ocak.firebaseordu.ui.ortak.topla
 import dagger.hilt.android.AndroidEntryPoint
 import com.google.android.material.progressindicator.LinearProgressIndicator
-import com.ocak.firebaseordu.databinding.ActivityHikayeIzleyiciBinding
 import com.squareup.picasso.Callback
 import com.squareup.picasso.Picasso
 

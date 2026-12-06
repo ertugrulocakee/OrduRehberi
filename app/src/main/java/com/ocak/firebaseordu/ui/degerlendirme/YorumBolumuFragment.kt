@@ -1,5 +1,13 @@
 package com.ocak.firebaseordu.ui.degerlendirme
 
+import com.ocak.firebaseordu.databinding.FragmentYorumBolumuBinding
+import com.ocak.firebaseordu.domain.Degerlendirmeler
+import com.ocak.ordu.core.domain.model.KatalogTuru
+import com.ocak.ordu.core.ui.gorselYukle
+import com.ocak.ordu.core.ui.kisaMesaj
+import com.ocak.ordu.core.ui.toplaGorunum
+import com.ocak.ordu.feature.hesap.UygulamaGirisActivity
+
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -13,13 +21,6 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.ocak.firebaseordu.databinding.FragmentYorumBolumuBinding
-import com.ocak.firebaseordu.domain.Degerlendirmeler
-import com.ocak.firebaseordu.domain.model.KatalogTuru
-import com.ocak.firebaseordu.ui.hesap.UygulamaGirisActivity
-import com.ocak.firebaseordu.ui.ortak.gorselYukle
-import com.ocak.firebaseordu.ui.ortak.kisaMesaj
-import com.ocak.firebaseordu.ui.ortak.toplaGorunum
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.Locale
 

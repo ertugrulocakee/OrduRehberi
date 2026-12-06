@@ -1,9 +1,8 @@
 package com.ocak.adminapp.domain
 
-import com.ocak.adminapp.domain.model.KatalogTuru
+import com.ocak.ordu.core.domain.model.DosyaAlani
+import com.ocak.ordu.core.domain.model.KatalogTuru
 
-/** Bir icerikle birlikte yuklenen dosya: Firestore alani ve Storage klasoru. */
-data class DosyaAlani(val alan: String, val klasor: String, val gorsel: Boolean = true)
 
 /** Yeni icerik eklerken gereken dosyalar ve konum; ziyaretci uygulamasinin okudugu alan adlariyla birebir. */
 data class IcerikSablonu(val tur: KatalogTuru, val dosyalar: List<DosyaAlani>, val konumGerekli: Boolean) {

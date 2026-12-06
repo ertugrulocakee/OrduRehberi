@@ -8,6 +8,7 @@ import com.ocak.firebaseordu.domain.model.AkisGonderisi
 import com.ocak.firebaseordu.domain.model.Mekan
 import com.ocak.firebaseordu.domain.model.MekanKategorisi
 import com.ocak.firebaseordu.domain.model.ProfilIstatistikleri
+
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

@@ -40,39 +40,39 @@
         </activity>
 
         <!-- Hesap -->
-        <activity android:name=".ui.hesap.UygulamaGirisActivity" android:screenOrientation="portrait" />
-        <activity android:name=".ui.hesap.KullaniciKaydiActivity" />
+        <activity android:name="com.ocak.ordu.feature.hesap.UygulamaGirisActivity" android:screenOrientation="portrait" />
+        <activity android:name="com.ocak.ordu.feature.hesap.KullaniciKaydiActivity" />
         <activity android:name=".ui.hesap.UygulamaAyarlariActivity" android:screenOrientation="portrait" />
-        <activity android:name=".ui.hesap.KullaniciBilgileriActivity" android:screenOrientation="portrait" />
-        <activity android:name=".ui.hesap.EmailDegisimiActivity" />
-        <activity android:name=".ui.hesap.SifreDegistirmeActivity" />
-        <activity android:name=".ui.hesap.HesapSilmeActivity" />
-        <activity android:name=".ui.hesap.UygulamaBilgileriActivity" />
+        <activity android:name="com.ocak.ordu.feature.hesap.KullaniciBilgileriActivity" android:screenOrientation="portrait" />
+        <activity android:name="com.ocak.ordu.feature.hesap.EmailDegisimiActivity" />
+        <activity android:name="com.ocak.ordu.feature.hesap.SifreDegistirmeActivity" />
+        <activity android:name="com.ocak.ordu.feature.hesap.HesapSilmeActivity" />
+        <activity android:name="com.ocak.ordu.feature.hesap.UygulamaBilgileriActivity" />
 
         <!-- Ana ekran ve deneyimler -->
         <activity android:name=".ui.deneyim.OrduDeneyimleriActivity" />
         <activity android:name=".ui.deneyim.OrduDeneyimPaylasmaActivity" />
 
         <!-- Rehber icerikleri: liste, detay ve yeni kayit formlari -->
-        <activity android:name=".ui.katalog.OrduTanitimActivity" android:screenOrientation="portrait" />
-        <activity android:name=".ui.seyahat.OrduSeyahatActivity" android:screenOrientation="portrait" />
+        <activity android:name="com.ocak.ordu.feature.rehber.katalog.OrduTanitimActivity" android:screenOrientation="portrait" />
+        <activity android:name="com.ocak.ordu.feature.rehber.seyahat.OrduSeyahatActivity" android:screenOrientation="portrait" />
         <activity android:name=".ui.katalog.KatalogListesiActivity" />
-        <activity android:name=".ui.katalog.YemekDetayiActivity" />
-        <activity android:name=".ui.katalog.MuzikDetayiActivity" />
-        <activity android:name=".ui.katalog.EtkinlikDetayiActivity" />
-        <activity android:name=".ui.katalog.TarimUrunuDetayiActivity" />
-        <activity android:name=".ui.katalog.HayvanIsiDetayiActivity" />
-        <activity android:name=".ui.katalog.MedyaDetayiActivity" />
-        <activity android:name=".ui.katalog.SporDetayiActivity" />
-        <activity android:name=".ui.katalog.YetkiliDetayiActivity" />
-        <activity android:name=".ui.katalog.SanayiDetayiActivity" />
-        <activity android:name=".ui.katalog.OkulDetayiActivity" />
-        <activity android:name=".ui.seyahat.OtelDetayiActivity" />
-        <activity android:name=".ui.seyahat.RestorantDetayiActivity" />
-        <activity android:name=".ui.seyahat.MekanDetayiActivity" />
-        <activity android:name=".ui.seyahat.IstasyonDetayActivity" />
-        <activity android:name=".ui.seyahat.ZiyaretciYorumlariActivity" />
-        <activity android:name=".ui.seyahat.UlasimActivity" />
+        <activity android:name="com.ocak.ordu.feature.rehber.katalog.YemekDetayiActivity" />
+        <activity android:name="com.ocak.ordu.feature.rehber.katalog.MuzikDetayiActivity" />
+        <activity android:name="com.ocak.ordu.feature.rehber.katalog.EtkinlikDetayiActivity" />
+        <activity android:name="com.ocak.ordu.feature.rehber.katalog.TarimUrunuDetayiActivity" />
+        <activity android:name="com.ocak.ordu.feature.rehber.katalog.HayvanIsiDetayiActivity" />
+        <activity android:name="com.ocak.ordu.feature.rehber.katalog.MedyaDetayiActivity" />
+        <activity android:name="com.ocak.ordu.feature.rehber.katalog.SporDetayiActivity" />
+        <activity android:name="com.ocak.ordu.feature.rehber.katalog.YetkiliDetayiActivity" />
+        <activity android:name="com.ocak.ordu.feature.rehber.katalog.SanayiDetayiActivity" />
+        <activity android:name="com.ocak.ordu.feature.rehber.katalog.OkulDetayiActivity" />
+        <activity android:name="com.ocak.ordu.feature.rehber.seyahat.OtelDetayiActivity" />
+        <activity android:name="com.ocak.ordu.feature.rehber.seyahat.RestorantDetayiActivity" />
+        <activity android:name="com.ocak.ordu.feature.rehber.seyahat.MekanDetayiActivity" />
+        <activity android:name="com.ocak.ordu.feature.rehber.seyahat.IstasyonDetayActivity" />
+        <activity android:name="com.ocak.ordu.feature.rehber.seyahat.ZiyaretciYorumlariActivity" />
+        <activity android:name="com.ocak.ordu.feature.rehber.seyahat.UlasimActivity" />
         <activity android:name=".ui.seyahat.UlasimOlusturGuncelleActivity" />
         <activity android:name=".ui.icerik.YemekOlusturActivity" />
         <activity android:name=".ui.icerik.HayvanIsiOlusturActivity" />
@@ -89,17 +89,17 @@
         <activity android:name=".ui.icerik.OtelOlusturActivity" />
         <activity android:name=".ui.icerik.RestorantOlusturActivity" />
         <activity android:name=".ui.icerik.KonumSecActivity" />
-        <activity android:name=".ui.seyahat.MapsActivity5" android:label="@string/title_activity_maps5" />
+        <activity android:name="com.ocak.ordu.feature.rehber.seyahat.MapsActivity5" android:label="@string/title_activity_maps5" />
 
         <!-- Yonetim -->
         <activity android:name=".ui.denetim.YorumDenetimiActivity" android:label="Yorum Denetimi" />
         <activity android:name=".ui.orduspor.OrdusporYonetimiActivity" />
-        <activity android:name=".ui.yarisma.NeKadarOrdulusunActivity" />
+        <activity android:name="com.ocak.ordu.feature.yarisma.NeKadarOrdulusunActivity" />
         <activity android:name=".ui.yarisma.TestOlusturActivity" />
 
         <!-- Diger -->
-        <activity android:name=".ui.hava.HavaActivity" android:screenOrientation="portrait" />
-        <activity android:name=".ui.ortak.WebActivity" />
+        <activity android:name="com.ocak.ordu.feature.hava.HavaActivity" android:screenOrientation="portrait" />
+        <activity android:name="com.ocak.ordu.core.ui.WebActivity" />
     </application>
 
 </manifest>

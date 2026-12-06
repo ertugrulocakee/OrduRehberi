@@ -1,5 +1,12 @@
 package com.ocak.firebaseordu.ui.degerlendirme
 
+import com.ocak.firebaseordu.R
+import com.ocak.firebaseordu.databinding.ActivityTumDegerlendirmelerBinding
+import com.ocak.firebaseordu.domain.Hesaplamalar
+import com.ocak.ordu.core.ui.TemelActivity
+import com.ocak.ordu.core.ui.kisaMesaj
+import com.ocak.ordu.core.ui.topla
+
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -7,12 +14,6 @@ import androidx.activity.viewModels
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.ocak.firebaseordu.R
-import com.ocak.firebaseordu.databinding.ActivityTumDegerlendirmelerBinding
-import com.ocak.firebaseordu.domain.Hesaplamalar
-import com.ocak.firebaseordu.ui.ortak.TemelActivity
-import com.ocak.firebaseordu.ui.ortak.kisaMesaj
-import com.ocak.firebaseordu.ui.ortak.topla
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint

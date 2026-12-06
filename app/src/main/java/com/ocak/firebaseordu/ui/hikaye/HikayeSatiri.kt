@@ -1,14 +1,14 @@
 package com.ocak.firebaseordu.ui.hikaye
 
-import com.ocak.firebaseordu.ui.ortak.gorselYukle
-
 import com.ocak.firebaseordu.R
+import com.ocak.firebaseordu.databinding.ItemHikayeBinding
 import com.ocak.firebaseordu.domain.HikayeGrubu
+import com.ocak.ordu.core.ui.gorselYukle
+
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
-import com.ocak.firebaseordu.databinding.ItemHikayeBinding
 
 /**
  * Akisin ustundeki hikaye halkalari. Ilk halka her zaman "Hikayen"dir:

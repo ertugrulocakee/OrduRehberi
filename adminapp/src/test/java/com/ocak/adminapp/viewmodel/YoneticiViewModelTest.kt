@@ -1,22 +1,23 @@
 package com.ocak.adminapp.viewmodel
 
-import android.net.Uri
-import androidx.lifecycle.SavedStateHandle
-import com.ocak.adminapp.data.repository.KatalogRepository
-import com.ocak.adminapp.domain.DosyaAlani
+import com.ocak.ordu.core.domain.model.DosyaAlani
 import com.ocak.adminapp.domain.IcerikBicimleri
 import com.ocak.adminapp.domain.IcerikSablonlari
-import com.ocak.adminapp.domain.model.KatalogIcerigi
-import com.ocak.adminapp.domain.model.KatalogOgesi
-import com.ocak.adminapp.domain.model.KatalogTuru
-import com.ocak.adminapp.domain.model.Konum
 import com.ocak.adminapp.domain.model.Mac
-import com.ocak.adminapp.domain.model.Sinav
-import com.ocak.adminapp.domain.model.Soru
-import com.ocak.adminapp.domain.model.UlasimBilgisi
 import com.ocak.adminapp.ui.icerik.IcerikOlusturViewModel
 import com.ocak.adminapp.ui.icerik.OlusturmaOlayi
 import com.ocak.adminapp.ui.yarisma.TestOlusturViewModel
+import com.ocak.ordu.core.data.repository.KatalogRepository
+import com.ocak.ordu.core.domain.model.KatalogIcerigi
+import com.ocak.ordu.core.domain.model.KatalogOgesi
+import com.ocak.ordu.core.domain.model.KatalogTuru
+import com.ocak.ordu.core.domain.model.Konum
+import com.ocak.ordu.core.domain.model.Sinav
+import com.ocak.ordu.core.domain.model.Soru
+import com.ocak.ordu.core.domain.model.UlasimBilgisi
+
+import android.net.Uri
+import androidx.lifecycle.SavedStateHandle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow

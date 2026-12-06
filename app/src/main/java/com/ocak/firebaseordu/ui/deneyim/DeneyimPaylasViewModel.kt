@@ -1,12 +1,13 @@
 package com.ocak.firebaseordu.ui.deneyim
 
-import android.net.Uri
-import androidx.lifecycle.SavedStateHandle
 import com.ocak.firebaseordu.data.repository.SosyalRepository
 import com.ocak.firebaseordu.data.repository.YeniGonderi
-import com.ocak.firebaseordu.ui.ortak.EkranOlayi
-import com.ocak.firebaseordu.ui.ortak.TemelViewModel
-import com.ocak.firebaseordu.ui.ortak.kullaniciMesaji
+import com.ocak.ordu.core.ui.EkranOlayi
+import com.ocak.ordu.core.ui.TemelViewModel
+import com.ocak.ordu.core.ui.kullaniciMesaji
+
+import android.net.Uri
+import androidx.lifecycle.SavedStateHandle
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

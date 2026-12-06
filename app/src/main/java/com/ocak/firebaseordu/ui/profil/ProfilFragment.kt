@@ -1,12 +1,19 @@
 package com.ocak.firebaseordu.ui.profil
 
 import com.ocak.firebaseordu.R
+import com.ocak.firebaseordu.databinding.FragmentProfilBinding
+import com.ocak.firebaseordu.databinding.ItemRozetBinding
 import com.ocak.firebaseordu.domain.Hesaplamalar
 import com.ocak.firebaseordu.domain.model.Rozet
 import com.ocak.firebaseordu.ui.anasayfa.EnBasaKaydirilabilir
 import com.ocak.firebaseordu.ui.hesap.UygulamaAyarlariActivity
 import com.ocak.firebaseordu.ui.ortak.Gezinme
+import com.ocak.firebaseordu.ui.ortak.GonderiIzgaraAdapter
 import com.ocak.firebaseordu.ui.seyahat.MekanAdapter
+import com.ocak.ordu.core.ui.EkranOlayi
+import com.ocak.ordu.core.ui.kisaMesaj
+import com.ocak.ordu.core.ui.toplaGorunum
+
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.os.Bundle
@@ -23,16 +30,10 @@ import androidx.core.text.inSpans
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import com.ocak.firebaseordu.ui.ortak.EkranOlayi
-import com.ocak.firebaseordu.ui.ortak.GonderiIzgaraAdapter
-import com.ocak.firebaseordu.ui.ortak.kisaMesaj
-import com.ocak.firebaseordu.ui.ortak.toplaGorunum
 import dagger.hilt.android.AndroidEntryPoint
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.ocak.firebaseordu.databinding.FragmentProfilBinding
-import com.ocak.firebaseordu.databinding.ItemRozetBinding
 import com.squareup.picasso.Picasso
 
 /** Bir gezginin profili: istatistikler, rozetler, takip, paylasimlar ve favori mekanlar. */
@@ -64,7 +65,7 @@ class ProfilFragment : Fragment(), EnBasaKaydirilabilir {
                 binding.rozetBasligi, binding.rozetler, binding.sekmeler, binding.yorumlarButonu).forEach { it.isVisible = false }
             binding.anaButon.text = "Giriş yap"
             binding.anaButon.setOnClickListener {
-                startActivity(Intent(requireContext(), com.ocak.firebaseordu.ui.hesap.UygulamaGirisActivity::class.java))
+                startActivity(Intent(requireContext(), com.ocak.ordu.feature.hesap.UygulamaGirisActivity::class.java))
             }
             return
         }

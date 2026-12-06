@@ -4,6 +4,7 @@ import com.ocak.firebaseordu.domain.OrdusporMantigi
 import com.ocak.firebaseordu.domain.model.Mac
 import com.ocak.firebaseordu.domain.model.Sonuc
 import com.ocak.firebaseordu.domain.model.Tahmin
+
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

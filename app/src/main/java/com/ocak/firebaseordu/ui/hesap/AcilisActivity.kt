@@ -1,6 +1,8 @@
 package com.ocak.firebaseordu.ui.hesap
 
 import com.ocak.firebaseordu.R
+import com.ocak.ordu.feature.hesap.UygulamaGirisActivity
+
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle

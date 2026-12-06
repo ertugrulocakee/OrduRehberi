@@ -1,19 +1,22 @@
 package com.ocak.firebaseordu.ui.anasayfa
 
 import com.ocak.firebaseordu.R
+import com.ocak.firebaseordu.databinding.ActivityAnaSayfaBinding
 import com.ocak.firebaseordu.ui.akis.AkisFragment
 import com.ocak.firebaseordu.ui.bildirim.BildirimlerActivity
 import com.ocak.firebaseordu.ui.hesap.UygulamaAyarlariActivity
-import com.ocak.firebaseordu.ui.hesap.UygulamaBilgileriActivity
-import com.ocak.firebaseordu.ui.hesap.UygulamaGirisActivity
-import com.ocak.firebaseordu.ui.katalog.OrduTanitimActivity
 import com.ocak.firebaseordu.ui.kesfet.KesfetFragment
 import com.ocak.firebaseordu.ui.kesfet.KesfetIzgarasiActivity
 import com.ocak.firebaseordu.ui.kultur.KulturFragment
 import com.ocak.firebaseordu.ui.ortak.Gezinme
 import com.ocak.firebaseordu.ui.profil.ProfilFragment
-import com.ocak.firebaseordu.ui.seyahat.OrduSeyahatActivity
-import com.ocak.firebaseordu.ui.yarisma.NeKadarOrdulusunActivity
+import com.ocak.ordu.core.ui.topla
+import com.ocak.ordu.feature.hesap.UygulamaBilgileriActivity
+import com.ocak.ordu.feature.hesap.UygulamaGirisActivity
+import com.ocak.ordu.feature.rehber.katalog.OrduTanitimActivity
+import com.ocak.ordu.feature.rehber.seyahat.OrduSeyahatActivity
+import com.ocak.ordu.feature.yarisma.NeKadarOrdulusunActivity
+
 import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
@@ -23,9 +26,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.activity.viewModels
-import com.ocak.firebaseordu.ui.ortak.topla
 import dagger.hilt.android.AndroidEntryPoint
-import com.ocak.firebaseordu.databinding.ActivityAnaSayfaBinding
 
 /**
  * Uygulamanin yeni ana ekrani: Akis (sosyal), Kesfet (puanli mekanlar),

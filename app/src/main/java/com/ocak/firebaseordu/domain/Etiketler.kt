@@ -1,6 +1,8 @@
 package com.ocak.firebaseordu.domain
 
 import com.ocak.firebaseordu.domain.model.AkisGonderisi
+import com.ocak.ordu.core.domain.MetinArama
+
 import java.util.Locale
 import kotlin.math.pow
 

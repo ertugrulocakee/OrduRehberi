@@ -4,6 +4,7 @@ import com.ocak.firebaseordu.domain.Etiketler
 import com.ocak.firebaseordu.domain.Hikaye
 import com.ocak.firebaseordu.domain.HikayeMantigi
 import com.ocak.firebaseordu.domain.model.AkisGonderisi
+
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

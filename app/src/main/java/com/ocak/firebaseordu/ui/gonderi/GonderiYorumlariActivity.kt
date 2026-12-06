@@ -1,10 +1,15 @@
 package com.ocak.firebaseordu.ui.gonderi
 
 import com.ocak.firebaseordu.R
+import com.ocak.firebaseordu.databinding.ActivityGonderiYorumlariBinding
+import com.ocak.firebaseordu.databinding.ItemGonderiYorumuBinding
 import com.ocak.firebaseordu.domain.Hesaplamalar
 import com.ocak.firebaseordu.domain.model.GonderiYorumu
 import com.ocak.firebaseordu.ui.ortak.Gezinme
-import com.ocak.firebaseordu.ui.ortak.TemelActivity
+import com.ocak.ordu.core.ui.TemelActivity
+import com.ocak.ordu.core.ui.kisaMesaj
+import com.ocak.ordu.core.ui.topla
+
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -12,15 +17,11 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import androidx.activity.viewModels
-import com.ocak.firebaseordu.ui.ortak.kisaMesaj
-import com.ocak.firebaseordu.ui.ortak.topla
 import dagger.hilt.android.AndroidEntryPoint
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.ocak.firebaseordu.databinding.ActivityGonderiYorumlariBinding
-import com.ocak.firebaseordu.databinding.ItemGonderiYorumuBinding
 import com.squareup.picasso.Picasso
 
 /** Bir deneyim paylasimina yazilan yorumlar; anlik guncellenir. */

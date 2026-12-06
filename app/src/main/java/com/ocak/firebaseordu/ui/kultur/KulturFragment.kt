@@ -1,20 +1,24 @@
 package com.ocak.firebaseordu.ui.kultur
 
 import com.ocak.firebaseordu.R
+import com.ocak.firebaseordu.databinding.FragmentKulturBinding
+import com.ocak.firebaseordu.databinding.ItemFavoriIcerikBinding
+import com.ocak.firebaseordu.databinding.ItemKulturKartiBinding
 import com.ocak.firebaseordu.domain.Degerlendirmeler
 import com.ocak.firebaseordu.domain.KulturIcerigi
 import com.ocak.firebaseordu.ui.anasayfa.EnBasaKaydirilabilir
-import com.ocak.firebaseordu.ui.hava.HavaActivity
-import com.ocak.firebaseordu.domain.model.KatalogTuru
 import com.ocak.firebaseordu.ui.ortak.KatalogGezinme
+import com.ocak.firebaseordu.ui.ortak.etiket
 import com.ocak.firebaseordu.ui.ortak.ikon
 import com.ocak.firebaseordu.ui.ortak.renk
-import com.ocak.firebaseordu.ui.ortak.etiket
-import com.ocak.firebaseordu.ui.ortak.toplaGorunum
+import com.ocak.ordu.core.domain.model.KatalogTuru
+import com.ocak.ordu.core.ui.toplaGorunum
+import com.ocak.ordu.feature.hava.HavaActivity
+import com.ocak.ordu.feature.rehber.seyahat.UlasimActivity
+import com.ocak.ordu.feature.yarisma.NeKadarOrdulusunActivity
+
 import androidx.fragment.app.viewModels
 import dagger.hilt.android.AndroidEntryPoint
-import com.ocak.firebaseordu.ui.seyahat.UlasimActivity
-import com.ocak.firebaseordu.ui.yarisma.NeKadarOrdulusunActivity
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
@@ -30,10 +34,7 @@ import androidx.fragment.app.Fragment
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.ocak.firebaseordu.databinding.ItemFavoriIcerikBinding
 import androidx.recyclerview.widget.RecyclerView
-import com.ocak.firebaseordu.databinding.FragmentKulturBinding
-import com.ocak.firebaseordu.databinding.ItemKulturKartiBinding
 
 /** Ordu'nun kulturel icerikleri icin tek giris noktasi. */
 @AndroidEntryPoint

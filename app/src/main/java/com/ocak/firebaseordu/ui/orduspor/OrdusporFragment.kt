@@ -1,13 +1,18 @@
 package com.ocak.firebaseordu.ui.orduspor
 
 import com.ocak.firebaseordu.R
+import com.ocak.firebaseordu.databinding.FragmentOrdusporBinding
+import com.ocak.firebaseordu.databinding.ItemMacSonucuBinding
 import com.ocak.firebaseordu.domain.OrdusporMantigi
 import com.ocak.firebaseordu.domain.model.Mac
 import com.ocak.firebaseordu.domain.model.Sonuc
-import com.ocak.firebaseordu.domain.model.Tahmin
 import com.ocak.firebaseordu.domain.model.TribunMesaji
 import com.ocak.firebaseordu.ui.anasayfa.EnBasaKaydirilabilir
 import com.ocak.firebaseordu.ui.ortak.Gezinme
+import com.ocak.ordu.core.ui.EkranOlayi
+import com.ocak.ordu.core.ui.kisaMesaj
+import com.ocak.ordu.core.ui.toplaGorunum
+
 import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -25,12 +30,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.fragment.app.viewModels
-import com.ocak.firebaseordu.ui.ortak.EkranOlayi
-import com.ocak.firebaseordu.ui.ortak.kisaMesaj
-import com.ocak.firebaseordu.ui.ortak.toplaGorunum
 import dagger.hilt.android.AndroidEntryPoint
-import com.ocak.firebaseordu.databinding.FragmentOrdusporBinding
-import com.ocak.firebaseordu.databinding.ItemMacSonucuBinding
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat

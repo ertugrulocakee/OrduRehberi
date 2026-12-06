@@ -1,12 +1,13 @@
 package com.ocak.firebaseordu.ui.ortak
 
+import com.ocak.firebaseordu.domain.Etiketler
+import com.ocak.ordu.core.domain.MetinArama
+
 import android.text.SpannableString
 import android.text.Spanned
 import android.text.TextPaint
 import android.text.style.ClickableSpan
 import android.view.View
-import com.ocak.firebaseordu.domain.Etiketler
-import com.ocak.firebaseordu.domain.MetinArama
 
 /** Gonderi metnindeki #etiketleri tiklanabilir yapar; tiklaninca [tikla] etiketle (# olmadan) cagrilir. */
 object EtiketMetni {

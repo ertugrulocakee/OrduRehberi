@@ -1,16 +1,17 @@
 package com.ocak.firebaseordu.ui.degerlendirme
 
-import android.net.Uri
-import androidx.lifecycle.SavedStateHandle
-import androidx.lifecycle.viewModelScope
 import com.ocak.firebaseordu.data.repository.DegerlendirmeRepository
-import com.ocak.firebaseordu.data.repository.OturumRepository
 import com.ocak.firebaseordu.domain.Degerlendirme
 import com.ocak.firebaseordu.domain.DegerlendirmeOzeti
 import com.ocak.firebaseordu.domain.Degerlendirmeler
-import com.ocak.firebaseordu.domain.model.KatalogTuru
-import com.ocak.firebaseordu.ui.ortak.TemelViewModel
-import com.ocak.firebaseordu.ui.ortak.kullaniciMesaji
+import com.ocak.ordu.core.data.repository.OturumRepository
+import com.ocak.ordu.core.domain.model.KatalogTuru
+import com.ocak.ordu.core.ui.TemelViewModel
+import com.ocak.ordu.core.ui.kullaniciMesaji
+
+import android.net.Uri
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi

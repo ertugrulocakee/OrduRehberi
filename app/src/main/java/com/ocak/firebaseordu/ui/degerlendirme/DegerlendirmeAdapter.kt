@@ -1,14 +1,16 @@
 package com.ocak.firebaseordu.ui.degerlendirme
 
 import com.ocak.firebaseordu.R
+import com.ocak.firebaseordu.databinding.ItemDegerlendirmeBinding
 import com.ocak.firebaseordu.domain.Degerlendirme
 import com.ocak.firebaseordu.domain.Degerlendirmeler
 import com.ocak.firebaseordu.domain.Hesaplamalar
-import com.ocak.firebaseordu.domain.model.KatalogTuru
 import com.ocak.firebaseordu.ui.ortak.Gezinme
 import com.ocak.firebaseordu.ui.ortak.KatalogGezinme
 import com.ocak.firebaseordu.ui.ortak.etiket
-import com.ocak.firebaseordu.ui.ortak.gorselYukle
+import com.ocak.ordu.core.domain.model.KatalogTuru
+import com.ocak.ordu.core.ui.gorselYukle
+
 import android.app.Dialog
 import android.content.Context
 import android.view.LayoutInflater
@@ -20,7 +22,6 @@ import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.ocak.firebaseordu.databinding.ItemDegerlendirmeBinding
 
 /** Yorum satiri; detay ekranindaki bolumde, tum yorumlar ekraninda ve profilde kullanilir. */
 class DegerlendirmeAdapter(

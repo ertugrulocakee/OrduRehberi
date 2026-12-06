@@ -1,7 +1,8 @@
 package com.ocak.adminapp.data.repository
 
-import android.content.Context
 import com.ocak.adminapp.ornek.OrnekVeri
+
+import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton

@@ -35,9 +35,10 @@ object EkranDumanTesti {
     }
 
     fun ekranlar(): List<Array<Any>> =
-        Regex("""android:name="\.(ui\.\w+\.\w+Activity)"""")
+        // Uygulamanin kendi ekranlari (.ui...) ve ortak modullerden gelenler (com.ocak.ordu...)
+        Regex("""android:name="(\.ui\.\w+\.\w+Activity|com\.ocak\.ordu\.[\w.]+Activity)"""")
             .findAll(File("src/main/AndroidManifest.xml").readText())
-            .map { arrayOf<Any>(it.groupValues[1]) }.toList()
+            .map { arrayOf<Any>(it.groupValues[1].removePrefix(".")) }.toList()
 
     fun bekle(ms: Long = 0) {
         val bitis = System.currentTimeMillis() + ms
@@ -51,7 +52,7 @@ object EkranDumanTesti {
     /** @return ekranda gorunen uyari (Toast) metinleri */
     fun calistir(sinifAdi: String, klasor: String, veriBekleMs: Long = 0, doldur: Boolean = false): List<String> {
         @Suppress("UNCHECKED_CAST")
-        val sinif = Class.forName("com.ocak.firebaseordu.$sinifAdi") as Class<out Activity>
+        val sinif = Class.forName(if (sinifAdi.startsWith("com.")) sinifAdi else "com.ocak.firebaseordu.$sinifAdi") as Class<out Activity>
         val niyet = Intent(ApplicationProvider.getApplicationContext(), sinif)
             .putExtra("ad", "Deneme").putExtra("id", "deneme")
             .putExtra("istasyonId", "deneme").putExtra("mekanId", "deneme")

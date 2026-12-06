@@ -1,15 +1,17 @@
 package com.ocak.firebaseordu.ui.kesfet
 
-import androidx.lifecycle.SavedStateHandle
-import androidx.lifecycle.viewModelScope
 import com.ocak.firebaseordu.data.repository.SosyalRepository
 import com.ocak.firebaseordu.domain.KesfetMantigi
 import com.ocak.firebaseordu.domain.Siralama
 import com.ocak.firebaseordu.domain.model.Mekan
 import com.ocak.firebaseordu.domain.model.MekanKategorisi
-import com.ocak.firebaseordu.ui.ortak.EkranOlayi
-import com.ocak.firebaseordu.ui.ortak.TemelViewModel
-import com.ocak.firebaseordu.ui.ortak.kullaniciMesaji
+import com.ocak.ordu.core.data.konum.KonumSaglayici
+import com.ocak.ordu.core.ui.EkranOlayi
+import com.ocak.ordu.core.ui.TemelViewModel
+import com.ocak.ordu.core.ui.kullaniciMesaji
+
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -44,6 +46,7 @@ data class KesfetDurumu(
 class KesfetViewModel @Inject constructor(
     private val kayitli: SavedStateHandle,
     private val sosyal: SosyalRepository,
+    private val konumSaglayici: KonumSaglayici,
 ) : TemelViewModel<EkranOlayi>() {
 
     private val mekanlar = MutableStateFlow<List<Mekan>?>(null)
@@ -87,6 +90,13 @@ class KesfetViewModel @Inject constructor(
     fun siralamaSec(s: Siralama) { kayitli[SIRALAMA] = s }
     fun ara(q: String) { kayitli[SORGU] = q }
     fun konumGeldi(enlem: Double, boylam: Double) { konum.value = enlem to boylam }
+
+    /** Izin verildikten sonra cagrilir: konumu alir, alinamazsa siralamayi geri alir. */
+    fun konumuAl() = calistir {
+        val yer = konumSaglayici.simdikiKonum()
+        if (yer == null) konumAlinamadi("Konum alınamadı. Konum servisinin açık olduğundan emin olun.")
+        else konumGeldi(yer.enlem, yer.boylam)
+    }
     fun konumAlinamadi(mesaj: String) {
         olay(EkranOlayi.Mesaj(mesaj))
         siralamaSec(Siralama.EN_IYI)

@@ -1,20 +1,22 @@
 package com.ocak.adminapp.ui.seyahat
 
+import com.ocak.adminapp.databinding.ActivityUlasimOlusturGuncelleBinding
+import com.ocak.ordu.core.data.repository.KatalogRepository
+import com.ocak.ordu.core.ui.EkranOlayi
+import com.ocak.ordu.core.ui.TemelActivity
+import com.ocak.ordu.core.ui.TemelViewModel
+import com.ocak.ordu.core.ui.gorselYukle
+import com.ocak.ordu.core.ui.kullaniciMesaji
+import com.ocak.ordu.core.ui.ortakOlay
+import com.ocak.ordu.core.ui.topla
+import com.ocak.ordu.feature.rehber.seyahat.UlasimViewModel
+
 import android.net.Uri
 import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
-import com.ocak.adminapp.data.repository.KatalogRepository
-import com.ocak.adminapp.databinding.ActivityUlasimOlusturGuncelleBinding
-import com.ocak.adminapp.ui.ortak.EkranOlayi
-import com.ocak.adminapp.ui.ortak.TemelActivity
-import com.ocak.adminapp.ui.ortak.TemelViewModel
-import com.ocak.adminapp.ui.ortak.gorselYukle
-import com.ocak.adminapp.ui.ortak.kullaniciMesaji
-import com.ocak.adminapp.ui.ortak.ortakOlay
-import com.ocak.adminapp.ui.ortak.topla
 import dagger.hilt.android.AndroidEntryPoint
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow

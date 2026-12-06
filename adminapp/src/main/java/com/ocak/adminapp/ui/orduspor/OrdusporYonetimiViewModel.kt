@@ -1,11 +1,12 @@
 package com.ocak.adminapp.ui.orduspor
 
-import androidx.lifecycle.SavedStateHandle
-import androidx.lifecycle.viewModelScope
 import com.ocak.adminapp.data.repository.OrdusporYonetimRepository
 import com.ocak.adminapp.domain.model.Mac
-import com.ocak.adminapp.ui.ortak.TemelViewModel
-import com.ocak.adminapp.ui.ortak.kullaniciMesaji
+import com.ocak.ordu.core.ui.TemelViewModel
+import com.ocak.ordu.core.ui.kullaniciMesaji
+
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted

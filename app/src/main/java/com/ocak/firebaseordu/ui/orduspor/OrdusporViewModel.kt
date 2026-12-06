@@ -1,16 +1,17 @@
 package com.ocak.firebaseordu.ui.orduspor
 
-import androidx.lifecycle.viewModelScope
 import com.ocak.firebaseordu.data.repository.OrdusporRepository
-import com.ocak.firebaseordu.data.repository.OturumRepository
 import com.ocak.firebaseordu.domain.OrdusporMantigi
 import com.ocak.firebaseordu.domain.model.Mac
 import com.ocak.firebaseordu.domain.model.Tahmin
 import com.ocak.firebaseordu.domain.model.TahminKrali
 import com.ocak.firebaseordu.domain.model.TribunMesaji
-import com.ocak.firebaseordu.ui.ortak.EkranOlayi
-import com.ocak.firebaseordu.ui.ortak.TemelViewModel
-import com.ocak.firebaseordu.ui.ortak.kullaniciMesaji
+import com.ocak.ordu.core.data.repository.OturumRepository
+import com.ocak.ordu.core.ui.EkranOlayi
+import com.ocak.ordu.core.ui.TemelViewModel
+import com.ocak.ordu.core.ui.kullaniciMesaji
+
+import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow

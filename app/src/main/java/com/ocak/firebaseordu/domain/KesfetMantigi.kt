@@ -2,6 +2,8 @@ package com.ocak.firebaseordu.domain
 
 import com.ocak.firebaseordu.domain.model.Mekan
 import com.ocak.firebaseordu.domain.model.MekanKategorisi
+import com.ocak.ordu.core.domain.MetinArama
+
 enum class Siralama(val baslik: String) {
     EN_IYI("En Yüksek Puan"),
     EN_COK_YORUM("En Çok Yorumlanan"),

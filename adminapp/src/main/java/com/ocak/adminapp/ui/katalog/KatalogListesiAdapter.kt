@@ -1,13 +1,14 @@
 package com.ocak.adminapp.ui.katalog
 
+import com.ocak.adminapp.databinding.ItemKatalogBinding
+import com.ocak.ordu.core.domain.model.KatalogOgesi
+import com.ocak.ordu.core.ui.gorselYukle
+
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.ocak.adminapp.databinding.ItemKatalogBinding
-import com.ocak.adminapp.domain.model.KatalogOgesi
-import com.ocak.adminapp.ui.ortak.gorselYukle
 
 /** Yonetici liste satiri: dokununca detay, cop kutusuyla silme (onayi ekran sorar). */
 class KatalogListesiAdapter(

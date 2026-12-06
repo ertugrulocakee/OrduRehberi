@@ -1,10 +1,12 @@
 package com.ocak.adminapp.ui.hesap
 
+import com.ocak.adminapp.R
+import com.ocak.ordu.feature.hesap.UygulamaGirisActivity
+
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
-import com.ocak.adminapp.R
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 

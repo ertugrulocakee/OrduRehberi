@@ -1,11 +1,12 @@
 package com.ocak.firebaseordu.domain
 
-import com.ocak.firebaseordu.domain.model.TahminKrali
 import com.ocak.firebaseordu.domain.model.Mac
 import com.ocak.firebaseordu.domain.model.SezonOzeti
 import com.ocak.firebaseordu.domain.model.Sonuc
 import com.ocak.firebaseordu.domain.model.Tahmin
 import com.ocak.firebaseordu.domain.model.TahminDagilimi
+import com.ocak.firebaseordu.domain.model.TahminKrali
+
 /** Orduspor bolumunun Android'den bagimsiz hesaplamalari. */
 object OrdusporMantigi {
 

@@ -1,16 +1,17 @@
 package com.ocak.firebaseordu.ui.kesfet
 
+import com.ocak.firebaseordu.R
+import com.ocak.firebaseordu.databinding.ActivityKesfetIzgarasiBinding
+import com.ocak.firebaseordu.ui.ortak.GonderiIzgaraAdapter
+import com.ocak.ordu.core.ui.TemelActivity
+import com.ocak.ordu.core.ui.topla
+
 import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.recyclerview.widget.GridLayoutManager
 import com.google.android.material.chip.Chip
-import com.ocak.firebaseordu.R
-import com.ocak.firebaseordu.databinding.ActivityKesfetIzgarasiBinding
-import com.ocak.firebaseordu.ui.ortak.GonderiIzgaraAdapter
-import com.ocak.firebaseordu.ui.ortak.TemelActivity
-import com.ocak.firebaseordu.ui.ortak.topla
 import dagger.hilt.android.AndroidEntryPoint
 
 /**

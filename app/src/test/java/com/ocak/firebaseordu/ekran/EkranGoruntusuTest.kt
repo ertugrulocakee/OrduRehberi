@@ -1,7 +1,14 @@
 package com.ocak.firebaseordu.ekran
 
 import com.ocak.firebaseordu.R
+import com.ocak.firebaseordu.databinding.FragmentOrdusporBinding
+import com.ocak.firebaseordu.databinding.ItemAkisGonderiBinding
+import com.ocak.firebaseordu.databinding.ItemMacSonucuBinding
+import com.ocak.firebaseordu.databinding.ItemMekanBinding
+import com.ocak.firebaseordu.databinding.ItemMekanVitrinBinding
+import com.ocak.firebaseordu.databinding.ItemTribunMesajiBinding
 import com.ocak.firebaseordu.ui.kultur.KulturFragment
+
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -11,9 +18,6 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
 import org.robolectric.Robolectric
-import com.ocak.firebaseordu.databinding.ItemAkisGonderiBinding
-import com.ocak.firebaseordu.databinding.ItemMekanBinding
-import com.ocak.firebaseordu.databinding.ItemMekanVitrinBinding
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner

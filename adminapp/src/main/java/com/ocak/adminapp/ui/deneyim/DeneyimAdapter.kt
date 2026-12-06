@@ -1,15 +1,16 @@
 package com.ocak.adminapp.ui.deneyim
 
+import com.ocak.adminapp.R
+import com.ocak.adminapp.databinding.RecyclerRowShareBinding
+import com.ocak.adminapp.domain.model.Deneyim
+import com.ocak.ordu.core.ui.gorselYukle
+
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.PopupMenu
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.ocak.adminapp.R
-import com.ocak.adminapp.databinding.RecyclerRowShareBinding
-import com.ocak.adminapp.domain.model.Deneyim
-import com.ocak.adminapp.ui.ortak.gorselYukle
 
 /** Deneyim karti; ust kosedeki menuden silinir (onayi ekran sorar). */
 class DeneyimAdapter(private val sil: (Deneyim) -> Unit) : ListAdapter<Deneyim, DeneyimAdapter.Kart>(FARK) {

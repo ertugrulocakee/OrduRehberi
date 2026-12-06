@@ -1,26 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="marka_adi">Ordu Rehberi</string>
-    <string name="marka_slogan">Ordu\'yu keşfet, paylaş, yaşa</string>
-    <string name="giris_baslik">Tekrar hoş geldin</string>
-    <string name="giris_alt_baslik">Hesabına giriş yaparak devam et</string>
-    <string name="giris_eposta">E-posta</string>
-    <string name="giris_sifre">Şifre</string>
-    <string name="giris_hesap_yok">Hesabın yok mu?</string>
-    <string name="kayit_baslik">Hesap oluştur</string>
-    <string name="kayit_alt_baslik">Ordu topluluğuna katıl, deneyimlerini paylaş</string>
-    <string name="kayit_fotograf">Profil fotoğrafı ekle</string>
-    <string name="kayit_ad">Ad</string>
-    <string name="kayit_soyad">Soyad</string>
-    <string name="kayit_sifre_tekrar">Şifre (tekrar)</string>
-    <string name="kayit_buton">Hesabımı oluştur</string>
     <string name="acilis_alt_yazi">Kültür · Gezi · Topluluk</string>
     <string name="menu_tanitim_baslik">Ordu\'yu Tanı</string>
-    <string name="menu_tanitim_alt">Mutfağından sanatına, Ordu\'nun kültürel mirası</string>
     <string name="menu_seyahat_baslik">Ordu\'da Seyahat</string>
-    <string name="menu_seyahat_alt">Konaklama, lezzet durakları ve gezilecek yerler</string>
     <string name="ayarlar_hesap">Hesap</string>
     <string name="ayarlar_tehlikeli">Tehlikeli bölge</string>
-    <string name="silme_aciklama">Hesabın ve paylaşımların kalıcı olarak silinir. Bu işlem geri alınamaz.</string>
-    <string name="silme_buton">Hesabımı kalıcı olarak sil</string>
 </resources>

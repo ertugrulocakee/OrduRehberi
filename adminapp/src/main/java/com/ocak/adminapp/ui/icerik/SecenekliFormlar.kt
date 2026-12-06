@@ -1,8 +1,5 @@
 package com.ocak.adminapp.ui.icerik
 
-import android.os.Bundle
-import android.widget.CheckBox
-import androidx.core.view.isVisible
 import com.ocak.adminapp.R
 import com.ocak.adminapp.databinding.ActivityEgitimOlusturBinding
 import com.ocak.adminapp.databinding.ActivityMedyaOlusturBinding
@@ -10,7 +7,11 @@ import com.ocak.adminapp.databinding.ActivityOtelOlusturBinding
 import com.ocak.adminapp.databinding.ActivityRestorantOlusturBinding
 import com.ocak.adminapp.databinding.ActivitySporOlusturBinding
 import com.ocak.adminapp.domain.IcerikBicimleri
-import com.ocak.adminapp.domain.model.KatalogTuru
+import com.ocak.ordu.core.domain.model.KatalogTuru
+
+import android.os.Bundle
+import android.widget.CheckBox
+import androidx.core.view.isVisible
 import dagger.hilt.android.AndroidEntryPoint
 
 /* Secenek dugmeleri, onay kutulari ve calisma saatleri iceren formlar. */

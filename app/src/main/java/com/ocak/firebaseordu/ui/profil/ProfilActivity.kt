@@ -1,10 +1,11 @@
 package com.ocak.firebaseordu.ui.profil
 
 import com.ocak.firebaseordu.R
-import com.ocak.firebaseordu.data.repository.OturumRepository
+import com.ocak.ordu.core.data.repository.OturumRepository
+import com.ocak.ordu.core.ui.TemelActivity
+
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
-import com.ocak.firebaseordu.ui.ortak.TemelActivity
 import android.os.Bundle
 import android.widget.FrameLayout
 import androidx.appcompat.app.AppCompatActivity

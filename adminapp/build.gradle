@@ -57,6 +57,14 @@ dependencies {
     implementation libs.bundles.androidx.ui
     implementation libs.bundles.coroutines
 
+    implementation project(':core:domain')
+    implementation project(':core:data')
+    implementation project(':core:ui')
+    implementation project(':feature:hesap')
+    implementation project(':feature:hava')
+    implementation project(':feature:rehber')
+    implementation project(':feature:yarisma')
+
     implementation libs.hilt.android
     ksp libs.hilt.compiler
 

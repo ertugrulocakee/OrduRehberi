@@ -1,13 +1,17 @@
 package com.ocak.firebaseordu.ui.kesfet
 
+import com.ocak.firebaseordu.databinding.FragmentKesfetBinding
 import com.ocak.firebaseordu.domain.Siralama
 import com.ocak.firebaseordu.domain.model.MekanKategorisi
 import com.ocak.firebaseordu.ui.anasayfa.EnBasaKaydirilabilir
 import com.ocak.firebaseordu.ui.ortak.Gezinme
 import com.ocak.firebaseordu.ui.seyahat.MekanAdapter
 import com.ocak.firebaseordu.ui.seyahat.VitrinAdapter
+import com.ocak.ordu.core.ui.EkranOlayi
+import com.ocak.ordu.core.ui.kisaMesaj
+import com.ocak.ordu.core.ui.toplaGorunum
+
 import android.Manifest
-import android.annotation.SuppressLint
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -20,17 +24,10 @@ import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.google.android.gms.location.LocationServices
-import com.google.android.gms.location.Priority
 import com.google.android.material.chip.Chip
 import androidx.fragment.app.viewModels
-import com.ocak.firebaseordu.ui.ortak.EkranOlayi
-import com.ocak.firebaseordu.ui.ortak.kisaMesaj
-import com.ocak.firebaseordu.ui.ortak.toplaGorunum
 import dagger.hilt.android.AndroidEntryPoint
-import com.ocak.firebaseordu.databinding.FragmentKesfetBinding
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.tasks.await
 
 /**
  * TripAdvisor tarzi kesif ekrani: tum mekanlar gezgin puanlarina gore siralanir,
@@ -110,18 +107,7 @@ class KesfetFragment : Fragment(), EnBasaKaydirilabilir {
         )
     }
 
-    @SuppressLint("MissingPermission")
-    private fun konumuAl() {
-        viewLifecycleOwner.lifecycleScope.launch {
-            val istemci = LocationServices.getFusedLocationProviderClient(requireContext())
-            val yer = runCatching {
-                istemci.getCurrentLocation(Priority.PRIORITY_BALANCED_POWER_ACCURACY, null).await()
-                    ?: istemci.lastLocation.await()
-            }.getOrNull()
-            if (yer == null) vm.konumAlinamadi("Konum alınamadı. Konum servisinin açık olduğundan emin olun.")
-            else vm.konumGeldi(yer.latitude, yer.longitude)
-        }
-    }
+    private fun konumuAl() = vm.konumuAl()
 
     private fun goster(d: KesfetDurumu) {
         val b = _binding ?: return

@@ -1,5 +1,10 @@
 package com.ocak.adminapp.ui.icerik
 
+import com.ocak.adminapp.R
+import com.ocak.ordu.core.domain.model.Konum
+import com.ocak.ordu.core.ui.TemelActivity
+import com.ocak.ordu.core.ui.kisaMesaj
+
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -12,10 +17,6 @@ import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.MarkerOptions
-import com.ocak.adminapp.R
-import com.ocak.adminapp.domain.model.Konum
-import com.ocak.adminapp.ui.ortak.TemelActivity
-import com.ocak.adminapp.ui.ortak.kisaMesaj
 
 /**
  * Yeni icerigin haritadaki yeri: uzun basilan nokta isaretlenir, "Kaydet" ile forma doner.

@@ -1,9 +1,14 @@
 package com.ocak.adminapp.ui.hesap
 
+import com.ocak.adminapp.databinding.ActivityUserSettingsBinding
+import com.ocak.ordu.core.ui.TemelActivity
+import com.ocak.ordu.feature.hesap.EmailDegisimiActivity
+import com.ocak.ordu.feature.hesap.HesapSilmeActivity
+import com.ocak.ordu.feature.hesap.KullaniciBilgileriActivity
+import com.ocak.ordu.feature.hesap.SifreDegistirmeActivity
+
 import android.content.Intent
 import android.os.Bundle
-import com.ocak.adminapp.databinding.ActivityUserSettingsBinding
-import com.ocak.adminapp.ui.ortak.TemelActivity
 
 /** Hesap ayarlari menusu: profil, e-posta, sifre ve hesabi silme. */
 class UygulamaAyarlariActivity : TemelActivity() {

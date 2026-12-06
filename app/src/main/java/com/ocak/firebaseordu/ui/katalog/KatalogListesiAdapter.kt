@@ -1,14 +1,15 @@
 package com.ocak.firebaseordu.ui.katalog
 
+import com.ocak.firebaseordu.databinding.ItemKatalogBinding
+import com.ocak.ordu.core.domain.model.KatalogOgesi
+import com.ocak.ordu.core.ui.gorselYukle
+
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.ocak.firebaseordu.databinding.ItemKatalogBinding
-import com.ocak.firebaseordu.domain.model.KatalogOgesi
-import com.ocak.firebaseordu.ui.ortak.gorselYukle
 
 /** Tum rehber listelerinin ortak satiri; yalnizca ekrana cizer, tiklamayi disari bildirir. */
 class KatalogListesiAdapter(

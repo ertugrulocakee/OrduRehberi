@@ -1,9 +1,10 @@
 package com.ocak.adminapp.data.repository
 
+import com.ocak.adminapp.domain.model.DenetimKaydi
+import com.ocak.ordu.core.data.firebase.tarihMs
+
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
-import com.ocak.adminapp.data.firebase.tarihMs
-import com.ocak.adminapp.domain.model.DenetimKaydi
 import kotlinx.coroutines.tasks.await
 import javax.inject.Inject
 import javax.inject.Singleton

@@ -1,19 +1,20 @@
 package com.ocak.adminapp.ui.deneyim
 
+import com.ocak.adminapp.R
+import com.ocak.adminapp.data.repository.DeneyimRepository
+import com.ocak.adminapp.databinding.ActivitySharePostBinding
+import com.ocak.ordu.core.ui.EkranOlayi
+import com.ocak.ordu.core.ui.TemelActivity
+import com.ocak.ordu.core.ui.TemelViewModel
+import com.ocak.ordu.core.ui.kullaniciMesaji
+import com.ocak.ordu.core.ui.ortakOlay
+import com.ocak.ordu.core.ui.topla
+
 import android.net.Uri
 import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.lifecycle.SavedStateHandle
-import com.ocak.adminapp.R
-import com.ocak.adminapp.data.repository.DeneyimRepository
-import com.ocak.adminapp.databinding.ActivitySharePostBinding
-import com.ocak.adminapp.ui.ortak.EkranOlayi
-import com.ocak.adminapp.ui.ortak.TemelActivity
-import com.ocak.adminapp.ui.ortak.TemelViewModel
-import com.ocak.adminapp.ui.ortak.kullaniciMesaji
-import com.ocak.adminapp.ui.ortak.ortakOlay
-import com.ocak.adminapp.ui.ortak.topla
 import dagger.hilt.android.AndroidEntryPoint
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow

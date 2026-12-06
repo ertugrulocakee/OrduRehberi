@@ -1,18 +1,21 @@
 package com.ocak.firebaseordu.data.repository
 
-import com.google.firebase.Timestamp
-import com.google.firebase.firestore.DocumentSnapshot
-import com.google.firebase.firestore.FieldValue
-import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.Query
-import com.ocak.firebaseordu.data.firebase.anlik
-import com.ocak.firebaseordu.data.firebase.metinListesi
-import com.ocak.firebaseordu.data.firebase.tarihMs
 import com.ocak.firebaseordu.domain.OrdusporMantigi
 import com.ocak.firebaseordu.domain.model.Mac
 import com.ocak.firebaseordu.domain.model.Tahmin
 import com.ocak.firebaseordu.domain.model.TahminKrali
 import com.ocak.firebaseordu.domain.model.TribunMesaji
+import com.ocak.ordu.core.data.firebase.anlik
+import com.ocak.ordu.core.data.firebase.metinListesi
+import com.ocak.ordu.core.data.firebase.tarihMs
+import com.ocak.ordu.core.data.repository.OturumGerekli
+import com.ocak.ordu.core.data.repository.OturumRepository
+
+import com.google.firebase.Timestamp
+import com.google.firebase.firestore.DocumentSnapshot
+import com.google.firebase.firestore.FieldValue
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.Query
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await

@@ -51,49 +51,49 @@
             android:name=".ui.profil.ProfilActivity"
             android:label="Gezgin Profili" />
         <activity
-            android:name=".ui.yarisma.NeKadarOrdulusunActivity"
+            android:name="com.ocak.ordu.feature.yarisma.NeKadarOrdulusunActivity"
             android:label="Ne Kadar Ordulusun?" />
         <activity
-            android:name=".ui.katalog.YetkiliDetayiActivity"
+            android:name="com.ocak.ordu.feature.rehber.katalog.YetkiliDetayiActivity"
             android:label="Yetkili" />
         <activity
-            android:name=".ui.katalog.YemekDetayiActivity"
+            android:name="com.ocak.ordu.feature.rehber.katalog.YemekDetayiActivity"
             android:label="Yemek Tarifi" />
         <activity
-            android:name=".ui.ortak.WebActivity"
+            android:name="com.ocak.ordu.core.ui.WebActivity"
             android:label="Web Sitesi" />
         <activity
-            android:name=".ui.seyahat.UlasimActivity"
+            android:name="com.ocak.ordu.feature.rehber.seyahat.UlasimActivity"
             android:label="Ulaşım" />
         <activity
-            android:name=".ui.katalog.TarimUrunuDetayiActivity"
+            android:name="com.ocak.ordu.feature.rehber.katalog.TarimUrunuDetayiActivity"
             android:label="Tarım Ürünü" />
         <activity
-            android:name=".ui.katalog.SporDetayiActivity"
+            android:name="com.ocak.ordu.feature.rehber.katalog.SporDetayiActivity"
             android:label="Spor" />
         <activity
-            android:name=".ui.katalog.SanayiDetayiActivity"
+            android:name="com.ocak.ordu.feature.rehber.katalog.SanayiDetayiActivity"
             android:label="Firma" />
         <activity
-            android:name=".ui.seyahat.RestorantDetayiActivity"
+            android:name="com.ocak.ordu.feature.rehber.seyahat.RestorantDetayiActivity"
             android:label="Restoran" />
         <activity
-            android:name=".ui.seyahat.ZiyaretciYorumlariActivity"
+            android:name="com.ocak.ordu.feature.rehber.seyahat.ZiyaretciYorumlariActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.seyahat.OtelDetayiActivity"
+            android:name="com.ocak.ordu.feature.rehber.seyahat.OtelDetayiActivity"
             android:label="Otel" />
         <activity
-            android:name=".ui.katalog.OkulDetayiActivity"
+            android:name="com.ocak.ordu.feature.rehber.katalog.OkulDetayiActivity"
             android:label="Okul" />
         <activity
-            android:name=".ui.katalog.MuzikDetayiActivity"
+            android:name="com.ocak.ordu.feature.rehber.katalog.MuzikDetayiActivity"
             android:label="Müzik" />
         <activity
-            android:name=".ui.seyahat.MekanDetayiActivity"
+            android:name="com.ocak.ordu.feature.rehber.seyahat.MekanDetayiActivity"
             android:label="Gezilecek Yer" />
         <activity
-            android:name=".ui.katalog.MedyaDetayiActivity"
+            android:name="com.ocak.ordu.feature.rehber.katalog.MedyaDetayiActivity"
             android:label="Medya Kuruluşu" />
         <!--
              The API key for Google Maps-based APIs is defined as a string resource.
@@ -108,19 +108,19 @@
             android:value="@string/google_maps_key" />
 
         <activity
-            android:name=".ui.seyahat.MapsActivity5"
+            android:name="com.ocak.ordu.feature.rehber.seyahat.MapsActivity5"
             android:label="@string/title_activity_maps5" />
         <activity
-            android:name=".ui.seyahat.IstasyonDetayActivity"
+            android:name="com.ocak.ordu.feature.rehber.seyahat.IstasyonDetayActivity"
             android:label="İstasyon" />
         <activity
-            android:name=".ui.katalog.HayvanIsiDetayiActivity"
+            android:name="com.ocak.ordu.feature.rehber.katalog.HayvanIsiDetayiActivity"
             android:label="Hayvancılık" />
         <activity
-            android:name=".ui.hava.HavaActivity"
+            android:name="com.ocak.ordu.feature.hava.HavaActivity"
             android:label="Ordu Hava Durumu" />
         <activity
-            android:name=".ui.katalog.EtkinlikDetayiActivity"
+            android:name="com.ocak.ordu.feature.rehber.katalog.EtkinlikDetayiActivity"
             android:label="Etkinlik" />
         <activity
             android:name=".ui.hesap.AcilisActivity"
@@ -136,28 +136,28 @@
             android:name=".ui.katalog.KatalogListesiActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.katalog.OrduTanitimActivity"
+            android:name="com.ocak.ordu.feature.rehber.katalog.OrduTanitimActivity"
             android:label="@string/menu_tanitim_baslik"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".ui.seyahat.OrduSeyahatActivity"
+            android:name="com.ocak.ordu.feature.rehber.seyahat.OrduSeyahatActivity"
             android:label="@string/menu_seyahat_baslik"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".ui.hesap.UygulamaBilgileriActivity"
+            android:name="com.ocak.ordu.feature.hesap.UygulamaBilgileriActivity"
             android:label="Uygulama Hakkında" />
         <activity
-            android:name=".ui.hesap.SifreDegistirmeActivity"
+            android:name="com.ocak.ordu.feature.hesap.SifreDegistirmeActivity"
             android:label="Şifre Değiştir" />
         <activity
-            android:name=".ui.hesap.KullaniciBilgileriActivity"
+            android:name="com.ocak.ordu.feature.hesap.KullaniciBilgileriActivity"
             android:label="Kullanıcı Bilgileri"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".ui.hesap.EmailDegisimiActivity"
+            android:name="com.ocak.ordu.feature.hesap.EmailDegisimiActivity"
             android:label="E-posta Değiştir" />
         <activity
-            android:name=".ui.hesap.HesapSilmeActivity"
+            android:name="com.ocak.ordu.feature.hesap.HesapSilmeActivity"
             android:label="Hesabı Sil" />
         <activity
             android:name=".ui.hesap.UygulamaAyarlariActivity"
@@ -167,10 +167,10 @@
             android:name=".ui.deneyim.OrduDeneyimPaylasActivity"
             android:label="Deneyim Paylaş" />
         <activity
-            android:name=".ui.hesap.KullaniciKaydiActivity"
+            android:name="com.ocak.ordu.feature.hesap.KullaniciKaydiActivity"
             android:theme="@style/Theme.FirebaseOrdu.Giris" />
         <activity
-            android:name=".ui.hesap.UygulamaGirisActivity"
+            android:name="com.ocak.ordu.feature.hesap.UygulamaGirisActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.FirebaseOrdu.Giris"
             android:windowSoftInputMode="adjustResize" />

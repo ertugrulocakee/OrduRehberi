@@ -1,6 +1,8 @@
 package com.ocak.firebaseordu.domain
 
-import com.ocak.firebaseordu.domain.model.KatalogOgesi
+import com.ocak.ordu.core.domain.MetinArama
+import com.ocak.ordu.core.domain.model.KatalogOgesi
+
 
 /** Liste ekranlarinin siralama secenekleri. */
 enum class ListeSiralamasi(val etiket: String) {

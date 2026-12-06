@@ -1,5 +1,16 @@
 package com.ocak.firebaseordu.ui.akis
 
+import com.ocak.firebaseordu.databinding.FragmentAkisBinding
+import com.ocak.firebaseordu.domain.model.AkisGonderisi
+import com.ocak.firebaseordu.ui.anasayfa.EnBasaKaydirilabilir
+import com.ocak.firebaseordu.ui.deneyim.OrduDeneyimPaylasActivity
+import com.ocak.firebaseordu.ui.hikaye.HikayeIzleyiciActivity
+import com.ocak.firebaseordu.ui.hikaye.HikayeSatiriAdapter
+import com.ocak.firebaseordu.ui.ortak.Gezinme
+import com.ocak.ordu.core.ui.EkranOlayi
+import com.ocak.ordu.core.ui.kisaMesaj
+import com.ocak.ordu.core.ui.toplaGorunum
+
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -18,16 +29,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.chip.Chip
 import com.google.android.material.textfield.TextInputEditText
-import com.ocak.firebaseordu.databinding.FragmentAkisBinding
-import com.ocak.firebaseordu.domain.model.AkisGonderisi
-import com.ocak.firebaseordu.ui.anasayfa.EnBasaKaydirilabilir
-import com.ocak.firebaseordu.ui.deneyim.OrduDeneyimPaylasActivity
-import com.ocak.firebaseordu.ui.hikaye.HikayeIzleyiciActivity
-import com.ocak.firebaseordu.ui.hikaye.HikayeSatiriAdapter
-import com.ocak.firebaseordu.ui.ortak.EkranOlayi
-import com.ocak.firebaseordu.ui.ortak.Gezinme
-import com.ocak.firebaseordu.ui.ortak.kisaMesaj
-import com.ocak.firebaseordu.ui.ortak.toplaGorunum
 import dagger.hilt.android.AndroidEntryPoint
 
 /** Sosyal akis: tum deneyimler, takip edilenler veya mekan turune gore filtrelenebilir. */

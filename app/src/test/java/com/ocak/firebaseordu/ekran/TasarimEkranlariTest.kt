@@ -1,6 +1,9 @@
 package com.ocak.firebaseordu.ekran
 
 import com.ocak.firebaseordu.R
+import com.ocak.firebaseordu.databinding.FragmentYorumBolumuBinding
+import com.ocak.firebaseordu.databinding.ItemDegerlendirmeBinding
+
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color

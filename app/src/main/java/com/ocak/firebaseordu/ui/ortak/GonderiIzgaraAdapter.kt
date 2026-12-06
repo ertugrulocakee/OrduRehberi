@@ -1,12 +1,14 @@
 package com.ocak.firebaseordu.ui.ortak
 
+import com.ocak.firebaseordu.databinding.ItemProfilGonderiBinding
+import com.ocak.firebaseordu.domain.model.AkisGonderisi
+import com.ocak.ordu.core.ui.gorselYukle
+
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.ocak.firebaseordu.databinding.ItemProfilGonderiBinding
-import com.ocak.firebaseordu.domain.model.AkisGonderisi
 import com.squareup.picasso.Picasso
 
 /** Instagram tarzi 3'lu fotograf izgarasi (Kesfet, profil). Dokununca gonderi detayi acilir. */

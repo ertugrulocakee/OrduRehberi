@@ -37,7 +37,7 @@ class YoneticiEkranDumanTesti {
         @Suppress("DEPRECATION")
         val ekranlar = c.packageManager.getPackageInfo(c.packageName, PackageManager.GET_ACTIVITIES).activities.orEmpty()
             .map { it.name }
-            .filter { it.startsWith("com.ocak.adminapp.") }
+            .filter { it.startsWith("com.ocak.adminapp.") || it.startsWith("com.ocak.ordu.") }
             // Harita ekranlari Google Play hizmetleri ister; Robolectric'te calismaz.
             .filterNot { it.endsWith("MapsActivity5") || it.endsWith("KonumSecActivity") }
         assertTrue("Manifestte ekran bulunamadi", ekranlar.size > 40)

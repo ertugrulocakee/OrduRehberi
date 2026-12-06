@@ -2,7 +2,6 @@ package com.ocak.firebaseordu.ui.ortak
 
 import com.ocak.firebaseordu.domain.Hesaplamalar
 import com.ocak.firebaseordu.domain.model.AkisGonderisi
-import com.ocak.firebaseordu.domain.model.KatalogTuru
 import com.ocak.firebaseordu.domain.model.Mekan
 import com.ocak.firebaseordu.domain.model.MekanKategorisi
 import com.ocak.firebaseordu.ui.gonderi.GonderiDetayActivity
@@ -10,6 +9,8 @@ import com.ocak.firebaseordu.ui.gonderi.GonderiYorumlariActivity
 import com.ocak.firebaseordu.ui.kesfet.KesfetIzgarasiActivity
 import com.ocak.firebaseordu.ui.profil.KullaniciYorumlariActivity
 import com.ocak.firebaseordu.ui.profil.ProfilActivity
+import com.ocak.ordu.core.domain.model.KatalogTuru
+
 import android.content.Context
 import android.content.Intent
 

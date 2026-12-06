@@ -1,17 +1,18 @@
 package com.ocak.firebaseordu.ui.seyahat
 
 import com.ocak.firebaseordu.R
+import com.ocak.firebaseordu.databinding.ItemMekanBinding
+import com.ocak.firebaseordu.databinding.ItemMekanVitrinBinding
 import com.ocak.firebaseordu.domain.Hesaplamalar
 import com.ocak.firebaseordu.domain.KesfetMantigi
 import com.ocak.firebaseordu.domain.model.Mekan
+
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.ocak.firebaseordu.databinding.ItemMekanBinding
-import com.ocak.firebaseordu.databinding.ItemMekanVitrinBinding
 import com.squareup.picasso.Picasso
 
 private object MekanFarki : DiffUtil.ItemCallback<Mekan>() {

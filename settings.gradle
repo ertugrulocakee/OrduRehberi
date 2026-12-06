@@ -17,3 +17,12 @@ dependencyResolutionManagement {
 rootProject.name = "FirebaseOrdu"
 include ':app'
 include ':adminapp'
+
+// Iki uygulamanin ortak kodu
+include ':core:domain'   // saf Kotlin: modeller ve kurallar
+include ':core:data'     // Firebase repository'leri, konum, Hilt modulleri
+include ':core:ui'       // taban siniflar, ortak tasarim kaynaklari, yonlendirme
+include ':feature:hesap'
+include ':feature:hava'
+include ':feature:rehber'
+include ':feature:yarisma'

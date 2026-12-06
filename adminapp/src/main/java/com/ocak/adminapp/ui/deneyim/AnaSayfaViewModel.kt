@@ -1,9 +1,10 @@
 package com.ocak.adminapp.ui.deneyim
 
 import com.ocak.adminapp.data.repository.OrnekVeriRepository
-import com.ocak.adminapp.data.repository.OturumRepository
-import com.ocak.adminapp.ui.ortak.TemelViewModel
-import com.ocak.adminapp.ui.ortak.kullaniciMesaji
+import com.ocak.ordu.core.data.repository.OturumRepository
+import com.ocak.ordu.core.ui.TemelViewModel
+import com.ocak.ordu.core.ui.kullaniciMesaji
+
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

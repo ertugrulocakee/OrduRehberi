@@ -1,0 +1,24 @@
+// Android kutuphane modullerinin ortak ayarlari. Her modul plugins blogundan sonra
+// `apply from: rootProject.file('gradle/android-kutuphane.gradle')` ile kullanir.
+android {
+    compileSdk 34
+    defaultConfig {
+        minSdk 23
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        vectorDrawables.useSupportLibrary = true
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+    buildFeatures {
+        viewBinding true
+    }
+    testOptions {
+        unitTests.includeAndroidResources = true
+        unitTests.all { maxHeapSize = "2g" }
+    }
+}

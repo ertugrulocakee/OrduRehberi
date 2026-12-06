@@ -1,17 +1,18 @@
 package com.ocak.adminapp.ui.icerik
 
-import android.os.Bundle
-import com.ocak.adminapp.domain.model.KatalogTuru
-import dagger.hilt.android.AndroidEntryPoint
-import com.ocak.adminapp.databinding.ActivityHayvanOlusturBinding
-import com.ocak.adminapp.databinding.ActivityKulturelSanatOlusturBinding
 import com.ocak.adminapp.databinding.ActivityGeziMekaniOlusturBinding
+import com.ocak.adminapp.databinding.ActivityHayvanOlusturBinding
 import com.ocak.adminapp.databinding.ActivityIstasyonOlusturBinding
+import com.ocak.adminapp.databinding.ActivityKulturelSanatOlusturBinding
 import com.ocak.adminapp.databinding.ActivityMuzikEkleBinding
 import com.ocak.adminapp.databinding.ActivitySanayiOlusturBinding
 import com.ocak.adminapp.databinding.ActivityTarimUrunuOlusturBinding
 import com.ocak.adminapp.databinding.ActivityYemekOlusturBinding
 import com.ocak.adminapp.databinding.ActivityYetkiliOlusturBinding
+import com.ocak.ordu.core.domain.model.KatalogTuru
+
+import android.os.Bundle
+import dagger.hilt.android.AndroidEntryPoint
 
 /*
  * Yalnizca metin alanlari, bir gorsel ve (gerekiyorsa) tarih/konum isteyen formlar.

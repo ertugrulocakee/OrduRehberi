@@ -1,8 +1,10 @@
 package com.ocak.firebaseordu.ui.orduspor
 
 import com.ocak.firebaseordu.R
+import com.ocak.firebaseordu.databinding.ItemTribunMesajiBinding
 import com.ocak.firebaseordu.domain.Hesaplamalar
 import com.ocak.firebaseordu.domain.model.TribunMesaji
+
 import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -10,7 +12,6 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.ocak.firebaseordu.databinding.ItemTribunMesajiBinding
 import com.squareup.picasso.Picasso
 
 class TribunAdapter(

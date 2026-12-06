@@ -1,5 +1,19 @@
 package com.ocak.adminapp.ui.deneyim
 
+import com.ocak.adminapp.R
+import com.ocak.adminapp.databinding.ActivityShareBinding
+import com.ocak.adminapp.domain.model.DeneyimSekmesi
+import com.ocak.adminapp.ui.denetim.YorumDenetimiActivity
+import com.ocak.adminapp.ui.hesap.UygulamaAyarlariActivity
+import com.ocak.adminapp.ui.orduspor.OrdusporYonetimiActivity
+import com.ocak.ordu.core.ui.kisaMesaj
+import com.ocak.ordu.core.ui.topla
+import com.ocak.ordu.feature.hesap.UygulamaBilgileriActivity
+import com.ocak.ordu.feature.hesap.UygulamaGirisActivity
+import com.ocak.ordu.feature.rehber.katalog.OrduTanitimActivity
+import com.ocak.ordu.feature.rehber.seyahat.OrduSeyahatActivity
+import com.ocak.ordu.feature.yarisma.NeKadarOrdulusunActivity
+
 import android.content.Intent
 import android.os.Bundle
 import android.view.Gravity
@@ -13,19 +27,6 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.FragmentStatePagerAdapter
-import com.ocak.adminapp.R
-import com.ocak.adminapp.databinding.ActivityShareBinding
-import com.ocak.adminapp.domain.model.DeneyimSekmesi
-import com.ocak.adminapp.ui.denetim.YorumDenetimiActivity
-import com.ocak.adminapp.ui.hesap.UygulamaAyarlariActivity
-import com.ocak.adminapp.ui.hesap.UygulamaBilgileriActivity
-import com.ocak.adminapp.ui.hesap.UygulamaGirisActivity
-import com.ocak.adminapp.ui.katalog.OrduTanitimActivity
-import com.ocak.adminapp.ui.orduspor.OrdusporYonetimiActivity
-import com.ocak.adminapp.ui.ortak.kisaMesaj
-import com.ocak.adminapp.ui.ortak.topla
-import com.ocak.adminapp.ui.seyahat.OrduSeyahatActivity
-import com.ocak.adminapp.ui.yarisma.NeKadarOrdulusunActivity
 import dagger.hilt.android.AndroidEntryPoint
 
 /** Yonetici ana ekrani: deneyim sekmeleri ve tum yonetim bolumlerine giden menu. */

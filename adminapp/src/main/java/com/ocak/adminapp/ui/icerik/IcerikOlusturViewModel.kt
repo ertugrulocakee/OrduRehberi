@@ -1,14 +1,15 @@
 package com.ocak.adminapp.ui.icerik
 
-import android.net.Uri
-import androidx.lifecycle.SavedStateHandle
-import com.ocak.adminapp.data.repository.KatalogRepository
 import com.ocak.adminapp.domain.IcerikSablonlari
 import com.ocak.adminapp.domain.tekil
-import com.ocak.adminapp.domain.model.KatalogTuru
-import com.ocak.adminapp.domain.model.Konum
-import com.ocak.adminapp.ui.ortak.TemelViewModel
-import com.ocak.adminapp.ui.ortak.kullaniciMesaji
+import com.ocak.ordu.core.data.repository.KatalogRepository
+import com.ocak.ordu.core.domain.model.KatalogTuru
+import com.ocak.ordu.core.domain.model.Konum
+import com.ocak.ordu.core.ui.TemelViewModel
+import com.ocak.ordu.core.ui.kullaniciMesaji
+
+import android.net.Uri
+import androidx.lifecycle.SavedStateHandle
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

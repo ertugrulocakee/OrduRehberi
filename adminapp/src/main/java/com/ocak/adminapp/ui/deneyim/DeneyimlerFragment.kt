@@ -1,5 +1,12 @@
 package com.ocak.adminapp.ui.deneyim
 
+import com.ocak.adminapp.databinding.FragmentDeneyimlerBinding
+import com.ocak.adminapp.domain.model.Deneyim
+import com.ocak.adminapp.domain.model.DeneyimSekmesi
+import com.ocak.ordu.core.ui.EkranOlayi
+import com.ocak.ordu.core.ui.kisaMesaj
+import com.ocak.ordu.core.ui.toplaGorunum
+
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -11,12 +18,6 @@ import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.ocak.adminapp.databinding.FragmentDeneyimlerBinding
-import com.ocak.adminapp.domain.model.Deneyim
-import com.ocak.adminapp.domain.model.DeneyimSekmesi
-import com.ocak.adminapp.ui.ortak.EkranOlayi
-import com.ocak.adminapp.ui.ortak.kisaMesaj
-import com.ocak.adminapp.ui.ortak.toplaGorunum
 import dagger.hilt.android.AndroidEntryPoint
 
 /** Ana ekrandaki her sekme: o turdeki deneyimler, silme ve "paylas" dugmesi. */

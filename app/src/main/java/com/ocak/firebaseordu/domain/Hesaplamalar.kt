@@ -3,6 +3,7 @@ package com.ocak.firebaseordu.domain
 import com.ocak.firebaseordu.domain.model.AkisGonderisi
 import com.ocak.firebaseordu.domain.model.ProfilIstatistikleri
 import com.ocak.firebaseordu.domain.model.Rozet
+
 import kotlin.math.asin
 import kotlin.math.cos
 import kotlin.math.pow

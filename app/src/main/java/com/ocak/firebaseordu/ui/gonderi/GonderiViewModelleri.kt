@@ -1,15 +1,16 @@
 package com.ocak.firebaseordu.ui.gonderi
 
-import androidx.lifecycle.SavedStateHandle
-import androidx.lifecycle.viewModelScope
-import com.ocak.firebaseordu.data.repository.OturumRepository
 import com.ocak.firebaseordu.data.repository.SosyalRepository
 import com.ocak.firebaseordu.domain.model.AkisGonderisi
 import com.ocak.firebaseordu.domain.model.GonderiYorumu
-import com.ocak.firebaseordu.ui.ortak.EkranOlayi
 import com.ocak.firebaseordu.ui.ortak.SosyalEylemViewModel
-import com.ocak.firebaseordu.ui.ortak.TemelViewModel
-import com.ocak.firebaseordu.ui.ortak.kullaniciMesaji
+import com.ocak.ordu.core.data.repository.OturumRepository
+import com.ocak.ordu.core.ui.EkranOlayi
+import com.ocak.ordu.core.ui.TemelViewModel
+import com.ocak.ordu.core.ui.kullaniciMesaji
+
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted

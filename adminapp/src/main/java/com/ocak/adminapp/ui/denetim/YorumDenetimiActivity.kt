@@ -1,5 +1,14 @@
 package com.ocak.adminapp.ui.denetim
 
+import com.ocak.adminapp.R
+import com.ocak.adminapp.databinding.ActivityYorumDenetimiBinding
+import com.ocak.adminapp.databinding.ItemDenetimBinding
+import com.ocak.adminapp.domain.Zaman
+import com.ocak.adminapp.domain.model.DenetimKaydi
+import com.ocak.ordu.core.ui.TemelActivity
+import com.ocak.ordu.core.ui.ortakOlay
+import com.ocak.ordu.core.ui.topla
+
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -10,14 +19,6 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.ocak.adminapp.R
-import com.ocak.adminapp.databinding.ActivityYorumDenetimiBinding
-import com.ocak.adminapp.databinding.ItemDenetimBinding
-import com.ocak.adminapp.domain.Zaman
-import com.ocak.adminapp.domain.model.DenetimKaydi
-import com.ocak.adminapp.ui.ortak.TemelActivity
-import com.ocak.adminapp.ui.ortak.ortakOlay
-import com.ocak.adminapp.ui.ortak.topla
 import dagger.hilt.android.AndroidEntryPoint
 
 /** Sikayetler ve son yorumlar; yorum silinir ya da sikayet kapatilir. */

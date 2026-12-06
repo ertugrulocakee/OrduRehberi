@@ -1,10 +1,11 @@
 package com.ocak.firebaseordu.ui.bildirim
 
-import androidx.lifecycle.viewModelScope
 import com.ocak.firebaseordu.data.repository.BildirimRepository
 import com.ocak.firebaseordu.domain.model.Bildirim
-import com.ocak.firebaseordu.ui.ortak.EkranOlayi
-import com.ocak.firebaseordu.ui.ortak.TemelViewModel
+import com.ocak.ordu.core.ui.EkranOlayi
+import com.ocak.ordu.core.ui.TemelViewModel
+
+import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow

@@ -1,19 +1,21 @@
 package com.ocak.firebaseordu.ui.bildirim
 
-import com.ocak.firebaseordu.ui.ortak.gorselYukle
-
 import com.ocak.firebaseordu.R
+import com.ocak.firebaseordu.databinding.ActivityBildirimlerBinding
+import com.ocak.firebaseordu.databinding.ItemBildirimBinding
 import com.ocak.firebaseordu.domain.Hesaplamalar
 import com.ocak.firebaseordu.domain.model.Bildirim
 import com.ocak.firebaseordu.domain.model.BildirimTuru
 import com.ocak.firebaseordu.ui.ortak.Gezinme
-import com.ocak.firebaseordu.domain.model.KatalogTuru
 import com.ocak.firebaseordu.ui.ortak.KatalogGezinme
-import com.ocak.firebaseordu.ui.ortak.ortakOlay
-import com.ocak.firebaseordu.ui.ortak.topla
+import com.ocak.ordu.core.domain.model.KatalogTuru
+import com.ocak.ordu.core.ui.TemelActivity
+import com.ocak.ordu.core.ui.gorselYukle
+import com.ocak.ordu.core.ui.ortakOlay
+import com.ocak.ordu.core.ui.topla
+
 import androidx.activity.viewModels
 import dagger.hilt.android.AndroidEntryPoint
-import com.ocak.firebaseordu.ui.ortak.TemelActivity
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -23,8 +25,6 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.ocak.firebaseordu.databinding.ActivityBildirimlerBinding
-import com.ocak.firebaseordu.databinding.ItemBildirimBinding
 
 /** Begeni, yorum, takip ve "faydali" bildirimleri. Ekran acilinca hepsi okundu sayilir. */
 @AndroidEntryPoint

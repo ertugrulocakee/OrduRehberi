@@ -1,13 +1,14 @@
 package com.ocak.adminapp.ui.deneyim
 
-import androidx.lifecycle.SavedStateHandle
-import androidx.lifecycle.viewModelScope
 import com.ocak.adminapp.data.repository.DeneyimRepository
 import com.ocak.adminapp.domain.model.Deneyim
 import com.ocak.adminapp.domain.model.DeneyimSekmesi
-import com.ocak.adminapp.ui.ortak.EkranOlayi
-import com.ocak.adminapp.ui.ortak.TemelViewModel
-import com.ocak.adminapp.ui.ortak.kullaniciMesaji
+import com.ocak.ordu.core.ui.EkranOlayi
+import com.ocak.ordu.core.ui.TemelViewModel
+import com.ocak.ordu.core.ui.kullaniciMesaji
+
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow

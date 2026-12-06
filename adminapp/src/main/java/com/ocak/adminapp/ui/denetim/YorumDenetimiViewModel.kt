@@ -1,11 +1,12 @@
 package com.ocak.adminapp.ui.denetim
 
-import androidx.lifecycle.SavedStateHandle
 import com.ocak.adminapp.data.repository.DenetimRepository
 import com.ocak.adminapp.domain.model.DenetimKaydi
-import com.ocak.adminapp.ui.ortak.EkranOlayi
-import com.ocak.adminapp.ui.ortak.TemelViewModel
-import com.ocak.adminapp.ui.ortak.kullaniciMesaji
+import com.ocak.ordu.core.ui.EkranOlayi
+import com.ocak.ordu.core.ui.TemelViewModel
+import com.ocak.ordu.core.ui.kullaniciMesaji
+
+import androidx.lifecycle.SavedStateHandle
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow

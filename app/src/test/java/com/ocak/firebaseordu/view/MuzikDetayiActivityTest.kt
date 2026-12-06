@@ -1,7 +1,8 @@
 package com.ocak.firebaseordu.view
 
 import com.ocak.firebaseordu.R
-import com.ocak.firebaseordu.ui.katalog.MuzikDetayiActivity
+import com.ocak.ordu.feature.rehber.katalog.MuzikDetayiActivity
+
 import android.content.Context
 import android.content.Intent
 import android.view.View

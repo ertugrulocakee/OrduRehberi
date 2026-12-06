@@ -1,7 +1,12 @@
 package com.ocak.firebaseordu.ui.hesap
 
 import com.ocak.firebaseordu.R
-import com.ocak.firebaseordu.ui.ortak.TemelActivity
+import com.ocak.ordu.core.ui.TemelActivity
+import com.ocak.ordu.feature.hesap.EmailDegisimiActivity
+import com.ocak.ordu.feature.hesap.HesapSilmeActivity
+import com.ocak.ordu.feature.hesap.KullaniciBilgileriActivity
+import com.ocak.ordu.feature.hesap.SifreDegistirmeActivity
+
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle

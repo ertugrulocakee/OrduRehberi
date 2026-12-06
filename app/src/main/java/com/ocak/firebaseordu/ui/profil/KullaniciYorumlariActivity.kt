@@ -1,5 +1,14 @@
 package com.ocak.firebaseordu.ui.profil
 
+import com.ocak.firebaseordu.databinding.ActivityKullaniciYorumlariBinding
+import com.ocak.firebaseordu.domain.Hesaplamalar
+import com.ocak.firebaseordu.ui.degerlendirme.DegerlendirmeAdapter
+import com.ocak.firebaseordu.ui.degerlendirme.KullaniciYorumlariViewModel
+import com.ocak.firebaseordu.ui.degerlendirme.YorumOlayi
+import com.ocak.ordu.core.ui.TemelActivity
+import com.ocak.ordu.core.ui.kisaMesaj
+import com.ocak.ordu.core.ui.topla
+
 import android.os.Bundle
 import android.text.SpannableStringBuilder
 import android.text.style.RelativeSizeSpan
@@ -9,14 +18,6 @@ import androidx.core.text.inSpans
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.ocak.firebaseordu.databinding.ActivityKullaniciYorumlariBinding
-import com.ocak.firebaseordu.domain.Hesaplamalar
-import com.ocak.firebaseordu.ui.degerlendirme.DegerlendirmeAdapter
-import com.ocak.firebaseordu.ui.degerlendirme.KullaniciYorumlariViewModel
-import com.ocak.firebaseordu.ui.degerlendirme.YorumOlayi
-import com.ocak.firebaseordu.ui.ortak.TemelActivity
-import com.ocak.firebaseordu.ui.ortak.kisaMesaj
-import com.ocak.firebaseordu.ui.ortak.topla
 import dagger.hilt.android.AndroidEntryPoint
 
 /** Bir kullanicinin tum icerik turlerinde yazdigi degerlendirmeler ("Yorumlarim"). */

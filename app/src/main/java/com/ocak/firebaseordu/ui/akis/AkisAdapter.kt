@@ -1,12 +1,12 @@
 package com.ocak.firebaseordu.ui.akis
 
-import com.ocak.firebaseordu.ui.ortak.EtiketMetni
-
 import com.ocak.firebaseordu.R
-import com.ocak.firebaseordu.domain.Etiketler
+import com.ocak.firebaseordu.databinding.ItemAkisGonderiBinding
 import com.ocak.firebaseordu.domain.Hesaplamalar
 import com.ocak.firebaseordu.domain.model.AkisGonderisi
+import com.ocak.firebaseordu.ui.ortak.EtiketMetni
 import com.ocak.firebaseordu.ui.ortak.Gezinme
+
 import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -16,7 +16,6 @@ import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.ocak.firebaseordu.databinding.ItemAkisGonderiBinding
 import com.squareup.picasso.Picasso
 
 /** Akis kartlari: begeni (cift dokunma dahil), yorum, paylasim ve sahibine ozel silme. */
