@@ -1,5 +1,7 @@
 package com.ocak.ordu.core.ui
 
+import com.ocak.ordu.core.ui.R as MR
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.CancellationException
@@ -35,4 +37,4 @@ sealed interface EkranOlayi {
     data object Kapat : EkranOlayi
 }
 
-fun Throwable.kullaniciMesaji(): String = localizedMessage?.takeIf { it.isNotBlank() } ?: "Bir hata oluştu"
+fun Throwable.kullaniciMesaji(): String = localizedMessage?.takeIf { it.isNotBlank() } ?: metin(MR.string.bir_hata_olustu)

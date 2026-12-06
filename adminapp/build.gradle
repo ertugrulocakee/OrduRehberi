@@ -20,6 +20,8 @@ android {
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
+        // Yonetici uygulamasi yalnizca Turkce; ortak modullerin Ingilizce metinleri APK'ya girmez.
+        resourceConfigurations += ['tr']
     }
 
     buildTypes {

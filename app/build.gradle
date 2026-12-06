@@ -20,6 +20,13 @@ android {
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
+        // Desteklenen diller: Turkce (varsayilan) ve Ingilizce; kutuphanelerin diger dilleri APK'ya girmez.
+        resourceConfigurations += ['tr', 'en']
+    }
+
+    // Android 13+ ayarlarinda uygulamaya ozel dil secimi; varsayilan (values/) dil Turkce (res/resources.properties).
+    androidResources {
+        generateLocaleConfig true
     }
 
     buildTypes {

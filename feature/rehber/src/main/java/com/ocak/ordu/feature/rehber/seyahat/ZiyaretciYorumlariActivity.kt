@@ -1,5 +1,8 @@
 package com.ocak.ordu.feature.rehber.seyahat
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.domain.model.ZiyaretciYorumTuru
 import com.ocak.ordu.core.domain.model.ZiyaretciYorumu
 import com.ocak.ordu.core.ui.TemelActivity
@@ -33,10 +36,10 @@ class ZiyaretciYorumlariActivity : TemelActivity() {
         val b = ActivityZiyaretciYorumlariBinding.inflate(layoutInflater)
         setContentView(b.root)
         title = when (vm.tur) {
-            ZiyaretciYorumTuru.OTEL -> "Otel Yorumları"
-            ZiyaretciYorumTuru.RESTORAN -> "Restoran Yorumları"
-            ZiyaretciYorumTuru.MEKAN -> "Mekan Yorumları"
-            ZiyaretciYorumTuru.ISTASYON -> "İstasyon Yorumları"
+            ZiyaretciYorumTuru.OTEL -> metin(MR.string.otel_yorumlari)
+            ZiyaretciYorumTuru.RESTORAN -> metin(MR.string.restoran_yorumlari)
+            ZiyaretciYorumTuru.MEKAN -> metin(MR.string.mekan_yorumlari)
+            ZiyaretciYorumTuru.ISTASYON -> metin(MR.string.istasyon_yorumlari)
         }
         val adapter = Adapter(vm::sil)
         b.liste.layoutManager = LinearLayoutManager(this)

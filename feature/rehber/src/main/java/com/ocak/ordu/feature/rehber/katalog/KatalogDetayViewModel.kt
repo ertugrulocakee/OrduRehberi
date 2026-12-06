@@ -1,5 +1,8 @@
 package com.ocak.ordu.feature.rehber.katalog
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.data.konum.KonumSaglayici
 import com.ocak.ordu.core.data.repository.KatalogRepository
 import com.ocak.ordu.core.data.repository.OturumRepository
@@ -94,7 +97,7 @@ class KatalogDetayViewModel @Inject constructor(
         calistir({ DetayOlayi.Mesaj(it.kullaniciMesaji()) }) {
             try {
                 ziyaretciYorumlari.ekle(yorumTuru, id, metin, puan)
-                olay(DetayOlayi.Mesaj("Yorumunuz paylaşıldı. Teşekkürler!"))
+                olay(DetayOlayi.Mesaj(metin(MR.string.yorumunuz_paylasildi_tesekkurler)))
                 olay(DetayOlayi.YorumGonderildi)
             } finally {
                 _form.update { it.copy(gonderiliyor = false) }
@@ -105,10 +108,10 @@ class KatalogDetayViewModel @Inject constructor(
     /** Konum izni verildikten sonra cagrilir: kullanicinin konumunu ve adresini bulur. */
     fun rotaHazirla() {
         val hedef = durum.value.icerik ?: return
-        val varis = hedef.konum ?: return olay(DetayOlayi.Mesaj("Bu yer için konum bilgisi yok"))
+        val varis = hedef.konum ?: return olay(DetayOlayi.Mesaj(metin(MR.string.bu_yer_icin_konum_bilgisi_yok)))
         calistir({ DetayOlayi.Mesaj(it.kullaniciMesaji()) }) {
             val baslangic = konumSaglayici.simdikiKonum(yuksekHassasiyet = true)
-                ?: return@calistir olay(DetayOlayi.Mesaj("Konumunuz alınamadı"))
+                ?: return@calistir olay(DetayOlayi.Mesaj(metin(MR.string.konumunuz_alinamadi)))
             val adres = konumSaglayici.adres(baslangic)
                 ?: "%.4f, %.4f".format(java.util.Locale.US, baslangic.enlem, baslangic.boylam)
             olay(DetayOlayi.RotaOnayi(hedef.ad, varis, baslangic, adres))
@@ -119,11 +122,11 @@ class KatalogDetayViewModel @Inject constructor(
         const val EK_TUR = "tur"
         const val EK_ID = "id"
         const val EK_AD = "ad"
-        const val BULUNAMADI = "Bu içerik bulunamadı"
+        val BULUNAMADI: String get() = metin(MR.string.bu_icerik_bulunamadi)
 
         fun ziyaretciYorumuHatasi(metin: String, puan: Float): String? = when {
-            metin.isBlank() -> "Lütfen yorumunuzu yazın"
-            puan <= 0f -> "Lütfen yıldızlarla bir puan verin"
+            metin.isBlank() -> metin(MR.string.lutfen_yorumunuzu_yazin)
+            puan <= 0f -> metin(MR.string.lutfen_yildizlarla_bir_puan_verin)
             else -> null
         }
     }

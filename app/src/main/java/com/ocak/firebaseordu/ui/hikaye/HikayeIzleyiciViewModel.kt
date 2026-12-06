@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.hikaye
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.data.repository.HikayeRepository
 import com.ocak.firebaseordu.domain.Hikaye
 import com.ocak.firebaseordu.domain.HikayeGrubu
@@ -35,7 +38,7 @@ class HikayeIzleyiciViewModel @Inject constructor(
         calistir {
             val gruplar = HikayeMantigi.grupla(runCatching { repo.aktifler() }.getOrDefault(emptyList()), benimUid)
             if (gruplar.isEmpty()) {
-                olay(EkranOlayi.Mesaj("Hikâyenin süresi dolmuş"))
+                olay(EkranOlayi.Mesaj(metin(MR.string.hikayenin_suresi_dolmus)))
                 olay(EkranOlayi.Kapat)
             } else {
                 _oynatma.value = HikayeOynatma(gruplar, gruplar.indexOfFirst { it.uid == baslangicUid }.coerceAtLeast(0))
@@ -47,9 +50,9 @@ class HikayeIzleyiciViewModel @Inject constructor(
         if (h.uid != benimUid) calistir { runCatching { repo.gordum(h) } }
     }
 
-    fun sil(h: Hikaye) = calistir({ EkranOlayi.Mesaj("Silinemedi") }) {
+    fun sil(h: Hikaye) = calistir({ EkranOlayi.Mesaj(metin(MR.string.silinemedi_2)) }) {
         repo.sil(h)
-        olay(EkranOlayi.Mesaj("Hikâye silindi"))
+        olay(EkranOlayi.Mesaj(metin(MR.string.hikaye_silindi)))
         olay(EkranOlayi.Kapat)
     }
 }

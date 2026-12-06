@@ -25,7 +25,7 @@
             android:layout_gravity="center"
             android:gravity="center"
             android:padding="32dp"
-            android:text="Henüz yorum yok.\nSohbeti sen başlat!"
+            android:text="@string/henuz_yorum_yok_nsohbeti_sen_baslat"
             android:textColor="@color/ordu_gri"
             android:visibility="gone" />
     </FrameLayout>
@@ -45,7 +45,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:background="@drawable/arka_plan_yorum_kutusu"
-            android:hint="Yorum ekle…"
+            android:hint="@string/yorum_ekle"
             android:importantForAutofill="no"
             android:inputType="textCapSentences|textMultiLine"
             android:maxLength="500"
@@ -59,7 +59,7 @@
             android:layout_height="48dp"
             android:layout_marginStart="4dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Gönder"
+            android:contentDescription="@string/gonder"
             android:src="@drawable/ic_gonder"
             app:tint="@color/ordu_mor" />
     </LinearLayout>

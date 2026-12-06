@@ -2,7 +2,7 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 
     <item android:id="@+id/addistasyon"
-            android:title="İstasyon ekle"></item>
+            android:title="@string/istasyon_ekle"></item>
 
 
 </menu>

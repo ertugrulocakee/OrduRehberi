@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.bildirim
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.databinding.ActivityBildirimlerBinding
 import com.ocak.firebaseordu.databinding.ItemBildirimBinding
@@ -61,9 +64,9 @@ class BildirimlerActivity : TemelActivity() {
 
     private fun silmeyiSor(n: Bildirim) {
         AlertDialog.Builder(this)
-            .setMessage("Bu bildirim silinsin mi?")
-            .setNegativeButton("Vazgeç", null)
-            .setPositiveButton("Sil") { _, _ -> vm.sil(n) }
+            .setMessage(metin(MR.string.bu_bildirim_silinsin_mi))
+            .setNegativeButton(metin(MR.string.vazgec), null)
+            .setPositiveButton(metin(MR.string.sil_2)) { _, _ -> vm.sil(n) }
             .show()
     }
 

@@ -1,5 +1,8 @@
 package com.ocak.ordu.feature.hesap
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.ui.TemelActivity
 import com.ocak.ordu.core.ui.topla
 import com.ocak.ordu.feature.hesap.databinding.ActivityNewEmailBinding
@@ -18,7 +21,7 @@ class EmailDegisimiActivity : TemelActivity() {
         val b = ActivityNewEmailBinding.inflate(layoutInflater)
         setContentView(b.root)
         b.button.setOnClickListener {
-            onayla("E-mail", "E-mail adresinizi güncellemek istediğinize emin misiniz?") {
+            onayla(metin(MR.string.e_mail), metin(MR.string.e_mail_adresinizi_guncellemek)) {
                 vm.epostaDegistir(b.editNewEmailText.text.toString())
             }
         }

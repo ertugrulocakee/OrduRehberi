@@ -45,7 +45,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="ORDUSPOR"
+                        android:text="@string/orduspor"
                         android:textColor="@android:color/white"
                         android:textSize="26sp"
                         android:textStyle="bold" />
@@ -53,7 +53,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="1967\'den beri Ordu\'nun takımı"
+                        android:text="@string/m_1967_den_beri_ordu_nun_takimi"
                         android:textColor="#E1BEE7" />
                 </LinearLayout>
             </LinearLayout>
@@ -63,7 +63,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                android:text="SON 5 MAÇ"
+                android:text="@string/son_5_mac"
                 android:textColor="#E1BEE7"
                 android:textSize="11sp"
                 android:textStyle="bold" />
@@ -85,14 +85,14 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-                <TextView style="@style/OrdusporBaslik" android:text="Sıradaki Maç" />
+                <TextView style="@style/OrdusporBaslik" android:text="@string/siradaki_mac" />
 
                 <TextView
                     android:id="@+id/macYok"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="Yaklaşan maç bilgisi henüz eklenmedi."
+                    android:text="@string/yaklasan_mac_bilgisi_henuz_eklenmedi"
                     android:textColor="@color/ordu_gri" />
 
                 <LinearLayout
@@ -130,7 +130,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="vs"
+                            android:text="@string/vs"
                             android:textColor="@color/ordu_gri"
                             android:textSize="16sp" />
 
@@ -166,7 +166,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Skor tahminin"
+                        android:text="@string/skor_tahminin"
                         android:textColor="#212121"
                         android:textStyle="bold" />
 
@@ -220,7 +220,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:backgroundTint="@color/ordu_mor"
-                        android:text="Tahminimi Kaydet"
+                        android:text="@string/tahminimi_kaydet"
                         android:textAllCaps="false"
                         app:cornerRadius="22dp" />
 
@@ -273,7 +273,7 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-                <TextView android:id="@+id/sezonBasligi" style="@style/OrdusporBaslik" android:text="Sezon Özeti" />
+                <TextView android:id="@+id/sezonBasligi" style="@style/OrdusporBaslik" android:text="@string/sezon_ozeti" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -293,7 +293,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Son Sonuçlar"
+                    android:text="@string/son_sonuclar"
                     android:textColor="#212121"
                     android:textStyle="bold" />
 
@@ -308,7 +308,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="Henüz sonuçlanan maç yok."
+                    android:text="@string/henuz_sonuclanan_mac_yok"
                     android:textColor="@color/ordu_gri" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -325,12 +325,12 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-                <TextView style="@style/OrdusporBaslik" android:text="Tahmin Kralları" />
+                <TextView style="@style/OrdusporBaslik" android:text="@string/tahmin_krallari" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Tam skor 3 puan, doğru sonuç 1 puan"
+                    android:text="@string/tam_skor_3_puan_dogru_sonuc_1_puan"
                     android:textColor="@color/ordu_gri"
                     android:textSize="12sp" />
 
@@ -352,7 +352,7 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-                <TextView style="@style/OrdusporBaslik" android:text="Kulüp Tarihçesi" />
+                <TextView style="@style/OrdusporBaslik" android:text="@string/kulup_tarihcesi" />
 
                 <TextView
                     android:id="@+id/tarihce"
@@ -372,7 +372,7 @@
                     android:layout_marginTop="4dp"
                     android:background="?attr/selectableItemBackground"
                     android:padding="4dp"
-                    android:text="Devamını oku"
+                    android:text="@string/devamini_oku"
                     android:textColor="@color/ordu_mor"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -383,13 +383,13 @@
             style="@style/OrdusporBaslik"
             android:layout_marginStart="16dp"
             android:layout_marginTop="18dp"
-            android:text="Taraftar Tribünü" />
+            android:text="@string/taraftar_tribunu" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:text="Maç yorumları, tezahüratlar, deplasman buluşmaları"
+            android:text="@string/mac_yorumlari_tezahuratlar_deplasman"
             android:textColor="@color/ordu_gri"
             android:textSize="13sp" />
 
@@ -407,7 +407,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:background="@drawable/arka_plan_yorum_kutusu"
-                android:hint="Tribüne seslen…"
+                android:hint="@string/tribune_seslen"
                 android:importantForAutofill="no"
                 android:inputType="textCapSentences|textMultiLine"
                 android:maxLength="280"
@@ -420,7 +420,7 @@
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Gönder"
+                android:contentDescription="@string/gonder"
                 android:src="@drawable/ic_gonder"
                 app:tint="@color/ordu_mor" />
         </LinearLayout>
@@ -431,7 +431,7 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:padding="24dp"
-            android:text="Tribün henüz sessiz. İlk tezahüratı sen yap!"
+            android:text="@string/tribun_henuz_sessiz_ilk_tezahurati"
             android:textColor="@color/ordu_gri"
             android:visibility="gone" />
 

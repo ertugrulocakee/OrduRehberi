@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.anasayfa
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.databinding.ActivityAnaSayfaBinding
 import com.ocak.firebaseordu.ui.akis.AkisFragment
@@ -89,11 +92,11 @@ class AnaSayfaActivity : AppCompatActivity() {
 
     private fun basligiGuncelle(id: Int) {
         supportActionBar?.title = when (id) {
-            R.id.nav_kesfet -> "Ordu'yu Keşfet"
+            R.id.nav_kesfet -> metin(MR.string.ordu_yu_kesfet)
             R.id.nav_orduspor -> "Orduspor"
-            R.id.nav_kultur -> "Ordu Kültürü"
-            R.id.nav_profil -> "Profilim"
-            else -> "Ordu Deneyimleri"
+            R.id.nav_kultur -> metin(MR.string.ordu_kulturu)
+            R.id.nav_profil -> metin(MR.string.profilim)
+            else -> metin(MR.string.ordu_deneyimleri)
         }
     }
 
@@ -138,15 +141,15 @@ class AnaSayfaActivity : AppCompatActivity() {
 
     private fun cikisYap() {
         AlertDialog.Builder(this)
-            .setTitle("Çıkış")
-            .setMessage("Çıkış yapmak istediğinize emin misiniz?")
-            .setPositiveButton("Evet") { _, _ ->
+            .setTitle(metin(MR.string.cikis_2))
+            .setMessage(metin(MR.string.cikis_yapmak_istediginize_emin))
+            .setPositiveButton(metin(MR.string.evet)) { _, _ ->
                 vm.cikisYap()
-                Toast.makeText(applicationContext, "Uygulamadan çıkıldı!", Toast.LENGTH_LONG).show()
+                Toast.makeText(applicationContext, metin(MR.string.uygulamadan_cikildi), Toast.LENGTH_LONG).show()
                 startActivity(Intent(this, UygulamaGirisActivity::class.java))
                 finish()
             }
-            .setNegativeButton("Hayır", null)
+            .setNegativeButton(metin(MR.string.hayir), null)
             .show()
     }
 }

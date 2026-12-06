@@ -1,5 +1,8 @@
 package com.ocak.ordu.feature.hesap
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.domain.model.Kullanici
 import com.ocak.ordu.core.data.repository.EpostaDogrulanmadi
 import com.ocak.ordu.core.data.repository.OturumRepository
@@ -45,23 +48,23 @@ class HesapViewModel @Inject constructor(
     }
 
     fun girisYap(eposta: String, sifre: String) {
-        if (eposta.isBlank() || sifre.isBlank()) return olay(HesapOlayi.Mesaj("Boş kısım bırakmayın !"))
+        if (eposta.isBlank() || sifre.isBlank()) return olay(HesapOlayi.Mesaj(metin(MR.string.bos_kisim_birakmayin)))
         is_ {
             try {
                 val k = oturum.girisYap(eposta, sifre)
-                olay(HesapOlayi.Mesaj("Hoşgeldiniz ${k.ad} !"))
+                olay(HesapOlayi.Mesaj(metin(MR.string.hosgeldiniz, k.ad)))
                 olay(HesapOlayi.AnaSayfayaGec)
             } catch (e: EpostaDogrulanmadi) {
-                olay(HesapOlayi.Mesaj("Hesabın doğrulanmış değil. Lütfen e-postandaki bağlantıyla doğrula"))
+                olay(HesapOlayi.Mesaj(metin(MR.string.hesabin_dogrulanmis_degil_lutfen_e)))
             }
         }
     }
 
     fun sifremiUnuttum(eposta: String) {
-        if (eposta.isBlank()) return olay(HesapOlayi.Mesaj("E-mail adresinizi yazdıktan sonra bu butona tıklayınız!"))
+        if (eposta.isBlank()) return olay(HesapOlayi.Mesaj(metin(MR.string.e_mail_adresinizi_yazdiktan_sonra_bu)))
         is_ {
             oturum.sifreSifirlamaGonder(eposta)
-            olay(HesapOlayi.Mesaj("Şifre sıfırlama e-postası gönderildi!"))
+            olay(HesapOlayi.Mesaj(metin(MR.string.sifre_sifirlama_e_postasi_gonderildi)))
         }
     }
 
@@ -69,16 +72,16 @@ class HesapViewModel @Inject constructor(
         kayitHatasi(ad, soyad, eposta, sifre, sifreTekrar, foto != null)?.let { return olay(HesapOlayi.Mesaj(it)) }
         is_ {
             oturum.kayitOl("${ad.trim()} ${soyad.trim()}", eposta, sifre, foto)
-            olay(HesapOlayi.Mesaj("Hesap doğrulama postası gönderildi! Doğruladıktan sonra giriş yapabilirsiniz."))
+            olay(HesapOlayi.Mesaj(metin(MR.string.hesap_dogrulama_postasi_gonderildi)))
             olay(HesapOlayi.Kapat)
         }
     }
 
     fun epostaDegistir(yeni: String) {
-        if (!yeni.contains('@')) return olay(HesapOlayi.Mesaj("Geçerli bir e-posta adresi yazın"))
+        if (!yeni.contains('@')) return olay(HesapOlayi.Mesaj(metin(MR.string.gecerli_bir_e_posta_adresi_yazin)))
         is_ {
             oturum.epostaDegistir(yeni)
-            olay(HesapOlayi.Mesaj("Yeni adresinize doğrulama bağlantısı gönderildi. Onayladığınızda adresiniz güncellenecek."))
+            olay(HesapOlayi.Mesaj(metin(MR.string.yeni_adresinize_dogrulama_baglantisi)))
             oturum.cikisYap()
             olay(HesapOlayi.GiriseDon)
         }
@@ -88,14 +91,14 @@ class HesapViewModel @Inject constructor(
         sifreHatasi(sifre, tekrar)?.let { return olay(HesapOlayi.Mesaj(it)) }
         is_ {
             oturum.sifreDegistir(sifre)
-            olay(HesapOlayi.Mesaj("Şifreniz başarıyla güncellendi!"))
+            olay(HesapOlayi.Mesaj(metin(MR.string.sifreniz_basariyla_guncellendi)))
             olay(HesapOlayi.Kapat)
         }
     }
 
     fun hesabiSil() = is_ {
         oturum.hesabiSil()
-        olay(HesapOlayi.Mesaj("Kullanıcı silindi!"))
+        olay(HesapOlayi.Mesaj(metin(MR.string.kullanici_silindi)))
         olay(HesapOlayi.GiriseDon)
     }
 
@@ -108,15 +111,15 @@ class HesapViewModel @Inject constructor(
         const val EN_KISA_SIFRE = 6
 
         fun sifreHatasi(sifre: String, tekrar: String): String? = when {
-            sifre.length < EN_KISA_SIFRE -> "Şifre en az $EN_KISA_SIFRE karakter olmalı"
-            sifre != tekrar -> "Şifreler birbiriyle aynı değil"
+            sifre.length < EN_KISA_SIFRE -> metin(MR.string.sifre_en_az_karakter_olmali, EN_KISA_SIFRE)
+            sifre != tekrar -> metin(MR.string.sifreler_birbiriyle_ayni_degil)
             else -> null
         }
 
         fun kayitHatasi(ad: String, soyad: String, eposta: String, sifre: String, tekrar: String, fotoVar: Boolean): String? = when {
-            listOf(ad, soyad, eposta, sifre, tekrar).any { it.isBlank() } -> "Boş yer bırakmayınız!"
-            !fotoVar -> "Lütfen bir profil fotoğrafı seçin"
-            !eposta.contains('@') -> "Geçerli bir e-posta adresi yazın"
+            listOf(ad, soyad, eposta, sifre, tekrar).any { it.isBlank() } -> metin(MR.string.bos_yer_birakmayiniz)
+            !fotoVar -> metin(MR.string.lutfen_bir_profil_fotografi_secin)
+            !eposta.contains('@') -> metin(MR.string.gecerli_bir_e_posta_adresi_yazin)
             else -> sifreHatasi(sifre, tekrar)
         }
     }

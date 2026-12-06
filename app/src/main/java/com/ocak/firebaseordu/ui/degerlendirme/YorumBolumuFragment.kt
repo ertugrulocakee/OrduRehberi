@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.degerlendirme
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.databinding.FragmentYorumBolumuBinding
 import com.ocak.firebaseordu.domain.Degerlendirmeler
 import com.ocak.ordu.core.domain.model.KatalogTuru
@@ -68,7 +71,7 @@ class YorumBolumuFragment : Fragment() {
             b.bosMesaj.text = d.bosMesaji
             b.bosMesaj.isVisible = d.bosMesaji != null
             b.tumunuGor.isVisible = d.toplam > YorumBolumuViewModel.SON_YORUM_SAYISI
-            b.tumunuGor.text = "Tüm yorumları gör (${d.toplam})"
+            b.tumunuGor.text = metin(MR.string.tum_yorumlari_gor, d.toplam)
             // Kendi yorumu ilk kez geldiginde formu onunla doldur
             val benimki = d.benimki
             if (!formDolduruldu && benimki != null && b.metin.text.isNullOrBlank()) {
@@ -96,25 +99,25 @@ class YorumBolumuFragment : Fragment() {
         val ozet = d.ozet
         b.ortalama.text = if (ozet.adet == 0) "–" else String.format(Locale("tr", "TR"), "%.1f", ozet.ortalama)
         b.ortalamaYildiz.rating = ozet.ortalama
-        b.adet.text = if (ozet.adet == 0) "Henüz puan yok" else "${ozet.adet} değerlendirme"
+        b.adet.text = if (ozet.adet == 0) metin(MR.string.henuz_puan_yok) else metin(MR.string.degerlendirme, ozet.adet)
         listOf(b.cubuk1, b.cubuk2, b.cubuk3, b.cubuk4, b.cubuk5).forEachIndexed { i, c -> c.progress = ozet.yuzde(i + 1) }
     }
 
     private fun formuGuncelle(d: YorumBolumuDurumu) {
         val f = d.form
         b.formBasligi.text = when {
-            !d.girisli -> "Yorum yapmak için giriş yapın"
-            d.benimki != null -> "Değerlendirmen"
-            else -> "Deneyimini paylaş"
+            !d.girisli -> metin(MR.string.yorum_yapmak_icin_giris_yapin)
+            d.benimki != null -> metin(MR.string.degerlendirmen)
+            else -> metin(MR.string.deneyimini_paylas)
         }
         b.benimPuanim.isEnabled = d.girisli
         b.metinKutusu.isEnabled = d.girisli
         b.silButonu.isVisible = d.girisli && d.benimki != null
         b.gonderButonu.text = when {
-            f.fotoYukleniyor -> "Fotoğraf yükleniyor…"
-            !d.girisli -> "Giriş yap"
-            d.benimki != null -> "Güncelle"
-            else -> "Paylaş"
+            f.fotoYukleniyor -> metin(MR.string.fotograf_yukleniyor)
+            !d.girisli -> metin(MR.string.giris_yap)
+            d.benimki != null -> metin(MR.string.guncelle)
+            else -> metin(MR.string.paylas_2)
         }
         b.gonderButonu.isEnabled = !f.gonderiliyor && (d.hata == null || !d.girisli)
         b.fotoEkle.isEnabled = d.girisli && !f.gonderiliyor
@@ -123,17 +126,17 @@ class YorumBolumuFragment : Fragment() {
             d.kayitliFoto != null -> b.fotoOnizleme.gorselYukle(d.kayitliFoto)
         }
         b.fotoOnizlemeKutusu.isVisible = d.fotoVar
-        b.fotoEkle.text = if (d.fotoVar) "Fotoğrafı değiştir" else "Fotoğraf ekle"
+        b.fotoEkle.text = if (d.fotoVar) metin(MR.string.fotografi_degistir) else metin(MR.string.fotograf_ekle)
     }
 
     private fun girisiAc() = startActivity(Intent(requireContext(), UygulamaGirisActivity::class.java))
 
     private fun silmeyiSor() {
         AlertDialog.Builder(requireContext())
-            .setTitle("Yorumun silinsin mi?")
-            .setMessage("Puanın ve yorumun kaldırılacak.")
-            .setNegativeButton("Vazgeç", null)
-            .setPositiveButton("Sil") { _, _ -> vm.sil() }
+            .setTitle(metin(MR.string.yorumun_silinsin_mi))
+            .setMessage(metin(MR.string.puanin_ve_yorumun_kaldirilacak))
+            .setNegativeButton(metin(MR.string.vazgec), null)
+            .setPositiveButton(metin(MR.string.sil_2)) { _, _ -> vm.sil() }
             .show()
     }
 

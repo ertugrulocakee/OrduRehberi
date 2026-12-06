@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.gonderi
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.ui.profilResmiYukle
 
 import com.ocak.firebaseordu.R
@@ -37,7 +40,7 @@ class GonderiYorumlariActivity : TemelActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityGonderiYorumlariBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        supportActionBar?.title = "Yorumlar"
+        supportActionBar?.title = metin(MR.string.yorumlar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         if (intent.getStringExtra(GONDERI_ID).isNullOrBlank()) { finish(); return }
@@ -66,9 +69,9 @@ class GonderiYorumlariActivity : TemelActivity() {
     private fun silmeyiSor(yorum: GonderiYorumu) {
         if (yorum.uid != vm.benimUid) return
         AlertDialog.Builder(this)
-            .setMessage("Yorumunuz silinsin mi?")
-            .setPositiveButton("Sil") { _, _ -> vm.sil(yorum) }
-            .setNegativeButton("Vazgeç", null)
+            .setMessage(metin(MR.string.yorumunuz_silinsin_mi))
+            .setPositiveButton(metin(MR.string.sil_2)) { _, _ -> vm.sil(yorum) }
+            .setNegativeButton(metin(MR.string.vazgec), null)
             .show()
     }
 
@@ -92,7 +95,7 @@ class GonderiYorumlariActivity : TemelActivity() {
             holder.b.baslik.text = y.kullaniciAdi
             holder.b.metin.text = y.metin
             holder.b.zaman.text = Hesaplamalar.zamanOnce(System.currentTimeMillis(), y.tarihMs) +
-                    if (y.uid == benimUid()) " · silmek için basılı tut" else ""
+                    if (y.uid == benimUid()) metin(MR.string.silmek_icin_basili_tut) else ""
             holder.b.avatar.profilResmiYukle(y.kullaniciResmi)
             holder.b.avatar.setOnClickListener { Gezinme.profiliAc(it.context, y.uid) }
             holder.b.root.setOnLongClickListener { uzunBasma(y); true }

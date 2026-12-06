@@ -1,5 +1,8 @@
 package com.ocak.ordu.feature.rehber.katalog
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.domain.model.Etkinlik
 import com.ocak.ordu.core.domain.model.KatalogTuru
 import com.ocak.ordu.core.ui.gorselYukle
@@ -24,10 +27,10 @@ class EtkinlikDetayiActivity : KatalogDetayActivity<Etkinlik>(KatalogTuru.ETKINL
 
     override fun goster(icerik: Etkinlik) = with(b) {
         etkinlikdetayiAd.text = icerik.ad
-        etkinlikdetayiAlani.text = "Etkinliğin alanı: ${icerik.alan}"
+        etkinlikdetayiAlani.text = metin(MR.string.etkinligin_alani, icerik.alan)
         etkinlikdetayiAciklama.text = icerik.aciklama
-        etkinlikdetayiBaslangic.text = "Etkinliğin başlangıç tarihi: ${icerik.baslangic}"
-        etkinlikdetayiBitis.text = "Etkinliğin bitiş tarihi: ${icerik.bitis}"
+        etkinlikdetayiBaslangic.text = metin(MR.string.etkinligin_baslangic_tarihi, icerik.baslangic)
+        etkinlikdetayiBitis.text = metin(MR.string.etkinligin_bitis_tarihi, icerik.bitis)
         etkinligeRotaYap.isVisible = icerik.konum != null
         etkinlikDetayiResim.gorselYukle(icerik.gorsel)
     }

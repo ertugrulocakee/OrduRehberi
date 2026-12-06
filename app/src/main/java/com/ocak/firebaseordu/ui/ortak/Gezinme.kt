@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.ortak
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.domain.Hesaplamalar
 import com.ocak.firebaseordu.domain.model.AkisGonderisi
 import com.ocak.firebaseordu.domain.model.Mekan
@@ -61,13 +64,13 @@ object Gezinme {
     fun paylas(context: Context, gonderi: AkisGonderisi) {
         val nerede = gonderi.mekanAdi.ifBlank { gonderi.deneyimTuru }.let { if (it.isBlank()) "" else " ($it)" }
         val metin = buildString {
-            append("${gonderi.kullaniciAdi} Ordu deneyimini paylaştı$nerede:\n\n")
+            append(metin(MR.string.ordu_deneyimini_paylasti_n_n, gonderi.kullaniciAdi, nerede))
             append("\"${gonderi.yorum}\"\n")
-            if (gonderi.puan > 0) append("Puan: ${Hesaplamalar.puanMetni(gonderi.puan)}/5\n")
+            if (gonderi.puan > 0) append(metin(MR.string.puan_5_n, Hesaplamalar.puanMetni(gonderi.puan)))
             if (gonderi.gorselUrl.isNotBlank()) append("\n${gonderi.gorselUrl}\n")
-            append("\nOrdu Rehberi uygulamasıyla paylaşıldı.")
+            append(metin(MR.string.nordu_rehberi_uygulamasiyla))
         }
         val intent = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, metin)
-        context.startActivity(Intent.createChooser(intent, "Deneyimi paylaş"))
+        context.startActivity(Intent.createChooser(intent, metin(MR.string.deneyimi_paylas)))
     }
 }

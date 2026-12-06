@@ -1,5 +1,9 @@
 package com.ocak.firebaseordu
 
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
 import com.ocak.firebaseordu.domain.Degerlendirme
 import com.ocak.firebaseordu.domain.DegerlendirmeOzeti
 import com.ocak.firebaseordu.domain.Degerlendirmeler
@@ -9,6 +13,8 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Test
 
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class DegerlendirmelerTest {
 
     private fun d(uid: String, puan: Int, tarih: Long = 0, metin: String = "güzel", faydali: List<String> = emptyList(),

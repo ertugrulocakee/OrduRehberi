@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.profil
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.R
 import com.ocak.ordu.core.ui.TemelActivity
 
@@ -15,7 +18,7 @@ class ProfilActivity : TemelActivity() {
         super.onCreate(savedInstanceState)
         val kap = FrameLayout(this).apply { id = R.id.profilKap }
         setContentView(kap)
-        supportActionBar?.title = "Gezgin Profili"
+        supportActionBar?.title = metin(MR.string.gezgin_profili)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         if (savedInstanceState == null) {
             supportFragmentManager.beginTransaction()

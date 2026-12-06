@@ -35,7 +35,7 @@
                 android:id="@+id/istasyon_ad"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="ad"
+                tools:text="ad"
                 style="@style/Ordu.Metin.Baslik" />
 
             <com.google.android.material.card.MaterialCardView
@@ -56,7 +56,7 @@
                         android:id="@+id/istasyon_tipi"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="tip"
+                        tools:text="tip"
                         android:drawableLeft="@drawable/icons8_steering_wheel_24"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -64,7 +64,7 @@
                         android:id="@+id/istasyon_kapasite"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="kapasite"
+                        tools:text="kapasite"
                         android:drawableLeft="@drawable/icons8_counter_24"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -72,7 +72,7 @@
                         android:id="@+id/istasyon_faaliyet"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="tarih"
+                        tools:text="tarih"
                         android:drawableLeft="@drawable/icons8_calendar_24"
                         style="@style/Ordu.Metin.Ozellik" />
                 </LinearLayout>
@@ -90,19 +90,19 @@
                     android:id="@+id/button_istasyonArama"
                     app:icon="@drawable/ic_k_telefon"
                     style="@style/Ordu.Buton.Eylem"
-                    android:text="Ara" />
+                    android:text="@string/ara_2" />
 
                 <Button
                     android:id="@+id/istasyonDetayiWebButonu"
                     app:icon="@drawable/ic_k_web"
                     style="@style/Ordu.Buton.Eylem"
-                    android:text="Web" />
+                    android:text="@string/web" />
 
                 <Button
                     android:id="@+id/istasyonaRotaYap"
                     app:icon="@drawable/ic_k_rota"
                     style="@style/Ordu.Buton.Eylem"
-                    android:text="Yol tarifi" />
+                    android:text="@string/yol_tarifi" />
             </LinearLayout>
 
             <com.google.android.material.textfield.TextInputLayout

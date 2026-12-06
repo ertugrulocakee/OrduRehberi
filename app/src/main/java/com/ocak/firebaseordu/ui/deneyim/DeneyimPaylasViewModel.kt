@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.deneyim
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.data.repository.SosyalRepository
 import com.ocak.firebaseordu.data.repository.YeniGonderi
 import com.ocak.ordu.core.ui.EkranOlayi
@@ -35,7 +38,7 @@ class DeneyimPaylasViewModel @Inject constructor(
         calistir({ EkranOlayi.Mesaj(it.kullaniciMesaji()) }) {
             try {
                 sosyal.paylas(YeniGonderi(foto!!, yorum, puan, tekrar, deneyimTuru!!, mekanAdi))
-                olay(EkranOlayi.Mesaj("Paylaşım başarılı"))
+                olay(EkranOlayi.Mesaj(metin(MR.string.paylasim_basarili)))
                 olay(EkranOlayi.Kapat)
             } finally { _paylasiliyor.value = false }
         }
@@ -45,9 +48,9 @@ class DeneyimPaylasViewModel @Inject constructor(
         private const val GORSEL = "gorsel"
 
         fun eksik(yorum: String, gorselVar: Boolean, deneyimTuru: String?): String? = when {
-            deneyimTuru.isNullOrBlank() -> "Deneyim türünü seçin"
-            !gorselVar -> "Bir fotoğraf seçin"
-            yorum.isBlank() -> "Deneyiminizi birkaç cümleyle anlatın"
+            deneyimTuru.isNullOrBlank() -> metin(MR.string.deneyim_turunu_secin)
+            !gorselVar -> metin(MR.string.bir_fotograf_secin)
+            yorum.isBlank() -> metin(MR.string.deneyiminizi_birkac_cumleyle_anlatin)
             else -> null
         }
     }

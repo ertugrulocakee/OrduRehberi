@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.domain.model
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 
 enum class BildirimTuru(val kod: String) {
     BEGENI("begeni"), YORUM("yorum"), TAKIP("takip"), FAYDALI("faydali");
@@ -24,9 +27,9 @@ data class Bildirim(
     /** Listede gosterilecek cumle. */
     val cumle: String
         get() = when (tur) {
-            BildirimTuru.BEGENI -> "$ad paylaşımını beğendi"
-            BildirimTuru.YORUM -> "$ad paylaşımına yorum yaptı" + if (metin.isBlank()) "" else ": \"$metin\""
-            BildirimTuru.TAKIP -> "$ad seni takip etmeye başladı"
-            BildirimTuru.FAYDALI -> "$ad yorumunu faydalı buldu" + if (metin.isBlank()) "" else " ($metin)"
+            BildirimTuru.BEGENI -> metin(MR.string.paylasimini_begendi, ad)
+            BildirimTuru.YORUM -> metin(MR.string.paylasimina_yorum_yapti, ad) + if (metin.isBlank()) "" else ": \"$metin\""
+            BildirimTuru.TAKIP -> metin(MR.string.seni_takip_etmeye_basladi, ad)
+            BildirimTuru.FAYDALI -> metin(MR.string.yorumunu_faydali_buldu, ad) + if (metin.isBlank()) "" else " ($metin)"
         }
 }

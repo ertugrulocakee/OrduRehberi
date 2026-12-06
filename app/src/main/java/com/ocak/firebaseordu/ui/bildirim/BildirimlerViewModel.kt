@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.bildirim
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.data.repository.BildirimRepository
 import com.ocak.firebaseordu.domain.model.Bildirim
 import com.ocak.ordu.core.ui.EkranOlayi
@@ -38,5 +41,5 @@ class BildirimlerViewModel @Inject constructor(
         .catch { emit(BildirimlerDurumu(false)) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), BildirimlerDurumu())
 
-    fun sil(b: Bildirim) = calistir({ EkranOlayi.Mesaj("Bildirim silinemedi") }) { repo.sil(b.id) }
+    fun sil(b: Bildirim) = calistir({ EkranOlayi.Mesaj(metin(MR.string.bildirim_silinemedi)) }) { repo.sil(b.id) }
 }

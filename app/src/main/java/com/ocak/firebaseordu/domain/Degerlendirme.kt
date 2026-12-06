@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.domain
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 /** Bir icerige (yemek, turku, okul, etkinlik...) yazilmis yorum + 1-5 yildiz puan. */
 data class Degerlendirme(
     val uid: String,
@@ -52,19 +55,19 @@ object Degerlendirmeler {
 
     /** Puan icin kisa bir Turkce nitelendirme (TripAdvisor tarzi). */
     fun puanEtiketi(puan: Int): String = when (puan) {
-        5 -> "Mükemmel"
-        4 -> "Çok iyi"
-        3 -> "Ortalama"
-        2 -> "Zayıf"
-        1 -> "Berbat"
+        5 -> metin(MR.string.mukemmel)
+        4 -> metin(MR.string.cok_iyi)
+        3 -> metin(MR.string.ortalama)
+        2 -> metin(MR.string.zayif)
+        1 -> metin(MR.string.berbat)
         else -> ""
     }
 
     /** Gonderilmeden once formu dogrular; sorun varsa kullaniciya gosterilecek mesaji dondurur. */
     fun dogrula(metin: String, puan: Int): String? = when {
-        puan !in 1..5 -> "Lütfen yıldızlarla bir puan verin"
-        metin.isBlank() -> "Lütfen birkaç kelimeyle deneyimini yaz"
-        metin.trim().length > EN_FAZLA_KARAKTER -> "Yorum en fazla $EN_FAZLA_KARAKTER karakter olabilir"
+        puan !in 1..5 -> metin(MR.string.lutfen_yildizlarla_bir_puan_verin)
+        metin.isBlank() -> metin(MR.string.lutfen_birkac_kelimeyle_deneyimini)
+        metin.trim().length > EN_FAZLA_KARAKTER -> metin(MR.string.yorum_en_fazla_karakter_olabilir, EN_FAZLA_KARAKTER)
         else -> null
     }
 

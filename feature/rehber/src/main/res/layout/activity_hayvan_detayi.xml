@@ -58,7 +58,7 @@
                 android:id="@+id/hayvan_detayi_bakim_bilgilendirme"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Hayvancılık işi hakkında"
+                android:text="@string/hayvancilik_isi_hakkinda"
                 style="@style/Ordu.Metin.Bolum" />
 
             <TextView

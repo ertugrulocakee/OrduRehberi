@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.data.repository
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.domain.model.Bildirim
 import com.ocak.firebaseordu.domain.model.BildirimTuru
 import com.ocak.ordu.core.data.firebase.anlik
@@ -66,7 +69,7 @@ class FirebaseBildirimRepository @Inject constructor(
         return Bildirim(
             id = d.id, tur = tur,
             kimden = d.getString("kimden").orEmpty(),
-            ad = d.getString("ad").orEmpty().ifBlank { "Bir gezgin" },
+            ad = d.getString("ad").orEmpty().ifBlank { metin(MR.string.bir_gezgin) },
             resim = d.getString("resim").orEmpty(),
             metin = d.getString("metin").orEmpty(),
             hedef = d.getString("hedef").orEmpty(),

@@ -1,5 +1,8 @@
 package com.ocak.ordu.feature.rehber.seyahat
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.data.repository.OturumRepository
 import com.ocak.ordu.core.data.repository.ZiyaretciYorumRepository
 import com.ocak.ordu.core.domain.model.ZiyaretciYorumTuru
@@ -48,7 +51,7 @@ class ZiyaretciYorumlariViewModel @Inject constructor(
 
     fun sil(yorum: ZiyaretciYorumu) = calistir({ EkranOlayi.Mesaj(it.kullaniciMesaji()) }) {
         yorumlar.sil(tur, belgeId, yorum.id)
-        olay(EkranOlayi.Mesaj("Yorum başarıyla silindi."))
+        olay(EkranOlayi.Mesaj(metin(MR.string.yorum_basariyla_silindi)))
     }
 
     companion object {

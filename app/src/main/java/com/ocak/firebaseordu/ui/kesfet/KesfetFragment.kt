@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.kesfet
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.databinding.FragmentKesfetBinding
 import com.ocak.firebaseordu.domain.Siralama
 import com.ocak.firebaseordu.domain.model.MekanKategorisi
@@ -49,7 +52,7 @@ class KesfetFragment : Fragment(), EnBasaKaydirilabilir {
     private var konumIstendi = false
 
     private val konumIzni = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { sonuc ->
-        if (sonuc.values.any { it }) konumuAl() else vm.konumAlinamadi("Yakınındaki yerleri görmek için konum izni gerekiyor")
+        if (sonuc.values.any { it }) konumuAl() else vm.konumAlinamadi(metin(MR.string.yakinindaki_yerleri_gormek_icin))
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -65,7 +68,7 @@ class KesfetFragment : Fragment(), EnBasaKaydirilabilir {
 
         val kategoriCipleri = (listOf<MekanKategorisi?>(null) + MekanKategorisi.entries).associateWith { k ->
             Chip(requireContext()).apply {
-                text = k?.baslik ?: "Tümü"
+                text = k?.baslik ?: metin(MR.string.tumu)
                 isCheckable = true
                 id = View.generateViewId()
                 setOnClickListener { vm.kategoriSec(k) }

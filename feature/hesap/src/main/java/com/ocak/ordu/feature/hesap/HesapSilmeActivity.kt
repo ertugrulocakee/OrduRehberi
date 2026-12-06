@@ -1,5 +1,8 @@
 package com.ocak.ordu.feature.hesap
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.ui.TemelActivity
 import com.ocak.ordu.core.ui.topla
 import com.ocak.ordu.feature.hesap.databinding.ActivityChangeNameDeleteAccountBinding
@@ -18,7 +21,7 @@ class HesapSilmeActivity : TemelActivity() {
         val b = ActivityChangeNameDeleteAccountBinding.inflate(layoutInflater)
         setContentView(b.root)
         b.imageButton18.setOnClickListener {
-            onayla("Sil", "Hesabınızı silmek istediğinize emin misiniz?") { vm.hesabiSil() }
+            onayla(metin(MR.string.sil_2), metin(MR.string.hesabinizi_silmek_istediginize_emin)) { vm.hesabiSil() }
         }
         topla(vm.mesgul) { b.imageButton18.isEnabled = !it }
         hesapOlaylariniIsle(vm)

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="veri_eposta_dogrulanmadi">Your account is not verified yet. Please verify it with the link in your email.</string>
+    <string name="veri_giris_yapilamadi">Could not sign in</string>
+    <string name="veri_hesap_olusturulamadi">Could not create the account</string>
+    <string name="veri_giris_yapmalisiniz">You need to sign in</string>
+    <string name="veri_yorum_icin_giris">You need to sign in to comment</string>
+    <string name="veri_hava_servisi_yok">The weather service has not been set up yet.</string>
+    <string name="veri_harita_servisi_yok">The map service has not been set up yet</string>
+    <string name="veri_rota_alinamadi">Could not get the route</string>
+    <string name="veri_rota_alinamadi_durum">Could not get the route (%1$s)</string>
+    <string name="veri_rota_bulunamadi">No route found between these two points</string>
+    <string name="veri_sunucu_hatasi">Server error</string>
+    <string name="veri_beklenmeyen_yanit">Unexpected server response</string>
+    <string name="veri_fotograf_acilamadi">Could not open the photo</string>
+</resources>

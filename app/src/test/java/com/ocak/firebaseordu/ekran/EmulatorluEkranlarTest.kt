@@ -26,7 +26,7 @@ import java.net.Socket
  */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], qualifiers = "w411dp-h891dp-xxhdpi")
+@Config(sdk = [34], qualifiers = "tr-w411dp-h891dp-xxhdpi")
 class EmulatorluEkranlarTest(private val sinifAdi: String) {
 
     companion object {

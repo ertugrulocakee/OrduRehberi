@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.katalog
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.data.repository.DegerlendirmeRepository
 import com.ocak.firebaseordu.domain.DegerlendirmeOzeti
 import com.ocak.firebaseordu.domain.Degerlendirmeler
@@ -39,8 +42,8 @@ data class KatalogListesiDurumu(
     val siralanabilir get() = tur.yeniYorumlar
     val bosMesaji: String? get() = when {
         yukleniyor || hata != null || satirlar.isNotEmpty() -> null
-        sorgu.isNotBlank() -> "\"$sorgu\" için sonuç bulunamadı"
-        else -> "Henüz kayıt yok"
+        sorgu.isNotBlank() -> metin(MR.string.icin_sonuc_bulunamadi, sorgu)
+        else -> metin(MR.string.henuz_kayit_yok)
     }
 }
 

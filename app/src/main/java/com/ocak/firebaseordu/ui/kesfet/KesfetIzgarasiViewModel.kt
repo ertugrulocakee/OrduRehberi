@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.kesfet
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.data.repository.SosyalRepository
 import com.ocak.firebaseordu.domain.Etiketler
 import com.ocak.firebaseordu.domain.model.AkisGonderisi
@@ -23,14 +26,14 @@ data class IzgaraDurumu(
     val gorunen: List<AkisGonderisi> = emptyList(),
 ) {
     val baslik: String get() = when {
-        sorgu.isBlank() -> "Popüler deneyimler"
-        sorgu.trim().startsWith("#") -> "${sorgu.trim()} · ${gorunen.size} gönderi"
-        else -> "\"${sorgu.trim()}\" için ${gorunen.size} sonuç"
+        sorgu.isBlank() -> metin(MR.string.populer_deneyimler)
+        sorgu.trim().startsWith("#") -> metin(MR.string.gonderi, sorgu.trim(), gorunen.size)
+        else -> metin(MR.string.icin_sonuc, sorgu.trim(), gorunen.size)
     }
     val bosMesaji: String? get() = when {
         yukleniyor || gorunen.isNotEmpty() -> null
-        sorgu.isBlank() -> "Henüz fotoğraflı deneyim yok.\nİlk paylaşan sen ol!"
-        else -> "Sonuç bulunamadı.\nPaylaşımlarına #etiket ekleyerek burada görünmesini sağlayabilirsin."
+        sorgu.isBlank() -> metin(MR.string.henuz_fotografli_deneyim_yok_nilk)
+        else -> metin(MR.string.sonuc_bulunamadi_npaylasimlarina)
     }
 }
 

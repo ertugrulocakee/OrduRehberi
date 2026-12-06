@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.hikaye
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.databinding.ActivityHikayeIzleyiciBinding
 import com.ocak.firebaseordu.domain.Hesaplamalar
@@ -113,12 +116,12 @@ class HikayeIzleyiciActivity : AppCompatActivity() {
         val benim = h.uid == benimUid
         b.sil.isVisible = benim
         b.goruntulenme.isVisible = benim
-        b.goruntulenme.text = "${h.gorenler.size} görüntüleme"
+        b.goruntulenme.text = metin(MR.string.goruntuleme, h.gorenler.size)
         b.yukleniyor.isVisible = true
         Picasso.get().load(h.gorselUrl).fit().centerInside().into(b.gorsel, object : Callback {
             override fun onSuccess() = baslat()
             override fun onError(e: Exception?) {
-                Toast.makeText(this@HikayeIzleyiciActivity, "Hikâye yüklenemedi", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@HikayeIzleyiciActivity, metin(MR.string.hikaye_yuklenemedi_2), Toast.LENGTH_SHORT).show()
                 baslat()
             }
         })
@@ -163,10 +166,10 @@ class HikayeIzleyiciActivity : AppCompatActivity() {
         val h = grup.hikayeler[hikayeSirasi]
         zamanlayici?.pause()
         AlertDialog.Builder(this)
-            .setTitle("Hikâye silinsin mi?")
-            .setNegativeButton("Vazgeç") { _, _ -> zamanlayici?.resume() }
+            .setTitle(metin(MR.string.hikaye_silinsin_mi))
+            .setNegativeButton(metin(MR.string.vazgec)) { _, _ -> zamanlayici?.resume() }
             .setOnCancelListener { zamanlayici?.resume() }
-            .setPositiveButton("Sil") { _, _ -> vm.sil(h) }
+            .setPositiveButton(metin(MR.string.sil_2)) { _, _ -> vm.sil(h) }
             .show()
     }
 

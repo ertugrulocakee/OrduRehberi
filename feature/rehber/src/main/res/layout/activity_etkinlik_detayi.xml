@@ -35,7 +35,7 @@
                 android:id="@+id/etkinlikdetayi_ad"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="ad"
+                tools:text="ad"
                 style="@style/Ordu.Metin.Baslik" />
 
             <com.google.android.material.card.MaterialCardView
@@ -56,7 +56,7 @@
                         android:id="@+id/etkinlikdetayi_alani"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="alan"
+                        tools:text="alan"
                         android:drawableLeft="@drawable/icons8_performance_30"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -64,7 +64,7 @@
                         android:id="@+id/etkinlikdetayi_baslangic"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="baslangic"
+                        tools:text="baslangic"
                         android:drawableLeft="@drawable/icons8_start_30"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -72,7 +72,7 @@
                         android:id="@+id/etkinlikdetayi_bitis"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="bitis"
+                        tools:text="bitis"
                         android:drawableLeft="@drawable/icons8_cancel_30"
                         style="@style/Ordu.Metin.Ozellik" />
                 </LinearLayout>
@@ -89,14 +89,14 @@
                 android:id="@+id/etkinlikdetayi_aciklama"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="aciklama"
+                tools:text="aciklama"
                 style="@style/Ordu.Metin.Govde" />
 
             <Button
                 android:id="@+id/etkinligeRotaYap"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Yol tarifi al"
+                android:text="@string/yol_tarifi_al"
                 app:icon="@drawable/ic_k_rota"
                 style="@style/Ordu.Buton.Tonal"
                 android:layout_marginTop="24dp" />

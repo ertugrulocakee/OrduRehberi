@@ -1,5 +1,8 @@
 package com.ocak.ordu.feature.hava
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.ui.TemelActivity
 import com.ocak.ordu.core.ui.tema.OrduTema
 
@@ -16,7 +19,7 @@ class HavaActivity : TemelActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        supportActionBar?.title = "Ordu Hava Durumu"
+        supportActionBar?.title = metin(MR.string.ordu_hava_durumu)
         setContent { OrduTema { HavaEkrani(vm) } }
     }
 }

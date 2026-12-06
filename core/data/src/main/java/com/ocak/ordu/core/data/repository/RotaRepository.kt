@@ -1,5 +1,8 @@
 package com.ocak.ordu.core.data.repository
 
+import com.ocak.ordu.core.data.R
+import com.ocak.ordu.core.data.metin.metin
+
 import com.ocak.ordu.core.data.sunucu.Sunucu
 import com.ocak.ordu.core.data.sunucu.SunucuHatasi
 import com.ocak.ordu.core.domain.Polyline
@@ -28,7 +31,7 @@ class GoogleRotaRepository @Inject constructor(private val sunucu: Sunucu) : Rot
             ))
         } catch (e: SunucuHatasi) {
             throw RotaBulunamadi(
-                if (e.kod == "NOT_FOUND" || e.kod == "FAILED_PRECONDITION") "Harita servisi henüz kurulmamış" else "Rota alınamadı"
+                if (e.kod == "NOT_FOUND" || e.kod == "FAILED_PRECONDITION") metin(R.string.veri_harita_servisi_yok) else metin(R.string.veri_rota_alinamadi)
             )
         }
         return coz(json)
@@ -38,7 +41,7 @@ class GoogleRotaRepository @Inject constructor(private val sunucu: Sunucu) : Rot
         /** Directions yanitindaki ilk rotanin adimlarini tek cizgiye cevirir. */
         fun coz(json: JSONObject): List<Konum> {
             val durum = json.optString("status")
-            if (durum != "OK") throw RotaBulunamadi(if (durum == "ZERO_RESULTS") "Bu iki nokta arasında rota bulunamadı" else "Rota alınamadı ($durum)")
+            if (durum != "OK") throw RotaBulunamadi(if (durum == "ZERO_RESULTS") metin(R.string.veri_rota_bulunamadi) else metin(R.string.veri_rota_alinamadi_durum, durum))
             val adimlar = json.getJSONArray("routes").getJSONObject(0)
                 .getJSONArray("legs").getJSONObject(0).getJSONArray("steps")
             return buildList {

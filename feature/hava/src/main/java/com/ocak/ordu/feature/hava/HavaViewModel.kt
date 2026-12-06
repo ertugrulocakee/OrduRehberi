@@ -1,5 +1,8 @@
 package com.ocak.ordu.feature.hava
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.data.repository.HavaRepository
 import com.ocak.ordu.core.data.repository.HavaServisiYapilandirilmadi
 import com.ocak.ordu.core.domain.model.HavaDurumu
@@ -36,10 +39,10 @@ class HavaViewModel @Inject constructor(private val repo: HavaRepository) : View
             } catch (e: HavaServisiYapilandirilmadi) {
                 HavaDurumuEkrani.Hata(e.message.orEmpty())
             } catch (e: JSONException) {
-                HavaDurumuEkrani.Hata("Hava bilgisi okunamadı.\nTekrar denemek için dokunun.")
+                HavaDurumuEkrani.Hata(metin(MR.string.hava_bilgisi_okunamadi_ntekrar))
             } catch (e: Exception) {
                 if (e is kotlinx.coroutines.CancellationException) throw e
-                HavaDurumuEkrani.Hata("Hava bilgisi alınamadı!\nİnternet bağlantınızı kontrol edip tekrar denemek için dokunun.")
+                HavaDurumuEkrani.Hata(metin(MR.string.hava_bilgisi_alinamadi_ninternet))
             }
         }
     }

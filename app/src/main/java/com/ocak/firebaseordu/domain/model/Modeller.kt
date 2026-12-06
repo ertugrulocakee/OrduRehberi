@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.domain.model
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.domain.Hesaplamalar
 
 /** Akista gosterilen bir kullanici deneyimi (Firestore: Post koleksiyonu). */
@@ -36,7 +39,7 @@ data class GonderiYorumu(
  * yeni bir mekan turu eklemek icin buraya bir satir eklemek yeterlidir.
  */
 enum class MekanKategorisi(
-    val baslik: String,
+    private val baslikId: Int,
     val koleksiyon: String,
     val adAlani: String,
     val gorselAlani: String,
@@ -44,10 +47,13 @@ enum class MekanKategorisi(
     val puanAlani: String,
     val deneyimTuru: String,
 ) {
-    GEZI("Gezilecek Yerler", "GeziMekanlari", "mekanAd", "mekanGorseli", "MekanYorumlari", "mekanPuan", "Gezi Kitabı"),
-    RESTORAN("Restoranlar", "Restorantlar", "restorantAdi", "restorantGorseli", "RestorantYorumlari", "restorantPuan", "Restorant"),
-    OTEL("Oteller", "Oteller", "otelAdi", "otelGorseli", "OtelYorumlari", "otelPuan", "Otel"),
-    ISTASYON("İstasyonlar", "Stations", "stationad", "gorselstation", "IstasyonYorumlari", "istasyonPuan", "İstasyon");
+    GEZI(MR.string.gezilecek_yerler, "GeziMekanlari", "mekanAd", "mekanGorseli", "MekanYorumlari", "mekanPuan", "Gezi Kitabı"),
+    RESTORAN(MR.string.restoranlar, "Restorantlar", "restorantAdi", "restorantGorseli", "RestorantYorumlari", "restorantPuan", "Restorant"),
+    OTEL(MR.string.oteller, "Oteller", "otelAdi", "otelGorseli", "OtelYorumlari", "otelPuan", "Otel"),
+    ISTASYON(MR.string.istasyonlar, "Stations", "stationad", "gorselstation", "IstasyonYorumlari", "istasyonPuan", "İstasyon");
+
+    /** Ekranda gosterilen ad (cihaz diline gore); koleksiyon ve deneyimTuru Firestore'daki degerlerdir, cevrilmez. */
+    val baslik: String get() = metin(baslikId)
 
     companion object {
         fun deneyimTurundenBul(tur: String) = entries.firstOrNull { it.deneyimTuru == tur }

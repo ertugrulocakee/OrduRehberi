@@ -1,5 +1,8 @@
 package com.ocak.ordu.core.data.medya
 
+import com.ocak.ordu.core.data.R
+import com.ocak.ordu.core.data.metin.metin
+
 import com.ocak.ordu.core.data.di.IoDispatcher
 
 import android.content.Context
@@ -49,7 +52,7 @@ class GorselDeposu @Inject constructor(
             while (maxOf(sinir.outWidth, sinir.outHeight) / (oran * 2) >= enFazla) oran *= 2
             val bmp = context.contentResolver.openInputStream(uri)?.use {
                 BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = oran })
-            } ?: throw IllegalArgumentException("Fotoğraf açılamadı")
+            } ?: throw IllegalArgumentException(metin(R.string.veri_fotograf_acilamadi))
             val olcek = enFazla.toFloat() / maxOf(bmp.width, bmp.height)
             val son = if (olcek < 1f) Bitmap.createScaledBitmap(bmp, (bmp.width * olcek).toInt(), (bmp.height * olcek).toInt(), true) else bmp
             return ByteArrayOutputStream().use { son.compress(Bitmap.CompressFormat.JPEG, 80, it); it.toByteArray() }

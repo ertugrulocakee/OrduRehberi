@@ -99,7 +99,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="14dp"
                 android:layout_marginTop="8dp"
-                android:text="Değerlendirmeleri"
+                android:text="@string/degerlendirmeleri"
                 android:visibility="gone"
                 app:icon="@drawable/ic_k_yorum" />
 
@@ -118,14 +118,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checked="true"
-                    android:text="Paylaşımlar" />
+                    android:text="@string/paylasimlar" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/sekmeFavoriler"
                     style="@style/Widget.MaterialComponents.Chip.Choice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Favori Mekanlar" />
+                    android:text="@string/favori_mekanlar" />
             </com.google.android.material.chip.ChipGroup>
 
             <TextView

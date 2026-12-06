@@ -33,7 +33,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:gravity="center"
-            android:text="Henüz bildirimin yok.\nBeğeniler, yorumlar, takipçiler ve faydalı oylar burada görünür."
+            android:text="@string/henuz_bildirimin_yok_nbegeniler"
             android:textAppearance="@style/Ordu.Yazi.Govde" />
     </LinearLayout>
 </FrameLayout>

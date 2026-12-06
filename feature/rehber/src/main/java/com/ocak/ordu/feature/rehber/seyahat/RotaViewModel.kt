@@ -1,5 +1,8 @@
 package com.ocak.ordu.feature.rehber.seyahat
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.ocak.ordu.core.data.repository.RotaRepository
@@ -48,7 +51,7 @@ class RotaViewModel @Inject constructor(
         val varis = d.varis
         if (baslangic == null || varis == null) {
             _durum.update { it.copy(yukleniyor = false) }
-            return olay(EkranOlayi.Mesaj("Rota için konum bilgisi eksik"))
+            return olay(EkranOlayi.Mesaj(metin(MR.string.rota_icin_konum_bilgisi_eksik)))
         }
         _durum.update { it.copy(yukleniyor = true) }
         viewModelScope.launch {

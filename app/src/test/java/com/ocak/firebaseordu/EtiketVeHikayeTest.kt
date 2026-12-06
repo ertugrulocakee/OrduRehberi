@@ -1,5 +1,9 @@
 package com.ocak.firebaseordu
 
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
 import com.ocak.firebaseordu.domain.Etiketler
 import com.ocak.firebaseordu.domain.Hikaye
 import com.ocak.firebaseordu.domain.HikayeMantigi
@@ -9,6 +13,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class EtiketVeHikayeTest {
 
     private fun g(id: String, yorum: String, begeni: Int = 0, yorumSayisi: Long = 0, tarih: Long = 0, mekan: String = "") =

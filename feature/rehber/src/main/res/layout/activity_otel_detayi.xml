@@ -35,7 +35,7 @@
                 android:id="@+id/otelDetayiAd"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="otelad"
+                tools:text="otelad"
                 style="@style/Ordu.Metin.Baslik" />
 
             <com.google.android.material.card.MaterialCardView
@@ -56,7 +56,7 @@
                         android:id="@+id/otelDetayiYildiz"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="otelyildiz"
+                        tools:text="otelyildiz"
                         android:drawableLeft="@android:drawable/btn_star_big_on"
                         style="@style/Ordu.Metin.Ozellik" />
                 </LinearLayout>
@@ -73,7 +73,7 @@
                 android:id="@+id/otelDetayiAciklama"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="otelaciklama"
+                tools:text="otelaciklama"
                 style="@style/Ordu.Metin.Govde" />
 
             <TextView
@@ -101,7 +101,7 @@
                         android:id="@+id/otelDetayiHavuz"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="otelHavuzBilgisi"
+                        tools:text="otelHavuzBilgisi"
                         android:drawableLeft="@drawable/icons8_outdoor_swimming_pool_30"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -109,7 +109,7 @@
                         android:id="@+id/otelDetayiSpaMasaj"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="otelSpaMasajBilgisi"
+                        tools:text="otelSpaMasajBilgisi"
                         android:drawableLeft="@drawable/icons8_massage_30"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -117,7 +117,7 @@
                         android:id="@+id/otelDetayiSporSalonu"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="otelSporSalonuBilgisi"
+                        tools:text="otelSporSalonuBilgisi"
                         android:drawableLeft="@drawable/icons8_treadmill_30"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -125,7 +125,7 @@
                         android:id="@+id/otelDetayiSauna"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="otelSaunaBilgisi"
+                        tools:text="otelSaunaBilgisi"
                         android:drawableLeft="@drawable/icons8_bathhouse_32"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -133,7 +133,7 @@
                         android:id="@+id/otelDetayiWifi"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="otelWifiBilgisi"
+                        tools:text="otelWifiBilgisi"
                         android:drawableLeft="@drawable/icons8_wi_fi_30"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -141,7 +141,7 @@
                         android:id="@+id/otelDetayiCamasirhane"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="otelCamasirhaneBilgisi"
+                        tools:text="otelCamasirhaneBilgisi"
                         android:drawableLeft="@drawable/icons8_washing_machine_30"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -149,7 +149,7 @@
                         android:id="@+id/otelDetayiRestorant"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="otelRestorantBilgisi"
+                        tools:text="otelRestorantBilgisi"
                         android:drawableLeft="@drawable/icons8_restaurant_30"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -157,7 +157,7 @@
                         android:id="@+id/otelDetayiBar"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="otelBarBilgisi"
+                        tools:text="otelBarBilgisi"
                         android:drawableLeft="@drawable/icons8_mini_bar_30"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -165,7 +165,7 @@
                         android:id="@+id/otelDetayiAcikBufeKahvalti"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="otelAcikBufeKahvaltiBilgisi"
+                        tools:text="otelAcikBufeKahvaltiBilgisi"
                         android:drawableLeft="@drawable/icons8_breakfast_30"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -173,7 +173,7 @@
                         android:id="@+id/otelDetayiParkAlani"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="otelParkAlaniBilgisi"
+                        tools:text="otelParkAlaniBilgisi"
                         android:drawableLeft="@drawable/icons8_parking_30"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -181,7 +181,7 @@
                         android:id="@+id/otelDetayiToplantiOdasi"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="otelToplantiOdasiBilgisi"
+                        tools:text="otelToplantiOdasiBilgisi"
                         android:drawableLeft="@drawable/icons8_meeting_room_30"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -189,7 +189,7 @@
                         android:id="@+id/otelDetayiEngelliUygunluk"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="otelEngelliUygunlukBilgisi"
+                        tools:text="otelEngelliUygunlukBilgisi"
                         android:drawableLeft="@drawable/icons8_handicapped_30"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -197,7 +197,7 @@
                         android:id="@+id/otelDetayiCocukBilgisi"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="otelCocukBilgisi"
+                        tools:text="otelCocukBilgisi"
                         android:drawableLeft="@drawable/icons8_children_30"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -205,7 +205,7 @@
                         android:id="@+id/otelDetayiEvcilHayvanUygunluk"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="otelEvcilHayvanBilgisi"
+                        tools:text="otelEvcilHayvanBilgisi"
                         android:drawableLeft="@drawable/icons8_pet_commands_follow_30"
                         style="@style/Ordu.Metin.Ozellik" />
                 </LinearLayout>
@@ -223,19 +223,19 @@
                     android:id="@+id/otelDetayiTelefonButonu"
                     app:icon="@drawable/ic_k_telefon"
                     style="@style/Ordu.Buton.Eylem"
-                    android:text="Ara" />
+                    android:text="@string/ara_2" />
 
                 <Button
                     android:id="@+id/otelDetayiWebButonu"
                     app:icon="@drawable/ic_k_web"
                     style="@style/Ordu.Buton.Eylem"
-                    android:text="Web" />
+                    android:text="@string/web" />
 
                 <Button
                     android:id="@+id/oteleRotaYap"
                     app:icon="@drawable/ic_k_rota"
                     style="@style/Ordu.Buton.Eylem"
-                    android:text="Yol tarifi" />
+                    android:text="@string/yol_tarifi" />
             </LinearLayout>
 
             <com.google.android.material.textfield.TextInputLayout

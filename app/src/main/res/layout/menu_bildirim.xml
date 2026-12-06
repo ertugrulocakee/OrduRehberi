@@ -6,7 +6,7 @@
     android:layout_height="48dp"
     android:background="?attr/selectableItemBackgroundBorderless"
     android:clickable="true"
-    android:contentDescription="Bildirimler"
+    android:contentDescription="@string/bildirimler"
     android:focusable="true">
 
     <ImageView

@@ -99,7 +99,7 @@
                 android:id="@+id/yetkili_detayi_bilgilendirme"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Yetkili hakkında"
+                android:text="@string/yetkili_hakkinda"
                 style="@style/Ordu.Metin.Bolum" />
 
             <TextView

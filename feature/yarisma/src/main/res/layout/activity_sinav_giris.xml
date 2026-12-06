@@ -23,7 +23,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Ordu bilgini sına"
+                android:text="@string/ordu_bilgini_sina"
                 android:textAppearance="@style/Ordu.Yazi.Baslik"
                 android:textColor="@android:color/white" />
 
@@ -31,7 +31,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="10 soru · her doğru cevap 10 puan"
+                android:text="@string/m_10_soru_her_dogru_cevap_10_puan"
                 android:textAppearance="?attr/textAppearanceBodyMedium"
                 android:textColor="#D9FFFFFF" />
         </LinearLayout>
@@ -61,6 +61,6 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
 
-            android:text="Sonucumu göster" />
+            android:text="@string/sonucumu_goster" />
     </LinearLayout>
 </ScrollView>

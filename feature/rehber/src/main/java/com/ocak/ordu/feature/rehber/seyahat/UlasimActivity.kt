@@ -1,5 +1,8 @@
 package com.ocak.ordu.feature.rehber.seyahat
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.domain.model.KatalogTuru
 import com.ocak.ordu.core.ui.TemelActivity
 import com.ocak.ordu.core.ui.yonlendirici
@@ -33,5 +36,5 @@ class UlasimActivity : TemelActivity() {
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean =
-        menuyeGecisEkle(menu, "Güncelle", yonlendirici.ulasimDuzenle(this)) || super.onCreateOptionsMenu(menu)
+        menuyeGecisEkle(menu, metin(MR.string.guncelle), yonlendirici.ulasimDuzenle(this)) || super.onCreateOptionsMenu(menu)
 }

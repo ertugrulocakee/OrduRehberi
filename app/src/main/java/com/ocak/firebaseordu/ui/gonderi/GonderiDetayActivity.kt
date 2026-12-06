@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.gonderi
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.databinding.ActivityGonderiDetayBinding
 import com.ocak.firebaseordu.domain.model.AkisGonderisi
 import com.ocak.firebaseordu.ui.akis.AkisAdapter
@@ -33,7 +36,7 @@ class GonderiDetayActivity : TemelActivity(), AkisAdapter.Olaylar {
         topla(vm.durum) { d ->
             adapter.submitList(listOfNotNull(d.gonderi))
             b.bosMesaj.isVisible = !d.yukleniyor && d.gonderi == null
-            d.gonderi?.let { title = it.kullaniciAdi.ifBlank { "Deneyim" } }
+            d.gonderi?.let { title = it.kullaniciAdi.ifBlank { metin(MR.string.deneyim_2) } }
         }
         topla(vm.olaylar) { ortakOlay(it) }
     }
@@ -46,10 +49,10 @@ class GonderiDetayActivity : TemelActivity(), AkisAdapter.Olaylar {
 
     override fun sil(gonderi: AkisGonderisi) {
         AlertDialog.Builder(this)
-            .setTitle("Deneyimi sil")
-            .setMessage("Bu paylaşım kalıcı olarak silinecek. Emin misiniz?")
-            .setPositiveButton("Sil") { _, _ -> vm.gonderiSil(gonderi) }
-            .setNegativeButton("Vazgeç", null)
+            .setTitle(metin(MR.string.deneyimi_sil))
+            .setMessage(metin(MR.string.bu_paylasim_kalici_olarak_silinecek))
+            .setPositiveButton(metin(MR.string.sil_2)) { _, _ -> vm.gonderiSil(gonderi) }
+            .setNegativeButton(metin(MR.string.vazgec), null)
             .show()
     }
 

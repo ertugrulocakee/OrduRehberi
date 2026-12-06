@@ -74,7 +74,9 @@ birleştirir. Giriş yaptıktan sonra alt menüde beş sekme bulunur:
 - Diğer gezginleri **takip etme**, paylaşım ızgarası ve favori mekanlar
 
 ### Diğer
-- Tüm eski liste ekranlarında anlık arama, Türkçe hava durumu ekranı
+- Tüm eski liste ekranlarında anlık arama, hava durumu ekranı
+- **Türkçe ve İngilizce** arayüz (cihaz diline ya da Android 13+ uygulama dili ayarına göre); içerikler Türkçe kalır.
+  Yönetici uygulaması yalnızca Türkçedir. Ayrıntılar: [docs/mimari.md](docs/mimari.md) → "Dil desteği"
 - Android 13+ uyumlu fotoğraf seçici (depolama izni gerekmez)
 
 > **Önemli:** Beğeni, yorum, takip ve favoriler için Firestore güvenlik kurallarının bu

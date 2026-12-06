@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.orduspor
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.data.repository.OrdusporRepository
 import com.ocak.firebaseordu.domain.OrdusporMantigi
 import com.ocak.firebaseordu.domain.model.Mac
@@ -42,8 +45,8 @@ data class TahminPaneli(
     val dagilim get() = OrdusporMantigi.tahminDagilimi(tahminler)
     val benimMetni: String get() {
         val m = mac ?: return ""
-        val t = benim ?: return "Henüz tahmin yapmadın."
-        return "Kayıtlı tahminin: ${m.evSahibi} ${m.evGolu(t)} - ${m.depGolu(t)} ${m.deplasman}"
+        val t = benim ?: return metin(MR.string.henuz_tahmin_yapmadin)
+        return metin(MR.string.kayitli_tahminin, m.evSahibi, m.evGolu(t), m.depGolu(t), m.deplasman)
     }
 }
 
@@ -109,8 +112,8 @@ class OrdusporViewModel @Inject constructor(
     fun tahminiKaydet() {
         val p = tahmin.value
         val m = p.mac ?: return
-        if (benimUid == null) return olay(EkranOlayi.Mesaj("Tahmin yapmak için giriş yapmalısınız"))
-        if (!OrdusporMantigi.tahminAcik(m, System.currentTimeMillis())) return olay(EkranOlayi.Mesaj("Bu maç için tahminler kapandı"))
+        if (benimUid == null) return olay(EkranOlayi.Mesaj(metin(MR.string.tahmin_yapmak_icin_giris)))
+        if (!OrdusporMantigi.tahminAcik(m, System.currentTimeMillis())) return olay(EkranOlayi.Mesaj(metin(MR.string.bu_mac_icin_tahminler_kapandi)))
         val ordusporGol = if (m.icSaha) p.evGol else p.depGol
         val rakipGol = if (m.icSaha) p.depGol else p.evGol
         kaydediliyor.value = true
@@ -118,7 +121,7 @@ class OrdusporViewModel @Inject constructor(
             try {
                 repo.tahminKaydet(m.id, ordusporGol, rakipGol)
                 sayac.value = null
-                olay(EkranOlayi.Mesaj("Tahminin kaydedildi. Bol şans!"))
+                olay(EkranOlayi.Mesaj(metin(MR.string.tahminin_kaydedildi_bol_sans)))
             } finally { kaydediliyor.value = false }
         }
     }

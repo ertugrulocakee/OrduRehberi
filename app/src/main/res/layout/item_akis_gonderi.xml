@@ -58,7 +58,7 @@
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Seçenekler"
+                android:contentDescription="@string/secenekler"
                 android:src="@drawable/ic_daha_fazla"
                 app:tint="@color/ordu_gri" />
         </LinearLayout>
@@ -86,7 +86,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="280dp"
                 android:background="@color/ordu_mor_acik"
-                android:contentDescription="Deneyim fotoğrafı"
+                android:contentDescription="@string/deneyim_fotografi"
                 android:scaleType="centerCrop" />
 
             <ImageView
@@ -113,7 +113,7 @@
                 android:layout_width="44dp"
                 android:layout_height="44dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Beğen"
+                android:contentDescription="@string/begen"
                 android:src="@drawable/ic_begen" />
 
             <TextView
@@ -129,7 +129,7 @@
                 android:layout_height="44dp"
                 android:layout_marginStart="8dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Yorumlar"
+                android:contentDescription="@string/yorumlar"
                 android:src="@drawable/ic_yorum"
                 app:tint="@color/ordu_gri" />
 
@@ -146,7 +146,7 @@
                 android:layout_height="44dp"
                 android:layout_marginStart="8dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Paylaş"
+                android:contentDescription="@string/paylas_2"
                 android:src="@drawable/ic_paylas"
                 app:tint="@color/ordu_gri" />
 
@@ -186,7 +186,7 @@
             android:background="@drawable/arka_plan_etiket"
             android:paddingHorizontal="10dp"
             android:paddingVertical="3dp"
-            android:text="Tekrar yaşamak isterim"
+            android:text="@string/tekrar_yasamak_isterim"
             android:textColor="@color/ordu_yesil"
             android:textSize="12sp" />
 

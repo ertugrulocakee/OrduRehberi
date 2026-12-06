@@ -35,7 +35,7 @@
                 android:id="@+id/okuldetayi_ad"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="ad"
+                tools:text="ad"
                 style="@style/Ordu.Metin.Baslik" />
 
             <com.google.android.material.card.MaterialCardView
@@ -56,7 +56,7 @@
                         android:id="@+id/okuldetayi_seviye"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="okulseviyesi"
+                        tools:text="okulseviyesi"
                         android:drawableLeft="@drawable/icons8_students_30"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -64,7 +64,7 @@
                         android:id="@+id/okuldetayi_tur"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="ozel veya devlet"
+                        tools:text="ozel veya devlet"
                         android:drawableLeft="@drawable/icons8_school_30"
                         style="@style/Ordu.Metin.Ozellik" />
                 </LinearLayout>
@@ -81,7 +81,7 @@
                 android:id="@+id/okuldetayi_aciklama"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="aciklama"
+                tools:text="aciklama"
                 style="@style/Ordu.Metin.Govde" />
 
             <LinearLayout
@@ -96,19 +96,19 @@
                     android:id="@+id/okuldetayi_Telefon"
                     app:icon="@drawable/ic_k_telefon"
                     style="@style/Ordu.Buton.Eylem"
-                    android:text="Ara" />
+                    android:text="@string/ara_2" />
 
                 <Button
                     android:id="@+id/okuldetayi_Web"
                     app:icon="@drawable/ic_k_web"
                     style="@style/Ordu.Buton.Eylem"
-                    android:text="Web" />
+                    android:text="@string/web" />
 
                 <Button
                     android:id="@+id/okulaRotaYap"
                     app:icon="@drawable/ic_k_rota"
                     style="@style/Ordu.Buton.Eylem"
-                    android:text="Yol tarifi" />
+                    android:text="@string/yol_tarifi" />
             </LinearLayout>
 
             <androidx.fragment.app.FragmentContainerView

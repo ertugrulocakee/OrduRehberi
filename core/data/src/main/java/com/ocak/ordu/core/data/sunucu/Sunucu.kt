@@ -1,5 +1,8 @@
 package com.ocak.ordu.core.data.sunucu
 
+import com.ocak.ordu.core.data.R
+import com.ocak.ordu.core.data.metin.metin
+
 import com.google.firebase.functions.FirebaseFunctions
 import com.google.firebase.functions.FirebaseFunctionsException
 import kotlinx.coroutines.tasks.await
@@ -26,12 +29,12 @@ class FirebaseSunucu @Inject constructor(private val functions: FirebaseFunction
         val sonuc = try {
             functions.getHttpsCallable(fonksiyon).apply { setTimeout(20, TimeUnit.SECONDS) }.call(veri).await()
         } catch (e: FirebaseFunctionsException) {
-            throw SunucuHatasi(e.code.name, e.message ?: "Sunucu hatası")
+            throw SunucuHatasi(e.code.name, e.message ?: metin(R.string.veri_sunucu_hatasi))
         }
         return when (val d = sonuc.getData()) {
             is Map<*, *> -> JSONObject(d)
             null -> JSONObject()
-            else -> throw SunucuHatasi("INTERNAL", "Beklenmeyen sunucu yanıtı")
+            else -> throw SunucuHatasi("INTERNAL", metin(R.string.veri_beklenmeyen_yanit))
         }
     }
 }

@@ -27,7 +27,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:text="E-posta adresini değiştir"
+            android:text="@string/e_posta_adresini_degistir"
             android:textAppearance="@style/Ordu.Yazi.Baslik" />
 
         <TextView
@@ -35,14 +35,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:layout_marginBottom="8dp"
-            android:text="Yeni adresine bir doğrulama e-postası gönderilecek. Bağlantıya tıklayınca değişiklik tamamlanır."
+            android:text="@string/yeni_adresine_bir_dogrulama_e"
             android:textAppearance="@style/Ordu.Yazi.Govde" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:hint="Yeni e-posta"
+            android:hint="@string/yeni_e_posta"
             app:startIconDrawable="@drawable/ic_eposta">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -59,6 +59,6 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
 
-            android:text="E-postamı güncelle" />
+            android:text="@string/e_postami_guncelle" />
     </LinearLayout>
 </ScrollView>

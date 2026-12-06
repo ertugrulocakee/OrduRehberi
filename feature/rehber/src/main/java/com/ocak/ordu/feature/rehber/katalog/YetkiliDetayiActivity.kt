@@ -1,5 +1,8 @@
 package com.ocak.ordu.feature.rehber.katalog
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.domain.model.KatalogTuru
 import com.ocak.ordu.core.domain.model.Yetkili
 import com.ocak.ordu.core.ui.gorselYukle
@@ -28,9 +31,9 @@ class YetkiliDetayiActivity : KatalogDetayActivity<Yetkili>(KatalogTuru.YETKILI)
         yetkiliDetayiBolum.text = icerik.bolum
         yetkiliDetayiAciklama.text = icerik.aciklama
         yetkiliDetayiMakam.text = icerik.makam
-        yetkiliDetayiMemleket.text = "Memleketi: ${icerik.memleket}"
-        yetkiliDetayiDogumYili.text = "Doğum tarihi: ${icerik.dogumTarihi}"
-        yetkiliDetayiGorevBaslangic.text = "Göreve başlangıç: ${icerik.gorevBaslangici}"
+        yetkiliDetayiMemleket.text = metin(MR.string.memleketi, icerik.memleket)
+        yetkiliDetayiDogumYili.text = metin(MR.string.dogum_tarihi, icerik.dogumTarihi)
+        yetkiliDetayiGorevBaslangic.text = metin(MR.string.goreve_baslangic, icerik.gorevBaslangici)
         yetkiliDetayiResim.gorselYukle(icerik.gorsel)
     }
 }

@@ -1,5 +1,7 @@
 package com.ocak.ordu.feature.yarisma
 
+import com.ocak.ordu.core.ui.sinavUnvani
+
 import androidx.lifecycle.SavedStateHandle
 import com.ocak.ordu.core.domain.model.Sinav
 import com.ocak.ordu.core.domain.model.Soru
@@ -51,7 +53,7 @@ class YarismaViewModelTest {
         vm.cevapla(0, "A")
         vm.cevapla(1, "C")
         vm.bitir()
-        assertEquals("50 / 100\n${Sinav.unvan(50)}", vm.sonuc.value)
+        assertEquals("50 / 100\n${sinavUnvani(50)}", vm.sonuc.value)
     }
 
     @Test

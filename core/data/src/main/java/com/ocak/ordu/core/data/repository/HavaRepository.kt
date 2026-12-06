@@ -1,5 +1,8 @@
 package com.ocak.ordu.core.data.repository
 
+import com.ocak.ordu.core.data.R
+import com.ocak.ordu.core.data.metin.metin
+
 import com.ocak.ordu.core.data.sunucu.Sunucu
 import com.ocak.ordu.core.data.sunucu.SunucuHatasi
 import com.ocak.ordu.core.domain.model.HavaDurumu
@@ -10,7 +13,9 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.math.roundToInt
 
-class HavaServisiYapilandirilmadi : IllegalStateException("Hava durumu servisi henüz kurulmamış.")
+class HavaServisiYapilandirilmadi : IllegalStateException() {
+    override val message: String get() = metin(R.string.veri_hava_servisi_yok)
+}
 
 interface HavaRepository {
     suspend fun orduHavasi(): HavaDurumu

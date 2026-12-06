@@ -1,5 +1,8 @@
 package com.ocak.ordu.feature.hesap
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.ui.kisaMesaj
 import com.ocak.ordu.core.ui.topla
 import com.ocak.ordu.core.ui.yonlendirici
@@ -26,7 +29,7 @@ internal fun <A> A.hesapOlaylariniIsle(vm: HesapViewModel) where A : Activity, A
 
 internal fun Activity.onayla(baslik: String, mesaj: String, evet: () -> Unit) {
     AlertDialog.Builder(this).setTitle(baslik).setMessage(mesaj).setCancelable(false)
-        .setPositiveButton("Evet") { _, _ -> evet() }
-        .setNegativeButton("Hayır", null)
+        .setPositiveButton(metin(MR.string.evet)) { _, _ -> evet() }
+        .setNegativeButton(metin(MR.string.hayir), null)
         .show()
 }

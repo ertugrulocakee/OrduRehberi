@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.data.repository
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.domain.Hikaye
 import com.ocak.firebaseordu.domain.HikayeMantigi
 import com.ocak.ordu.core.data.firebase.anlik
@@ -55,7 +58,7 @@ class FirebaseHikayeRepository @Inject constructor(
         return Hikaye(
             id = d.id,
             uid = d.getString("uid").orEmpty(),
-            ad = d.getString("ad").orEmpty().ifBlank { "Ordu Gezgini" },
+            ad = d.getString("ad").orEmpty().ifBlank { metin(MR.string.ordu_gezgini) },
             resim = d.getString("resim").orEmpty(),
             gorselUrl = gorsel,
             metin = d.getString("metin").orEmpty(),
@@ -65,7 +68,7 @@ class FirebaseHikayeRepository @Inject constructor(
     }
 
     override suspend fun ekle(gorsel: Uri, metin: String) {
-        val k = oturum.mevcut() ?: throw OturumGerekli("Hikâye paylaşmak için giriş yapmalısınız")
+        val k = oturum.mevcut() ?: throw OturumGerekli(metin(MR.string.hikaye_paylasmak_icin_giris))
         val adres = gorseller.yukle(gorsel, GorselDeposu.kullaniciYolu(k.uid, "hikaye_${System.currentTimeMillis()}.jpg"))
         koleksiyon.add(hashMapOf(
             "uid" to k.uid,

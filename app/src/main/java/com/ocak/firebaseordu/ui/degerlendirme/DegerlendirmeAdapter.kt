@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.degerlendirme
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.databinding.ItemDegerlendirmeBinding
 import com.ocak.firebaseordu.domain.Degerlendirme
@@ -42,7 +45,7 @@ class DegerlendirmeAdapter(
         val benim = d.uid == benimUid
         h.b.ad.text = when {
             icerikAdiGoster && d.icerikAdi.isNotBlank() -> d.icerikAdi
-            benim -> "${d.ad} (sen)"
+            benim -> metin(MR.string.sen, d.ad)
             else -> d.ad
         }
         h.b.puan.rating = d.puan.toFloat()
@@ -59,7 +62,7 @@ class DegerlendirmeAdapter(
         }
 
         val faydaliMi = d.faydaliBulduMu(benimUid)
-        h.b.faydaliButonu.text = if (d.faydaliSayisi > 0) "Faydalı · ${d.faydaliSayisi}" else "Faydalı"
+        h.b.faydaliButonu.text = if (d.faydaliSayisi > 0) metin(MR.string.faydali_2, d.faydaliSayisi) else metin(MR.string.faydali)
         val renk = com.google.android.material.color.MaterialColors.getColor(
             h.b.root, if (faydaliMi) androidx.appcompat.R.attr.colorPrimary else com.google.android.material.R.attr.colorOnSurfaceVariant
         )
@@ -70,9 +73,9 @@ class DegerlendirmeAdapter(
 
         h.b.dahaButonu.setOnClickListener { v ->
             PopupMenu(v.context, v).apply {
-                if (icerikAdiGoster) menu.add(0, 1, 0, "İçeriği aç")
-                menu.add(0, 2, 0, "Profili gör")
-                if (!benim) menu.add(0, 3, 0, "Şikâyet et")
+                if (icerikAdiGoster) menu.add(0, 1, 0, metin(MR.string.icerigi_ac))
+                menu.add(0, 2, 0, metin(MR.string.profili_gor))
+                if (!benim) menu.add(0, 3, 0, metin(MR.string.sikayet_et))
                 setOnMenuItemClickListener {
                     when (it.itemId) {
                         1 -> icerigiAc(v.context, d)
@@ -97,15 +100,15 @@ class DegerlendirmeAdapter(
     private fun sikayetEt(c: Context, d: Degerlendirme) {
         if (benimUid == null) return vm.sikayetEt(d, "")
         val sebepler = arrayOf(
-            "Hakaret, küfür ya da nefret söylemi", "Reklam veya spam", "Yanlış ya da yanıltıcı bilgi",
-            "Konuyla ilgisiz", "Kişisel bilgi içeriyor",
+            metin(MR.string.hakaret_kufur_ya_da_nefret_soylemi), metin(MR.string.reklam_veya_spam), metin(MR.string.yanlis_ya_da_yaniltici_bilgi),
+            metin(MR.string.konuyla_ilgisiz), metin(MR.string.kisisel_bilgi_iceriyor),
         )
         var secilen = 0
         AlertDialog.Builder(c)
-            .setTitle("Yorumu şikâyet et")
+            .setTitle(metin(MR.string.yorumu_sikayet_et))
             .setSingleChoiceItems(sebepler, 0) { _, i -> secilen = i }
-            .setNegativeButton("Vazgeç", null)
-            .setPositiveButton("Gönder") { _, _ ->
+            .setNegativeButton(metin(MR.string.vazgec), null)
+            .setPositiveButton(metin(MR.string.gonder)) { _, _ ->
                 vm.sikayetEt(d, sebepler[secilen])
             }.show()
     }

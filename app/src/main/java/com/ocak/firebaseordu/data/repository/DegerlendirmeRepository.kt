@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.data.repository
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.domain.Degerlendirme
 import com.ocak.firebaseordu.domain.DegerlendirmeOzeti
 import com.ocak.firebaseordu.domain.Degerlendirmeler
@@ -66,7 +69,7 @@ class FirebaseDegerlendirmeRepository @Inject constructor(
         db.collection(koleksiyon).whereEqualTo(adAlani, ad).limit(1).get().await().documents.firstOrNull()?.id
 
     override suspend fun kaydet(koleksiyon: String, belgeId: String, puan: Int, metin: String, icerikAdi: String, foto: String?) {
-        val k = oturum.mevcut() ?: throw OturumGerekli("Yorum yapmak için giriş yapmalısınız")
+        val k = oturum.mevcut() ?: throw OturumGerekli(metin(MR.string.yorum_yapmak_icin_giris_yapmalisiniz))
         val veri = hashMapOf<String, Any>(
             "uid" to k.uid,
             "ad" to k.ad,
@@ -87,14 +90,14 @@ class FirebaseDegerlendirmeRepository @Inject constructor(
     }
 
     override suspend fun faydaliDegistir(d: Degerlendirme, faydali: Boolean) {
-        val ben = oturum.aktifUid ?: throw OturumGerekli("Giriş yapmalısınız")
+        val ben = oturum.aktifUid ?: throw OturumGerekli(metin(MR.string.giris_yapmalisiniz))
         val islem = if (faydali) FieldValue.arrayUnion(ben) else FieldValue.arrayRemove(ben)
         yorumlar(d.koleksiyon, d.belgeId).document(d.uid).update("faydali", islem).await()
         if (faydali) bildirimler.gonder(d.uid, BildirimTuru.FAYDALI, d.icerikAdi.ifBlank { d.metin.take(60) }, d.koleksiyon + "/" + d.belgeId)
     }
 
     override suspend fun sikayetEt(d: Degerlendirme, sebep: String) {
-        val ben = oturum.aktifUid ?: throw OturumGerekli("Giriş yapmalısınız")
+        val ben = oturum.aktifUid ?: throw OturumGerekli(metin(MR.string.giris_yapmalisiniz))
         db.collection(SIKAYETLER).add(hashMapOf(
             "koleksiyon" to d.koleksiyon,
             "belgeId" to d.belgeId,
@@ -109,7 +112,7 @@ class FirebaseDegerlendirmeRepository @Inject constructor(
     }
 
     override suspend fun fotoYukle(uri: Uri): String {
-        val uid = oturum.aktifUid ?: throw OturumGerekli("Giriş yapmalısınız")
+        val uid = oturum.aktifUid ?: throw OturumGerekli(metin(MR.string.giris_yapmalisiniz))
         return gorseller.yukle(uri, GorselDeposu.kullaniciYolu(uid, "yorum_${System.currentTimeMillis()}.jpg"))
     }
 
@@ -141,7 +144,7 @@ class FirebaseDegerlendirmeRepository @Inject constructor(
             val icerik = d.reference.parent.parent
             return Degerlendirme(
                 uid = d.getString("uid") ?: d.id,
-                ad = d.getString("ad").orEmpty().ifBlank { "Ordu Gezgini" },
+                ad = d.getString("ad").orEmpty().ifBlank { metin(MR.string.ordu_gezgini) },
                 resim = d.getString("resim").orEmpty(),
                 metin = d.getString("metin").orEmpty(),
                 puan = puan,

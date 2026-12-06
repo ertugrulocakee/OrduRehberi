@@ -1,5 +1,8 @@
 package com.ocak.ordu.feature.rehber.seyahat
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.domain.model.GeziMekani
 import com.ocak.ordu.core.domain.model.KatalogTuru
 import com.ocak.ordu.core.ui.gorselYukle
@@ -29,7 +32,7 @@ class MekanDetayiActivity : KatalogDetayActivity<GeziMekani>(KatalogTuru.MEKAN) 
 
     override fun goster(icerik: GeziMekani) = with(b) {
         mekanDetayiAd.text = icerik.ad
-        mekanDetayiTip.text = "Mekanın niteliği: ${icerik.mekanTipi}"
+        mekanDetayiTip.text = metin(MR.string.mekanin_niteligi, icerik.mekanTipi)
         mekanDetayiAciklama.text = icerik.aciklama
         mekanaRotaYap.isVisible = icerik.konum != null
         mekanDetayiResim.gorselYukle(icerik.gorsel)

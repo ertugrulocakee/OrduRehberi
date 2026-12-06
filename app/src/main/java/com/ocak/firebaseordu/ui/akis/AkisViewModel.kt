@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.akis
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.data.repository.HikayeRepository
 import com.ocak.firebaseordu.data.repository.SosyalRepository
 import com.ocak.firebaseordu.domain.HikayeGrubu
@@ -35,8 +38,8 @@ data class AkisDurumu(
 ) {
     val bosMesaji: String? get() = when {
         yukleniyor || liste.isNotEmpty() -> null
-        filtre == AkisViewModel.TAKIP -> "Henüz kimseyi takip etmiyorsun.\nBir gezginin adına dokunup profilinden takip edebilirsin."
-        else -> "Bu kategoride henüz deneyim yok.\nİlk paylaşan sen ol!"
+        filtre == AkisViewModel.TAKIP -> metin(MR.string.henuz_kimseyi_takip_etmiyorsun_nbir)
+        else -> metin(MR.string.bu_kategoride_henuz_deneyim_yok_nilk)
     }
 }
 
@@ -87,21 +90,28 @@ class AkisViewModel @Inject constructor(
     fun yenile() { yenileme.value++ }
 
     fun hikayeEklenebilirMi(): Boolean {
-        if (benimUid == null) { olay(EkranOlayi.Mesaj("Hikâye paylaşmak için giriş yapmalısınız")); return false }
+        if (benimUid == null) { olay(EkranOlayi.Mesaj(metin(MR.string.hikaye_paylasmak_icin_giris))); return false }
         return true
     }
 
     fun hikayeEkle(gorsel: Uri, metin: String) {
-        olay(EkranOlayi.Mesaj("Hikâyen yükleniyor…"))
-        calistir({ EkranOlayi.Mesaj("Hikâye yüklenemedi: ${it.kullaniciMesaji()}") }) {
+        olay(EkranOlayi.Mesaj(metin(MR.string.hikayen_yukleniyor)))
+        calistir({ EkranOlayi.Mesaj(metin(MR.string.hikaye_yuklenemedi, it.kullaniciMesaji())) }) {
             hikayeler.ekle(gorsel, metin)
-            olay(EkranOlayi.Mesaj("Hikâyen paylaşıldı!"))
+            olay(EkranOlayi.Mesaj(metin(MR.string.hikayen_paylasildi)))
         }
     }
 
     companion object {
+        // Filtre anahtarlari (kaydedilen durum); ekranda filtreAdi() ile cevrilmis hali gosterilir.
         const val HEPSI = "Hepsi"
         const val TAKIP = "Takip Ettiklerim"
+
+        fun filtreAdi(filtre: String): String = when (filtre) {
+            HEPSI -> metin(MR.string.hepsi)
+            TAKIP -> metin(MR.string.takip_ettiklerim)
+            else -> MekanKategorisi.deneyimTurundenBul(filtre)?.baslik ?: filtre
+        }
         private const val FILTRE = "filtre"
     }
 }

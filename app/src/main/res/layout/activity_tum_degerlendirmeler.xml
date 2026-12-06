@@ -30,14 +30,14 @@
             style="@style/Ordu.Cip"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="En yeni" />
+            android:text="@string/en_yeni" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/siralaFaydali"
             style="@style/Ordu.Cip"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="En faydalı" />
+            android:text="@string/en_faydali" />
     </com.google.android.material.chip.ChipGroup>
 
     <FrameLayout
@@ -58,7 +58,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:text="Henüz değerlendirme yok"
+            android:text="@string/henuz_degerlendirme_yok"
             android:textAppearance="@style/Ordu.Yazi.Govde"
             android:visibility="gone" />
     </FrameLayout>

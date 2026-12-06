@@ -1,5 +1,8 @@
 package com.ocak.ordu.feature.rehber.seyahat
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.domain.model.KatalogTuru
 import com.ocak.ordu.core.domain.model.Restoran
 import com.ocak.ordu.core.ui.gorselYukle
@@ -33,11 +36,11 @@ class RestorantDetayiActivity : KatalogDetayActivity<Restoran>(KatalogTuru.RESTO
         val o = icerik.olanaklar
         val s = icerik.saatler
         restorantDetayiAd.text = icerik.ad
-        restorantDetayiTipi.text = "Mutfak türü: ${icerik.restoranTipi}"
-        restorantDetayiOrtalamaTutar.text = "2 kişi için ortalama tutar ${icerik.ortalamaTutar} TL."
-        listOf(restorantDetayiPazartesi to "Pazartesi", restorantDetayiSali to "Salı", restorantDetayiCarsamba to "Çarşamba",
-            restorantDetayiPersembe to "Perşembe", restorantDetayiCuma to "Cuma", restorantDetayiCumartesi to "Cumartesi",
-            restorantDetayiPazar to "Pazar").forEachIndexed { i, (v, gun) -> v.text = "$gun: ${s[GUNLER[i]].orEmpty()}" }
+        restorantDetayiTipi.text = metin(MR.string.mutfak_turu, icerik.restoranTipi)
+        restorantDetayiOrtalamaTutar.text = metin(MR.string.m_2_kisi_icin_ortalama_tutar_tl, icerik.ortalamaTutar)
+        listOf(restorantDetayiPazartesi to metin(MR.string.pazartesi), restorantDetayiSali to metin(MR.string.sali), restorantDetayiCarsamba to metin(MR.string.carsamba),
+            restorantDetayiPersembe to metin(MR.string.persembe), restorantDetayiCuma to metin(MR.string.cuma), restorantDetayiCumartesi to metin(MR.string.cumartesi),
+            restorantDetayiPazar to metin(MR.string.pazar)).forEachIndexed { i, (v, gun) -> v.text = "$gun: ${s[GUNLER[i]].orEmpty()}" }
         restorantDetayiCocukAlani.text = o["cocukalani"].orEmpty()
         restorantDetayiDisMekan.text = o["dismekan"].orEmpty()
         restorantDetayiGelAl.text = o["gelal"].orEmpty()

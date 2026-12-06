@@ -1,5 +1,8 @@
 package com.ocak.ordu.feature.hesap
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.ui.TemelActivity
 import com.ocak.ordu.core.ui.topla
 import com.ocak.ordu.feature.hesap.databinding.ActivityCreateBinding
@@ -40,7 +43,7 @@ class KullaniciKaydiActivity : TemelActivity() {
         }
         topla(vm.mesgul) { m ->
             b.buttonCreate.isEnabled = !m
-            b.buttonCreate.text = if (m) "Hesap oluşturuluyor…" else getString(R.string.kayit_buton)
+            b.buttonCreate.text = if (m) metin(MR.string.hesap_olusturuluyor) else getString(R.string.kayit_buton)
         }
         hesapOlaylariniIsle(vm)
     }

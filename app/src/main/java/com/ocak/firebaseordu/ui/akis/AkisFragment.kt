@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.akis
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.databinding.FragmentAkisBinding
 import com.ocak.firebaseordu.domain.model.AkisGonderisi
 import com.ocak.firebaseordu.ui.anasayfa.EnBasaKaydirilabilir
@@ -57,7 +60,7 @@ class AkisFragment : Fragment(), AkisAdapter.Olaylar, EnBasaKaydirilabilir {
 
     private fun hikayeAciklamasiSor(uri: Uri) {
         val kutu = TextInputEditText(requireContext()).apply {
-            hint = "Kısa bir not (isteğe bağlı)"
+            hint = metin(MR.string.kisa_bir_not_istege_bagli)
             filters = arrayOf(InputFilter.LengthFilter(150))
         }
         val kap = FrameLayout(requireContext()).apply {
@@ -66,11 +69,11 @@ class AkisFragment : Fragment(), AkisAdapter.Olaylar, EnBasaKaydirilabilir {
             addView(kutu)
         }
         AlertDialog.Builder(requireContext())
-            .setTitle("Hikâyene ekle")
-            .setMessage("Fotoğrafın 24 saat boyunca akışın en üstünde görünecek.")
+            .setTitle(metin(MR.string.hikayene_ekle))
+            .setMessage(metin(MR.string.fotografin_24_saat_boyunca_akisin_en))
             .setView(kap)
-            .setNegativeButton("Vazgeç", null)
-            .setPositiveButton("Paylaş") { _, _ -> vm.hikayeEkle(uri, kutu.text?.toString().orEmpty()) }
+            .setNegativeButton(metin(MR.string.vazgec), null)
+            .setPositiveButton(metin(MR.string.paylas_2)) { _, _ -> vm.hikayeEkle(uri, kutu.text?.toString().orEmpty()) }
             .show()
     }
 
@@ -82,7 +85,7 @@ class AkisFragment : Fragment(), AkisAdapter.Olaylar, EnBasaKaydirilabilir {
 
         val cipler = vm.filtreler.associateWith { ad ->
             Chip(requireContext()).apply {
-                text = if (ad == "Gezi Kitabı") "Gezilecek Yerler" else ad
+                text = AkisViewModel.filtreAdi(ad)
                 isCheckable = true
                 id = View.generateViewId()
                 setOnClickListener { vm.filtrele(ad) }
@@ -122,10 +125,10 @@ class AkisFragment : Fragment(), AkisAdapter.Olaylar, EnBasaKaydirilabilir {
 
     override fun sil(gonderi: AkisGonderisi) {
         AlertDialog.Builder(requireContext())
-            .setTitle("Deneyimi sil")
-            .setMessage("Bu paylaşım kalıcı olarak silinecek. Emin misiniz?")
-            .setPositiveButton("Sil") { _, _ -> vm.gonderiSil(gonderi) }
-            .setNegativeButton("Vazgeç", null)
+            .setTitle(metin(MR.string.deneyimi_sil))
+            .setMessage(metin(MR.string.bu_paylasim_kalici_olarak_silinecek))
+            .setPositiveButton(metin(MR.string.sil_2)) { _, _ -> vm.gonderiSil(gonderi) }
+            .setNegativeButton(metin(MR.string.vazgec), null)
             .show()
     }
 

@@ -1,5 +1,11 @@
 package com.ocak.firebaseordu.ui.katalog
 
+import com.ocak.ordu.core.ui.aramaIpucuMetni
+import com.ocak.ordu.core.ui.baslikMetni
+
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.databinding.ActivityKatalogListesiBinding
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.domain.ListeSiralamasi
@@ -34,7 +40,7 @@ class KatalogListesiActivity : TemelActivity() {
         super.onCreate(savedInstanceState)
         b = ActivityKatalogListesiBinding.inflate(layoutInflater)
         setContentView(b.root)
-        title = vm.tur.baslik
+        title = vm.tur.baslikMetni
         b.liste.layoutManager = LinearLayoutManager(this)
         b.liste.adapter = adapter
         b.yenile.setOnRefreshListener { vm.puanlariYenile(zorla = true); b.yenile.isRefreshing = false }
@@ -57,11 +63,11 @@ class KatalogListesiActivity : TemelActivity() {
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.arama_menu, menu)
         if (vm.durum.value.siralanabilir) {
-            menu.add(0, R.id.menu_sirala, 1, "Sırala").setIcon(R.drawable.ic_k_sirala)
+            menu.add(0, R.id.menu_sirala, 1, metin(MR.string.sirala)).setIcon(R.drawable.ic_k_sirala)
                 .setShowAsActionFlags(MenuItem.SHOW_AS_ACTION_IF_ROOM)
         }
         val kutu = menu.findItem(R.id.menu_ara).actionView as SearchView
-        kutu.queryHint = vm.tur.aramaIpucu
+        kutu.queryHint = vm.tur.aramaIpucuMetni
         vm.durum.value.sorgu.takeIf { it.isNotBlank() }?.let {
             menu.findItem(R.id.menu_ara).expandActionView(); kutu.setQuery(it, false)
         }
@@ -76,7 +82,7 @@ class KatalogListesiActivity : TemelActivity() {
         if (item.itemId != R.id.menu_sirala) return super.onOptionsItemSelected(item)
         val secenekler = ListeSiralamasi.entries
         AlertDialog.Builder(this)
-            .setTitle("Sırala")
+            .setTitle(metin(MR.string.sirala))
             .setSingleChoiceItems(secenekler.map { it.etiket }.toTypedArray(), secenekler.indexOf(vm.durum.value.siralama)) { d, i ->
                 vm.sirala(secenekler[i]); d.dismiss()
             }.show()

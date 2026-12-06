@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.degerlendirme
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.data.repository.DegerlendirmeRepository
 import com.ocak.firebaseordu.domain.Degerlendirme
 import com.ocak.firebaseordu.domain.DegerlendirmeOzeti
@@ -52,22 +55,22 @@ abstract class DegerlendirmeEylemViewModel(
         if (b.isEmpty()) this else map { b[it.anahtar()] ?: it }
 
     fun faydaliDegistir(d: Degerlendirme, faydali: Boolean) {
-        val uid = benimUid ?: return olay(YorumOlayi.Mesaj("Oy vermek için giriş yapın"))
+        val uid = benimUid ?: return olay(YorumOlayi.Mesaj(metin(MR.string.oy_vermek_icin_giris_yapin)))
         val k = d.anahtar()
         bekleyen.update { it + (k to d.copy(faydali = if (faydali) d.faydali + uid else d.faydali - uid)) }
         calistir {
             try { repo.faydaliDegistir(d, faydali) } catch (e: CancellationException) { throw e } catch (e: Exception) {
                 bekleyen.update { it - k }
-                olay(YorumOlayi.Mesaj("Oy kaydedilemedi"))
+                olay(YorumOlayi.Mesaj(metin(MR.string.oy_kaydedilemedi)))
             }
         }
     }
 
     fun sikayetEt(d: Degerlendirme, sebep: String) {
-        if (benimUid == null) return olay(YorumOlayi.Mesaj("Şikâyet için giriş yapın"))
-        calistir({ YorumOlayi.Mesaj("Şikâyet gönderilemedi") }) {
+        if (benimUid == null) return olay(YorumOlayi.Mesaj(metin(MR.string.sikayet_icin_giris_yapin)))
+        calistir({ YorumOlayi.Mesaj(metin(MR.string.sikayet_gonderilemedi)) }) {
             repo.sikayetEt(d, sebep)
-            olay(YorumOlayi.Mesaj("Teşekkürler, yorum incelenecek"))
+            olay(YorumOlayi.Mesaj(metin(MR.string.tesekkurler_yorum_incelenecek)))
         }
     }
 }
@@ -97,7 +100,7 @@ data class YorumBolumuDurumu(
     val bosMesaji: String? get() = when {
         yukleniyor -> null
         hata != null -> hata
-        toplam == 0 -> "Henüz değerlendirme yok. İlk yorumu sen yap!"
+        toplam == 0 -> metin(MR.string.henuz_degerlendirme_yok_ilk_yorumu)
         else -> null
     }
 }
@@ -133,7 +136,7 @@ class YorumBolumuViewModel @Inject constructor(
             toplam = l.size,
             benimki = l.firstOrNull { it.uid == uid },
             form = f,
-            hata = r.exceptionOrNull()?.let { if (uid == null) "Yorumları görmek için giriş yapın" else "Bu içerik için yorumlar şu an yüklenemiyor" },
+            hata = r.exceptionOrNull()?.let { if (uid == null) metin(MR.string.yorumlari_gormek_icin_giris_yapin) else metin(MR.string.bu_icerik_icin_yorumlar_su_an) },
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), YorumBolumuDurumu())
 
@@ -147,7 +150,7 @@ class YorumBolumuViewModel @Inject constructor(
         if (f.gonderiliyor) return
         val guncelleme = durum.value.benimki != null
         form.update { it.copy(gonderiliyor = true) }
-        calistir({ YorumOlayi.Mesaj("Yorum gönderilemedi: ${it.kullaniciMesaji()}") }) {
+        calistir({ YorumOlayi.Mesaj(metin(MR.string.yorum_gonderilemedi, it.kullaniciMesaji())) }) {
             try {
                 val foto = when {
                     f.secilenFoto != null -> {
@@ -159,7 +162,7 @@ class YorumBolumuViewModel @Inject constructor(
                 }
                 repo.kaydet(tur.koleksiyon, belgeId, puan, metin, baslik, foto)
                 form.value = YorumFormu()
-                olay(YorumOlayi.Mesaj(if (guncelleme) "Değerlendirmen güncellendi" else "Teşekkürler! Yorumun paylaşıldı"))
+                olay(YorumOlayi.Mesaj(if (guncelleme) metin(MR.string.degerlendirmen_guncellendi) else metin(MR.string.tesekkurler_yorumun_paylasildi)))
             } finally {
                 form.update { it.copy(gonderiliyor = false, fotoYukleniyor = false) }
             }
@@ -168,11 +171,11 @@ class YorumBolumuViewModel @Inject constructor(
 
     fun sil() {
         val uid = benimUid ?: return
-        calistir({ YorumOlayi.Mesaj("Silinemedi: ${it.kullaniciMesaji()}") }) {
+        calistir({ YorumOlayi.Mesaj(metin(MR.string.silinemedi, it.kullaniciMesaji())) }) {
             repo.sil(tur.koleksiyon, belgeId, uid)
             form.value = YorumFormu()
             olay(YorumOlayi.Silindi)
-            olay(YorumOlayi.Mesaj("Yorumun silindi"))
+            olay(YorumOlayi.Mesaj(metin(MR.string.yorumun_silindi)))
         }
     }
 
@@ -220,7 +223,7 @@ class TumDegerlendirmelerViewModel @Inject constructor(
                 fotoSayisi = l.count { it.foto.isNotBlank() },
             )
         }
-            .catch { emit(TumDegerlendirmelerDurumu(false, hata = "Yorumlar yüklenemedi")) }
+            .catch { emit(TumDegerlendirmelerDurumu(false, hata = metin(MR.string.yorumlar_yuklenemedi))) }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), TumDegerlendirmelerDurumu())
 
     fun siralamaSec(faydaliyaGore: Boolean) { kayitliDurum[FAYDALI] = faydaliyaGore }

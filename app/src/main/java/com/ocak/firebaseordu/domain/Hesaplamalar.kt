@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.domain
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.domain.model.AkisGonderisi
 import com.ocak.firebaseordu.domain.model.ProfilIstatistikleri
 import com.ocak.firebaseordu.domain.model.Rozet
@@ -66,13 +69,13 @@ object Hesaplamalar {
         val saat = dakika / 60
         val gun = saat / 24
         return when {
-            dakika < 1 -> "az önce"
-            dakika < 60 -> "$dakika dk önce"
-            saat < 24 -> "$saat sa önce"
-            gun < 7 -> "$gun gün önce"
-            gun < 30 -> "${gun / 7} hafta önce"
-            gun < 365 -> "${gun / 30} ay önce"
-            else -> "${gun / 365} yıl önce"
+            dakika < 1 -> metin(MR.string.az_once)
+            dakika < 60 -> metin(MR.string.dk_once, dakika)
+            saat < 24 -> metin(MR.string.sa_once, saat)
+            gun < 7 -> metin(MR.string.gun_once, gun)
+            gun < 30 -> metin(MR.string.hafta_once, gun / 7)
+            gun < 365 -> metin(MR.string.ay_once, gun / 30)
+            else -> metin(MR.string.yil_once, gun / 365)
         }
     }
 
@@ -84,25 +87,25 @@ object Hesaplamalar {
 
     /** Kullanicinin katkilarina gore kazandigi Ordu rozetleri. */
     fun rozetler(i: ProfilIstatistikleri): List<Rozet> = listOf(
-        Rozet("İlk Adım", "İlk Ordu deneyimini paylaş", i.paylasimSayisi >= 1),
-        Rozet("Ordu Gezgini", "5 deneyim paylaş", i.paylasimSayisi >= 5),
-        Rozet("Kâşif", "3 farklı türde deneyim paylaş", i.farkliDeneyimTuru >= 3),
-        Rozet("Sevilen Kalem", "Paylaşımların toplam 10 beğeni alsın", i.alinanBegeni >= 10),
-        Rozet("Fındık Yıldızı", "Paylaşımların toplam 50 beğeni alsın", i.alinanBegeni >= 50),
-        Rozet("Hemşehri", "10 takipçiye ulaş", i.takipciSayisi >= 10),
-        Rozet("Ordu Elçisi", "20 deneyim paylaş", i.paylasimSayisi >= 20),
-        Rozet("Eleştirmen", "İlk değerlendirmeni yaz", i.degerlendirmeSayisi >= 1),
-        Rozet("Usta Eleştirmen", "10 farklı içeriği değerlendir", i.degerlendirmeSayisi >= 10),
-        Rozet("Faydalı Kalem", "Yorumların toplam 10 faydalı oyu alsın", i.alinanFaydali >= 10),
+        Rozet(metin(MR.string.ilk_adim), metin(MR.string.ilk_ordu_deneyimini_paylas), i.paylasimSayisi >= 1),
+        Rozet(metin(MR.string.ordu_gezgini), metin(MR.string.m_5_deneyim_paylas), i.paylasimSayisi >= 5),
+        Rozet(metin(MR.string.kasif), metin(MR.string.m_3_farkli_turde_deneyim_paylas), i.farkliDeneyimTuru >= 3),
+        Rozet(metin(MR.string.sevilen_kalem), metin(MR.string.paylasimlarin_toplam_10_begeni_alsin), i.alinanBegeni >= 10),
+        Rozet(metin(MR.string.findik_yildizi), metin(MR.string.paylasimlarin_toplam_50_begeni_alsin), i.alinanBegeni >= 50),
+        Rozet(metin(MR.string.hemsehri), metin(MR.string.m_10_takipciye_ulas), i.takipciSayisi >= 10),
+        Rozet(metin(MR.string.ordu_elcisi), metin(MR.string.m_20_deneyim_paylas), i.paylasimSayisi >= 20),
+        Rozet(metin(MR.string.elestirmen), metin(MR.string.ilk_degerlendirmeni_yaz), i.degerlendirmeSayisi >= 1),
+        Rozet(metin(MR.string.usta_elestirmen), metin(MR.string.m_10_farkli_icerigi_degerlendir), i.degerlendirmeSayisi >= 10),
+        Rozet(metin(MR.string.faydali_kalem), metin(MR.string.yorumlarin_toplam_10_faydali_oyu), i.alinanFaydali >= 10),
     )
 
     /** Paylasim sayisina gore gezgin unvani. */
     fun gezginUnvani(paylasimSayisi: Int): String = when {
-        paylasimSayisi >= 20 -> "Ordu Elçisi"
-        paylasimSayisi >= 10 -> "Usta Gezgin"
-        paylasimSayisi >= 5 -> "Ordu Gezgini"
-        paylasimSayisi >= 1 -> "Gezgin"
-        else -> "Yeni Gezgin"
+        paylasimSayisi >= 20 -> metin(MR.string.ordu_elcisi)
+        paylasimSayisi >= 10 -> metin(MR.string.usta_gezgin)
+        paylasimSayisi >= 5 -> metin(MR.string.ordu_gezgini)
+        paylasimSayisi >= 1 -> metin(MR.string.gezgin)
+        else -> metin(MR.string.yeni_gezgin)
     }
 
     fun istatistikHesapla(

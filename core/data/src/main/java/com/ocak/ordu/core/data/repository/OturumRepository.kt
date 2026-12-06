@@ -1,5 +1,8 @@
 package com.ocak.ordu.core.data.repository
 
+import com.ocak.ordu.core.data.R
+import com.ocak.ordu.core.data.metin.metin
+
 import com.ocak.ordu.core.data.di.UygulamaKapsami
 import com.ocak.ordu.core.domain.model.Kullanici
 import com.ocak.ordu.core.data.medya.GorselDeposu
@@ -43,7 +46,9 @@ interface OturumRepository {
     fun cikisYap()
 }
 
-class EpostaDogrulanmadi : IllegalStateException("Hesabın doğrulanmış değil. Lütfen e-postandaki bağlantıyla doğrula.")
+class EpostaDogrulanmadi : IllegalStateException() {
+    override val message: String get() = metin(R.string.veri_eposta_dogrulanmadi)
+}
 
 @Singleton
 class FirebaseOturumRepository @Inject constructor(
@@ -62,14 +67,14 @@ class FirebaseOturumRepository @Inject constructor(
     override fun mevcut(): Kullanici? = auth.currentUser?.cevir()
 
     override suspend fun girisYap(eposta: String, sifre: String): Kullanici {
-        val u = auth.signInWithEmailAndPassword(eposta.trim(), sifre).await().user ?: error("Giriş yapılamadı")
+        val u = auth.signInWithEmailAndPassword(eposta.trim(), sifre).await().user ?: error(metin(R.string.veri_giris_yapilamadi))
         if (!u.isEmailVerified) { auth.signOut(); throw EpostaDogrulanmadi() }
         profiliKaydet()
         return u.cevir()
     }
 
     override suspend fun kayitOl(ad: String, eposta: String, sifre: String, foto: Uri?) {
-        val u = auth.createUserWithEmailAndPassword(eposta.trim(), sifre).await().user ?: error("Hesap oluşturulamadı")
+        val u = auth.createUserWithEmailAndPassword(eposta.trim(), sifre).await().user ?: error(metin(R.string.veri_hesap_olusturulamadi))
         val resim = foto?.let { gorseller.yukle(it, "Userimages/${u.uid}/avatar.jpg", enFazla = 512) }
         u.updateProfile(UserProfileChangeRequest.Builder().setDisplayName(ad).apply {
             if (resim != null) photoUri = Uri.parse(resim)
@@ -84,18 +89,18 @@ class FirebaseOturumRepository @Inject constructor(
     }
 
     override suspend fun epostaDegistir(yeniEposta: String) {
-        val u = auth.currentUser ?: throw OturumGerekli("Giriş yapmalısınız")
+        val u = auth.currentUser ?: throw OturumGerekli(metin(R.string.veri_giris_yapmalisiniz))
         // Yeni adres dogrulaninca degisir; o zamana dek eski adres gecerlidir.
         u.verifyBeforeUpdateEmail(yeniEposta.trim()).await()
     }
 
     override suspend fun sifreDegistir(yeniSifre: String) {
-        val u = auth.currentUser ?: throw OturumGerekli("Giriş yapmalısınız")
+        val u = auth.currentUser ?: throw OturumGerekli(metin(R.string.veri_giris_yapmalisiniz))
         u.updatePassword(yeniSifre).await()
     }
 
     override suspend fun hesabiSil() {
-        val u = auth.currentUser ?: throw OturumGerekli("Giriş yapmalısınız")
+        val u = auth.currentUser ?: throw OturumGerekli(metin(R.string.veri_giris_yapmalisiniz))
         u.delete().await()
     }
 

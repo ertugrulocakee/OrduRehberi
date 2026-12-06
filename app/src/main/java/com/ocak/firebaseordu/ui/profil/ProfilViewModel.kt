@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.profil
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.data.repository.DegerlendirmeRepository
 import com.ocak.firebaseordu.data.repository.SosyalRepository
 import com.ocak.firebaseordu.domain.Degerlendirme
@@ -41,7 +44,7 @@ data class ProfilDurumu(
     val kendiProfilim get() = uid.isNotBlank() && uid == benimUid
     val takipciler get() = profil?.takipciler.orEmpty()
     val takipte get() = benimUid != null && benimUid in takipciler
-    val ad get() = profil?.ad?.takeIf { it.isNotBlank() } ?: gonderiler.firstOrNull()?.kullaniciAdi?.takeIf { it.isNotBlank() } ?: "Ordu Gezgini"
+    val ad get() = profil?.ad?.takeIf { it.isNotBlank() } ?: gonderiler.firstOrNull()?.kullaniciAdi?.takeIf { it.isNotBlank() } ?: metin(MR.string.ordu_gezgini)
     val resim get() = profil?.resim?.takeIf { it.isNotBlank() } ?: gonderiler.firstOrNull()?.kullaniciResmi.orEmpty()
     val istatistik: ProfilIstatistikleri get() =
         Hesaplamalar.istatistikHesapla(gonderiler, takipciler.size, profil?.takipEdilenler.orEmpty().size, degerlendirmeler)
@@ -103,7 +106,7 @@ class ProfilViewModel @Inject constructor(
         calistir({ EkranOlayi.Mesaj(it.kullaniciMesaji()) }) {
             try {
                 sosyal.takipEt(uid, takipEt)
-                olay(EkranOlayi.Mesaj(if (takipEt) "${d.ad} takip ediliyor" else "Takip bırakıldı"))
+                olay(EkranOlayi.Mesaj(if (takipEt) metin(MR.string.takip_ediliyor, d.ad) else metin(MR.string.takip_birakildi)))
             } finally {
                 yuklenen.value = yuklenen.value.copy(takipIslemi = false)
             }

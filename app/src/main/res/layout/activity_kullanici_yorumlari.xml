@@ -62,7 +62,7 @@
             android:layout_gravity="center"
             android:gravity="center"
             android:padding="32dp"
-            android:text="Henüz değerlendirme yok.\nBir yemek tarifi, türkü ya da okul açıp ilk puanını ver!"
+            android:text="@string/henuz_degerlendirme_yok_nbir_yemek"
             android:textAppearance="@style/Ordu.Yazi.Govde"
             android:visibility="gone" />
     </FrameLayout>

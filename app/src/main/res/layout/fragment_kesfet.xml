@@ -24,7 +24,7 @@
                 android:layout_margin="12dp"
                 android:background="@drawable/arka_plan_yorum_kutusu"
                 android:drawablePadding="8dp"
-                android:hint="Otel, restoran, yayla, müze ara…"
+                android:hint="@string/otel_restoran_yayla_muze_ara"
                 android:importantForAutofill="no"
                 android:inputType="text"
                 android:maxLines="1"
@@ -59,7 +59,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="14dp"
                     android:layout_marginTop="12dp"
-                    android:text="Ordu\'nun En İyileri"
+                    android:text="@string/ordu_nun_en_iyileri"
                     android:textColor="@color/ordu_mor"
                     android:textSize="20sp"
                     android:textStyle="bold" />
@@ -68,7 +68,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="14dp"
-                    android:text="Gezginlerin puanlarıyla belirlenir"
+                    android:text="@string/gezginlerin_puanlariyla_belirlenir"
                     android:textColor="@color/ordu_gri"
                     android:textSize="13sp" />
 
@@ -128,7 +128,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:padding="32dp"
-                android:text="Aramanızla eşleşen mekan bulunamadı."
+                android:text="@string/aramanizla_eslesen_mekan_bulunamadi"
                 android:textColor="@color/ordu_gri"
                 android:visibility="gone" />
 

@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.akis
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.ui.gorselYukle
 
 import com.ocak.ordu.core.ui.profilResmiYukle
@@ -75,7 +78,7 @@ class AkisAdapter(
             )
             b.begeniSayisi.text = if (g.begenenler.isEmpty()) "" else Hesaplamalar.sayiKisalt(g.begenenler.size.toLong())
             b.yorumSayisi.text = if (g.yorumSayisi <= 0) "" else Hesaplamalar.sayiKisalt(g.yorumSayisi)
-            b.yorumlariGor.text = if (g.yorumSayisi > 0) "${g.yorumSayisi} yorumun tümünü gör" else "İlk yorumu sen yaz…"
+            b.yorumlariGor.text = if (g.yorumSayisi > 0) metin(MR.string.yorumun_tumunu_gor, g.yorumSayisi) else metin(MR.string.ilk_yorumu_sen_yaz)
 
             b.begenButonu.setOnClickListener { olaylar.begen(g, !begendi) }
             b.yorumButonu.setOnClickListener { olaylar.yorumlar(g) }
@@ -96,7 +99,7 @@ class AkisAdapter(
             b.dahaFazla.isVisible = benim != null && benim == g.uid
             b.dahaFazla.setOnClickListener { v ->
                 PopupMenu(v.context, v).apply {
-                    menu.add("Deneyimi sil")
+                    menu.add(metin(MR.string.deneyimi_sil))
                     setOnMenuItemClickListener { olaylar.sil(g); true }
                 }.show()
             }

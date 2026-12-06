@@ -1,5 +1,8 @@
 package com.ocak.ordu.core.data.repository
 
+import com.ocak.ordu.core.data.R
+import com.ocak.ordu.core.data.metin.metin
+
 import com.ocak.ordu.core.data.firebase.anlik
 import com.ocak.ordu.core.data.firebase.tarihMs
 import com.ocak.ordu.core.domain.model.ZiyaretciYorumTuru
@@ -47,7 +50,7 @@ class FirebaseZiyaretciYorumRepository @Inject constructor(
         }
 
     override suspend fun ekle(tur: ZiyaretciYorumTuru, belgeId: String, metin: String, puan: Float) {
-        val k = oturum.mevcut() ?: throw OturumGerekli("Yorum yapmak için giriş yapmalısınız")
+        val k = oturum.mevcut() ?: throw OturumGerekli(metin(R.string.veri_yorum_icin_giris))
         alt(tur, belgeId).add(hashMapOf(
             "${tur.alanOneki}Yorumu" to metin.trim().take(ZiyaretciYorumRepository.EN_FAZLA_KARAKTER),
             "yorumuYapanKullanici" to k.ad,

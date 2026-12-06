@@ -5,5 +5,5 @@
     android:layout_height="wrap_content"
     android:layout_margin="1dp"
     android:background="@color/ordu_mor_acik"
-    android:contentDescription="Paylaşım"
+    android:contentDescription="@string/paylasim"
     android:scaleType="centerCrop" />

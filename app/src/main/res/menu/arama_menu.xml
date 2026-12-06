@@ -4,7 +4,7 @@
     <item
         android:id="@+id/menu_ara"
         android:icon="@android:drawable/ic_menu_search"
-        android:title="Ara"
+        android:title="@string/ara_2"
         app:actionViewClass="androidx.appcompat.widget.SearchView"
         app:showAsAction="ifRoom|collapseActionView" />
 </menu>

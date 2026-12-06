@@ -5,13 +5,13 @@
     <item
         android:id="@+id/kesfetIzgarasi"
         android:icon="@drawable/ic_k_ara"
-        android:title="Keşfet"
+        android:title="@string/kesfet"
         app:showAsAction="always" />
 
     <item
         android:id="@+id/bildirimler"
         android:icon="@drawable/ic_k_bildirim"
-        android:title="Bildirimler"
+        android:title="@string/bildirimler"
         app:actionLayout="@layout/menu_bildirim"
         app:showAsAction="always" />
 
@@ -31,7 +31,7 @@
         android:title="@string/appsettings"></item>
 
     <item android:id="@+id/yorumlarim"
-        android:title="Yorumlarım ve puanlarım" />
+        android:title="@string/yorumlarim_ve_puanlarim" />
 
     <item android:id="@+id/cikisYap"
         android:title="@string/cikis"></item>

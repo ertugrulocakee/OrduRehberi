@@ -1,14 +1,19 @@
 package com.ocak.firebaseordu.domain
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.domain.model.Mekan
 import com.ocak.firebaseordu.domain.model.MekanKategorisi
 import com.ocak.ordu.core.domain.MetinArama
 
-enum class Siralama(val baslik: String) {
-    EN_IYI("En Yüksek Puan"),
-    EN_COK_YORUM("En Çok Yorumlanan"),
-    YAKINIMDA("Yakınımda"),
-    ALFABETIK("A'dan Z'ye"),
+enum class Siralama(private val baslikId: Int) {
+    EN_IYI(MR.string.en_yuksek_puan_2),
+    EN_COK_YORUM(MR.string.en_cok_yorumlanan_2),
+    YAKINIMDA(MR.string.yakinimda),
+    ALFABETIK(MR.string.a_dan_z_ye);
+
+    val baslik: String get() = metin(baslikId)
 }
 
 /** Kesfet ekraninin filtreleme ve siralama kurallari (Android'den bagimsiz, test edilebilir). */

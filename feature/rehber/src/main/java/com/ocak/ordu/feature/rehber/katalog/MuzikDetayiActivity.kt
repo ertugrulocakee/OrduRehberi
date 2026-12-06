@@ -1,5 +1,8 @@
 package com.ocak.ordu.feature.rehber.katalog
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.domain.model.KatalogTuru
 import com.ocak.ordu.core.domain.model.Muzik
 import com.ocak.ordu.feature.rehber.databinding.ActivityMuzikDetayiBinding
@@ -75,7 +78,7 @@ class MuzikDetayiActivity : KatalogDetayActivity<Muzik>(KatalogTuru.MUZIK) {
 
     private fun cal() {
         if (muzikDosyasi.isBlank()) {
-            uyar("Parça henüz yükleniyor, birazdan tekrar deneyin")
+            uyar(metin(MR.string.parca_henuz_yukleniyor_birazdan))
             return
         }
         val mevcut = oynatici
@@ -112,13 +115,13 @@ class MuzikDetayiActivity : KatalogDetayActivity<Muzik>(KatalogTuru.MUZIK) {
                 it.seekTo(0)
             }
             yeni.setOnErrorListener { _, _, _ ->
-                uyar("Parça çalınamadı. İnternet bağlantınızı kontrol edin.")
+                uyar(metin(MR.string.parca_calinamadi_internet))
                 durdur()
                 true
             }
             yeni.prepareAsync()
         } catch (e: Exception) {
-            uyar("Parça çalınamadı. İnternet bağlantınızı kontrol edin.")
+            uyar(metin(MR.string.parca_calinamadi_internet))
             durdur()
         }
     }
@@ -143,7 +146,7 @@ class MuzikDetayiActivity : KatalogDetayActivity<Muzik>(KatalogTuru.MUZIK) {
     }
 
     private fun uyar(mesaj: String?) =
-        Toast.makeText(this, mesaj ?: "Bir hata oluştu", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, mesaj ?: metin(MR.string.bir_hata_olustu), Toast.LENGTH_SHORT).show()
 
     override fun onPause() {
         super.onPause()

@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.kultur
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.databinding.FragmentKulturBinding
 import com.ocak.firebaseordu.databinding.ItemKulturKartiBinding
@@ -48,18 +51,18 @@ class KulturFragment : Fragment(), EnBasaKaydirilabilir {
     private data class Kart(val baslik: String, val aciklama: String, @DrawableRes val ikon: Int, @ColorRes val renk: Int, val hedef: Class<out Activity>? = null, val tur: KatalogTuru? = null)
 
     private val kartlar = listOf(
-        Kart("Yöresel Lezzetler", "Ordu mutfağı", R.drawable.ic_k_yemek, R.color.kategori_findik, tur = KatalogTuru.YEMEK),
-        Kart("Türküler", "Yöresel müzik", R.drawable.ic_k_muzik, R.color.kategori_mor, tur = KatalogTuru.MUZIK),
-        Kart("Kültür & Sanat", "Etkinlik takvimi", R.drawable.ic_k_etkinlik, R.color.kategori_kirmizi, tur = KatalogTuru.ETKINLIK),
-        Kart("Fındık & Tarım", "Toprağın bereketi", R.drawable.ic_k_tarim, R.color.kategori_yesil, tur = KatalogTuru.TARIM),
-        Kart("Hayvancılık", "Arıcılık ve dahası", R.drawable.ic_k_hayvan, R.color.kategori_sari, tur = KatalogTuru.HAYVAN),
-        Kart("Yerel Medya", "Gazete, radyo, TV", R.drawable.ic_k_medya, R.color.kategori_kirmizi, tur = KatalogTuru.MEDYA),
-        Kart("Spor", "Ordu kulüpleri", R.drawable.ic_k_spor, R.color.kategori_deniz, tur = KatalogTuru.SPOR),
-        Kart("Eğitim", "Okullar", R.drawable.ic_k_egitim, R.color.kategori_mavi, tur = KatalogTuru.OKUL),
-        Kart("Sanayi", "Üretim ve firmalar", R.drawable.ic_k_sanayi, R.color.kategori_findik, tur = KatalogTuru.SANAYI),
-        Kart("Yönetim", "Kamu yetkilileri", R.drawable.ic_k_yetkili, R.color.kategori_mor, tur = KatalogTuru.YETKILI),
-        Kart("Hava Durumu", "Anlık Ordu havası", R.drawable.ic_k_hava, R.color.kategori_sari, HavaActivity::class.java),
-        Kart("Ulaşım", "Şehir içi ulaşım", R.drawable.ic_k_ulasim, R.color.kategori_mavi, UlasimActivity::class.java),
+        Kart(metin(MR.string.yoresel_lezzetler), metin(MR.string.ordu_mutfagi), R.drawable.ic_k_yemek, R.color.kategori_findik, tur = KatalogTuru.YEMEK),
+        Kart(metin(MR.string.turkuler), metin(MR.string.yoresel_muzik), R.drawable.ic_k_muzik, R.color.kategori_mor, tur = KatalogTuru.MUZIK),
+        Kart(metin(MR.string.kultur_sanat), metin(MR.string.etkinlik_takvimi), R.drawable.ic_k_etkinlik, R.color.kategori_kirmizi, tur = KatalogTuru.ETKINLIK),
+        Kart(metin(MR.string.findik_tarim), metin(MR.string.topragin_bereketi), R.drawable.ic_k_tarim, R.color.kategori_yesil, tur = KatalogTuru.TARIM),
+        Kart(metin(MR.string.hayvancilik), metin(MR.string.aricilik_ve_dahasi), R.drawable.ic_k_hayvan, R.color.kategori_sari, tur = KatalogTuru.HAYVAN),
+        Kart(metin(MR.string.yerel_medya), metin(MR.string.gazete_radyo_tv), R.drawable.ic_k_medya, R.color.kategori_kirmizi, tur = KatalogTuru.MEDYA),
+        Kart(metin(MR.string.spor_2), metin(MR.string.ordu_kulupleri), R.drawable.ic_k_spor, R.color.kategori_deniz, tur = KatalogTuru.SPOR),
+        Kart(metin(MR.string.egitim_2), metin(MR.string.okullar), R.drawable.ic_k_egitim, R.color.kategori_mavi, tur = KatalogTuru.OKUL),
+        Kart(metin(MR.string.sanayi), metin(MR.string.uretim_ve_firmalar), R.drawable.ic_k_sanayi, R.color.kategori_findik, tur = KatalogTuru.SANAYI),
+        Kart(metin(MR.string.yonetim), metin(MR.string.kamu_yetkilileri), R.drawable.ic_k_yetkili, R.color.kategori_mor, tur = KatalogTuru.YETKILI),
+        Kart(metin(MR.string.hava_durumu), metin(MR.string.anlik_ordu_havasi), R.drawable.ic_k_hava, R.color.kategori_sari, HavaActivity::class.java),
+        Kart(metin(MR.string.ulasim_2), metin(MR.string.sehir_ici_ulasim), R.drawable.ic_k_ulasim, R.color.kategori_mavi, UlasimActivity::class.java),
     )
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {

@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.data.repository
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.domain.Hesaplamalar
 import com.ocak.firebaseordu.domain.model.AkisGonderisi
 import com.ocak.firebaseordu.domain.model.BildirimTuru
@@ -89,7 +92,7 @@ class FirebaseSosyalRepository @Inject constructor(
     override fun profil(uid: String): Flow<KullaniciProfili?> = kullanici(uid).anlik().map { d ->
         if (!d.exists()) null else KullaniciProfili(
             uid = uid,
-            ad = d.getString("ad").orEmpty().ifBlank { "Ordu Gezgini" },
+            ad = d.getString("ad").orEmpty().ifBlank { metin(MR.string.ordu_gezgini) },
             resim = d.getString("resim").orEmpty(),
             takipciler = d.metinListesi("takipciler"),
             takipEdilenler = d.metinListesi("takipEdilenler"),
@@ -97,7 +100,7 @@ class FirebaseSosyalRepository @Inject constructor(
     }
 
     override suspend fun takipEt(hedefUid: String, takipEt: Boolean) {
-        val benim = oturum.aktifUid ?: throw OturumGerekli("Takip etmek için giriş yapmalısınız")
+        val benim = oturum.aktifUid ?: throw OturumGerekli(metin(MR.string.takip_etmek_icin_giris_yapmalisiniz))
         if (benim == hedefUid) return
         val islem = if (takipEt) FieldValue.arrayUnion(hedefUid) else FieldValue.arrayRemove(hedefUid)
         val islem2 = if (takipEt) FieldValue.arrayUnion(benim) else FieldValue.arrayRemove(benim)
@@ -123,7 +126,7 @@ class FirebaseSosyalRepository @Inject constructor(
         gonderiler.whereEqualTo("uid", uid).get().await().documents.map(::donustur).sortedByDescending { it.tarihMs }
 
     override suspend fun paylas(yeni: YeniGonderi) {
-        val k = oturum.mevcut() ?: throw OturumGerekli("Paylaşmak için giriş yapmalısınız")
+        val k = oturum.mevcut() ?: throw OturumGerekli(metin(MR.string.paylasmak_icin_giris_yapmalisiniz))
         val adres = gorseller.yukle(yeni.gorsel, GorselDeposu.kullaniciYolu(k.uid, "${UUID.randomUUID()}.jpg"))
         gonderiler.add(hashMapOf<String, Any>(
             "gorselurl" to adres,
@@ -142,7 +145,7 @@ class FirebaseSosyalRepository @Inject constructor(
     }
 
     override suspend fun begen(gonderiId: String, begen: Boolean) {
-        val uid = oturum.aktifUid ?: throw OturumGerekli("Beğenmek için giriş yapmalısınız")
+        val uid = oturum.aktifUid ?: throw OturumGerekli(metin(MR.string.begenmek_icin_giris_yapmalisiniz))
         val islem = if (begen) FieldValue.arrayUnion(uid) else FieldValue.arrayRemove(uid)
         gonderiler.document(gonderiId).update("begenenler", islem).await()
         if (begen) sahibineBildir(gonderiId, BildirimTuru.BEGENI, "")
@@ -166,7 +169,7 @@ class FirebaseSosyalRepository @Inject constructor(
                     GonderiYorumu(
                         id = d.id,
                         uid = d.getString("uid").orEmpty(),
-                        kullaniciAdi = d.getString("kullaniciAdi").orEmpty().ifBlank { "Ordu Gezgini" },
+                        kullaniciAdi = d.getString("kullaniciAdi").orEmpty().ifBlank { metin(MR.string.ordu_gezgini) },
                         kullaniciResmi = d.getString("kullaniciResmi").orEmpty(),
                         metin = d.getString("metin").orEmpty(),
                         tarihMs = d.tarihMs() ?: System.currentTimeMillis(),
@@ -175,7 +178,7 @@ class FirebaseSosyalRepository @Inject constructor(
             }
 
     override suspend fun yorumEkle(gonderiId: String, metin: String) {
-        val k = oturum.mevcut() ?: throw OturumGerekli("Yorum için giriş yapmalısınız")
+        val k = oturum.mevcut() ?: throw OturumGerekli(metin(MR.string.yorum_icin_giris_yapmalisiniz))
         val gonderi = gonderiler.document(gonderiId)
         db.batch()
             .set(gonderi.collection("Yorumlar").document(), hashMapOf(
@@ -254,7 +257,7 @@ class FirebaseSosyalRepository @Inject constructor(
         }
 
     override suspend fun favoriDegistir(mekan: Mekan, ekle: Boolean) {
-        val uid = oturum.aktifUid ?: throw OturumGerekli("Favoriler için giriş yapmalısınız")
+        val uid = oturum.aktifUid ?: throw OturumGerekli(metin(MR.string.favoriler_icin_giris_yapmalisiniz))
         val belge = favoriler(uid).document(mekan.anahtar)
         if (ekle) belge.set(hashMapOf(
             "mekanId" to mekan.id, "ad" to mekan.ad, "gorsel" to mekan.gorsel,
@@ -267,7 +270,7 @@ class FirebaseSosyalRepository @Inject constructor(
         fun donustur(d: DocumentSnapshot) = AkisGonderisi(
             id = d.id,
             uid = d.getString("uid").orEmpty(),
-            kullaniciAdi = d.getString("kullaniciadi").orEmpty().ifBlank { "Ordu Gezgini" },
+            kullaniciAdi = d.getString("kullaniciadi").orEmpty().ifBlank { metin(MR.string.ordu_gezgini) },
             kullaniciResmi = d.getString("kullaniciresmi").orEmpty(),
             gorselUrl = d.getString("gorselurl").orEmpty(),
             yorum = d.getString("yorum").orEmpty(),

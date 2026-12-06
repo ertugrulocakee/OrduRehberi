@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.seyahat
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.ui.gorselYukle
 
 import com.ocak.firebaseordu.R
@@ -21,7 +24,7 @@ private object MekanFarki : DiffUtil.ItemCallback<Mekan>() {
     override fun areContentsTheSame(a: Mekan, b: Mekan) = a == b
 }
 
-private fun yorumMetni(m: Mekan) = if (m.yorumSayisi == 0) "Henüz yorum yok" else "(${m.yorumSayisi} yorum)"
+private fun yorumMetni(m: Mekan) = if (m.yorumSayisi == 0) metin(MR.string.henuz_yorum_yok) else metin(MR.string.yorum_2, m.yorumSayisi)
 
 /** TripAdvisor tarzi mekan satiri: puan, yorum sayisi, mesafe ve favori butonu. */
 class MekanAdapter(
@@ -52,14 +55,14 @@ class MekanAdapter(
         val mesafe = KesfetMantigi.mesafe(m, konum)
         b.altBilgi.text = listOfNotNull(
             m.kategori.baslik.takeUnless { siraGoster && m.yorumSayisi > 0 },
-            mesafe?.let { "${Hesaplamalar.mesafeMetni(it)} uzakta" },
+            mesafe?.let { metin(MR.string.uzakta, Hesaplamalar.mesafeMetni(it)) },
         ).joinToString(" · ")
         b.gorsel.gorselYukle(m.gorsel, kirp = true)
 
         val favori = m.anahtar in favoriler
         b.favori.isVisible = favoriDegisti != null
         b.favori.setImageResource(if (favori) R.drawable.ic_favori_dolu else R.drawable.ic_favori)
-        b.favori.contentDescription = if (favori) "Favorilerden çıkar" else "Favorilere ekle"
+        b.favori.contentDescription = if (favori) metin(MR.string.favorilerden_cikar) else metin(MR.string.favorilere_ekle)
         b.favori.setOnClickListener { favoriDegisti?.invoke(m, !favori) }
         b.root.setOnClickListener { tiklandi(m) }
     }

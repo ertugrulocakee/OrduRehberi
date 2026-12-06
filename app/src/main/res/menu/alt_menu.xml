@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:id="@+id/nav_akis" android:icon="@drawable/ic_nav_akis" android:title="Akış" />
-    <item android:id="@+id/nav_kesfet" android:icon="@drawable/ic_nav_kesfet" android:title="Keşfet" />
-    <item android:id="@+id/nav_orduspor" android:icon="@drawable/ic_nav_orduspor" android:title="Orduspor" />
-    <item android:id="@+id/nav_kultur" android:icon="@drawable/ic_nav_kultur" android:title="Kültür" />
-    <item android:id="@+id/nav_profil" android:icon="@drawable/ic_nav_profil" android:title="Profil" />
+    <item android:id="@+id/nav_akis" android:icon="@drawable/ic_nav_akis" android:title="@string/akis" />
+    <item android:id="@+id/nav_kesfet" android:icon="@drawable/ic_nav_kesfet" android:title="@string/kesfet" />
+    <item android:id="@+id/nav_orduspor" android:icon="@drawable/ic_nav_orduspor" android:title="@string/orduspor_2" />
+    <item android:id="@+id/nav_kultur" android:icon="@drawable/ic_nav_kultur" android:title="@string/kultur" />
+    <item android:id="@+id/nav_profil" android:icon="@drawable/ic_nav_profil" android:title="@string/profil" />
 </menu>

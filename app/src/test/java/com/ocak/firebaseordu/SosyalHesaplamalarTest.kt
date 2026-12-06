@@ -1,5 +1,9 @@
 package com.ocak.firebaseordu
 
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
 import com.ocak.firebaseordu.domain.Hesaplamalar
 import com.ocak.firebaseordu.domain.KesfetMantigi
 import com.ocak.firebaseordu.domain.KulturIcerigi
@@ -16,6 +20,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.util.Calendar
 
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class SosyalHesaplamalarTest {
 
     private fun mekan(ad: String, vararg puan: Float, k: MekanKategorisi = MekanKategorisi.GEZI,

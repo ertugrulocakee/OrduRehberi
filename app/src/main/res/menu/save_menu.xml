@@ -2,7 +2,7 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 
     <item android:id="@+id/savestation"
-        android:title="İstasyonu kaydet"></item>
+        android:title="@string/istasyonu_kaydet"></item>
 
 
 </menu>

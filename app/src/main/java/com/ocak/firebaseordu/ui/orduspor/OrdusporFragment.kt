@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.orduspor
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.databinding.FragmentOrdusporBinding
 import com.ocak.firebaseordu.databinding.ItemMacSonucuBinding
@@ -78,7 +81,7 @@ class OrdusporFragment : Fragment(), EnBasaKaydirilabilir {
         binding.tarihceDevam.setOnClickListener {
             val acik = binding.tarihce.maxLines == Int.MAX_VALUE
             binding.tarihce.maxLines = if (acik) 4 else Int.MAX_VALUE
-            binding.tarihceDevam.text = if (acik) "Devamını oku" else "Daralt"
+            binding.tarihceDevam.text = if (acik) metin(MR.string.devamini_oku) else metin(MR.string.daralt)
         }
         toplaGorunum(vm.tarihce) { t -> t?.let { binding.tarihce.text = it } }
         toplaGorunum(vm.maclar) { maclariGoster(it) }
@@ -119,13 +122,13 @@ class OrdusporFragment : Fragment(), EnBasaKaydirilabilir {
         // Sezon ozeti: en son oynanan macin liginden
         val sonLig = OrdusporMantigi.oynananlar(maclar).firstOrNull()?.lig?.takeIf { it.isNotBlank() }
         val ozet = OrdusporMantigi.sezonOzeti(maclar, sonLig)
-        b.sezonBasligi.text = if (sonLig != null) "Sezon Özeti · $sonLig" else "Sezon Özeti"
-        b.sO.text = hucre(ozet.oynanan, "Maç")
+        b.sezonBasligi.text = if (sonLig != null) metin(MR.string.sezon_ozeti_2, sonLig) else metin(MR.string.sezon_ozeti)
+        b.sO.text = hucre(ozet.oynanan, metin(MR.string.mac))
         b.sG.text = hucre(ozet.galibiyet, "G")
         b.sB.text = hucre(ozet.beraberlik, "B")
         b.sM.text = hucre(ozet.maglubiyet, "M")
-        b.sAv.text = "${if (ozet.averaj > 0) "+" else ""}${ozet.averaj}\nAv (${ozet.atilan}:${ozet.yenilen})"
-        b.sP.text = hucre(ozet.puan, "Puan")
+        b.sAv.text = metin(MR.string.nav, if (ozet.averaj > 0) "+" else "", ozet.averaj, ozet.atilan, ozet.yenilen)
+        b.sP.text = hucre(ozet.puan, metin(MR.string.puan))
 
         // Son sonuclar
         val oynananlar = OrdusporMantigi.oynananlar(maclar)
@@ -152,7 +155,7 @@ class OrdusporFragment : Fragment(), EnBasaKaydirilabilir {
             krallar.forEachIndexed { i, k ->
                 bb.krallar.addView(TextView(requireContext()).apply {
                     val madalya = when (i) { 0 -> "🥇"; 1 -> "🥈"; 2 -> "🥉"; else -> "${i + 1}." }
-                    text = "$madalya  ${k.ad} — ${k.puan} puan" + if (k.tamSkor > 0) " (${k.tamSkor} tam skor)" else ""
+                    text = metin(MR.string.puan_2, madalya, k.ad, k.puan) + if (k.tamSkor > 0) metin(MR.string.tam_skor, k.tamSkor) else ""
                     textSize = 15f
                     setPadding(0, 10, 0, 10)
                     setOnClickListener { Gezinme.profiliAc(context, k.uid) }
@@ -177,13 +180,13 @@ class OrdusporFragment : Fragment(), EnBasaKaydirilabilir {
         geriSayimiGuncelle(p.kaydediliyor)
 
         val d = p.dagilim
-        b.dagilimBasligi.text = if (d.toplam == 0) "İlk tahmini sen yap!" else "Taraftarlar ne diyor? (${d.toplam} tahmin)"
+        b.dagilimBasligi.text = if (d.toplam == 0) metin(MR.string.ilk_tahmini_sen_yap) else metin(MR.string.taraftarlar_ne_diyor_tahmin, d.toplam)
         b.dagilimCubugu.isVisible = d.toplam > 0
         agirlik(b.cubukG, d.galibiyet); agirlik(b.cubukB, d.beraberlik); agirlik(b.cubukM, d.maglubiyet)
         b.dagilimMetni.isVisible = d.toplam > 0
-        b.dagilimMetni.text = "Orduspor kazanır %${d.yuzde(d.galibiyet)} · Berabere %${d.yuzde(d.beraberlik)} · " +
-                "Rakip kazanır %${d.yuzde(d.maglubiyet)}" +
-                (d.enCokSkor?.let { "\nEn çok tahmin edilen skor (Orduspor–Rakip): $it" } ?: "")
+        b.dagilimMetni.text = metin(MR.string.orduspor_kazanir_berabere, d.yuzde(d.galibiyet), d.yuzde(d.beraberlik)) +
+                metin(MR.string.rakip_kazanir, d.yuzde(d.maglubiyet)) +
+                (d.enCokSkor?.let { metin(MR.string.nen_cok_tahmin_edilen_skor, it) } ?: "")
     }
 
     private fun agirlik(v: View, adet: Int) {
@@ -194,18 +197,18 @@ class OrdusporFragment : Fragment(), EnBasaKaydirilabilir {
         val b = _binding ?: return
         val m = siradaki ?: return
         val simdi = System.currentTimeMillis()
-        b.geriSayim.text = OrdusporMantigi.geriSayim(simdi, m.tarihMs).let { if (it == "Maç başladı") "⚽ $it" else "⏱ $it kaldı" }
+        b.geriSayim.text = OrdusporMantigi.geriSayim(simdi, m.tarihMs).let { if (it == "Maç başladı") "⚽ $it" else metin(MR.string.kaldi, it) }
         val acik = OrdusporMantigi.tahminAcik(m, simdi)
         listOf(b.evAzalt, b.evArttir, b.depAzalt, b.depArttir).forEach { it.isEnabled = acik }
         b.tahminKaydet.isEnabled = acik && !kaydediliyor
-        b.tahminKaydet.text = if (acik) "Tahminimi Kaydet" else "Tahminler kapandı"
+        b.tahminKaydet.text = if (acik) metin(MR.string.tahminimi_kaydet) else metin(MR.string.tahminler_kapandi)
     }
 
     private fun silmeyiSor(m: TribunMesaji) {
         AlertDialog.Builder(requireContext())
-            .setMessage("Mesajın tribünden kaldırılsın mı?")
-            .setPositiveButton("Sil") { _, _ -> vm.tribunSil(m) }
-            .setNegativeButton("Vazgeç", null)
+            .setMessage(metin(MR.string.mesajin_tribunden_kaldirilsin_mi))
+            .setPositiveButton(metin(MR.string.sil_2)) { _, _ -> vm.tribunSil(m) }
+            .setNegativeButton(metin(MR.string.vazgec), null)
             .show()
     }
 
@@ -240,12 +243,12 @@ class OrdusporFragment : Fragment(), EnBasaKaydirilabilir {
 
     companion object {
         /** Firestore'da Orduspor/kulup belgesi yoksa gosterilen tarihce. */
-        const val VARSAYILAN_TARIHCE =
-            "Orduspor 1967 yılında kuruldu ve kısa sürede Ordu'nun en büyük tutkularından biri oldu. " +
-            "1970'ler ve 1980'lerde Türkiye'nin en üst liginde mücadele ederek altın yıllarını yaşayan kulüp, " +
-            "2011–2013 yılları arasında yeniden Süper Lig'de boy gösterdi.\n\n" +
-            "Ekonomik zorluklarla geçen yılların ardından alt liglere düşen Orduspor, bugün taraftarının " +
-            "desteğiyle yeniden yükselme mücadelesi veriyor. Takım uzun yıllar 19 Eylül Stadyumu'nda oynadı; " +
-            "2021'de açılan Yeni Ordu Stadyumu artık Ordu futbolunun yeni evi."
+        val VARSAYILAN_TARIHCE: String get() =
+            metin(MR.string.orduspor_1967_yilinda_kuruldu_ve) +
+            metin(MR.string.m_1970_ler_ve_1980_lerde_turkiye_nin) +
+            metin(MR.string.m_20112013_yillari_arasinda_yeniden) +
+            metin(MR.string.ekonomik_zorluklarla_gecen_yillarin) +
+            metin(MR.string.destegiyle_yeniden_yukselme) +
+            metin(MR.string.m_2021_de_acilan_yeni_ordu_stadyumu)
     }
 }

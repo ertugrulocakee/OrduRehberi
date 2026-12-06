@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.profil
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.databinding.ActivityKullaniciYorumlariBinding
 import com.ocak.firebaseordu.domain.Hesaplamalar
 import com.ocak.firebaseordu.ui.degerlendirme.DegerlendirmeAdapter
@@ -35,13 +38,13 @@ class KullaniciYorumlariActivity : TemelActivity() {
         b.liste.addItemDecoration(DividerItemDecoration(this, DividerItemDecoration.VERTICAL))
         b.liste.adapter = adapter
         topla(vm.durum) { d ->
-            title = if (d.benimMi) "Yorumlarım" else "Değerlendirmeleri"
+            title = if (d.benimMi) metin(MR.string.yorumlarim) else metin(MR.string.degerlendirmeleri)
             adapter.submitList(d.liste)
             b.bosMesaj.isVisible = !d.yukleniyor && d.liste.isEmpty()
             b.ozetKutusu.isVisible = d.liste.isNotEmpty()
-            b.sayi.text = kutu(d.liste.size.toString(), "değerlendirme")
-            b.ortalama.text = kutu("★ " + Hesaplamalar.puanMetni(d.ortalama), "verdiği ortalama")
-            b.faydali.text = kutu(d.faydaliOy.toString(), "faydalı oy")
+            b.sayi.text = kutu(d.liste.size.toString(), metin(MR.string.degerlendirme_2))
+            b.ortalama.text = kutu("★ " + Hesaplamalar.puanMetni(d.ortalama), metin(MR.string.verdigi_ortalama))
+            b.faydali.text = kutu(d.faydaliOy.toString(), metin(MR.string.faydali_oy))
         }
         topla(vm.olaylar) { if (it is YorumOlayi.Mesaj) kisaMesaj(it.metin) }
     }

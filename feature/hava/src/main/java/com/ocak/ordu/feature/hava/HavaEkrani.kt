@@ -1,5 +1,8 @@
 package com.ocak.ordu.feature.hava
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.domain.model.HavaDurumu
 import com.ocak.ordu.core.ui.tema.OrduTema
 
@@ -82,28 +85,28 @@ private fun HavaAyrintisi(h: HavaDurumu) {
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.SpaceBetween) {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(h.yer, color = Color.White, fontSize = 24.sp)
-            Text("Son güncelleme: ${tarih.format(Date(h.guncellemeMs))}", color = Color.White, fontSize = 14.sp)
+            Text(metin(MR.string.son_guncelleme, tarih.format(Date(h.guncellemeMs))), color = Color.White, fontSize = 14.sp)
         }
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(h.hissedilen?.let { "${h.aciklama} • Hissedilen ${it}°C" } ?: h.aciklama, color = Color.White, fontSize = 18.sp)
+            Text(h.hissedilen?.let { metin(MR.string.hissedilen_c, h.aciklama, it) } ?: h.aciklama, color = Color.White, fontSize = 18.sp)
             Text(
                 "${h.sicaklik}°C", color = Color.White, fontSize = 90.sp,
                 fontFamily = FontFamily.SansSerif, fontWeight = FontWeight.Thin,
             )
             Row(horizontalArrangement = Arrangement.spacedBy(50.dp)) {
-                Text("En düşük: ${h.enDusuk}°C", color = Color.White)
-                Text("En yüksek: ${h.enYuksek}°C", color = Color.White)
+                Text(metin(MR.string.en_dusuk_c, h.enDusuk), color = Color.White)
+                Text(metin(MR.string.en_yuksek_c, h.enYuksek), color = Color.White)
             }
         }
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Kutu(CekirdekR.drawable.sunrise, "Gün doğumu", saat.format(Date(h.gunDogumuMs)))
-                Kutu(CekirdekR.drawable.sunset, "Gün batımı", saat.format(Date(h.gunBatimiMs)))
-                Kutu(CekirdekR.drawable.wind, "Rüzgar", "${h.ruzgarKmSa} km/sa")
+                Kutu(CekirdekR.drawable.sunrise, metin(MR.string.gun_dogumu), saat.format(Date(h.gunDogumuMs)))
+                Kutu(CekirdekR.drawable.sunset, metin(MR.string.gun_batimi), saat.format(Date(h.gunBatimiMs)))
+                Kutu(CekirdekR.drawable.wind, metin(MR.string.ruzgar), metin(MR.string.km_sa, h.ruzgarKmSa))
             }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Kutu(CekirdekR.drawable.pressure, "Basınç", "${h.basincHpa} hPa")
-                Kutu(CekirdekR.drawable.humidity, "Nem", "%${h.nemYuzde}")
+                Kutu(CekirdekR.drawable.pressure, metin(MR.string.basinc), "${h.basincHpa} hPa")
+                Kutu(CekirdekR.drawable.humidity, metin(MR.string.nem), "%${h.nemYuzde}")
                 Kutu(CekirdekR.drawable.info, "Ordu", "Rehberi")
             }
         }

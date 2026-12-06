@@ -1,5 +1,10 @@
 package com.ocak.ordu.feature.yarisma
 
+import com.ocak.ordu.core.ui.sinavUnvani
+
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.data.repository.YarismaRepository
 import com.ocak.ordu.core.domain.model.Sinav
 import com.ocak.ordu.core.ui.EkranOlayi
@@ -42,9 +47,9 @@ class YarismaViewModel @Inject constructor(
     fun bitir() {
         val s = sinav.value ?: return
         val c = cevaplar
-        if (c.size < s.sorular.size) return olay(EkranOlayi.Mesaj("Çözülmemiş soru var!"))
+        if (c.size < s.sorular.size) return olay(EkranOlayi.Mesaj(metin(MR.string.cozulmemis_soru_var)))
         val puan = s.puanla(c)
-        kayitli[SONUC] = "$puan / 100\n${Sinav.unvan(puan)}"
+        kayitli[SONUC] = "$puan / 100\n${sinavUnvani(puan)}"
     }
 
     private companion object {

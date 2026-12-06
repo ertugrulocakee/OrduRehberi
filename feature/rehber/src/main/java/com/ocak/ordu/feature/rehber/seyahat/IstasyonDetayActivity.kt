@@ -1,5 +1,8 @@
 package com.ocak.ordu.feature.rehber.seyahat
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.domain.model.Istasyon
 import com.ocak.ordu.core.domain.model.KatalogTuru
 import com.ocak.ordu.core.ui.gorselYukle
@@ -31,9 +34,9 @@ class IstasyonDetayActivity : KatalogDetayActivity<Istasyon>(KatalogTuru.ISTASYO
 
     override fun goster(icerik: Istasyon) = with(b) {
         istasyonAd.text = icerik.ad
-        istasyonKapasite.text = "İstasyonun yolcu kapasitesi: ${icerik.kapasite}"
-        istasyonFaaliyet.text = "İstasyonun faaliyete giriş tarihi: ${icerik.faaliyetTarihi}"
-        istasyonTipi.text = "İstasyonun tipi: ${icerik.istasyonTipi}"
+        istasyonKapasite.text = metin(MR.string.istasyonun_yolcu_kapasitesi, icerik.kapasite)
+        istasyonFaaliyet.text = metin(MR.string.istasyonun_faaliyete_giris_tarihi, icerik.faaliyetTarihi)
+        istasyonTipi.text = metin(MR.string.istasyonun_tipi, icerik.istasyonTipi)
         buttonIstasyonArama.isVisible = icerik.telefon.isNotBlank()
         istasyonDetayiWebButonu.isVisible = icerik.web.isNotBlank()
         istasyonaRotaYap.isVisible = icerik.konum != null

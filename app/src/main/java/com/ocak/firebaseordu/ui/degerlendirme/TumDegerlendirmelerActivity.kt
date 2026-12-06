@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.degerlendirme
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.databinding.ActivityTumDegerlendirmelerBinding
 import com.ocak.firebaseordu.domain.Hesaplamalar
@@ -25,7 +28,7 @@ class TumDegerlendirmelerActivity : TemelActivity() {
         super.onCreate(savedInstanceState)
         val b = ActivityTumDegerlendirmelerBinding.inflate(layoutInflater)
         setContentView(b.root)
-        vm.baslik.takeIf { it.isNotBlank() }?.let { title = "Yorumlar · $it" }
+        vm.baslik.takeIf { it.isNotBlank() }?.let { title = metin(MR.string.yorumlar_2, it) }
         val adapter = DegerlendirmeAdapter(vm)
         b.siralama.setOnCheckedStateChangeListener { _, secili -> vm.siralamaSec(secili.firstOrNull() == R.id.siralaFaydali) }
         b.liste.layoutManager = LinearLayoutManager(this)
@@ -34,10 +37,10 @@ class TumDegerlendirmelerActivity : TemelActivity() {
 
         topla(vm.durum) { d ->
             adapter.submitList(d.liste)
-            b.bosMesaj.text = d.hata ?: "Henüz değerlendirme yok"
+            b.bosMesaj.text = d.hata ?: metin(MR.string.henuz_degerlendirme_yok)
             b.bosMesaj.isVisible = !d.yukleniyor && d.liste.isEmpty()
             b.ozet.text = if (d.ozet.adet == 0) "" else
-                "★ ${Hesaplamalar.puanMetni(d.ozet.ortalama)} · ${d.ozet.adet} değerlendirme · ${d.fotoSayisi} fotoğraf"
+                metin(MR.string.degerlendirme_fotograf, Hesaplamalar.puanMetni(d.ozet.ortalama), d.ozet.adet, d.fotoSayisi)
         }
         topla(vm.olaylar) { if (it is YorumOlayi.Mesaj) kisaMesaj(it.metin) }
     }

@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.profil
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.ui.profilResmiYukle
 
 import com.ocak.firebaseordu.R
@@ -62,11 +65,11 @@ class ProfilFragment : Fragment(), EnBasaKaydirilabilir {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         if (vm.durum.value.girisYok) {
             // Oturum yok: istatistik ve sekmeleri gizle, giris ekranina yonlendiren buton goster.
-            binding.ad.text = "Giriş yapılmadı"
-            binding.unvan.text = "Profilini görmek için giriş yap"
+            binding.ad.text = metin(MR.string.giris_yapilmadi)
+            binding.unvan.text = metin(MR.string.profilini_gormek_icin_giris_yap)
             listOf(binding.paylasimSayisi, binding.begeniSayisi, binding.takipciSayisi, binding.takipSayisi,
                 binding.rozetBasligi, binding.rozetler, binding.sekmeler, binding.yorumlarButonu).forEach { it.isVisible = false }
-            binding.anaButon.text = "Giriş yap"
+            binding.anaButon.text = metin(MR.string.giris_yap)
             binding.anaButon.setOnClickListener {
                 startActivity(Intent(requireContext(), com.ocak.ordu.feature.hesap.UygulamaGirisActivity::class.java))
             }
@@ -102,24 +105,24 @@ class ProfilFragment : Fragment(), EnBasaKaydirilabilir {
         b.yenile.isRefreshing = d.yenileniyor
         b.sekmeFavoriler.isVisible = d.kendiProfilim
         b.yorumlarButonu.isVisible = d.degerlendirmeler.isNotEmpty() || d.kendiProfilim
-        b.yorumlarButonu.text = if (d.degerlendirmeler.isEmpty()) "Değerlendirmeler · henüz yok"
-            else "Değerlendirmeleri · ${d.degerlendirmeler.size}"
+        b.yorumlarButonu.text = if (d.degerlendirmeler.isEmpty()) metin(MR.string.degerlendirmeler_henuz_yok)
+            else metin(MR.string.degerlendirmeleri_2, d.degerlendirmeler.size)
 
         b.ad.text = d.ad
         b.unvan.text = Hesaplamalar.gezginUnvani(ist.paylasimSayisi)
         b.avatar.profilResmiYukle(d.resim)
-        b.paylasimSayisi.text = istatistik(ist.paylasimSayisi, "Paylaşım")
-        b.begeniSayisi.text = istatistik(ist.alinanBegeni, "Beğeni")
-        b.takipciSayisi.text = istatistik(ist.takipciSayisi, "Takipçi")
-        b.takipSayisi.text = istatistik(ist.takipEdilenSayisi, "Takip")
+        b.paylasimSayisi.text = istatistik(ist.paylasimSayisi, metin(MR.string.paylasim))
+        b.begeniSayisi.text = istatistik(ist.alinanBegeni, metin(MR.string.begeni))
+        b.takipciSayisi.text = istatistik(ist.takipciSayisi, metin(MR.string.takipci))
+        b.takipSayisi.text = istatistik(ist.takipEdilenSayisi, metin(MR.string.takip))
 
         when {
-            d.kendiProfilim -> b.anaButon.text = "Hesap Ayarları"
+            d.kendiProfilim -> b.anaButon.text = metin(MR.string.hesap_ayarlari)
             d.benimUid == null -> b.anaButon.isVisible = false
             else -> {
                 b.anaButon.isVisible = true
                 b.anaButon.isEnabled = !d.takipIslemi
-                b.anaButon.text = if (d.takipte) "Takibi Bırak" else "Takip Et"
+                b.anaButon.text = if (d.takipte) metin(MR.string.takibi_birak) else metin(MR.string.takip_et)
                 b.anaButon.backgroundTintList = ColorStateList.valueOf(
                     ContextCompat.getColor(requireContext(), if (d.takipte) R.color.ordu_gri else R.color.ordu_mor)
                 )
@@ -127,7 +130,7 @@ class ProfilFragment : Fragment(), EnBasaKaydirilabilir {
         }
 
         val rozetler = d.rozetler
-        b.rozetBasligi.text = "Rozetler · ${rozetler.count { it.kazanildi }}/${rozetler.size}"
+        b.rozetBasligi.text = metin(MR.string.rozetler, rozetler.count { it.kazanildi }, rozetler.size)
         (b.rozetler.adapter as? RozetAdapter ?: RozetAdapter().also { b.rozetler.adapter = it }).submitList(rozetler)
 
         izgaraAdapter.submitList(d.gonderiler)
@@ -138,11 +141,11 @@ class ProfilFragment : Fragment(), EnBasaKaydirilabilir {
             favoriAdapter.favoriler = favoriler.map { it.anahtar }.toSet()
             favoriAdapter.submitList(favoriler)
             b.bosMesaj.isVisible = d.favoriler != null && favoriler.isEmpty()
-            b.bosMesaj.text = "Henüz favori mekanın yok.\nKeşfet sekmesinde yer imine dokunarak ekleyebilirsin."
+            b.bosMesaj.text = metin(MR.string.henuz_favori_mekanin_yok_nkesfet)
         } else {
             b.bosMesaj.isVisible = !d.yenileniyor && d.gonderiler.isEmpty()
-            b.bosMesaj.text = if (d.kendiProfilim) "Henüz bir deneyim paylaşmadın.\nAkış sekmesinden ilk deneyimini paylaş!"
-            else "Bu gezgin henüz deneyim paylaşmadı."
+            b.bosMesaj.text = if (d.kendiProfilim) metin(MR.string.henuz_bir_deneyim_paylasmadin_nakis)
+            else metin(MR.string.bu_gezgin_henuz_deneyim_paylasmadi)
         }
     }
 
@@ -177,7 +180,7 @@ class ProfilFragment : Fragment(), EnBasaKaydirilabilir {
             )
             holder.b.baslik.alpha = if (r.kazanildi) 1f else 0.5f
             holder.b.root.setOnClickListener {
-                Toast.makeText(ctx, (if (r.kazanildi) "Kazanıldı: " else "Nasıl kazanılır: ") + r.aciklama, Toast.LENGTH_SHORT).show()
+                Toast.makeText(ctx, (if (r.kazanildi) metin(MR.string.kazanildi) else metin(MR.string.nasil_kazanilir)) + r.aciklama, Toast.LENGTH_SHORT).show()
             }
         }
     }

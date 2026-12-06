@@ -1,5 +1,8 @@
 package com.ocak.ordu.feature.rehber.katalog
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.domain.model.Hayvan
 import com.ocak.ordu.core.domain.model.KatalogTuru
 import com.ocak.ordu.core.ui.gorselYukle
@@ -23,7 +26,7 @@ class HayvanIsiDetayiActivity : KatalogDetayActivity<Hayvan>(KatalogTuru.HAYVAN)
     }
 
     override fun goster(icerik: Hayvan) = with(b) {
-        hayvanDetayiTuru.text = "Hayvanın türü: ${icerik.ad}"
+        hayvanDetayiTuru.text = metin(MR.string.hayvanin_turu, icerik.ad)
         hayvanDetayiBakim.text = icerik.bakim
         hayvanDetayiResim.gorselYukle(icerik.gorsel)
     }

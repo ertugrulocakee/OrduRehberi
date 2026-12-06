@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Veri katmanindan kullaniciya ulasan hata mesajlari. Ingilizcesi values-en/metinler_veri.xml. -->
+<resources>
+    <string name="veri_eposta_dogrulanmadi">Hesabın doğrulanmış değil. Lütfen e-postandaki bağlantıyla doğrula.</string>
+    <string name="veri_giris_yapilamadi">Giriş yapılamadı</string>
+    <string name="veri_hesap_olusturulamadi">Hesap oluşturulamadı</string>
+    <string name="veri_giris_yapmalisiniz">Giriş yapmalısınız</string>
+    <string name="veri_yorum_icin_giris">Yorum yapmak için giriş yapmalısınız</string>
+    <string name="veri_hava_servisi_yok">Hava durumu servisi henüz kurulmamış.</string>
+    <string name="veri_harita_servisi_yok">Harita servisi henüz kurulmamış</string>
+    <string name="veri_rota_alinamadi">Rota alınamadı</string>
+    <string name="veri_rota_alinamadi_durum">Rota alınamadı (%1$s)</string>
+    <string name="veri_rota_bulunamadi">Bu iki nokta arasında rota bulunamadı</string>
+    <string name="veri_sunucu_hatasi">Sunucu hatası</string>
+    <string name="veri_beklenmeyen_yanit">Beklenmeyen sunucu yanıtı</string>
+    <string name="veri_fotograf_acilamadi">Fotoğraf açılamadı</string>
+</resources>

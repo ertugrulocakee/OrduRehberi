@@ -35,7 +35,7 @@
                 android:id="@+id/restorantDetayiAd"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="restorantadi"
+                tools:text="restorantadi"
                 style="@style/Ordu.Metin.Baslik" />
 
             <com.google.android.material.card.MaterialCardView
@@ -56,7 +56,7 @@
                         android:id="@+id/restorantDetayiTipi"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="restoranttipi"
+                        tools:text="restoranttipi"
                         android:drawableLeft="@drawable/icons8_restaurant_30"
                         style="@style/Ordu.Metin.Ozellik" />
                 </LinearLayout>
@@ -104,7 +104,7 @@
                         android:id="@+id/restorantDetayiIcMekan"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="IcMekan"
+                        tools:text="IcMekan"
                         android:drawableLeft="@drawable/icons8_restaurant_building_30"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -112,7 +112,7 @@
                         android:id="@+id/restorantDetayiDisMekan"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="DisMekan"
+                        tools:text="DisMekan"
                         android:drawableLeft="@drawable/icons8_compost_heap_30"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -120,7 +120,7 @@
                         android:id="@+id/restorantDetayiYerindeServis"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="YerindeServis"
+                        tools:text="YerindeServis"
                         android:drawableLeft="@drawable/icons8_food_service_30"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -128,7 +128,7 @@
                         android:id="@+id/restorantDetayiPaketServis"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="PaketServis"
+                        tools:text="PaketServis"
                         android:drawableLeft="@drawable/icons8_motorcycle_30"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -136,7 +136,7 @@
                         android:id="@+id/restorantDetayiGelAl"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="GelAl"
+                        tools:text="GelAl"
                         android:drawableLeft="@drawable/icons8_walking_30"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -144,7 +144,7 @@
                         android:id="@+id/restorantDetayiSigaraAlani"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="SigaraAlani"
+                        tools:text="SigaraAlani"
                         android:drawableLeft="@drawable/icons8_smoking_30"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -152,7 +152,7 @@
                         android:id="@+id/restorantDetayiCocukAlani"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="CocukAlani"
+                        tools:text="CocukAlani"
                         android:drawableLeft="@drawable/icons8_children_30"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -160,7 +160,7 @@
                         android:id="@+id/restorantDetayiWifi"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Wifi"
+                        tools:text="Wifi"
                         android:drawableLeft="@drawable/icons8_wi_fi_30"
                         style="@style/Ordu.Metin.Ozellik" />
                 </LinearLayout>
@@ -191,7 +191,7 @@
                         android:id="@+id/restorantDetayiPazartesi"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="pazartesi"
+                        tools:text="pazartesi"
                         android:drawableLeft="@drawable/icons8_monday_26"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -199,7 +199,7 @@
                         android:id="@+id/restorantDetayiSali"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="sali"
+                        tools:text="sali"
                         android:drawableLeft="@drawable/icons8_tuesday_26"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -207,7 +207,7 @@
                         android:id="@+id/restorantDetayiCarsamba"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="carsamba"
+                        tools:text="carsamba"
                         android:drawableLeft="@drawable/icons8_wednesday_26"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -215,7 +215,7 @@
                         android:id="@+id/restorantDetayiPersembe"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="persembe"
+                        tools:text="persembe"
                         android:drawableLeft="@drawable/icons8_thursday_26"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -223,7 +223,7 @@
                         android:id="@+id/restorantDetayiCuma"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="cuma"
+                        tools:text="cuma"
                         android:drawableLeft="@drawable/icons8_friday_26"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -231,7 +231,7 @@
                         android:id="@+id/restorantDetayiCumartesi"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="cumartesi"
+                        tools:text="cumartesi"
                         android:drawableLeft="@drawable/icons8_saturday_26"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -239,7 +239,7 @@
                         android:id="@+id/restorantDetayiPazar"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="pazar"
+                        tools:text="pazar"
                         android:drawableLeft="@drawable/icons8_sunday_26"
                         style="@style/Ordu.Metin.Ozellik" />
 
@@ -247,7 +247,7 @@
                         android:id="@+id/restorantDetayiOrtalamaTutar"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="ortalamatutar"
+                        tools:text="ortalamatutar"
                         android:drawableLeft="@drawable/icons8_money_24"
                         style="@style/Ordu.Metin.Ozellik" />
                 </LinearLayout>
@@ -265,13 +265,13 @@
                     android:id="@+id/restorantDetayiTelefonButonu"
                     app:icon="@drawable/ic_k_telefon"
                     style="@style/Ordu.Buton.Eylem"
-                    android:text="Ara" />
+                    android:text="@string/ara_2" />
 
                 <Button
                     android:id="@+id/restorantaRotaYap"
                     app:icon="@drawable/ic_k_rota"
                     style="@style/Ordu.Buton.Eylem"
-                    android:text="Yol tarifi" />
+                    android:text="@string/yol_tarifi" />
             </LinearLayout>
 
             <com.google.android.material.textfield.TextInputLayout

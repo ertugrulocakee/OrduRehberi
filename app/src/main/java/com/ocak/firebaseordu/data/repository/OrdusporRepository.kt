@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.data.repository
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.domain.OrdusporMantigi
 import com.ocak.firebaseordu.domain.model.Mac
 import com.ocak.firebaseordu.domain.model.Tahmin
@@ -76,7 +79,7 @@ class FirebaseOrdusporRepository @Inject constructor(
     }
 
     override suspend fun tahminKaydet(macId: String, ordusporGol: Int, rakipGol: Int) {
-        val k = oturum.mevcut() ?: throw OturumGerekli("Tahmin için giriş yapmalısınız")
+        val k = oturum.mevcut() ?: throw OturumGerekli(metin(MR.string.tahmin_icin_giris_yapmalisiniz))
         maclarK.document(macId).collection("Tahminler").document(k.uid).set(hashMapOf(
             "uid" to k.uid,
             "ad" to k.ad,
@@ -103,7 +106,7 @@ class FirebaseOrdusporRepository @Inject constructor(
                 TribunMesaji(
                     id = d.id,
                     uid = d.getString("uid").orEmpty(),
-                    ad = d.getString("ad").orEmpty().ifBlank { "Ordulu Taraftar" },
+                    ad = d.getString("ad").orEmpty().ifBlank { metin(MR.string.ordulu_taraftar) },
                     resim = d.getString("resim").orEmpty(),
                     metin = d.getString("metin").orEmpty(),
                     tarihMs = d.tarihMs() ?: System.currentTimeMillis(),
@@ -113,7 +116,7 @@ class FirebaseOrdusporRepository @Inject constructor(
         }
 
     override suspend fun tribuneYaz(metin: String) {
-        val k = oturum.mevcut() ?: throw OturumGerekli("Yazmak için giriş yapmalısınız")
+        val k = oturum.mevcut() ?: throw OturumGerekli(metin(MR.string.yazmak_icin_giris_yapmalisiniz))
         tribunK.add(hashMapOf(
             "uid" to k.uid, "ad" to k.ad, "resim" to k.resim, "metin" to metin,
             "tarih" to Timestamp.now(), "begenenler" to emptyList<String>(),
@@ -121,7 +124,7 @@ class FirebaseOrdusporRepository @Inject constructor(
     }
 
     override suspend fun tribunBegen(mesajId: String, begen: Boolean) {
-        val uid = oturum.aktifUid ?: throw OturumGerekli("Beğenmek için giriş yapmalısınız")
+        val uid = oturum.aktifUid ?: throw OturumGerekli(metin(MR.string.begenmek_icin_giris_yapmalisiniz))
         tribunK.document(mesajId).update("begenenler", if (begen) FieldValue.arrayUnion(uid) else FieldValue.arrayRemove(uid)).await()
     }
 

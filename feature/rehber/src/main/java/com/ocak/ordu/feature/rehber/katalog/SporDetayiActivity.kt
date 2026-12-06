@@ -1,5 +1,8 @@
 package com.ocak.ordu.feature.rehber.katalog
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.domain.model.KatalogTuru
 import com.ocak.ordu.core.domain.model.Spor
 import com.ocak.ordu.core.ui.gorselYukle
@@ -25,7 +28,7 @@ class SporDetayiActivity : KatalogDetayActivity<Spor>(KatalogTuru.SPOR) {
     override fun goster(icerik: Spor) = with(b) {
         sporDetayiAd.text = icerik.ad
         sporDetayiTuru.text = icerik.sporTuru
-        sporDetayiAlan.text = "İlgilenilen spor dalı: ${icerik.alan}"
+        sporDetayiAlan.text = metin(MR.string.ilgilenilen_spor_dali, icerik.alan)
         sporDetayiAciklama.text = icerik.aciklama
         sporDetayiResim.gorselYukle(icerik.gorsel)
     }

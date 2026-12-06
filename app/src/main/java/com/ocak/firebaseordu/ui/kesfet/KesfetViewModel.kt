@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.kesfet
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.data.repository.SosyalRepository
 import com.ocak.firebaseordu.domain.KesfetMantigi
 import com.ocak.firebaseordu.domain.Siralama
@@ -32,7 +35,7 @@ data class KesfetDurumu(
 ) {
     val vitrinGorunur get() = sorgu.isBlank() && enIyiler.isNotEmpty()
     val siraGoster get() = siralama == Siralama.EN_IYI && sorgu.isBlank()
-    val baslik get() = "${kategori?.baslik ?: "Tüm Mekanlar"} · ${sonuc.size} yer, ${sonuc.sumOf { it.yorumSayisi }} yorum"
+    val baslik get() = metin(MR.string.yer_yorum, kategori?.baslik ?: metin(MR.string.tum_mekanlar), sonuc.size, sonuc.sumOf { it.yorumSayisi })
     val bos get() = !yukleniyor && sonuc.isEmpty()
     /** Yakinimda secili ama konum henuz yok: ekran konum istemeli. */
     val konumGerekli get() = siralama == Siralama.YAKINIMDA && konum == null
@@ -94,7 +97,7 @@ class KesfetViewModel @Inject constructor(
     /** Izin verildikten sonra cagrilir: konumu alir, alinamazsa siralamayi geri alir. */
     fun konumuAl() = calistir {
         val yer = konumSaglayici.simdikiKonum()
-        if (yer == null) konumAlinamadi("Konum alınamadı. Konum servisinin açık olduğundan emin olun.")
+        if (yer == null) konumAlinamadi(metin(MR.string.konum_alinamadi_konum_servisinin))
         else konumGeldi(yer.enlem, yer.boylam)
     }
     fun konumAlinamadi(mesaj: String) {
@@ -104,7 +107,7 @@ class KesfetViewModel @Inject constructor(
 
     fun favoriDegistir(mekan: Mekan, ekle: Boolean) = calistir({ EkranOlayi.Mesaj(it.kullaniciMesaji()) }) {
         sosyal.favoriDegistir(mekan, ekle)
-        olay(EkranOlayi.Mesaj(if (ekle) "${mekan.ad} favorilerine eklendi" else "Favorilerden çıkarıldı"))
+        olay(EkranOlayi.Mesaj(if (ekle) metin(MR.string.favorilerine_eklendi, mekan.ad) else metin(MR.string.favorilerden_cikarildi)))
     }
 
     private companion object {

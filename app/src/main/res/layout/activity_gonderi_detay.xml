@@ -16,7 +16,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:text="Bu paylaşım kaldırılmış"
+        android:text="@string/bu_paylasim_kaldirilmis"
         android:textAppearance="@style/Ordu.Yazi.Govde"
         android:visibility="gone" />
 </FrameLayout>

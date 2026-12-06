@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.ortak
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.data.repository.SosyalRepository
 import com.ocak.firebaseordu.domain.model.AkisGonderisi
 import com.ocak.ordu.core.data.repository.OturumRepository
@@ -17,13 +20,13 @@ abstract class SosyalEylemViewModel(
     val benimUid: String? get() = oturum.aktifUid
 
     fun begen(g: AkisGonderisi, begen: Boolean) {
-        if (benimUid == null) return olay(EkranOlayi.Mesaj("Beğenmek için giriş yapmalısınız"))
+        if (benimUid == null) return olay(EkranOlayi.Mesaj(metin(MR.string.begenmek_icin_giris_yapmalisiniz)))
         calistir({ EkranOlayi.Mesaj(it.kullaniciMesaji()) }) { sosyal.begen(g.id, begen) }
     }
 
     open fun gonderiSil(g: AkisGonderisi) = calistir({ EkranOlayi.Mesaj(it.kullaniciMesaji()) }) {
         sosyal.gonderiSil(g.id)
-        olay(EkranOlayi.Mesaj("Deneyim silindi"))
+        olay(EkranOlayi.Mesaj(metin(MR.string.deneyim_silindi)))
         gonderiSilindi(g)
     }
 

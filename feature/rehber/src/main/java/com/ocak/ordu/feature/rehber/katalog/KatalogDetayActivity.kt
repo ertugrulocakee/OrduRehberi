@@ -1,5 +1,8 @@
 package com.ocak.ordu.feature.rehber.katalog
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.domain.model.KatalogIcerigi
 import com.ocak.ordu.core.domain.model.KatalogTuru
 import com.ocak.ordu.core.domain.model.ZiyaretciYorumTuru
@@ -33,7 +36,7 @@ abstract class KatalogDetayActivity<T : KatalogIcerigi>(private val tur: Katalog
     protected val icerik: T? @Suppress("UNCHECKED_CAST") get() = vm.durum.value.icerik as? T
 
     private val konumIzni = registerForActivityResult(ActivityResultContracts.RequestPermission()) { verildi ->
-        if (verildi) rotayiHazirla() else kisaMesaj("Rota için konum izni gerekli")
+        if (verildi) rotayiHazirla() else kisaMesaj(metin(MR.string.rota_icin_konum_izni_gerekli))
     }
 
     /** Icerik geldikce (ve her degistiginde) cagrilir. */
@@ -59,7 +62,7 @@ abstract class KatalogDetayActivity<T : KatalogIcerigi>(private val tur: Katalog
             when (o) {
                 is DetayOlayi.Mesaj -> kisaMesaj(o.metin)
                 DetayOlayi.GirisGerekli -> {
-                    kisaMesaj("Yorum yapmak için giriş yapmalısınız")
+                    kisaMesaj(metin(MR.string.yorum_yapmak_icin_giris_yapmalisiniz))
                     startActivity(yonlendirici.giris(this))
                 }
                 DetayOlayi.YorumGonderildi -> ziyaretciFormuTemizle?.invoke()
@@ -96,17 +99,17 @@ abstract class KatalogDetayActivity<T : KatalogIcerigi>(private val tur: Katalog
     }
 
     protected fun ara() {
-        val tel = icerik?.telefon?.takeIf { it.isNotBlank() } ?: return kisaMesaj("Telefon bilgisi yok")
+        val tel = icerik?.telefon?.takeIf { it.isNotBlank() } ?: return kisaMesaj(metin(MR.string.telefon_bilgisi_yok))
         startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:$tel")))
     }
 
     protected fun webiAc() {
-        val web = icerik?.web?.takeIf { it.isNotBlank() } ?: return kisaMesaj("Web sitesi bilgisi yok")
+        val web = icerik?.web?.takeIf { it.isNotBlank() } ?: return kisaMesaj(metin(MR.string.web_sitesi_bilgisi_yok))
         startActivity(Intent(this, WebActivity::class.java).putExtra("web", web))
     }
 
     protected fun rotaOlustur() {
-        if (icerik?.konum == null) return kisaMesaj("Bu yer için konum bilgisi yok")
+        if (icerik?.konum == null) return kisaMesaj(metin(MR.string.bu_yer_icin_konum_bilgisi_yok))
         konumIzni.launch(Manifest.permission.ACCESS_FINE_LOCATION)
     }
 
@@ -114,10 +117,10 @@ abstract class KatalogDetayActivity<T : KatalogIcerigi>(private val tur: Katalog
 
     private fun rotaOnayiSor(o: DetayOlayi.RotaOnayi) {
         AlertDialog.Builder(this)
-            .setTitle("Rota onayı")
-            .setMessage("Konumunuz (${o.adres}) ile ${o.hedefAd} için rota oluşturmayı onaylıyor musunuz?")
-            .setNegativeButton("Hayır", null)
-            .setPositiveButton("Evet") { _, _ ->
+            .setTitle(metin(MR.string.rota_onayi))
+            .setMessage(metin(MR.string.konumunuz_ile_icin_rota_olusturmayi, o.adres, o.hedefAd))
+            .setNegativeButton(metin(MR.string.hayir), null)
+            .setPositiveButton(metin(MR.string.evet)) { _, _ ->
                 startActivity(RotaHaritasiActivity.intent(this, o.hedefAd, o.varis, o.baslangic))
             }.show()
     }

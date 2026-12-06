@@ -1,5 +1,8 @@
 package com.ocak.ordu.feature.yarisma
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.ui.TemelActivity
 import com.ocak.ordu.core.ui.ortakOlay
 import com.ocak.ordu.core.ui.menuyeGecisEkle
@@ -30,7 +33,7 @@ class NeKadarOrdulusunActivity : TemelActivity() {
         // sisirildigi icin kimlikler tekillestirilir; secimler ekran donunce ViewModel'den gelir.
         val sorular = List(SORU_SAYISI) { i ->
             ItemSinavSorusuBinding.inflate(layoutInflater, b.sorular, true).apply {
-                numara.text = "SORU ${i + 1} / $SORU_SAYISI"
+                numara.text = metin(MR.string.soru, i + 1, SORU_SAYISI)
                 val siklar = listOf(sikA, sikB, sikC, sikD)
                 (siklar + cevaplar).forEach { it.id = View.generateViewId() }
                 vm.secimler[i]?.let { harf -> siklar.getOrNull(HARFLER.indexOf(harf))?.isChecked = true }
@@ -63,5 +66,5 @@ class NeKadarOrdulusunActivity : TemelActivity() {
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean =
-        menuyeGecisEkle(menu, "Test oluştur", yonlendirici.testOlustur(this)) || super.onCreateOptionsMenu(menu)
+        menuyeGecisEkle(menu, metin(MR.string.test_olustur), yonlendirici.testOlustur(this)) || super.onCreateOptionsMenu(menu)
 }

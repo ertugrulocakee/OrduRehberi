@@ -1,5 +1,8 @@
 package com.ocak.ordu.feature.rehber.seyahat
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.domain.model.KatalogTuru
 import com.ocak.ordu.core.domain.model.Otel
 import com.ocak.ordu.core.ui.gorselYukle
@@ -33,7 +36,7 @@ class OtelDetayiActivity : KatalogDetayActivity<Otel>(KatalogTuru.OTEL) {
         val o = icerik.olanaklar
         otelDetayiAd.text = icerik.ad
         otelDetayiAciklama.text = icerik.aciklama
-        otelDetayiYildiz.text = "Otel ${icerik.yildiz} yıldızlı bir oteldir."
+        otelDetayiYildiz.text = metin(MR.string.otel_yildizli_bir_oteldir, icerik.yildiz)
         otelDetayiHavuz.text = o["otelhavuz"].orEmpty()
         otelDetayiAcikBufeKahvalti.text = o["otelacikbufekahvalti"].orEmpty()
         otelDetayiBar.text = o["otelbar"].orEmpty()

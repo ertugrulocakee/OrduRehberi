@@ -78,7 +78,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
 
-                android:text="Web sitesine git"
+                android:text="@string/web_sitesine_git"
                 app:icon="@drawable/ic_k_web"
                 style="@style/Ordu.Buton.Tonal"
                 android:layout_marginTop="24dp" />

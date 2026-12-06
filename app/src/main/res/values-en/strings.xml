@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ziyaretci uygulamasinda kullanilan strings.xml / strings_tasarim.xml metinlerinin Ingilizcesi.
+     Uygulama adi (Ordu Rehberi) marka oldugu icin cevrilmez. -->
+<resources>
+    <string name="yorum">Please describe your experience: </string>
+    <string name="tanitim">Discover Guide</string>
+    <string name="lokasyo">Travel Guide</string>
+    <string name="usettings">App Settings</string>
+    <string name="appsettings">About the App</string>
+    <string name="cikis">Sign Out</string>
+    <string name="changeprofilepicture">Profile Information</string>
+    <string name="changeprofileemail">Update Email Address</string>
+    <string name="changeprofilepassword">Update Your Password</string>
+    <string name="changeprofilename">Delete Your Account</string>
+    <string name="paylas">Share</string>
+    <string name="deneyim">Share your experience with us!</string>
+    <string name="deneyimpuan">How would you rate your experience?</string>
+    <string name="checkbox">Would you like to come here again?</string>
+    <string name="itemsil">Delete</string>
+    <string name="gezimekaniEkle">Add to Travel Guide</string>
+    <string name="gezimekaniKaydet">Save place</string>
+    <string name="restorantEkle">Add Restaurant</string>
+    <string name="deneyimGorseli">Add a photo for your experience.</string>
+    <string name="restorantKaydet">Save restaurant</string>
+    <string name="otelEkle">Add hotel</string>
+    <string name="oteliKaydet">Save hotel</string>
+    <string name="restorant">Food Experience</string>
+    <string name="geziKitabi">Travel Experience</string>
+    <string name="istasyon">Transport Experience</string>
+    <string name="otel">Accommodation Experience</string>
+    <string name="deneyimTuruBilgilendirme">Choose the experience type:</string>
+    <string name="title_activity_maps5">Route</string>
+    <string name="yemekekle">Add dish</string>
+    <string name="muzikEkle">Add music</string>
+    <string name="hayvanekle">Add animal</string>
+    <string name="tarimurunekle">Add crop</string>
+    <string name="medya_ekle">Add media</string>
+    <string name="yetkili_ekle">Add official</string>
+    <string name="sanayi_ekle">Add industrial company</string>
+    <string name="etkinlik_kaydet">Save event</string>
+    <string name="ordusinav">How Ordu are you?</string>
+
+    <string name="acilis_alt_yazi">Culture · Travel · Community</string>
+    <string name="menu_tanitim_baslik">Get to Know Ordu</string>
+    <string name="menu_seyahat_baslik">Travel in Ordu</string>
+    <string name="ayarlar_hesap">Account</string>
+    <string name="ayarlar_tehlikeli">Danger zone</string>
+</resources>

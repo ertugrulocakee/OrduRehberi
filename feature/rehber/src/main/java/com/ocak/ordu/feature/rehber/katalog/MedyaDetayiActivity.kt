@@ -1,5 +1,8 @@
 package com.ocak.ordu.feature.rehber.katalog
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.domain.model.KatalogTuru
 import com.ocak.ordu.core.domain.model.Medya
 import com.ocak.ordu.core.ui.gorselYukle
@@ -24,7 +27,7 @@ class MedyaDetayiActivity : KatalogDetayActivity<Medya>(KatalogTuru.MEDYA) {
 
     override fun goster(icerik: Medya) = with(b) {
         medyaDetayiAd.text = icerik.ad
-        medyaDetayiTuru.text = "Medyanın türü: ${icerik.medyaTuru}"
+        medyaDetayiTuru.text = metin(MR.string.medyanin_turu, icerik.medyaTuru)
         medyaDetayiFrekans.isVisible = icerik.medyaTuru == "Televizyon" || icerik.medyaTuru == "Radyo"
         medyaDetayiFrekans.text = "${icerik.ad} ${icerik.frekans}"
         medyaDetayiAciklama.text = icerik.aciklama

@@ -11,7 +11,7 @@
         android:id="@+id/gorsel"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:contentDescription="Hikâye"
+        android:contentDescription="@string/hikaye"
         android:scaleType="fitCenter" />
 
     <ProgressBar
@@ -85,7 +85,7 @@
                 android:layout_width="44dp"
                 android:layout_height="44dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Hikâyeyi sil"
+                android:contentDescription="@string/hikayeyi_sil"
                 android:src="@drawable/ic_k_sil"
                 android:visibility="gone"
                 app:tint="@android:color/white"
@@ -96,7 +96,7 @@
                 android:layout_width="44dp"
                 android:layout_height="44dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Kapat"
+                android:contentDescription="@string/kapat"
                 android:src="@drawable/ic_k_kapat"
                 app:tint="@android:color/white" />
         </LinearLayout>

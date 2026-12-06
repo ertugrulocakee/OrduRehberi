@@ -133,6 +133,24 @@ Testlerde arayüzün sahte (in-memory) bir sürümü verilir; ViewModel'ler Fire
 - **`KatalogListesiActivity`**: her katalog türü için arama + listeleme + silme + "yeni ekle".
 - `ui/ortak/KatalogGezinme.kt`: türe göre detay/liste/oluşturma ekranını açar.
 
+## Dil desteği (Türkçe / İngilizce)
+
+Ziyaretçi uygulaması Türkçe (varsayılan) ve İngilizce çalışır. Cihaz dili İngilizceyse ya da Android 13+
+ayarlarında uygulamaya özel dil İngilizce seçilirse ekranlar İngilizce açılır.
+
+- Ekranlarda ve ViewModel'lerde görünen metinler `core/ui/src/main/res/values/metinler.xml` dosyasındadır;
+  İngilizceleri `values-en/metinler.xml`. Veri katmanının hata mesajları `core/data/.../metinler_veri.xml`.
+- Kodda `metin(MR.string.anahtar, argumanlar...)` kullanılır (`import com.ocak.ordu.core.ui.R as MR`).
+  Context istemediği için ViewModel ve UI durum sınıflarında da çalışır; dil değişince yeniden okunur.
+- Enum'lar (`Siralama`, `ListeSiralamasi`, `MekanKategorisi`) metni değil kaynak kimliğini tutar;
+  `KatalogTuru.baslikMetni` ve `sinavUnvani()` gibi uzantılar `core:ui/AlanMetinleri.kt` içindedir.
+- **Firestore'daki içerik çevrilmez**: mekan adları, açıklamalar, deneyim türü değerleri ("Otel", "Restorant"…)
+  ve kullanıcı yazıları Türkçe kalır. Sorgular bu değerlerle yapıldığı için koleksiyon adları da Türkçedir.
+- **Yönetici uygulaması yalnızca Türkçedir** (`resourceConfigurations += ['tr']`).
+- Yeni metin eklerken iki dosyaya da ekleyin; `YerellestirmeTest` eksik anahtarı ya da farklı argüman
+  sayısını yakalar. Robolectric testleri varsayılan olarak Türkçe çalışır (`robolectric.properties`);
+  İngilizce için testte `@Config(qualifiers = "en")`.
+
 ## Yeni bir ekran eklemek
 
 1. Ekran iki uygulamada da olacaksa ilgili `feature:*` modülüne, tek uygulamadaysa o uygulamanın

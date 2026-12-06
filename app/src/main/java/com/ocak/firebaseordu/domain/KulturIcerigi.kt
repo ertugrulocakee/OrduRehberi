@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.domain
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import java.util.Calendar
 
 /** Kultur sekmesinde her gun degisen kisa Ordu bilgileri. */
@@ -8,18 +11,18 @@ object KulturIcerigi {
     data class Bilgi(val baslik: String, val metin: String)
 
     val bilgiler = listOf(
-        Bilgi("Fındığın başkenti", "Ordu, Türkiye'de en çok fındık üretilen ildir. Yaz sonunda başlayan fındık hasadı, köylerde imece usulüyle yapılan bir şenliğe dönüşür."),
-        Bilgi("Boztepe", "Şehrin hemen üstündeki Boztepe'ye teleferikle çıkılır. Seyir teraslarından Ordu kıyıları ve Karadeniz göz alabildiğine uzanır; yamaç paraşütü de buradan yapılır."),
-        Bilgi("Yason Burnu", "Perşembe ilçesindeki Yason Burnu, adını mitolojideki Argonotlar'ın kahramanı Yason'dan alır. Burundaki tarihi kilise ve deniz feneri gün batımında ayrı güzeldir."),
-        Bilgi("Perşembe Yaylası", "Aybastı'daki Perşembe Yaylası, yaz aylarında düzenlenen yayla şenlikleri, at yarışları ve horonlarıyla bilinir."),
-        Bilgi("Çambaşı Yaylası", "Kabadüz'deki Çambaşı Yaylası, yazın serin yayla havası, kışın ise kayak merkeziyle ziyaretçi ağırlar."),
-        Bilgi("Ulugöl", "Gölköy ilçesindeki Ulugöl, ormanlarla çevrili sakin bir göldür; doğa yürüyüşü ve piknik için idealdir."),
-        Bilgi("Ünye Kalesi", "Ünye'nin güneyinde, sarp bir kayalık üzerine kurulu Ünye Kalesi, antik çağlardan kalma kaya mezarıyla dikkat çeker."),
-        Bilgi("Paşaoğlu Konağı", "Şehir merkezindeki Paşaoğlu Konağı ve Selamlığı, bugün Etnografya Müzesi olarak Ordu'nun gündelik yaşamını ve el sanatlarını sergiler."),
-        Bilgi("Taşbaşı", "Taşbaşı semtindeki tarihi kilise, restorasyonun ardından kültür merkezi olarak konserlere ve sergilere ev sahipliği yapar."),
-        Bilgi("Karadeniz sofrası", "Pancar (karalahana) çorbası, mısır ekmeği, hamsi ve fındıklı tatlılar Ordu sofralarının vazgeçilmezleridir."),
-        Bilgi("Kemençe ve horon", "Kemençe ezgileri eşliğinde oynanan horon, düğünlerden yayla şenliklerine kadar Ordu'nun neşesidir."),
-        Bilgi("Kıyı boyu", "Ordu'nun sahil şeridi boyunca uzanan Karadeniz Sahil Yolu; Ünye, Fatsa, Perşembe ve Altınordu'yu birbirine bağlar."),
+        Bilgi(metin(MR.string.findigin_baskenti), metin(MR.string.ordu_turkiye_de_en_cok_findik)),
+        Bilgi("Boztepe", metin(MR.string.sehrin_hemen_ustundeki_boztepe_ye)),
+        Bilgi(metin(MR.string.yason_burnu), metin(MR.string.persembe_ilcesindeki_yason_burnu)),
+        Bilgi(metin(MR.string.persembe_yaylasi), metin(MR.string.aybasti_daki_persembe_yaylasi_yaz)),
+        Bilgi(metin(MR.string.cambasi_yaylasi), metin(MR.string.kabaduz_deki_cambasi_yaylasi_yazin)),
+        Bilgi(metin(MR.string.ulugol), metin(MR.string.golkoy_ilcesindeki_ulugol_ormanlarla)),
+        Bilgi(metin(MR.string.unye_kalesi), metin(MR.string.unye_nin_guneyinde_sarp_bir_kayalik)),
+        Bilgi(metin(MR.string.pasaoglu_konagi), metin(MR.string.sehir_merkezindeki_pasaoglu_konagi)),
+        Bilgi(metin(MR.string.tasbasi), metin(MR.string.tasbasi_semtindeki_tarihi_kilise)),
+        Bilgi(metin(MR.string.karadeniz_sofrasi), metin(MR.string.pancar_karalahana_corbasi_misir)),
+        Bilgi(metin(MR.string.kemence_ve_horon), metin(MR.string.kemence_ezgileri_esliginde_oynanan)),
+        Bilgi(metin(MR.string.kiyi_boyu), metin(MR.string.ordu_nun_sahil_seridi_boyunca_uzanan)),
     )
 
     fun gununBilgisi(takvim: Calendar = Calendar.getInstance()): Bilgi =

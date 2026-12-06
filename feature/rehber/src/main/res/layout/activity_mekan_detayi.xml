@@ -70,7 +70,7 @@
                 android:id="@+id/mekanaRotaYap"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Yol tarifi al"
+                android:text="@string/yol_tarifi_al"
                 app:icon="@drawable/ic_k_rota"
                 style="@style/Ordu.Buton.Tonal"
                 android:layout_marginTop="24dp" />

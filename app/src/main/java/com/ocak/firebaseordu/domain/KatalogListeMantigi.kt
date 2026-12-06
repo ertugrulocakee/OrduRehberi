@@ -1,12 +1,18 @@
 package com.ocak.firebaseordu.domain
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.ordu.core.domain.MetinArama
 import com.ocak.ordu.core.domain.model.KatalogOgesi
 
 
 /** Liste ekranlarinin siralama secenekleri. */
-enum class ListeSiralamasi(val etiket: String) {
-    VARSAYILAN("Varsayılan sıra"), PUAN("En yüksek puan"), YORUM("En çok yorumlanan"), AD("A'dan Z'ye")
+enum class ListeSiralamasi(private val etiketId: Int) {
+    VARSAYILAN(MR.string.varsayilan_sira), PUAN(MR.string.en_yuksek_puan),
+    YORUM(MR.string.en_cok_yorumlanan), AD(MR.string.a_dan_z_ye);
+
+    val etiket: String get() = metin(etiketId)
 }
 
 /** Katalog listelerinde arama ve siralama; Android'e bagimli degildir, birim testleriyle sinanir. */

@@ -27,7 +27,7 @@
             android:layout_height="22dp"
             android:layout_gravity="bottom|end"
             android:background="@drawable/arka_plan_ekle_rozeti"
-            android:contentDescription="Hikâye ekle"
+            android:contentDescription="@string/hikaye_ekle"
             android:padding="3dp"
             android:src="@drawable/ic_k_ekle"
             android:visibility="gone"

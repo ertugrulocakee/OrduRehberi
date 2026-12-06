@@ -1,5 +1,8 @@
 package com.ocak.ordu.feature.rehber.seyahat
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
@@ -38,13 +41,13 @@ class RotaHaritasiActivity : TemelActivity() {
             isaretleriKoy(h, vm.durum.value)
             yoluCiz(vm.durum.value.yol)
         }
-        topla(vm.durum) { d -> title = d.varisAdi.ifBlank { "Rota" }; yoluCiz(d.yol) }
+        topla(vm.durum) { d -> title = d.varisAdi.ifBlank { metin(MR.string.rota) }; yoluCiz(d.yol) }
         topla(vm.olaylar) { ortakOlay(it) }
     }
 
     private fun isaretleriKoy(h: GoogleMap, d: RotaDurumu) {
         val baslangic = d.baslangic?.latLng ?: return
-        h.addMarker(MarkerOptions().position(baslangic).title("Konumunuz")
+        h.addMarker(MarkerOptions().position(baslangic).title(metin(MR.string.konumunuz))
             .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_RED)))
         d.varis?.latLng?.let {
             h.addMarker(MarkerOptions().position(it).title(d.varisAdi)

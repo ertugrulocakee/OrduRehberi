@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.domain
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.domain.model.Mac
 import com.ocak.firebaseordu.domain.model.SezonOzeti
 import com.ocak.firebaseordu.domain.model.Sonuc
@@ -69,14 +72,14 @@ object OrdusporMantigi {
     /** "3 gün 4 saat", "2 saat 15 dk", "12 dk", "Maç başladı" */
     fun geriSayim(simdiMs: Long, macMs: Long): String {
         val dakika = (macMs - simdiMs) / 60_000
-        if (dakika <= 0) return "Maç başladı"
+        if (dakika <= 0) return metin(MR.string.mac_basladi)
         val gun = dakika / (60 * 24)
         val saat = (dakika / 60) % 24
         val dk = dakika % 60
         return when {
-            gun > 0 -> if (saat > 0) "$gun gün $saat saat" else "$gun gün"
-            saat > 0 -> if (dk > 0) "$saat saat $dk dk" else "$saat saat"
-            else -> "$dk dk"
+            gun > 0 -> if (saat > 0) metin(MR.string.gun_saat, gun, saat) else metin(MR.string.gun_2, gun)
+            saat > 0 -> if (dk > 0) metin(MR.string.saat_dk, saat, dk) else metin(MR.string.saat, saat)
+            else -> metin(MR.string.dk, dk)
         }
     }
 
@@ -100,7 +103,7 @@ object OrdusporMantigi {
         for ((macId, t, ad) in tahminler) {
             val mac = maclar[macId] ?: continue
             val puan = tahminPuani(t, mac)
-            val eski = toplam[t.uid] ?: TahminKrali(t.uid, ad.ifBlank { "Taraftar" }, 0, 0)
+            val eski = toplam[t.uid] ?: TahminKrali(t.uid, ad.ifBlank { metin(MR.string.taraftar) }, 0, 0)
             toplam[t.uid] = eski.copy(puan = eski.puan + puan, tamSkor = eski.tamSkor + if (puan == 3) 1 else 0)
         }
         return toplam.values.filter { it.puan > 0 }

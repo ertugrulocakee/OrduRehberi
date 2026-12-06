@@ -138,7 +138,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:hint="Neredeydin? (ör. Boztepe, Yason Burnu) — isteğe bağlı"
+                android:hint="@string/neredeydin_or_boztepe_yason_burnu"
                 android:importantForAutofill="no"
                 android:inputType="textCapWords"
                 android:maxLength="60"
@@ -164,7 +164,7 @@
                 android:drawablePadding="6dp"
                 android:drawableTint="?attr/colorPrimary"
                 android:gravity="center_vertical"
-                android:text="İpucu: #fındık #karadeniz gibi etiketler ekle, Keşfet'te bulunsun."
+                android:text="@string/ipucu_findik_karadeniz_gibi"
                 android:textAppearance="?attr/textAppearanceBodySmall"
                 android:textColor="?attr/colorOnSurfaceVariant" />
 

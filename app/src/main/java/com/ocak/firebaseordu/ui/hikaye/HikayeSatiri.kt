@@ -1,5 +1,8 @@
 package com.ocak.firebaseordu.ui.hikaye
 
+import com.ocak.ordu.core.ui.metin
+import com.ocak.ordu.core.ui.R as MR
+
 import com.ocak.firebaseordu.R
 import com.ocak.firebaseordu.databinding.ItemHikayeBinding
 import com.ocak.firebaseordu.domain.HikayeGrubu
@@ -54,7 +57,7 @@ class HikayeSatiriAdapter(
         when (val halka = getItem(position)) {
             is HikayeHalkasi.Benim -> {
                 val grup = halka.grup
-                h.b.ad.text = "Hikâyen"
+                h.b.ad.text = metin(MR.string.hikayen)
                 h.b.ekle.isVisible = true
                 h.b.avatar.profilResmiYukle(grup?.resim)
                 h.b.halka.setBackgroundResource(if (grup == null) 0 else R.drawable.halka_gorulmus)
