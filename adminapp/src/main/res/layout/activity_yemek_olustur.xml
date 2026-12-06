@@ -28,7 +28,7 @@
                android:layout_width="300dp"
                android:layout_height="250dp"
                app:srcCompat="@drawable/eklegorsel"
-               android:onClick="yemekResmiSec"></ImageView>
+></ImageView>
 
 
 
@@ -80,7 +80,7 @@
                android:layout_width="wrap_content"
                android:layout_height="wrap_content"
                android:text="Yemek Olustur"
-               android:onClick="yemekOlustur"></Button>
+></Button>
 
 
 

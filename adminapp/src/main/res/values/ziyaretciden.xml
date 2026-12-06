@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ziyaretci uygulamasiyla ortak tasarim kaynaklari -->
+<resources>
+    <string name="kayit_buton">Hesabımı oluştur</string>
+    <string name="kayit_sifre_tekrar">Şifre (tekrar)</string>
+    <string name="giris_sifre">Şifre</string>
+    <string name="giris_eposta">E-posta</string>
+    <string name="kayit_soyad">Soyad</string>
+    <string name="kayit_ad">Ad</string>
+    <string name="kayit_fotograf">Profil fotoğrafı ekle</string>
+    <string name="kayit_alt_baslik">Ordu topluluğuna katıl, deneyimlerini paylaş</string>
+    <string name="kayit_baslik">Hesap oluştur</string>
+</resources>

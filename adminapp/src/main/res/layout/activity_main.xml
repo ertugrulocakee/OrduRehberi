@@ -55,7 +55,6 @@
             android:layout_height="wrap_content"
             android:layout_weight="5"
             android:layout_marginRight="5dp"
-            android:onClick="girisYap"
 
             android:text="@string/girisbutton" />
 
@@ -65,7 +64,6 @@
             android:layout_height="wrap_content"
             android:layout_marginLeft="5dp"
             android:layout_weight="5"
-            android:onClick="kayitOl"
             android:text="@string/kayitbutton" />
 
 
@@ -80,7 +78,6 @@
             android:id="@+id/button4"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:onClick="unutma"
             android:text="@string/unuttum"
             android:textAlignment="center" />
     </LinearLayout>

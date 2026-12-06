@@ -28,7 +28,6 @@
                 android:id="@+id/parcaMuzikOlustur"
                 android:layout_width="300dp"
                 android:layout_height="250dp"
-                android:onClick="muzikSec"
                 app:srcCompat="@drawable/icons8_add_song_96__1_"></ImageView>
 
 
@@ -70,7 +69,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Müzik Ekle"
-                android:onClick="muzikEkle"></Button>
+></Button>
 
 
         </LinearLayout>

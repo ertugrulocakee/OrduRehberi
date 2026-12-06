@@ -90,28 +90,28 @@
              android:layout_width="wrap_content"
              android:layout_height="wrap_content"
              android:text="A"
-             android:onClick="cevapBir"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruBirB"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="B"
-                android:onClick="cevapBir"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruBirC"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="C"
-                android:onClick="cevapBir"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruBirD"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="D"
-                android:onClick="cevapBir"></RadioButton>
+></RadioButton>
 
 
         </RadioGroup>
@@ -182,28 +182,28 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="A"
-                android:onClick="cevapIki"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruIkiB"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="B"
-                android:onClick="cevapIki"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruIkiC"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="C"
-                android:onClick="cevapIki"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruIkiD"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="D"
-                android:onClick="cevapIki"></RadioButton>
+></RadioButton>
 
 
         </RadioGroup>
@@ -273,28 +273,28 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="A"
-                android:onClick="cevapUc"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruUcB"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="B"
-                android:onClick="cevapUc"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruUcC"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="C"
-                android:onClick="cevapUc"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruUcD"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="D"
-                android:onClick="cevapUc"></RadioButton>
+></RadioButton>
 
 
         </RadioGroup>
@@ -364,28 +364,28 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="A"
-                android:onClick="cevapDort"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruDortB"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="B"
-                android:onClick="cevapDort"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruDortC"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="C"
-                android:onClick="cevapDort"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruDortD"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="D"
-                android:onClick="cevapDort"></RadioButton>
+></RadioButton>
 
 
         </RadioGroup>
@@ -457,28 +457,28 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="A"
-                android:onClick="cevapBes"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruBesB"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="B"
-                android:onClick="cevapBes"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruBesC"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="C"
-                android:onClick="cevapBes"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruBesD"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="D"
-                android:onClick="cevapBes"></RadioButton>
+></RadioButton>
 
 
         </RadioGroup>
@@ -548,28 +548,28 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="A"
-                android:onClick="cevapAlti"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruAltiB"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="B"
-                android:onClick="cevapAlti"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruAltiC"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="C"
-                android:onClick="cevapAlti"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruAltiD"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="D"
-                android:onClick="cevapAlti"></RadioButton>
+></RadioButton>
 
 
         </RadioGroup>
@@ -640,28 +640,28 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="A"
-                android:onClick="cevapYedi"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruYediB"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="B"
-                android:onClick="cevapYedi"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruYediC"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="C"
-                android:onClick="cevapYedi"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruYediD"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="D"
-                android:onClick="cevapYedi"></RadioButton>
+></RadioButton>
 
 
         </RadioGroup>
@@ -731,28 +731,28 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="A"
-                android:onClick="cevapSekiz"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruSekizB"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="B"
-                android:onClick="cevapSekiz"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruSekizC"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="C"
-                android:onClick="cevapSekiz"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruSekizD"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="D"
-                android:onClick="cevapSekiz"></RadioButton>
+></RadioButton>
 
 
         </RadioGroup>
@@ -822,28 +822,28 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="A"
-                android:onClick="cevapDokuz"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruDokuzB"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="B"
-                android:onClick="cevapDokuz"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruDokuzC"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="C"
-                android:onClick="cevapDokuz"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruDokuzD"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="D"
-                android:onClick="cevapDokuz"></RadioButton>
+></RadioButton>
 
 
         </RadioGroup>
@@ -913,28 +913,28 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="A"
-                android:onClick="cevapOn"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruOnB"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="B"
-                android:onClick="cevapOn"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruOnC"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="C"
-                android:onClick="cevapOn"></RadioButton>
+></RadioButton>
 
             <RadioButton
                 android:id="@+id/soruOnD"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="D"
-                android:onClick="cevapOn"></RadioButton>
+></RadioButton>
 
 
         </RadioGroup>
@@ -946,7 +946,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Test Oluştur/Güncelle"
-            android:onClick="sinavOlusturGuncelle"></Button>
+></Button>
 
 
 

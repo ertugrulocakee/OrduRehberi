@@ -74,7 +74,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:onClick="medyaWebeGit"
                 android:text="Web adresine git"
                 app:icon="@drawable/icons8_website_48"></Button>
 
