@@ -116,7 +116,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="end"
-                    android:onClick="unutma"
+
                     android:text="@string/unuttum" />
 
                 <Button
@@ -124,7 +124,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:onClick="girisYap"
+
                     android:text="@string/girisbutton" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -145,7 +145,7 @@
             android:layout_marginHorizontal="20dp"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="32dp"
-            android:onClick="kayitOl"
+
             android:text="@string/kayitbutton" />
     </LinearLayout>
 </ScrollView>

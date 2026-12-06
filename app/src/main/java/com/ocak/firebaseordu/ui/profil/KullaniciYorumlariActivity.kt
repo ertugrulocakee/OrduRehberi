@@ -1,53 +1,53 @@
 package com.ocak.firebaseordu.ui.profil
 
-import com.ocak.firebaseordu.data.repository.DegerlendirmeDepo
-import com.ocak.firebaseordu.data.repository.SosyalDepo
-import com.ocak.firebaseordu.domain.Degerlendirmeler
-import com.ocak.firebaseordu.domain.Hesaplamalar
-import com.ocak.firebaseordu.ui.degerlendirme.DegerlendirmeAdapter
-import com.ocak.firebaseordu.ui.ortak.TemelActivity
 import android.os.Bundle
 import android.text.SpannableStringBuilder
 import android.text.style.RelativeSizeSpan
 import android.text.style.StyleSpan
+import androidx.activity.viewModels
 import androidx.core.text.inSpans
 import androidx.core.view.isVisible
-import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.ocak.firebaseordu.databinding.ActivityKullaniciYorumlariBinding
-import kotlinx.coroutines.launch
+import com.ocak.firebaseordu.domain.Hesaplamalar
+import com.ocak.firebaseordu.ui.degerlendirme.DegerlendirmeAdapter
+import com.ocak.firebaseordu.ui.degerlendirme.KullaniciYorumlariViewModel
+import com.ocak.firebaseordu.ui.degerlendirme.YorumOlayi
+import com.ocak.firebaseordu.ui.ortak.TemelActivity
+import com.ocak.firebaseordu.ui.ortak.kisaMesaj
+import com.ocak.firebaseordu.ui.ortak.topla
+import dagger.hilt.android.AndroidEntryPoint
 
 /** Bir kullanicinin tum icerik turlerinde yazdigi degerlendirmeler ("Yorumlarim"). */
+@AndroidEntryPoint
 class KullaniciYorumlariActivity : TemelActivity() {
 
-    private lateinit var b: ActivityKullaniciYorumlariBinding
-    private lateinit var adapter: DegerlendirmeAdapter
+    private val vm: KullaniciYorumlariViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        b = ActivityKullaniciYorumlariBinding.inflate(layoutInflater)
+        val b = ActivityKullaniciYorumlariBinding.inflate(layoutInflater)
         setContentView(b.root)
-        val uid = intent.getStringExtra(UID).orEmpty()
-        title = if (uid == SosyalDepo.aktifUid) "Yorumlarım" else "Değerlendirmeleri"
-        adapter = DegerlendirmeAdapter(this, icerikAdiGoster = true)
+        val adapter = DegerlendirmeAdapter(vm, icerikAdiGoster = true)
         b.liste.layoutManager = LinearLayoutManager(this)
         b.liste.addItemDecoration(DividerItemDecoration(this, DividerItemDecoration.VERTICAL))
         b.liste.adapter = adapter
+        topla(vm.durum) { d ->
+            title = if (d.benimMi) "Yorumlarım" else "Değerlendirmeleri"
+            adapter.submitList(d.liste)
+            b.bosMesaj.isVisible = !d.yukleniyor && d.liste.isEmpty()
+            b.ozetKutusu.isVisible = d.liste.isNotEmpty()
+            b.sayi.text = kutu(d.liste.size.toString(), "değerlendirme")
+            b.ortalama.text = kutu("★ " + Hesaplamalar.puanMetni(d.ortalama), "verdiği ortalama")
+            b.faydali.text = kutu(d.faydaliOy.toString(), "faydalı oy")
+        }
+        topla(vm.olaylar) { if (it is YorumOlayi.Mesaj) kisaMesaj(it.metin) }
     }
 
     override fun onResume() {
         super.onResume()
-        val uid = intent.getStringExtra(UID).orEmpty()
-        lifecycleScope.launch {
-            val liste = runCatching { DegerlendirmeDepo.kullanicininkiler(uid) }.getOrDefault(emptyList())
-            adapter.submitList(liste)
-            b.bosMesaj.isVisible = liste.isEmpty()
-            b.ozetKutusu.isVisible = liste.isNotEmpty()
-            b.sayi.text = kutu(liste.size.toString(), "değerlendirme")
-            b.ortalama.text = kutu("★ " + Hesaplamalar.puanMetni(Degerlendirmeler.ozetle(liste).ortalama), "verdiği ortalama")
-            b.faydali.text = kutu(liste.sumOf { it.faydaliSayisi }.toString(), "faydalı oy")
-        }
+        vm.yenile()
     }
 
     private fun kutu(deger: String, etiket: String) = SpannableStringBuilder()
@@ -55,6 +55,6 @@ class KullaniciYorumlariActivity : TemelActivity() {
         .append("\n").append(etiket)
 
     companion object {
-        const val UID = "uid"
+        const val UID = KullaniciYorumlariViewModel.EK_UID
     }
 }

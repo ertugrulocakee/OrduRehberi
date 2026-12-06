@@ -62,7 +62,7 @@
                     android:background="?attr/colorPrimaryContainer"
                     android:contentDescription="@string/kayit_fotograf"
                     android:foreground="?attr/selectableItemBackgroundBorderless"
-                    android:onClick="gorselEkle"
+
                     android:scaleType="centerCrop"
                     app:shapeAppearanceOverlay="@style/Ordu.Sekil.Daire"
                     android:padding="26dp"
@@ -174,7 +174,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="24dp"
-                    android:onClick="createUser"
+
                     android:text="@string/kayit_buton" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

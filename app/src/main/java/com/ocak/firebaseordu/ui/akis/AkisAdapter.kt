@@ -3,7 +3,6 @@ package com.ocak.firebaseordu.ui.akis
 import com.ocak.firebaseordu.ui.ortak.EtiketMetni
 
 import com.ocak.firebaseordu.R
-import com.ocak.firebaseordu.data.repository.SosyalDepo
 import com.ocak.firebaseordu.domain.Etiketler
 import com.ocak.firebaseordu.domain.Hesaplamalar
 import com.ocak.firebaseordu.domain.model.AkisGonderisi
@@ -26,6 +25,7 @@ class AkisAdapter(
 ) : ListAdapter<AkisGonderisi, AkisAdapter.Tutucu>(Fark) {
 
     interface Olaylar {
+        val benimUid: String?
         fun begen(gonderi: AkisGonderisi, begen: Boolean)
         fun yorumlar(gonderi: AkisGonderisi)
         fun paylas(gonderi: AkisGonderisi)
@@ -43,7 +43,7 @@ class AkisAdapter(
 
         fun bagla(g: AkisGonderisi) {
             val ctx = b.root.context
-            val benim = SosyalDepo.aktifUid
+            val benim = olaylar.benimUid
             val begendi = g.begendiMi(benim)
 
             b.kullaniciAdi.text = g.kullaniciAdi
@@ -90,7 +90,7 @@ class AkisAdapter(
                 val simdi = System.currentTimeMillis()
                 if (simdi - sonDokunma < 350) {
                     kalpAnimasyonu()
-                    if (!g.begendiMi(SosyalDepo.aktifUid)) olaylar.begen(g, true)
+                    if (!g.begendiMi(olaylar.benimUid)) olaylar.begen(g, true)
                 }
                 sonDokunma = simdi
             }

@@ -1,7 +1,6 @@
 package com.ocak.firebaseordu.ui.orduspor
 
 import com.ocak.firebaseordu.R
-import com.ocak.firebaseordu.data.repository.OrdusporDepo
 import com.ocak.firebaseordu.domain.OrdusporMantigi
 import com.ocak.firebaseordu.domain.model.Mac
 import com.ocak.firebaseordu.domain.model.Sonuc
@@ -25,7 +24,11 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.google.firebase.firestore.ListenerRegistration
+import androidx.fragment.app.viewModels
+import com.ocak.firebaseordu.ui.ortak.EkranOlayi
+import com.ocak.firebaseordu.ui.ortak.kisaMesaj
+import com.ocak.firebaseordu.ui.ortak.toplaGorunum
+import dagger.hilt.android.AndroidEntryPoint
 import com.ocak.firebaseordu.databinding.FragmentOrdusporBinding
 import com.ocak.firebaseordu.databinding.ItemMacSonucuBinding
 import kotlinx.coroutines.delay
@@ -38,24 +41,19 @@ import java.util.Locale
  * Orduspor taraftar merkezi: siradaki mac ve geri sayim, skor tahmini ve topluluk dagilimi,
  * form, sezon ozeti, son sonuclar, tahmin krallari, kulup tarihcesi ve Taraftar Tribunu.
  */
+@AndroidEntryPoint
 class OrdusporFragment : Fragment(), EnBasaKaydirilabilir {
 
     private var _binding: FragmentOrdusporBinding? = null
     private val binding get() = _binding!!
 
-    private var macDinleyici: ListenerRegistration? = null
-    private var tahminDinleyici: ListenerRegistration? = null
-    private var tribunDinleyici: ListenerRegistration? = null
-
-    private var maclar: List<Mac> = emptyList()
+    private val vm: OrdusporViewModel by viewModels()
     private var siradaki: Mac? = null
-    private var evGol = 0
-    private var depGol = 0
-    private var tahminDuzenlendi = false
 
     private val turkce = Locale("tr", "TR")
     private val tribunAdapter = TribunAdapter(
-        begen = { m, begen -> islem { OrdusporDepo.tribunBegen(m.id, begen) } },
+        benimUid = { vm.benimUid },
+        begen = { m, begen -> vm.tribunBegen(m, begen) },
         sil = { m -> silmeyiSor(m) },
         profil = { uid -> Gezinme.profiliAc(requireContext(), uid) },
     )
@@ -69,12 +67,12 @@ class OrdusporFragment : Fragment(), EnBasaKaydirilabilir {
         binding.tribun.layoutManager = LinearLayoutManager(requireContext())
         binding.tribun.adapter = tribunAdapter
 
-        binding.evArttir.setOnClickListener { sayacDegistir(ev = 1) }
-        binding.evAzalt.setOnClickListener { sayacDegistir(ev = -1) }
-        binding.depArttir.setOnClickListener { sayacDegistir(dep = 1) }
-        binding.depAzalt.setOnClickListener { sayacDegistir(dep = -1) }
-        binding.tahminKaydet.setOnClickListener { tahminiKaydet() }
-        binding.tribunGonder.setOnClickListener { tribuneYaz() }
+        binding.evArttir.setOnClickListener { vm.sayacDegistir(ev = 1) }
+        binding.evAzalt.setOnClickListener { vm.sayacDegistir(ev = -1) }
+        binding.depArttir.setOnClickListener { vm.sayacDegistir(dep = 1) }
+        binding.depAzalt.setOnClickListener { vm.sayacDegistir(dep = -1) }
+        binding.tahminKaydet.setOnClickListener { vm.tahminiKaydet() }
+        binding.tribunGonder.setOnClickListener { vm.tribuneYaz(binding.tribunKutusu.text.toString()) }
 
         binding.tarihce.text = VARSAYILAN_TARIHCE
         binding.tarihceDevam.setOnClickListener {
@@ -82,18 +80,18 @@ class OrdusporFragment : Fragment(), EnBasaKaydirilabilir {
             binding.tarihce.maxLines = if (acik) 4 else Int.MAX_VALUE
             binding.tarihceDevam.text = if (acik) "Devamını oku" else "Daralt"
         }
-        viewLifecycleOwner.lifecycleScope.launch {
-            OrdusporDepo.kulupTarihcesi()?.let { _binding?.tarihce?.text = it }
+        toplaGorunum(vm.tarihce) { t -> t?.let { binding.tarihce.text = it } }
+        toplaGorunum(vm.maclar) { maclariGoster(it) }
+        toplaGorunum(vm.tahmin) { tahminiGoster(it) }
+        toplaGorunum(vm.krallar) { krallariGoster(it) }
+        toplaGorunum(vm.tribun) { mesajlar ->
+            tribunAdapter.submitList(mesajlar.orEmpty())
+            binding.tribunBos.isVisible = mesajlar != null && mesajlar.isEmpty()
         }
-
-        macDinleyici = OrdusporDepo.maclariDinle(hata = { uyar(it.localizedMessage) }) {
-            maclar = it
-            maclariGoster()
-        }
-        tribunDinleyici = OrdusporDepo.tribunuDinle { mesajlar ->
-            tribunAdapter.submitList(mesajlar)
-            _binding?.tribunBos?.isVisible = mesajlar.isEmpty()
-        }
+        toplaGorunum(vm.tribunGonderiliyor) { binding.tribunGonder.isEnabled = !it }
+        var sonTemizleme = vm.tribunTemizle.value
+        toplaGorunum(vm.tribunTemizle) { if (it != sonTemizleme) { sonTemizleme = it; binding.tribunKutusu.text?.clear() } }
+        toplaGorunum(vm.olaylar) { if (it is EkranOlayi.Mesaj) kisaMesaj(it.metin) }
 
         // Geri sayim her dakika tazelenir.
         viewLifecycleOwner.lifecycleScope.launch {
@@ -104,10 +102,9 @@ class OrdusporFragment : Fragment(), EnBasaKaydirilabilir {
                 }
             }
         }
-        maclariGoster()
     }
 
-    private fun maclariGoster() {
+    private fun maclariGoster(maclar: List<Mac>) {
         val b = _binding ?: return
         val simdi = System.currentTimeMillis()
 
@@ -118,26 +115,6 @@ class OrdusporFragment : Fragment(), EnBasaKaydirilabilir {
         form.forEach { b.formSeridi.addView(sonucRozeti(it, 30)) }
 
         // Siradaki mac
-        val yeniSiradaki = OrdusporMantigi.siradakiMac(maclar, simdi)
-        if (yeniSiradaki?.id != siradaki?.id) {
-            tahminDinleyici?.remove()
-            tahminDuzenlendi = false
-            evGol = 0; depGol = 0
-            yeniSiradaki?.let { mac ->
-                tahminDinleyici = OrdusporDepo.tahminleriDinle(mac.id) { tahminleriGoster(it) }
-            }
-        }
-        siradaki = yeniSiradaki
-        b.macYok.isVisible = yeniSiradaki == null
-        b.macAlani.isVisible = yeniSiradaki != null
-        yeniSiradaki?.let { m ->
-            val tarih = SimpleDateFormat("d MMMM EEEE, HH:mm", turkce).format(Date(m.tarihMs))
-            b.macBilgisi.text = listOf(m.lig, tarih, m.stat).filter { it.isNotBlank() }.joinToString(" · ")
-            b.evSahibi.text = m.evSahibi
-            b.deplasman.text = m.deplasman
-            sayaclariGoster()
-        }
-        geriSayimiGuncelle()
 
         // Sezon ozeti: en son oynanan macin liginden
         val sonLig = OrdusporMantigi.oynananlar(maclar).firstOrNull()?.lig?.takeIf { it.isNotBlank() }
@@ -166,10 +143,10 @@ class OrdusporFragment : Fragment(), EnBasaKaydirilabilir {
             b.sonuclar.addView(satir.root)
         }
 
-        // Tahmin krallari
-        viewLifecycleOwner.lifecycleScope.launch {
-            val krallar = runCatching { OrdusporDepo.tahminKrallari(oynananlar) }.getOrDefault(emptyList())
-            val bb = _binding ?: return@launch
+    }
+
+    private fun krallariGoster(krallar: List<com.ocak.firebaseordu.domain.model.TahminKrali>) {
+            val bb = _binding ?: return
             bb.krallarKarti.isVisible = krallar.isNotEmpty()
             bb.krallar.removeAllViews()
             krallar.forEachIndexed { i, k ->
@@ -181,24 +158,25 @@ class OrdusporFragment : Fragment(), EnBasaKaydirilabilir {
                     setOnClickListener { Gezinme.profiliAc(context, k.uid) }
                 })
             }
-        }
     }
 
-    private fun tahminleriGoster(tahminler: List<Tahmin>) {
+    private fun tahminiGoster(p: TahminPaneli) {
         val b = _binding ?: return
-        val benim = tahminler.firstOrNull { it.uid == OrdusporDepo.aktifUid }
-        if (benim != null && !tahminDuzenlendi) {
-            evGol = if (siradaki?.icSaha != false) benim.ordusporGol else benim.rakipGol
-            depGol = if (siradaki?.icSaha != false) benim.rakipGol else benim.ordusporGol
-            sayaclariGoster()
+        siradaki = p.mac
+        b.macYok.isVisible = p.mac == null
+        b.macAlani.isVisible = p.mac != null
+        p.mac?.let { m ->
+            val tarih = SimpleDateFormat("d MMMM EEEE, HH:mm", turkce).format(Date(m.tarihMs))
+            b.macBilgisi.text = listOf(m.lig, tarih, m.stat).filter { it.isNotBlank() }.joinToString(" · ")
+            b.evSahibi.text = m.evSahibi
+            b.deplasman.text = m.deplasman
         }
-        b.benimTahminim.text = benim?.let {
-            val m = siradaki
-            if (m == null) "" else "Kayıtlı tahminin: ${m.evSahibi} ${if (m.icSaha) it.ordusporGol else it.rakipGol} - " +
-                    "${if (m.icSaha) it.rakipGol else it.ordusporGol} ${m.deplasman}"
-        } ?: "Henüz tahmin yapmadın."
+        b.evGol.text = p.evGol.toString()
+        b.depGol.text = p.depGol.toString()
+        b.benimTahminim.text = p.benimMetni
+        geriSayimiGuncelle(p.kaydediliyor)
 
-        val d = OrdusporMantigi.tahminDagilimi(tahminler)
+        val d = p.dagilim
         b.dagilimBasligi.text = if (d.toplam == 0) "İlk tahmini sen yap!" else "Taraftarlar ne diyor? (${d.toplam} tahmin)"
         b.dagilimCubugu.isVisible = d.toplam > 0
         agirlik(b.cubukG, d.galibiyet); agirlik(b.cubukB, d.beraberlik); agirlik(b.cubukM, d.maglubiyet)
@@ -212,65 +190,23 @@ class OrdusporFragment : Fragment(), EnBasaKaydirilabilir {
         v.layoutParams = (v.layoutParams as LinearLayout.LayoutParams).apply { weight = adet.toFloat() }
     }
 
-    private fun sayacDegistir(ev: Int = 0, dep: Int = 0) {
-        evGol = (evGol + ev).coerceIn(0, 15)
-        depGol = (depGol + dep).coerceIn(0, 15)
-        tahminDuzenlendi = true
-        sayaclariGoster()
-    }
-
-    private fun sayaclariGoster() {
-        val b = _binding ?: return
-        b.evGol.text = evGol.toString()
-        b.depGol.text = depGol.toString()
-    }
-
-    private fun geriSayimiGuncelle() {
+    private fun geriSayimiGuncelle(kaydediliyor: Boolean = vm.tahmin.value.kaydediliyor) {
         val b = _binding ?: return
         val m = siradaki ?: return
         val simdi = System.currentTimeMillis()
         b.geriSayim.text = OrdusporMantigi.geriSayim(simdi, m.tarihMs).let { if (it == "Maç başladı") "⚽ $it" else "⏱ $it kaldı" }
         val acik = OrdusporMantigi.tahminAcik(m, simdi)
-        listOf(b.evAzalt, b.evArttir, b.depAzalt, b.depArttir, b.tahminKaydet).forEach { it.isEnabled = acik }
+        listOf(b.evAzalt, b.evArttir, b.depAzalt, b.depArttir).forEach { it.isEnabled = acik }
+        b.tahminKaydet.isEnabled = acik && !kaydediliyor
         b.tahminKaydet.text = if (acik) "Tahminimi Kaydet" else "Tahminler kapandı"
-    }
-
-    private fun tahminiKaydet() {
-        val m = siradaki ?: return
-        val ordusporGol = if (m.icSaha) evGol else depGol
-        val rakipGol = if (m.icSaha) depGol else evGol
-        islem("Tahminin kaydedildi. Bol şans!") {
-            OrdusporDepo.tahminKaydet(m.id, ordusporGol, rakipGol)
-            tahminDuzenlendi = false
-        }
-    }
-
-    private fun tribuneYaz() {
-        val metin = binding.tribunKutusu.text.toString().trim()
-        if (metin.isEmpty()) return
-        binding.tribunGonder.isEnabled = false
-        viewLifecycleOwner.lifecycleScope.launch {
-            runCatching { OrdusporDepo.tribuneYaz(metin) }
-                .onSuccess { _binding?.tribunKutusu?.text?.clear() }
-                .onFailure { uyar(it.localizedMessage) }
-            _binding?.tribunGonder?.isEnabled = true
-        }
     }
 
     private fun silmeyiSor(m: TribunMesaji) {
         AlertDialog.Builder(requireContext())
             .setMessage("Mesajın tribünden kaldırılsın mı?")
-            .setPositiveButton("Sil") { _, _ -> islem { OrdusporDepo.tribunSil(m.id) } }
+            .setPositiveButton("Sil") { _, _ -> vm.tribunSil(m) }
             .setNegativeButton("Vazgeç", null)
             .show()
-    }
-
-    private fun islem(basariMesaji: String? = null, blok: suspend () -> Unit) {
-        viewLifecycleOwner.lifecycleScope.launch {
-            runCatching { blok() }
-                .onSuccess { basariMesaji?.let(::uyar) }
-                .onFailure { uyar(it.localizedMessage) }
-        }
     }
 
     private fun sonucRozeti(sonuc: Sonuc, boyutDp: Int) = TextView(requireContext()).apply {
@@ -296,14 +232,7 @@ class OrdusporFragment : Fragment(), EnBasaKaydirilabilir {
         _binding?.kaydirma?.smoothScrollTo(0, 0)
     }
 
-    private fun uyar(mesaj: String?) {
-        context?.let { Toast.makeText(it, mesaj ?: "Bir hata oluştu", Toast.LENGTH_SHORT).show() }
-    }
-
     override fun onDestroyView() {
-        macDinleyici?.remove()
-        tahminDinleyici?.remove()
-        tribunDinleyici?.remove()
         siradaki = null
         super.onDestroyView()
         _binding = null

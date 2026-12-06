@@ -21,8 +21,7 @@ class SporDetayiActivity : KatalogDetayActivity<Spor>(KatalogTuru.SPOR) {
         durumuBagla()
     }
 
-    override fun goster(icerik: Spor) {
-        with(b) {
+    override fun goster(icerik: Spor) = with(b) {
         sporDetayiAd.text = icerik.ad
         sporDetayiTuru.text = icerik.sporTuru
         sporDetayiAlan.text = "İlgilenilen spor dalı: ${icerik.alan}"

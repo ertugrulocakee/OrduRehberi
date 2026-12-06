@@ -21,8 +21,7 @@ class HayvanIsiDetayiActivity : KatalogDetayActivity<Hayvan>(KatalogTuru.HAYVAN)
         durumuBagla()
     }
 
-    override fun goster(icerik: Hayvan) {
-        with(b) {
+    override fun goster(icerik: Hayvan) = with(b) {
         hayvanDetayiTuru.text = "Hayvanın türü: ${icerik.ad}"
         hayvanDetayiBakim.text = icerik.bakim
         hayvanDetayiResim.gorselYukle(icerik.gorsel)

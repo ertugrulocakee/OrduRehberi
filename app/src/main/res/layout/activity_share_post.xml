@@ -58,7 +58,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/geziKitabi"
-                    android:onClick="sec"
+
                     ></RadioButton>
 
                 <RadioButton
@@ -66,7 +66,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/restorant"
-                    android:onClick="sec"
+
                     ></RadioButton>
 
                 <RadioButton
@@ -74,7 +74,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/otel"
-                    android:onClick="sec"
+
                     ></RadioButton>
 
                 <RadioButton
@@ -82,7 +82,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/istasyon"
-                    android:onClick="sec"
+
                     ></RadioButton>
 
             </RadioGroup>
@@ -106,7 +106,7 @@
                 android:id="@+id/imageViewLokasyon"
                 android:layout_width="250dp"
                 android:layout_height="150dp"
-                android:onClick="resimSec"
+
                 android:layout_marginTop="10dp"
                 app:srcCompat="@drawable/eklegorsel" />
 
@@ -182,7 +182,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:id="@+id/buttonPaylas"
-                android:onClick="paylas"
+
                 android:text="@string/paylas"
                 android:layout_marginTop="20dp"
                 ></Button>

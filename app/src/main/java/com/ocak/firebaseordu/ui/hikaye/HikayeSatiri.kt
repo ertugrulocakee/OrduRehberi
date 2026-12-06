@@ -8,7 +8,6 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
-import com.google.firebase.auth.FirebaseAuth
 import com.ocak.firebaseordu.databinding.ItemHikayeBinding
 
 /**
@@ -16,6 +15,7 @@ import com.ocak.firebaseordu.databinding.ItemHikayeBinding
  * hikayen yoksa dokununca yenisi eklenir, varsa izlenir; "+" rozeti her zaman ekler.
  */
 class HikayeSatiriAdapter(
+    private val benim: () -> String?,
     private val izle: (HikayeGrubu) -> Unit,
     private val ekle: () -> Unit,
 ) : RecyclerView.Adapter<HikayeSatiriAdapter.Tutucu>() {
@@ -23,11 +23,13 @@ class HikayeSatiriAdapter(
     class Tutucu(val b: ItemHikayeBinding) : RecyclerView.ViewHolder(b.root)
 
     private var gruplar: List<HikayeGrubu> = emptyList()
-    private val benimUid get() = FirebaseAuth.getInstance().currentUser?.uid
-    private val benim get() = FirebaseAuth.getInstance().currentUser
+    private val benimUid get() = benim()
 
     /** Kendi halkam (giris yapmissam) + digerleri. */
     private val ilkHalkaBenim get() = benimUid != null
+
+    /** Hikayem yokken halkada gosterilecek profil resmim. */
+    var benimResmim: String = ""
 
     fun guncelle(yeni: List<HikayeGrubu>) {
         gruplar = yeni
@@ -48,7 +50,7 @@ class HikayeSatiriAdapter(
             val grup = benimGrubum
             h.b.ad.text = "Hikâyen"
             h.b.ekle.isVisible = true
-            val resim = benim?.photoUrl?.toString().orEmpty().ifBlank { grup?.resim.orEmpty() }
+            val resim = grup?.resim.orEmpty().ifBlank { benimResmim }
             if (resim.isNotBlank()) h.b.avatar.gorselYukle(resim) else h.b.avatar.setImageResource(R.drawable.ic_nav_profil)
             h.b.halka.setBackgroundResource(if (grup == null) 0 else R.drawable.halka_gorulmus)
             h.b.root.setOnClickListener { if (grup != null) izle(grup) else ekle() }

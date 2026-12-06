@@ -23,8 +23,7 @@ class SanayiDetayiActivity : KatalogDetayActivity<Sanayi>(KatalogTuru.SANAYI) {
         durumuBagla()
     }
 
-    override fun goster(icerik: Sanayi) {
-        with(b) {
+    override fun goster(icerik: Sanayi) = with(b) {
         sanayidetayiAd.text = icerik.ad
         sanayidetayiAlani.text = "Firmanın icraat alanı: ${icerik.alan}"
         sanayidetayiAciklama.text = icerik.aciklama

@@ -21,8 +21,7 @@ class YetkiliDetayiActivity : KatalogDetayActivity<Yetkili>(KatalogTuru.YETKILI)
         durumuBagla()
     }
 
-    override fun goster(icerik: Yetkili) {
-        with(b) {
+    override fun goster(icerik: Yetkili) = with(b) {
         yetkiliDetayiAd.text = icerik.ad
         yetkiliDetayiUniversite.text = icerik.universite
         yetkiliDetayiBolum.text = icerik.bolum

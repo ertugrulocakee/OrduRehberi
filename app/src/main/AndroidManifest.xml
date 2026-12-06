@@ -75,14 +75,11 @@
             android:name=".ui.katalog.SanayiDetayiActivity"
             android:label="Firma" />
         <activity
-            android:name=".ui.seyahat.RestorantYorumlariActivity"
-            android:label="Restoran Yorumları" />
-        <activity
             android:name=".ui.seyahat.RestorantDetayiActivity"
             android:label="Restoran" />
         <activity
-            android:name=".ui.seyahat.OtelYorumlariActivity"
-            android:label="Otel Yorumları" />
+            android:name=".ui.seyahat.ZiyaretciYorumlariActivity"
+            android:exported="false" />
         <activity
             android:name=".ui.seyahat.OtelDetayiActivity"
             android:label="Otel" />
@@ -92,9 +89,6 @@
         <activity
             android:name=".ui.katalog.MuzikDetayiActivity"
             android:label="Müzik" />
-        <activity
-            android:name=".ui.seyahat.MekanYorumlariActivity"
-            android:label="Mekan Yorumları" />
         <activity
             android:name=".ui.seyahat.MekanDetayiActivity"
             android:label="Gezilecek Yer" />
@@ -116,9 +110,6 @@
         <activity
             android:name=".ui.seyahat.MapsActivity5"
             android:label="@string/title_activity_maps5" />
-        <activity
-            android:name=".ui.seyahat.IstasyonYorumlariActivity"
-            android:label="İstasyon Yorumları" />
         <activity
             android:name=".ui.seyahat.IstasyonDetayActivity"
             android:label="İstasyon" />

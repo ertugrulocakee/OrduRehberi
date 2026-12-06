@@ -1,6 +1,5 @@
 package com.ocak.firebaseordu.domain.model
 
-import kotlinx.coroutines.tasks.await
 
 enum class BildirimTuru(val kod: String) {
     BEGENI("begeni"), YORUM("yorum"), TAKIP("takip"), FAYDALI("faydali");
@@ -31,8 +30,3 @@ data class Bildirim(
             BildirimTuru.FAYDALI -> "$ad yorumunu faydalı buldu" + if (metin.isBlank()) "" else " ($metin)"
         }
 }
-
-/**
- * Uygulama ici bildirimler: Kullanicilar/{alici}/Bildirimler/{id}
- * Islemi yapan kisi alicinin kutusuna yazar; alici okur, okundu isaretler, siler.
- */

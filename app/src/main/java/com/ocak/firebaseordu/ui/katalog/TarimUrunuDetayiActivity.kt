@@ -21,8 +21,7 @@ class TarimUrunuDetayiActivity : KatalogDetayActivity<TarimUrunu>(KatalogTuru.TA
         durumuBagla()
     }
 
-    override fun goster(icerik: TarimUrunu) {
-        with(b) {
+    override fun goster(icerik: TarimUrunu) = with(b) {
         tarimDetayiTuru.text = "Tarım ürününün türü: ${icerik.ad}"
         tarimDetayiBakim.text = icerik.bakim
         tarimDetayiResim.gorselYukle(icerik.gorsel)

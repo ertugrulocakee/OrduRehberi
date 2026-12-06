@@ -1,0 +1,27 @@
+package com.ocak.firebaseordu.ui.ortak
+
+import com.ocak.firebaseordu.data.repository.OturumRepository
+import com.ocak.firebaseordu.data.repository.SosyalRepository
+import com.ocak.firebaseordu.domain.model.AkisGonderisi
+
+/** Gonderi kartlarinin ortak eylemleri (begeni, silme); akis, kesfet, profil ve gonderi detayi kullanir. */
+abstract class SosyalEylemViewModel(
+    protected val sosyal: SosyalRepository,
+    protected val oturum: OturumRepository,
+) : TemelViewModel<EkranOlayi>() {
+
+    val benimUid: String? get() = oturum.aktifUid
+
+    fun begen(g: AkisGonderisi, begen: Boolean) {
+        if (benimUid == null) return olay(EkranOlayi.Mesaj("Beğenmek için giriş yapmalısınız"))
+        calistir({ EkranOlayi.Mesaj(it.kullaniciMesaji()) }) { sosyal.begen(g.id, begen) }
+    }
+
+    open fun gonderiSil(g: AkisGonderisi) = calistir({ EkranOlayi.Mesaj(it.kullaniciMesaji()) }) {
+        sosyal.gonderiSil(g.id)
+        olay(EkranOlayi.Mesaj("Deneyim silindi"))
+        gonderiSilindi(g)
+    }
+
+    protected open fun gonderiSilindi(g: AkisGonderisi) {}
+}

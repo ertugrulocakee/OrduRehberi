@@ -1,67 +1,31 @@
 package com.ocak.firebaseordu.ui.hesap
 
-import com.ocak.firebaseordu.ui.ortak.gorselYukle
-
-import com.ocak.firebaseordu.ui.ortak.TemelActivity
-import android.graphics.Bitmap
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import com.google.firebase.auth.FirebaseAuth
-import com.squareup.picasso.Picasso
+import androidx.activity.viewModels
 import com.ocak.firebaseordu.databinding.ActivityChangePictureBinding
+import com.ocak.firebaseordu.ui.ortak.TemelActivity
+import com.ocak.firebaseordu.ui.ortak.gorselYukle
+import com.ocak.firebaseordu.ui.ortak.topla
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class KullaniciBilgileriActivity : TemelActivity() {
 
-    private lateinit var binding: ActivityChangePictureBinding
-
-
-    var secilenBitmap : Bitmap? =null
-
-
-    private lateinit var auth : FirebaseAuth
+    private val vm: HesapViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityChangePictureBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-
-
-        auth = FirebaseAuth.getInstance()
-
-
-
-        val guncelKullanici = auth.currentUser
-        guncelKullanici?.let {
-            for (profile in it.providerData) {
-
-                val name = profile.displayName
-                val email = profile.email
-                val photoUrl = profile.photoUrl
-
-
-                if (!name.isNullOrBlank()) binding.kullaniciadigoster.text = name
-                if (!email.isNullOrBlank()) binding.kullaniciemailgoster.text = email
-
-                if (photoUrl != null) {
-                    binding.profilresmigoster.setPadding(0, 0, 0, 0)
-                    binding.profilresmigoster.imageTintList = null
-                    binding.profilresmigoster.gorselYukle(photoUrl.toString())
-                }
-
-
-
-
-
+        val b = ActivityChangePictureBinding.inflate(layoutInflater)
+        setContentView(b.root)
+        topla(vm.kullanici) { k ->
+            if (k == null) return@topla
+            if (k.ad.isNotBlank()) b.kullaniciadigoster.text = k.ad
+            if (k.eposta.isNotBlank()) b.kullaniciemailgoster.text = k.eposta
+            if (k.resim.isNotBlank()) {
+                b.profilresmigoster.setPadding(0, 0, 0, 0)
+                b.profilresmigoster.imageTintList = null
+                b.profilresmigoster.gorselYukle(k.resim)
             }
-
-
         }
-
     }
-
-
-
-
-
-
 }

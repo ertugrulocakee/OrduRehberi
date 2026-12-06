@@ -1,12 +1,7 @@
 package com.ocak.firebaseordu.ui.profil
 
 import com.ocak.firebaseordu.R
-import com.ocak.firebaseordu.data.repository.DegerlendirmeDepo
-import com.ocak.firebaseordu.data.repository.SosyalDepo
-import com.ocak.firebaseordu.domain.Degerlendirme
 import com.ocak.firebaseordu.domain.Hesaplamalar
-import com.ocak.firebaseordu.domain.model.AkisGonderisi
-import com.ocak.firebaseordu.domain.model.Mekan
 import com.ocak.firebaseordu.domain.model.Rozet
 import com.ocak.firebaseordu.ui.anasayfa.EnBasaKaydirilabilir
 import com.ocak.firebaseordu.ui.hesap.UygulamaAyarlariActivity
@@ -27,37 +22,32 @@ import androidx.core.content.ContextCompat
 import androidx.core.text.inSpans
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.lifecycleScope
+import androidx.fragment.app.viewModels
+import com.ocak.firebaseordu.ui.ortak.EkranOlayi
+import com.ocak.firebaseordu.ui.ortak.GonderiIzgaraAdapter
+import com.ocak.firebaseordu.ui.ortak.kisaMesaj
+import com.ocak.firebaseordu.ui.ortak.toplaGorunum
+import dagger.hilt.android.AndroidEntryPoint
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.google.firebase.firestore.ListenerRegistration
 import com.ocak.firebaseordu.databinding.FragmentProfilBinding
-import com.ocak.firebaseordu.databinding.ItemProfilGonderiBinding
 import com.ocak.firebaseordu.databinding.ItemRozetBinding
 import com.squareup.picasso.Picasso
-import kotlinx.coroutines.launch
 
 /** Bir gezginin profili: istatistikler, rozetler, takip, paylasimlar ve favori mekanlar. */
+@AndroidEntryPoint
 class ProfilFragment : Fragment(), EnBasaKaydirilabilir {
 
     private var _binding: FragmentProfilBinding? = null
     private val binding get() = _binding!!
 
-    private val uid by lazy { requireArguments().getString(UID).orEmpty() }
-    private val kendiProfilim get() = uid.isNotBlank() && uid == SosyalDepo.aktifUid
-
-    private var dinleyici: ListenerRegistration? = null
-    private var gonderiler: List<AkisGonderisi> = emptyList()
-    private var degerlendirmeler: List<Degerlendirme> = emptyList()
-    private var takipciler: List<String> = emptyList()
-    private var takipEdilenler: List<String> = emptyList()
-    private var profilAdi = ""
-    private var profilResmi = ""
+    private val vm: ProfilViewModel by viewModels()
+    private val izgaraAdapter = GonderiIzgaraAdapter()
 
     private val favoriAdapter = MekanAdapter(
         tiklandi = { Gezinme.mekanDetayiniAc(requireContext(), it) },
-        favoriDegisti = { mekan, ekle -> favoriDegistir(mekan, ekle) },
+        favoriDegisti = { mekan, ekle -> vm.favoriDegistir(mekan, ekle) },
     )
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -66,7 +56,7 @@ class ProfilFragment : Fragment(), EnBasaKaydirilabilir {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        if (uid.isBlank()) {
+        if (vm.durum.value.girisYok) {
             // Oturum yok: istatistik ve sekmeleri gizle, giris ekranina yonlendiren buton goster.
             binding.ad.text = "Giriş yapılmadı"
             binding.unvan.text = "Profilini görmek için giriş yap"
@@ -79,108 +69,77 @@ class ProfilFragment : Fragment(), EnBasaKaydirilabilir {
             return
         }
         binding.izgara.layoutManager = GridLayoutManager(requireContext(), 3)
+        binding.izgara.adapter = izgaraAdapter
         binding.rozetler.layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
         binding.favoriListesi.layoutManager = LinearLayoutManager(requireContext())
         binding.favoriListesi.adapter = favoriAdapter
 
-        binding.sekmeFavoriler.isVisible = kendiProfilim
-        binding.sekmePaylasimlar.setOnClickListener { sekmeGoster(favori = false) }
-        binding.sekmeFavoriler.setOnClickListener { sekmeGoster(favori = true) }
-        binding.yenile.setOnRefreshListener { gonderileriYukle(); if (binding.favoriListesi.isVisible) favorileriYukle() }
-
-        dinleyici = SosyalDepo.kullaniciyiDinle(uid) { snap ->
-            @Suppress("UNCHECKED_CAST")
-            takipciler = (snap?.get("takipciler") as? List<String>).orEmpty()
-            @Suppress("UNCHECKED_CAST")
-            takipEdilenler = (snap?.get("takipEdilenler") as? List<String>).orEmpty()
-            snap?.getString("ad")?.takeIf { it.isNotBlank() }?.let { profilAdi = it }
-            snap?.getString("resim")?.takeIf { it.isNotBlank() }?.let { profilResmi = it }
-            ekraniGuncelle()
+        binding.sekmePaylasimlar.setOnClickListener { vm.sekmeSec(favori = false) }
+        binding.sekmeFavoriler.setOnClickListener { vm.sekmeSec(favori = true) }
+        binding.yenile.setOnRefreshListener { vm.yenile() }
+        binding.yorumlarButonu.setOnClickListener { Gezinme.yorumlariniAc(requireContext(), vm.durum.value.uid) }
+        binding.anaButon.setOnClickListener {
+            if (vm.durum.value.kendiProfilim) startActivity(Intent(requireContext(), UygulamaAyarlariActivity::class.java))
+            else vm.takipDegistir()
         }
-        binding.yorumlarButonu.setOnClickListener { Gezinme.yorumlariniAc(requireContext(), uid) }
-        gonderileriYukle()
+
+        toplaGorunum(vm.durum) { ekraniGuncelle(it) }
+        toplaGorunum(vm.olaylar) { if (it is EkranOlayi.Mesaj) kisaMesaj(it.metin) }
     }
 
     override fun onHiddenChanged(hidden: Boolean) {
         super.onHiddenChanged(hidden)
-        if (!hidden && _binding != null && uid.isNotBlank()) {
-            gonderileriYukle()
-            if (binding.favoriListesi.isVisible) favorileriYukle()
-        }
+        if (!hidden && _binding != null) vm.yenile()
     }
 
-    private fun gonderileriYukle() {
-        viewLifecycleOwner.lifecycleScope.launch {
-            runCatching { SosyalDepo.kullaniciGonderileri(uid) }
-                .onSuccess { liste ->
-                    gonderiler = liste
-                    liste.firstOrNull()?.let {
-                        if (profilAdi.isBlank()) profilAdi = it.kullaniciAdi
-                        if (profilResmi.isBlank()) profilResmi = it.kullaniciResmi
-                    }
-                }
-                .onFailure { uyar(it.localizedMessage) }
-            degerlendirmeler = runCatching { DegerlendirmeDepo.kullanicininkiler(uid) }.getOrDefault(degerlendirmeler)
-            _binding?.yenile?.isRefreshing = false
-            ekraniGuncelle()
-        }
-    }
-
-    private fun favorileriYukle() {
-        viewLifecycleOwner.lifecycleScope.launch {
-            val favoriler = runCatching { SosyalDepo.favoriListesi(uid) }.getOrDefault(emptyList())
-            favoriAdapter.favoriler = favoriler.map { it.anahtar }.toSet()
-            favoriAdapter.submitList(favoriler)
-            _binding?.let {
-                it.yenile.isRefreshing = false
-                it.bosMesaj.isVisible = favoriler.isEmpty() && it.favoriListesi.isVisible
-                it.bosMesaj.text = "Henüz favori mekanın yok.\nKeşfet sekmesinde yer imine dokunarak ekleyebilirsin."
-            }
-        }
-    }
-
-    private fun ekraniGuncelle() {
+    private fun ekraniGuncelle(d: ProfilDurumu) {
         val b = _binding ?: return
-        val ist = Hesaplamalar.istatistikHesapla(gonderiler, takipciler.size, takipEdilenler.size, degerlendirmeler)
-        b.yorumlarButonu.isVisible = degerlendirmeler.isNotEmpty() || kendiProfilim
-        b.yorumlarButonu.text = if (degerlendirmeler.isEmpty()) "Değerlendirmeler · henüz yok"
-            else "Değerlendirmeleri · ${degerlendirmeler.size}"
+        val ist = d.istatistik
+        b.yenile.isRefreshing = d.yenileniyor
+        b.sekmeFavoriler.isVisible = d.kendiProfilim
+        b.yorumlarButonu.isVisible = d.degerlendirmeler.isNotEmpty() || d.kendiProfilim
+        b.yorumlarButonu.text = if (d.degerlendirmeler.isEmpty()) "Değerlendirmeler · henüz yok"
+            else "Değerlendirmeleri · ${d.degerlendirmeler.size}"
 
-        b.ad.text = profilAdi.ifBlank { "Ordu Gezgini" }
+        b.ad.text = d.ad
         b.unvan.text = Hesaplamalar.gezginUnvani(ist.paylasimSayisi)
-        if (profilResmi.startsWith("http")) {
-            Picasso.get().load(profilResmi).placeholder(R.drawable.ic_nav_profil).into(b.avatar)
+        if (d.resim.startsWith("http")) {
+            Picasso.get().load(d.resim).placeholder(R.drawable.ic_nav_profil).into(b.avatar)
         }
         b.paylasimSayisi.text = istatistik(ist.paylasimSayisi, "Paylaşım")
         b.begeniSayisi.text = istatistik(ist.alinanBegeni, "Beğeni")
         b.takipciSayisi.text = istatistik(ist.takipciSayisi, "Takipçi")
         b.takipSayisi.text = istatistik(ist.takipEdilenSayisi, "Takip")
 
-        val benim = SosyalDepo.aktifUid
         when {
-            kendiProfilim -> {
-                b.anaButon.text = "Hesap Ayarları"
-                b.anaButon.setOnClickListener { startActivity(Intent(requireContext(), UygulamaAyarlariActivity::class.java)) }
-            }
-            benim == null -> b.anaButon.isVisible = false
+            d.kendiProfilim -> b.anaButon.text = "Hesap Ayarları"
+            d.benimUid == null -> b.anaButon.isVisible = false
             else -> {
-                val takipte = benim in takipciler
-                b.anaButon.text = if (takipte) "Takibi Bırak" else "Takip Et"
+                b.anaButon.isVisible = true
+                b.anaButon.isEnabled = !d.takipIslemi
+                b.anaButon.text = if (d.takipte) "Takibi Bırak" else "Takip Et"
                 b.anaButon.backgroundTintList = ColorStateList.valueOf(
-                    ContextCompat.getColor(requireContext(), if (takipte) R.color.ordu_gri else R.color.ordu_mor)
+                    ContextCompat.getColor(requireContext(), if (d.takipte) R.color.ordu_gri else R.color.ordu_mor)
                 )
-                b.anaButon.setOnClickListener { takipDegistir(!takipte) }
             }
         }
 
-        val rozetler = Hesaplamalar.rozetler(ist)
+        val rozetler = d.rozetler
         b.rozetBasligi.text = "Rozetler · ${rozetler.count { it.kazanildi }}/${rozetler.size}"
         b.rozetler.adapter = RozetAdapter(rozetler)
 
-        b.izgara.adapter = IzgaraAdapter(gonderiler)
-        if (!b.favoriListesi.isVisible) {
-            b.bosMesaj.isVisible = gonderiler.isEmpty()
-            b.bosMesaj.text = if (kendiProfilim) "Henüz bir deneyim paylaşmadın.\nAkış sekmesinden ilk deneyimini paylaş!"
+        izgaraAdapter.submitList(d.gonderiler)
+        b.izgara.isVisible = !d.favoriSekmesi
+        b.favoriListesi.isVisible = d.favoriSekmesi
+        if (d.favoriSekmesi) {
+            val favoriler = d.favoriler.orEmpty()
+            favoriAdapter.favoriler = favoriler.map { it.anahtar }.toSet()
+            favoriAdapter.submitList(favoriler)
+            b.bosMesaj.isVisible = d.favoriler != null && favoriler.isEmpty()
+            b.bosMesaj.text = "Henüz favori mekanın yok.\nKeşfet sekmesinde yer imine dokunarak ekleyebilirsin."
+        } else {
+            b.bosMesaj.isVisible = !d.yenileniyor && d.gonderiler.isEmpty()
+            b.bosMesaj.text = if (d.kendiProfilim) "Henüz bir deneyim paylaşmadın.\nAkış sekmesinden ilk deneyimini paylaş!"
             else "Bu gezgin henüz deneyim paylaşmadı."
         }
     }
@@ -189,39 +148,11 @@ class ProfilFragment : Fragment(), EnBasaKaydirilabilir {
         .inSpans(StyleSpan(Typeface.BOLD), RelativeSizeSpan(1.4f)) { append(Hesaplamalar.sayiKisalt(sayi.toLong())) }
         .append("\n").append(etiket)
 
-    private fun sekmeGoster(favori: Boolean) {
-        binding.izgara.isVisible = !favori
-        binding.favoriListesi.isVisible = favori
-        if (favori) favorileriYukle() else ekraniGuncelle()
-    }
-
-    private fun takipDegistir(takipEt: Boolean) {
-        binding.anaButon.isEnabled = false
-        viewLifecycleOwner.lifecycleScope.launch {
-            runCatching { SosyalDepo.takipEt(uid, takipEt) }
-                .onSuccess { uyar(if (takipEt) "${profilAdi.ifBlank { "Gezgin" }} takip ediliyor" else "Takip bırakıldı") }
-                .onFailure { uyar(it.localizedMessage) }
-            _binding?.anaButon?.isEnabled = true
-        }
-    }
-
-    private fun favoriDegistir(mekan: Mekan, ekle: Boolean) {
-        viewLifecycleOwner.lifecycleScope.launch {
-            runCatching { SosyalDepo.favoriDegistir(mekan, ekle) }.onFailure { uyar(it.localizedMessage) }
-            favorileriYukle()
-        }
-    }
-
     override fun enBasaKaydir() {
         _binding?.kaydirma?.smoothScrollTo(0, 0)
     }
 
-    private fun uyar(mesaj: String?) {
-        context?.let { Toast.makeText(it, mesaj ?: "Bir hata oluştu", Toast.LENGTH_SHORT).show() }
-    }
-
     override fun onDestroyView() {
-        dinleyici?.remove()
         super.onDestroyView()
         _binding = null
     }
@@ -247,23 +178,8 @@ class ProfilFragment : Fragment(), EnBasaKaydirilabilir {
         }
     }
 
-    private class IzgaraAdapter(private val gonderiler: List<AkisGonderisi>) : RecyclerView.Adapter<IzgaraAdapter.T>() {
-        class T(val b: ItemProfilGonderiBinding) : RecyclerView.ViewHolder(b.root)
-
-        override fun getItemCount() = gonderiler.size
-        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
-            T(ItemProfilGonderiBinding.inflate(LayoutInflater.from(parent.context), parent, false))
-
-        override fun onBindViewHolder(holder: T, position: Int) {
-            val g = gonderiler[position]
-            if (g.gorselUrl.isNotBlank()) Picasso.get().load(g.gorselUrl).fit().centerCrop().into(holder.b.gorsel)
-            else holder.b.gorsel.setImageDrawable(null)
-            holder.b.gorsel.setOnClickListener { Gezinme.gonderiyiAc(it.context, g.id) }
-        }
-    }
-
     companion object {
-        private const val UID = "uid"
+        const val UID = "uid"
         fun yeni(uid: String) = ProfilFragment().apply { arguments = Bundle().apply { putString(UID, uid) } }
     }
 }

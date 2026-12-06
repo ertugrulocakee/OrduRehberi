@@ -1,20 +1,20 @@
 package com.ocak.firebaseordu
 
-import com.ocak.firebaseordu.ui.ortak.ListeAramasi
+import com.ocak.firebaseordu.domain.MetinArama
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-class ListeAramasiTest {
+class MetinAramaTest {
 
     private fun eslesir(kayit: String, sorgu: String) =
-        ListeAramasi.normallestir(kayit).contains(ListeAramasi.normallestir(sorgu))
+        MetinArama.normallestir(kayit).contains(MetinArama.normallestir(sorgu))
 
     @Test
     fun turkceKarakterlerSadelestirilir() {
-        assertEquals("cgsiiou", ListeAramasi.normallestir("ÇĞŞIİÖÜ"))
-        assertEquals("ordu findigi", ListeAramasi.normallestir("ORDU FINDIĞI"))
-        assertEquals("cambasi yaylasi", ListeAramasi.normallestir("Çambaşı Yaylası"))
+        assertEquals("cgsiiou", MetinArama.normallestir("ÇĞŞIİÖÜ"))
+        assertEquals("ordu findigi", MetinArama.normallestir("ORDU FINDIĞI"))
+        assertEquals("cambasi yaylasi", MetinArama.normallestir("Çambaşı Yaylası"))
     }
 
     @Test

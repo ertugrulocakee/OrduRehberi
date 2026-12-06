@@ -1,8 +1,6 @@
 package com.ocak.firebaseordu.ui.anasayfa
 
 import com.ocak.firebaseordu.R
-import com.ocak.firebaseordu.data.repository.BildirimDepo
-import com.ocak.firebaseordu.data.repository.SosyalDepo
 import com.ocak.firebaseordu.ui.akis.AkisFragment
 import com.ocak.firebaseordu.ui.bildirim.BildirimlerActivity
 import com.ocak.firebaseordu.ui.hesap.UygulamaAyarlariActivity
@@ -24,17 +22,20 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
-import com.google.firebase.auth.FirebaseAuth
+import androidx.activity.viewModels
+import com.ocak.firebaseordu.ui.ortak.topla
+import dagger.hilt.android.AndroidEntryPoint
 import com.ocak.firebaseordu.databinding.ActivityAnaSayfaBinding
 
 /**
  * Uygulamanin yeni ana ekrani: Akis (sosyal), Kesfet (puanli mekanlar),
  * Kultur (Ordu kulturu) ve Profil sekmeleri.
  */
+@AndroidEntryPoint
 class AnaSayfaActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityAnaSayfaBinding
-    private var bildirimDinleyici: com.google.firebase.firestore.ListenerRegistration? = null
+    private val vm: AnaSayfaViewModel by viewModels()
     private var okunmamisBildirim = 0
     private var bildirimRozeti: android.widget.TextView? = null
 
@@ -43,7 +44,7 @@ class AnaSayfaActivity : AppCompatActivity() {
         binding = ActivityAnaSayfaBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        SosyalDepo.aktifKullaniciyiKaydet()
+        topla(vm.okunmamis) { okunmamisBildirim = it; rozetiGuncelle() }
 
         binding.altMenu.setOnItemSelectedListener { oge ->
             sekmeyiAc(oge.itemId)
@@ -81,7 +82,7 @@ class AnaSayfaActivity : AppCompatActivity() {
         R.id.nav_kesfet -> KesfetFragment()
         R.id.nav_orduspor -> com.ocak.firebaseordu.ui.orduspor.OrdusporFragment()
         R.id.nav_kultur -> KulturFragment()
-        R.id.nav_profil -> ProfilFragment.yeni(SosyalDepo.aktifUid.orEmpty())
+        R.id.nav_profil -> ProfilFragment.yeni(vm.benimUid)
         else -> AkisFragment()
     }
 
@@ -106,24 +107,11 @@ class AnaSayfaActivity : AppCompatActivity() {
         return true
     }
 
-    override fun onStart() {
-        super.onStart()
-        bildirimDinleyici = BildirimDepo.dinle { liste ->
-            okunmamisBildirim = liste.count { !it.okundu }
-            rozetiGuncelle()
-        }
-    }
-
-    override fun onStop() {
-        bildirimDinleyici?.remove()
-        bildirimDinleyici = null
-        super.onStop()
-    }
-
     private fun rozetiGuncelle() {
         val r = bildirimRozeti ?: return
-        r.visibility = if (okunmamisBildirim > 0) android.view.View.VISIBLE else android.view.View.GONE
-        r.text = if (okunmamisBildirim > 9) "9+" else okunmamisBildirim.toString()
+        val metin = AnaSayfaViewModel.rozetMetni(okunmamisBildirim)
+        r.visibility = if (metin != null) android.view.View.VISIBLE else android.view.View.GONE
+        r.text = metin
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -136,7 +124,7 @@ class AnaSayfaActivity : AppCompatActivity() {
             R.id.bildirimler -> BildirimlerActivity::class.java
             R.id.kesfetIzgarasi -> KesfetIzgarasiActivity::class.java
             R.id.yorumlarim -> {
-                Gezinme.yorumlariniAc(this, SosyalDepo.aktifUid.orEmpty()); return true
+                Gezinme.yorumlariniAc(this, vm.benimUid); return true
             }
             R.id.cikisYap -> {
                 cikisYap(); return true
@@ -152,7 +140,7 @@ class AnaSayfaActivity : AppCompatActivity() {
             .setTitle("Çıkış")
             .setMessage("Çıkış yapmak istediğinize emin misiniz?")
             .setPositiveButton("Evet") { _, _ ->
-                FirebaseAuth.getInstance().signOut()
+                vm.cikisYap()
                 Toast.makeText(applicationContext, "Uygulamadan çıkıldı!", Toast.LENGTH_LONG).show()
                 startActivity(Intent(this, UygulamaGirisActivity::class.java))
                 finish()

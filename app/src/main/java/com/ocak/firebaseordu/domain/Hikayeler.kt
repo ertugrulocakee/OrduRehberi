@@ -1,8 +1,5 @@
 package com.ocak.firebaseordu.domain
 
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.tasks.await
-import kotlinx.coroutines.withContext
 import java.util.Date
 
 /** 24 saat gorunen fotograf hikayesi (Firestore: Hikayeler). */

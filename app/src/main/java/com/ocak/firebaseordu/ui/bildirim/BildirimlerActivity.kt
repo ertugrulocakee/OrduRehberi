@@ -3,35 +3,36 @@ package com.ocak.firebaseordu.ui.bildirim
 import com.ocak.firebaseordu.ui.ortak.gorselYukle
 
 import com.ocak.firebaseordu.R
-import com.ocak.firebaseordu.data.repository.BildirimDepo
 import com.ocak.firebaseordu.domain.Hesaplamalar
 import com.ocak.firebaseordu.domain.model.Bildirim
 import com.ocak.firebaseordu.domain.model.BildirimTuru
 import com.ocak.firebaseordu.ui.ortak.Gezinme
-import com.ocak.firebaseordu.ui.ortak.IcerikTuru
+import com.ocak.firebaseordu.domain.model.KatalogTuru
+import com.ocak.firebaseordu.ui.ortak.KatalogGezinme
+import com.ocak.firebaseordu.ui.ortak.ortakOlay
+import com.ocak.firebaseordu.ui.ortak.topla
+import androidx.activity.viewModels
+import dagger.hilt.android.AndroidEntryPoint
 import com.ocak.firebaseordu.ui.ortak.TemelActivity
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
-import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.google.firebase.firestore.ListenerRegistration
 import com.ocak.firebaseordu.databinding.ActivityBildirimlerBinding
 import com.ocak.firebaseordu.databinding.ItemBildirimBinding
-import kotlinx.coroutines.launch
 
 /** Begeni, yorum, takip ve "faydali" bildirimleri. Ekran acilinca hepsi okundu sayilir. */
+@AndroidEntryPoint
 class BildirimlerActivity : TemelActivity() {
 
     private lateinit var b: ActivityBildirimlerBinding
-    private var dinleyici: ListenerRegistration? = null
+    private val vm: BildirimlerViewModel by viewModels()
     private val adapter = Adapter()
-    private var okunduIsaretlendi = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,15 +40,11 @@ class BildirimlerActivity : TemelActivity() {
         setContentView(b.root)
         b.liste.layoutManager = LinearLayoutManager(this)
         b.liste.adapter = adapter
-        dinleyici = BildirimDepo.dinle { liste ->
-            adapter.submitList(liste)
-            b.bos.isVisible = liste.isEmpty()
-            if (!okunduIsaretlendi && liste.isNotEmpty()) {
-                okunduIsaretlendi = true
-                lifecycleScope.launch { runCatching { BildirimDepo.hepsiniOkunduYap(liste) } }
-            }
+        topla(vm.durum) { d ->
+            adapter.submitList(d.liste)
+            b.bos.isVisible = d.bos
         }
-        if (dinleyici == null) b.bos.isVisible = true
+        topla(vm.olaylar) { ortakOlay(it) }
     }
 
     private fun ac(n: Bildirim) {
@@ -56,8 +53,8 @@ class BildirimlerActivity : TemelActivity() {
             BildirimTuru.TAKIP -> Gezinme.profiliAc(this, n.kimden)
             BildirimTuru.FAYDALI -> {
                 val parca = n.hedef.split('/')
-                val tur = IcerikTuru.bul(parca.getOrNull(0).orEmpty())
-                if (tur != null && parca.size == 2) tur.detayiAc(this, n.metin, parca[1])
+                val tur = KatalogTuru.koleksiyondan(parca.getOrNull(0).orEmpty())
+                if (tur != null && parca.size == 2) KatalogGezinme.detayiAc(this, tur, parca[1], n.metin)
             }
         }
     }
@@ -66,13 +63,8 @@ class BildirimlerActivity : TemelActivity() {
         AlertDialog.Builder(this)
             .setMessage("Bu bildirim silinsin mi?")
             .setNegativeButton("Vazgeç", null)
-            .setPositiveButton("Sil") { _, _ -> lifecycleScope.launch { runCatching { BildirimDepo.sil(n.id) } } }
+            .setPositiveButton("Sil") { _, _ -> vm.sil(n) }
             .show()
-    }
-
-    override fun onDestroy() {
-        dinleyici?.remove()
-        super.onDestroy()
     }
 
     private inner class Adapter : ListAdapter<Bildirim, Adapter.Tutucu>(Fark) {

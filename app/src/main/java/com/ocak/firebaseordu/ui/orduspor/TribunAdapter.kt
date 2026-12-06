@@ -1,7 +1,6 @@
 package com.ocak.firebaseordu.ui.orduspor
 
 import com.ocak.firebaseordu.R
-import com.ocak.firebaseordu.data.repository.OrdusporDepo
 import com.ocak.firebaseordu.domain.Hesaplamalar
 import com.ocak.firebaseordu.domain.model.TribunMesaji
 import android.content.res.ColorStateList
@@ -15,6 +14,7 @@ import com.ocak.firebaseordu.databinding.ItemTribunMesajiBinding
 import com.squareup.picasso.Picasso
 
 class TribunAdapter(
+    private val benimUid: () -> String?,
     private val begen: (TribunMesaji, Boolean) -> Unit,
     private val sil: (TribunMesaji) -> Unit,
     private val profil: (String) -> Unit,
@@ -30,7 +30,7 @@ class TribunAdapter(
     override fun onBindViewHolder(holder: T, position: Int) {
         val m = getItem(position)
         val b = holder.b
-        val benim = OrdusporDepo.aktifUid
+        val benim = benimUid()
         val begendi = benim != null && benim in m.begenenler
         b.baslik.text = "${m.ad} · ${Hesaplamalar.zamanOnce(System.currentTimeMillis(), m.tarihMs)}"
         b.metin.text = m.metin

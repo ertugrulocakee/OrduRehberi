@@ -1,22 +1,18 @@
 package com.ocak.firebaseordu.ui.kultur
 
 import com.ocak.firebaseordu.R
-import com.ocak.firebaseordu.data.repository.DegerlendirmeDepo
 import com.ocak.firebaseordu.domain.Degerlendirmeler
 import com.ocak.firebaseordu.domain.KulturIcerigi
 import com.ocak.firebaseordu.ui.anasayfa.EnBasaKaydirilabilir
 import com.ocak.firebaseordu.ui.hava.HavaActivity
-import com.ocak.firebaseordu.ui.katalog.EtkinlikListesiActivity
-import com.ocak.firebaseordu.ui.katalog.HayvanIsiListesiActivity
-import com.ocak.firebaseordu.ui.katalog.MedyaListesiActivity
-import com.ocak.firebaseordu.ui.katalog.MuzikListesiActivity
-import com.ocak.firebaseordu.ui.katalog.OkulListesiActivity
-import com.ocak.firebaseordu.ui.katalog.SanayiListesiActivity
-import com.ocak.firebaseordu.ui.katalog.SporListesiActivity
-import com.ocak.firebaseordu.ui.katalog.TarimUrunuListesiActivity
-import com.ocak.firebaseordu.ui.katalog.YemekListesiActivity
-import com.ocak.firebaseordu.ui.katalog.YetkiliListesiActivity
-import com.ocak.firebaseordu.ui.ortak.IcerikTuru
+import com.ocak.firebaseordu.domain.model.KatalogTuru
+import com.ocak.firebaseordu.ui.ortak.KatalogGezinme
+import com.ocak.firebaseordu.ui.ortak.ikon
+import com.ocak.firebaseordu.ui.ortak.renk
+import com.ocak.firebaseordu.ui.ortak.etiket
+import com.ocak.firebaseordu.ui.ortak.toplaGorunum
+import androidx.fragment.app.viewModels
+import dagger.hilt.android.AndroidEntryPoint
 import com.ocak.firebaseordu.ui.seyahat.UlasimActivity
 import com.ocak.firebaseordu.ui.yarisma.NeKadarOrdulusunActivity
 import android.app.Activity
@@ -32,35 +28,35 @@ import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.fragment.app.Fragment
 import androidx.core.view.isVisible
-import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.ocak.firebaseordu.databinding.ItemFavoriIcerikBinding
-import kotlinx.coroutines.launch
 import androidx.recyclerview.widget.RecyclerView
 import com.ocak.firebaseordu.databinding.FragmentKulturBinding
 import com.ocak.firebaseordu.databinding.ItemKulturKartiBinding
 
 /** Ordu'nun kulturel icerikleri icin tek giris noktasi. */
+@AndroidEntryPoint
 class KulturFragment : Fragment(), EnBasaKaydirilabilir {
 
     private var _binding: FragmentKulturBinding? = null
     private val binding get() = _binding!!
     private var bilgiSirasi = -1
+    private val vm: KulturViewModel by viewModels()
 
-    private data class Kart(val baslik: String, val aciklama: String, @DrawableRes val ikon: Int, @ColorRes val renk: Int, val hedef: Class<out Activity>)
+    private data class Kart(val baslik: String, val aciklama: String, @DrawableRes val ikon: Int, @ColorRes val renk: Int, val hedef: Class<out Activity>? = null, val tur: KatalogTuru? = null)
 
     private val kartlar = listOf(
-        Kart("Yöresel Lezzetler", "Ordu mutfağı", R.drawable.ic_k_yemek, R.color.kategori_findik, YemekListesiActivity::class.java),
-        Kart("Türküler", "Yöresel müzik", R.drawable.ic_k_muzik, R.color.kategori_mor, MuzikListesiActivity::class.java),
-        Kart("Kültür & Sanat", "Etkinlik takvimi", R.drawable.ic_k_etkinlik, R.color.kategori_kirmizi, EtkinlikListesiActivity::class.java),
-        Kart("Fındık & Tarım", "Toprağın bereketi", R.drawable.ic_k_tarim, R.color.kategori_yesil, TarimUrunuListesiActivity::class.java),
-        Kart("Hayvancılık", "Arıcılık ve dahası", R.drawable.ic_k_hayvan, R.color.kategori_sari, HayvanIsiListesiActivity::class.java),
-        Kart("Yerel Medya", "Gazete, radyo, TV", R.drawable.ic_k_medya, R.color.kategori_kirmizi, MedyaListesiActivity::class.java),
-        Kart("Spor", "Ordu kulüpleri", R.drawable.ic_k_spor, R.color.kategori_deniz, SporListesiActivity::class.java),
-        Kart("Eğitim", "Okullar", R.drawable.ic_k_egitim, R.color.kategori_mavi, OkulListesiActivity::class.java),
-        Kart("Sanayi", "Üretim ve firmalar", R.drawable.ic_k_sanayi, R.color.kategori_findik, SanayiListesiActivity::class.java),
-        Kart("Yönetim", "Kamu yetkilileri", R.drawable.ic_k_yetkili, R.color.kategori_mor, YetkiliListesiActivity::class.java),
+        Kart("Yöresel Lezzetler", "Ordu mutfağı", R.drawable.ic_k_yemek, R.color.kategori_findik, tur = KatalogTuru.YEMEK),
+        Kart("Türküler", "Yöresel müzik", R.drawable.ic_k_muzik, R.color.kategori_mor, tur = KatalogTuru.MUZIK),
+        Kart("Kültür & Sanat", "Etkinlik takvimi", R.drawable.ic_k_etkinlik, R.color.kategori_kirmizi, tur = KatalogTuru.ETKINLIK),
+        Kart("Fındık & Tarım", "Toprağın bereketi", R.drawable.ic_k_tarim, R.color.kategori_yesil, tur = KatalogTuru.TARIM),
+        Kart("Hayvancılık", "Arıcılık ve dahası", R.drawable.ic_k_hayvan, R.color.kategori_sari, tur = KatalogTuru.HAYVAN),
+        Kart("Yerel Medya", "Gazete, radyo, TV", R.drawable.ic_k_medya, R.color.kategori_kirmizi, tur = KatalogTuru.MEDYA),
+        Kart("Spor", "Ordu kulüpleri", R.drawable.ic_k_spor, R.color.kategori_deniz, tur = KatalogTuru.SPOR),
+        Kart("Eğitim", "Okullar", R.drawable.ic_k_egitim, R.color.kategori_mavi, tur = KatalogTuru.OKUL),
+        Kart("Sanayi", "Üretim ve firmalar", R.drawable.ic_k_sanayi, R.color.kategori_findik, tur = KatalogTuru.SANAYI),
+        Kart("Yönetim", "Kamu yetkilileri", R.drawable.ic_k_yetkili, R.color.kategori_mor, tur = KatalogTuru.YETKILI),
         Kart("Hava Durumu", "Anlık Ordu havası", R.drawable.ic_k_hava, R.color.kategori_sari, HavaActivity::class.java),
         Kart("Ulaşım", "Şehir içi ulaşım", R.drawable.ic_k_ulasim, R.color.kategori_mavi, UlasimActivity::class.java),
     )
@@ -80,6 +76,7 @@ class KulturFragment : Fragment(), EnBasaKaydirilabilir {
         binding.yarisma.setOnClickListener {
             startActivity(Intent(requireContext(), NeKadarOrdulusunActivity::class.java))
         }
+        favorileriBagla()
         binding.kartlar.layoutManager = GridLayoutManager(requireContext(), 2)
         binding.kartlar.adapter = object : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
             override fun getItemCount() = kartlar.size
@@ -97,21 +94,22 @@ class KulturFragment : Fragment(), EnBasaKaydirilabilir {
                 b.ikon.imageTintList = ColorStateList.valueOf(renk)
                 // Ikon kutusu: ayni rengin %14 opakligi
                 b.ikon.backgroundTintList = ColorStateList.valueOf(ColorUtils.setAlphaComponent(renk, 36))
-                b.root.setOnClickListener { startActivity(Intent(requireContext(), k.hedef)) }
+                b.root.setOnClickListener {
+                    k.tur?.let { KatalogGezinme.listeyiAc(requireContext(), it) }
+                        ?: k.hedef?.let { startActivity(Intent(requireContext(), it)) }
+                }
             }
         }
     }
 
     override fun onResume() {
         super.onResume()
-        favorileriYukle()
+        vm.yenile()
     }
 
     /** Yorum puanlarina gore "Toplulugun Favorileri" vitrini; hic puan yoksa bolum gizli kalir. */
-    private fun favorileriYukle() {
-        viewLifecycleOwner.lifecycleScope.launch {
-            val liste = runCatching { Degerlendirmeler.enSevilenler(DegerlendirmeDepo.tumu()) }.getOrDefault(emptyList())
-            val b = _binding ?: return@launch
+    private fun favorileriBagla() = toplaGorunum(vm.favoriler) { liste ->
+            val b = _binding ?: return@toplaGorunum
             b.favorilerBolumu.isVisible = liste.isNotEmpty()
             if (b.favoriler.layoutManager == null)
                 b.favoriler.layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
@@ -124,7 +122,7 @@ class KulturFragment : Fragment(), EnBasaKaydirilabilir {
                 override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
                     val k = holder.itemView.tag as ItemFavoriIcerikBinding
                     val s = liste[position]
-                    val tur = IcerikTuru.bul(s.koleksiyon)
+                    val tur = KatalogTuru.koleksiyondan(s.koleksiyon)
                     k.sira.text = "#${position + 1}"
                     k.ad.text = s.ad
                     k.tur.text = tur?.etiket.orEmpty()
@@ -135,10 +133,9 @@ class KulturFragment : Fragment(), EnBasaKaydirilabilir {
                         k.ikon.imageTintList = ColorStateList.valueOf(renk)
                         k.ikon.backgroundTintList = ColorStateList.valueOf(ColorUtils.setAlphaComponent(renk, 36))
                     }
-                    k.root.setOnClickListener { tur?.detayiAc(it.context, s.ad, s.belgeId) }
+                    k.root.setOnClickListener { tur?.let { t -> KatalogGezinme.detayiAc(it.context, t, s.belgeId, s.ad) } }
                 }
             }
-        }
     }
 
     private fun bilgiyiGoster(bilgi: KulturIcerigi.Bilgi) {

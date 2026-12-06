@@ -21,8 +21,7 @@ class EtkinlikDetayiActivity : KatalogDetayActivity<Etkinlik>(KatalogTuru.ETKINL
         durumuBagla()
     }
 
-    override fun goster(icerik: Etkinlik) {
-        with(b) {
+    override fun goster(icerik: Etkinlik) = with(b) {
         etkinlikdetayiAd.text = icerik.ad
         etkinlikdetayiAlani.text = "Etkinliğin alanı: ${icerik.alan}"
         etkinlikdetayiAciklama.text = icerik.aciklama

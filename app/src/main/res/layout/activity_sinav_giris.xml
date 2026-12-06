@@ -102,7 +102,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testBirCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="A"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -116,7 +116,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testBirCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="B"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -130,7 +130,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testBirCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="C"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -144,7 +144,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testBirCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="D"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -219,7 +219,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testIkiCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="A"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -233,7 +233,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testIkiCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="B"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -247,7 +247,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testIkiCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="C"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -261,7 +261,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testIkiCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="D"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -336,7 +336,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testUcCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="A"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -350,7 +350,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testUcCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="B"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -364,7 +364,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testUcCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="C"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -378,7 +378,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testUcCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="D"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -453,7 +453,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testDortCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="A"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -467,7 +467,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testDortCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="B"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -481,7 +481,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testDortCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="C"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -495,7 +495,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testDortCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="D"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -570,7 +570,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testBesCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="A"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -584,7 +584,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testBesCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="B"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -598,7 +598,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testBesCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="C"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -612,7 +612,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testBesCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="D"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -687,7 +687,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testAltiCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="A"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -701,7 +701,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testAltiCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="B"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -715,7 +715,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testAltiCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="C"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -729,7 +729,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testAltiCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="D"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -804,7 +804,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testYediCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="A"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -818,7 +818,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testYediCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="B"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -832,7 +832,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testYediCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="C"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -846,7 +846,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testYediCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="D"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -921,7 +921,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testSekizCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="A"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -935,7 +935,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testSekizCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="B"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -949,7 +949,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testSekizCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="C"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -963,7 +963,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testSekizCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="D"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -1038,7 +1038,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testDokuzCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="A"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -1052,7 +1052,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testDokuzCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="B"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -1066,7 +1066,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testDokuzCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="C"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -1080,7 +1080,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testDokuzCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="D"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -1155,7 +1155,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testOnCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="A"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -1169,7 +1169,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testOnCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="B"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -1183,7 +1183,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testOnCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="C"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -1197,7 +1197,7 @@
                             android:button="@null"
                             android:drawableEnd="?android:attr/listChoiceIndicatorSingle"
                             android:minHeight="52dp"
-                            android:onClick="testOnCevap"
+
                             android:paddingHorizontal="16dp"
                             android:text="D"
                             android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -1223,7 +1223,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:onClick="sinavSonuc"
+
             android:text="Sonucumu göster" />
     </LinearLayout>
 </ScrollView>

@@ -23,8 +23,7 @@ class OkulDetayiActivity : KatalogDetayActivity<Okul>(KatalogTuru.OKUL) {
         durumuBagla()
     }
 
-    override fun goster(icerik: Okul) {
-        with(b) {
+    override fun goster(icerik: Okul) = with(b) {
         okuldetayiAd.text = icerik.ad
         okuldetayiSeviye.text = "Okulun eğitim seviyesi: ${icerik.seviye}"
         okuldetayiTur.text = "Okulun tipi: ${icerik.okulTuru}"

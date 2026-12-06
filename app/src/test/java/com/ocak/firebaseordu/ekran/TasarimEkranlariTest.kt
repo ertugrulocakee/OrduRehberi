@@ -71,14 +71,14 @@ class TasarimEkranlariTest {
         val kap = LinearLayout(a).apply { orientation = LinearLayout.VERTICAL; setPadding(0, 24, 0, 24) }
         listOf("Pancar Çorbası" to "#7B3F3F", "Fındıklı Kurabiye" to "#8D5B2E", "Mısır Ekmeği" to "#C9A227", "Hamsili Pilav" to "#3E6E7E")
             .forEach { (ad, r) ->
-                val v = a.layoutInflater.inflate(R.layout.recycler_row_yemek, kap, false)
-                v.yazi(R.id.recycler_row_yemek_ad, ad); v.renk(R.id.recycler_row_yemek_resim, r); kap.addView(v)
+                val v = a.layoutInflater.inflate(R.layout.item_katalog, kap, false)
+                v.yazi(R.id.ad, ad); v.renk(R.id.gorsel, r); kap.addView(v)
             }
-        val y = a.layoutInflater.inflate(R.layout.recycler_row_otel_yorumlari, kap, false)
-        y.yazi(R.id.reycler_row_otel_yorumlari_kullanici, "Ayşe Yılmaz")
-        y.yazi(R.id.reycler_row_otel_yorumlari_puan, "4.5")
-        y.yazi(R.id.reycler_row_otel_yorumlari_yorum, "Deniz manzaralı odalar çok temizdi, kahvaltıdaki fındık ezmesi harikaydı.")
-        y.findViewById<View>(R.id.otelYorumuSil).visibility = View.VISIBLE
+        val y = a.layoutInflater.inflate(R.layout.item_ziyaretci_yorumu, kap, false)
+        y.yazi(R.id.kullanici, "Ayşe Yılmaz")
+        y.yazi(R.id.puan, "4.5")
+        y.yazi(R.id.metin, "Deniz manzaralı odalar çok temizdi, kahvaltıdaki fındık ezmesi harikaydı.")
+        y.findViewById<View>(R.id.sil).visibility = View.VISIBLE
         kap.addView(y)
         a.setContentView(kap)
         kaydet(kap, "t_liste", tamEkran = false)

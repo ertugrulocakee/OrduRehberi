@@ -131,7 +131,12 @@ class EkranGoruntusuTest {
 
     @Test
     fun kulturSekmesi() {
-        val a = etkinlik()
+        // Hilt fragmanlari @AndroidEntryPoint bir etkinlige baglanmali; depolar Firebase ister.
+        val c = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+        if (com.google.firebase.FirebaseApp.getApps(c).isEmpty()) com.google.firebase.FirebaseApp.initializeApp(
+            c, com.google.firebase.FirebaseOptions.Builder().setApplicationId("1:1:android:1").setApiKey("test").setProjectId("test").build()
+        )
+        val a = Robolectric.buildActivity(com.ocak.firebaseordu.ui.bildirim.BildirimlerActivity::class.java).setup().get()
         val kap = FrameLayout(a).apply { id = View.generateViewId() }
         a.setContentView(kap)
         val f = KulturFragment()

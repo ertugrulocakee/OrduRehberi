@@ -61,6 +61,8 @@ object EkranDumanTesti {
             .putExtra("web", "https://www.ordu.gov.tr")
             // Tum yorumlar / Yorumlarim ekranlari
             .putExtra("koleksiyon", "Yemekler").putExtra("belgeId", "deneme").putExtra("baslik", "Deneme")
+            .putExtra("yorumTuru", "OTEL")
+            .apply { if (sinif.simpleName == "KatalogListesiActivity") putExtra("tur", "YEMEK") }
             .putExtra("uid", runCatching { com.google.firebase.auth.FirebaseAuth.getInstance().currentUser?.uid }.getOrNull().orEmpty())
         picassoKur()
         ShadowToast.reset()

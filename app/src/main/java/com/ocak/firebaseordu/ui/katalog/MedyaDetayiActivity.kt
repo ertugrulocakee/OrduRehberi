@@ -21,8 +21,7 @@ class MedyaDetayiActivity : KatalogDetayActivity<Medya>(KatalogTuru.MEDYA) {
         durumuBagla()
     }
 
-    override fun goster(icerik: Medya) {
-        with(b) {
+    override fun goster(icerik: Medya) = with(b) {
         medyaDetayiAd.text = icerik.ad
         medyaDetayiTuru.text = "Medyanın türü: ${icerik.medyaTuru}"
         medyaDetayiFrekans.isVisible = icerik.medyaTuru == "Televizyon" || icerik.medyaTuru == "Radyo"

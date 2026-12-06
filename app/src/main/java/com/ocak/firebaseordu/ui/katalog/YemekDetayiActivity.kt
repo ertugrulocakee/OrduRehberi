@@ -21,8 +21,7 @@ class YemekDetayiActivity : KatalogDetayActivity<Yemek>(KatalogTuru.YEMEK) {
         durumuBagla()
     }
 
-    override fun goster(icerik: Yemek) {
-        with(b) {
+    override fun goster(icerik: Yemek) = with(b) {
         yemekDetayiAd.text = icerik.ad
         yemekDetayiTuru.text = "Yemeğin çeşidi: ${icerik.cesit}"
         yemekDetayiMalzeme.text = icerik.malzemeler

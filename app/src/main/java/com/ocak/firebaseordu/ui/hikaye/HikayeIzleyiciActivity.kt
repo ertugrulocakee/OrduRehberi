@@ -3,11 +3,8 @@ package com.ocak.firebaseordu.ui.hikaye
 import com.ocak.firebaseordu.ui.ortak.gorselYukle
 
 import com.ocak.firebaseordu.R
-import com.ocak.firebaseordu.data.repository.HikayeDepo
-import com.ocak.firebaseordu.data.repository.SosyalDepo
 import com.ocak.firebaseordu.domain.Hesaplamalar
 import com.ocak.firebaseordu.domain.HikayeGrubu
-import com.ocak.firebaseordu.domain.HikayeMantigi
 import com.ocak.firebaseordu.ui.ortak.Gezinme
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
@@ -22,17 +19,20 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
-import androidx.lifecycle.lifecycleScope
+import androidx.activity.viewModels
+import com.ocak.firebaseordu.ui.ortak.ortakOlay
+import com.ocak.firebaseordu.ui.ortak.topla
+import dagger.hilt.android.AndroidEntryPoint
 import com.google.android.material.progressindicator.LinearProgressIndicator
 import com.ocak.firebaseordu.databinding.ActivityHikayeIzleyiciBinding
 import com.squareup.picasso.Callback
 import com.squareup.picasso.Picasso
-import kotlinx.coroutines.launch
 
 /**
  * Tam ekran hikaye izleyici. Her hikaye 5 sn gosterilir; sag tarafa dokunmak ileri,
  * sol tarafa geri, basili tutmak duraklatir. Bir kisinin hikayeleri bitince siradakine gecer.
  */
+@AndroidEntryPoint
 class HikayeIzleyiciActivity : AppCompatActivity() {
 
     private lateinit var b: ActivityHikayeIzleyiciBinding
@@ -41,7 +41,8 @@ class HikayeIzleyiciActivity : AppCompatActivity() {
     private var hikayeSirasi = 0
     private var zamanlayici: ValueAnimator? = null
     private var basmaZamani = 0L
-    private val benimUid get() = SosyalDepo.aktifUid
+    private val vm: HikayeIzleyiciViewModel by viewModels()
+    private val benimUid get() = vm.benimUid
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,15 +51,12 @@ class HikayeIzleyiciActivity : AppCompatActivity() {
         b.kapat.setOnClickListener { finish() }
         b.sil.setOnClickListener { silmeyiSor() }
         dokunmalariBagla()
-        val baslangic = intent.getStringExtra(UID).orEmpty()
-        lifecycleScope.launch {
-            val liste = runCatching { HikayeDepo.aktifler() }.getOrDefault(emptyList())
-            gruplar = HikayeMantigi.grupla(liste, benimUid)
-            grupSirasi = gruplar.indexOfFirst { it.uid == baslangic }.coerceAtLeast(0)
-            if (gruplar.isEmpty()) {
-                Toast.makeText(this@HikayeIzleyiciActivity, "Hikâyenin süresi dolmuş", Toast.LENGTH_SHORT).show()
-                finish()
-            } else grubuAc(gruplar[grupSirasi].baslangicSirasi(benimUid))
+        topla(vm.olaylar) { ortakOlay(it) }
+        topla(vm.oynatma) { o ->
+            if (o == null || gruplar.isNotEmpty()) return@topla
+            gruplar = o.gruplar
+            grupSirasi = o.baslangicGrubu
+            grubuAc(grup.baslangicSirasi(benimUid))
         }
     }
 
@@ -124,7 +122,7 @@ class HikayeIzleyiciActivity : AppCompatActivity() {
                 baslat()
             }
         })
-        if (!benim) lifecycleScope.launch { HikayeDepo.gordum(h) }
+        vm.gordum(h)
     }
 
     private fun baslat() {
@@ -168,13 +166,8 @@ class HikayeIzleyiciActivity : AppCompatActivity() {
             .setTitle("Hikâye silinsin mi?")
             .setNegativeButton("Vazgeç") { _, _ -> zamanlayici?.resume() }
             .setOnCancelListener { zamanlayici?.resume() }
-            .setPositiveButton("Sil") { _, _ ->
-                lifecycleScope.launch {
-                    runCatching { HikayeDepo.sil(h) }
-                        .onSuccess { Toast.makeText(this@HikayeIzleyiciActivity, "Hikâye silindi", Toast.LENGTH_SHORT).show(); finish() }
-                        .onFailure { Toast.makeText(this@HikayeIzleyiciActivity, "Silinemedi", Toast.LENGTH_SHORT).show() }
-                }
-            }.show()
+            .setPositiveButton("Sil") { _, _ -> vm.sil(h) }
+            .show()
     }
 
     override fun onPause() {

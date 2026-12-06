@@ -1,7 +1,5 @@
 package com.ocak.firebaseordu.ui.katalog
 
-import com.ocak.firebaseordu.ui.degerlendirme.YorumBolumuFragment
-import com.ocak.firebaseordu.ui.ortak.TemelActivity
 import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.os.Bundle
@@ -9,25 +7,21 @@ import android.os.Handler
 import android.os.Looper
 import android.widget.SeekBar
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
-import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.ListenerRegistration
 import com.ocak.firebaseordu.databinding.ActivityMuzikDetayiBinding
+import com.ocak.firebaseordu.domain.model.KatalogTuru
+import com.ocak.firebaseordu.domain.model.Muzik
+import dagger.hilt.android.AndroidEntryPoint
 
-/**
- * Yoresel muzik calar. Ses dosyasi arka planda hazirlanir (prepareAsync);
- * dosya henuz gelmemisse ya da acilamiyorsa uygulama cokmez, kullaniciya bilgi verilir.
- */
-class MuzikDetayiActivity : TemelActivity() {
+/** Turku calar: parca bilgisi ViewModel'den gelir, MediaPlayer ekranin yasam dongusune bagli kalir. */
+@AndroidEntryPoint
+class MuzikDetayiActivity : KatalogDetayActivity<Muzik>(KatalogTuru.MUZIK) {
 
     private lateinit var binding: ActivityMuzikDetayiBinding
-
     private var oynatici: MediaPlayer? = null
     private var hazir = false
     private var hazirlanincaCal = false
     private var muzikDosyasi = ""
-    private var dinleyici: ListenerRegistration? = null
     private val zamanlayici = Handler(Looper.getMainLooper())
 
     private val ilerlemeGuncelle = object : Runnable {
@@ -45,34 +39,17 @@ class MuzikDetayiActivity : TemelActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityMuzikDetayiBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
-        val ad = intent.getStringExtra("ad").orEmpty()
-        val id = intent.getStringExtra("id").orEmpty()
-        YorumBolumuFragment.ekle(this, savedInstanceState, "Muzik", "muzikadi", ad, id.takeUnless { it.isBlank() || it == "null" })
-        title = ad.ifBlank { "Müzik" }
-        binding.muzikDetayiAd.text = ad
-
-        verileriAl(id, ad)
+        binding.muzikDetayiAd.text = intent.getStringExtra("ad").orEmpty()
         kontrolleriBagla()
+        durumuBagla()
     }
 
-    private fun verileriAl(id: String, ad: String) {
-        val db = FirebaseFirestore.getInstance()
-        val sorgu = if (id.isNotBlank()) db.collection("Muzik").whereEqualTo(com.google.firebase.firestore.FieldPath.documentId(), id)
-        else db.collection("Muzik").whereEqualTo("muzikadi", ad)
-        dinleyici = sorgu.addSnapshotListener { snapshot, hata ->
-            if (hata != null) {
-                uyar(hata.localizedMessage)
-                return@addSnapshotListener
-            }
-            val d = snapshot?.documents?.firstOrNull() ?: return@addSnapshotListener
-            binding.muzikDetayiAd.text = d.getString("muzikadi").orEmpty().ifBlank { ad }
-            val tur = d.getString("muzikturu").orEmpty()
-            binding.muzikDetayiTur.text = tur
-            binding.muzikDetayiTur.isVisible = tur.isNotBlank()
-            binding.muzikDetayiSeslendiren.text = d.getString("muzikseslendiren").orEmpty()
-            muzikDosyasi = d.getString("muzikdosyasi").orEmpty()
-        }
+    override fun goster(icerik: Muzik) {
+        binding.muzikDetayiAd.text = icerik.ad
+        binding.muzikDetayiTur.text = icerik.muzikTuru
+        binding.muzikDetayiTur.isVisible = icerik.muzikTuru.isNotBlank()
+        binding.muzikDetayiSeslendiren.text = icerik.seslendiren
+        muzikDosyasi = icerik.dosya
     }
 
     private fun kontrolleriBagla() {
@@ -173,7 +150,6 @@ class MuzikDetayiActivity : TemelActivity() {
     }
 
     override fun onDestroy() {
-        dinleyici?.remove()
         durdur()
         super.onDestroy()
     }

@@ -35,7 +35,7 @@
                 app:tint="?attr/colorPrimary" />
 
             <TextView
-                android:id="@+id/reycler_row_otel_yorumlari_kullanici"
+                android:id="@+id/kullanici"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
@@ -47,7 +47,7 @@
                 tools:text="Ayşe Yılmaz" />
 
             <TextView
-                android:id="@+id/reycler_row_otel_yorumlari_puan"
+                android:id="@+id/puan"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/arka_plan_puan_rozeti"
@@ -61,7 +61,7 @@
                 tools:text="4.5" />
 
             <Button
-                android:id="@+id/otelYorumuSil"
+                android:id="@+id/sil"
                 style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -75,7 +75,7 @@
         </LinearLayout>
 
         <TextView
-            android:id="@+id/reycler_row_otel_yorumlari_yorum"
+            android:id="@+id/metin"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="48dp"
