@@ -20,6 +20,9 @@ import javax.inject.Singleton
 /** Disk / ag / gorsel isleme gibi engelleyici isler icin. */
 @Qualifier @Retention(AnnotationRetention.BINARY) annotation class IoDispatcher
 
+/** Google Haritalar API anahtari; her uygulama kendi kaynagindan (google_maps_key) verir. */
+@Qualifier @Retention(AnnotationRetention.BINARY) annotation class HaritaAnahtari
+
 @Module
 @InstallIn(SingletonComponent::class)
 object FirebaseModule {

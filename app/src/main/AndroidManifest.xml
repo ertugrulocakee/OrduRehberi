@@ -108,7 +108,7 @@
             android:value="@string/google_maps_key" />
 
         <activity
-            android:name="com.ocak.ordu.feature.rehber.seyahat.MapsActivity5"
+            android:name="com.ocak.ordu.feature.rehber.seyahat.RotaHaritasiActivity"
             android:label="@string/title_activity_maps5" />
         <activity
             android:name="com.ocak.ordu.feature.rehber.seyahat.IstasyonDetayActivity"

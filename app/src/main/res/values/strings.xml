@@ -139,7 +139,7 @@
     <string name="hello_second_fragment">Hello second fragment. Arg: %1$s</string>
     <string name="istasyonOlusturWeb">İstasyonun web adresini giriniz:</string>
     <string name="title_activity_otel_rotasi">Map</string>
-    <string name="title_activity_maps5">Map</string>
+    <string name="title_activity_maps5">Rota</string>
     <string name="yemekekle">Yemek ekle</string>
     <string name="yemekAdi">Yemeğin adını yazınız:</string>
     <string name="yemekturu">Yemeğin türünü yazınız:</string>

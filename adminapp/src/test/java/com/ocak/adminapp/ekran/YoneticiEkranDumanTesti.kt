@@ -39,7 +39,7 @@ class YoneticiEkranDumanTesti {
             .map { it.name }
             .filter { it.startsWith("com.ocak.adminapp.") || it.startsWith("com.ocak.ordu.") }
             // Harita ekranlari Google Play hizmetleri ister; Robolectric'te calismaz.
-            .filterNot { it.endsWith("MapsActivity5") || it.endsWith("KonumSecActivity") }
+            .filterNot { it.endsWith("RotaHaritasiActivity") || it.endsWith("KonumSecActivity") }
         assertTrue("Manifestte ekran bulunamadi", ekranlar.size > 40)
         val hatalar = ekranlar.mapNotNull { ad ->
             @Suppress("UNCHECKED_CAST")

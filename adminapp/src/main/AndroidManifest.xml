@@ -89,7 +89,7 @@
         <activity android:name=".ui.icerik.OtelOlusturActivity" />
         <activity android:name=".ui.icerik.RestorantOlusturActivity" />
         <activity android:name=".ui.icerik.KonumSecActivity" />
-        <activity android:name="com.ocak.ordu.feature.rehber.seyahat.MapsActivity5" android:label="@string/title_activity_maps5" />
+        <activity android:name="com.ocak.ordu.feature.rehber.seyahat.RotaHaritasiActivity" android:label="@string/title_activity_maps5" />
 
         <!-- Yonetim -->
         <activity android:name=".ui.denetim.YorumDenetimiActivity" android:label="Yorum Denetimi" />

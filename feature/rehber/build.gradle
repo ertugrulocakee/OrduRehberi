@@ -20,8 +20,6 @@ dependencies {
     implementation libs.bundles.firebase
     implementation libs.play.services.maps
     implementation libs.play.services.location
-    implementation libs.okhttp
-    implementation libs.gson
     testImplementation project(':core:testing')
     testImplementation libs.junit
     testImplementation libs.robolectric

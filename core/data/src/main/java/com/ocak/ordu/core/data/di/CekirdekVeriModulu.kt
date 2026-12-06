@@ -6,6 +6,8 @@ import com.ocak.ordu.core.data.repository.FirebaseKatalogRepository
 import com.ocak.ordu.core.data.repository.FirebaseOturumRepository
 import com.ocak.ordu.core.data.repository.FirebaseYarismaRepository
 import com.ocak.ordu.core.data.repository.FirebaseZiyaretciYorumRepository
+import com.ocak.ordu.core.data.repository.GoogleRotaRepository
+import com.ocak.ordu.core.data.repository.RotaRepository
 import com.ocak.ordu.core.data.repository.HavaRepository
 import com.ocak.ordu.core.data.repository.KatalogRepository
 import com.ocak.ordu.core.data.repository.OpenWeatherHavaRepository
@@ -27,4 +29,5 @@ abstract class CekirdekVeriModulu {
     @Binds abstract fun hava(r: OpenWeatherHavaRepository): HavaRepository
     @Binds abstract fun yarisma(r: FirebaseYarismaRepository): YarismaRepository
     @Binds abstract fun konum(r: FusedKonumSaglayici): KonumSaglayici
+    @Binds abstract fun rota(r: GoogleRotaRepository): RotaRepository
 }

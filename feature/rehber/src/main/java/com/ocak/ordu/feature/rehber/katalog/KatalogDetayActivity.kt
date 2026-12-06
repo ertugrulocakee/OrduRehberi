@@ -9,7 +9,7 @@ import com.ocak.ordu.core.ui.kisaMesaj
 import com.ocak.ordu.core.ui.topla
 import com.ocak.ordu.core.ui.yonlendirici
 import com.ocak.ordu.feature.rehber.R
-import com.ocak.ordu.feature.rehber.seyahat.MapsActivity5
+import com.ocak.ordu.feature.rehber.seyahat.RotaHaritasiActivity
 import com.ocak.ordu.feature.rehber.seyahat.ZiyaretciYorumlariActivity
 
 import android.Manifest
@@ -118,12 +118,7 @@ abstract class KatalogDetayActivity<T : KatalogIcerigi>(private val tur: Katalog
             .setMessage("Konumunuz (${o.adres}) ile ${o.hedefAd} için rota oluşturmayı onaylıyor musunuz?")
             .setNegativeButton("Hayır", null)
             .setPositiveButton("Evet") { _, _ ->
-                startActivity(Intent(this, MapsActivity5::class.java)
-                    .putExtra("latitude", o.varis.enlem.toString())
-                    .putExtra("longitude", o.varis.boylam.toString())
-                    .putExtra("ad", o.hedefAd)
-                    .putExtra("userLatitude", o.baslangic.enlem.toString())
-                    .putExtra("userLongitude", o.baslangic.boylam.toString()))
+                startActivity(RotaHaritasiActivity.intent(this, o.hedefAd, o.varis, o.baslangic))
             }.show()
     }
 }

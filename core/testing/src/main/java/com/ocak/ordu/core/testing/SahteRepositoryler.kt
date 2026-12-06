@@ -111,3 +111,12 @@ class SahteKonumSaglayici(var konum: Konum? = Konum(40.98, 37.88), var adres: St
     override suspend fun simdikiKonum(yuksekHassasiyet: Boolean) = konum
     override suspend fun adres(konum: Konum) = adres
 }
+
+/** Sabit rota ya da hata; istenen uc noktalar kaydedilir. */
+class SahteRotaRepository(var sonuc: Result<List<Konum>> = Result.success(emptyList())) : com.ocak.ordu.core.data.repository.RotaRepository {
+    val istekler = mutableListOf<Pair<Konum, Konum>>()
+    override suspend fun rota(baslangic: Konum, varis: Konum): List<Konum> {
+        istekler += baslangic to varis
+        return sonuc.getOrThrow()
+    }
+}

@@ -77,8 +77,6 @@ dependencies {
 
     implementation libs.picasso
     implementation libs.circleimageview
-    implementation libs.okhttp
-    implementation libs.gson
 
     testImplementation project(':core:testing')
     testImplementation libs.junit
